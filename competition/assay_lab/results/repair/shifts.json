@@ -1,0 +1,296 @@
+{
+  "dev": {
+    "missing": [],
+    "seeds": {
+      "1": {
+        "V3C_to_V3D": {
+          "challenge": {
+            "correct_after": 42,
+            "correct_before": 49,
+            "gained": 3,
+            "gained_from_no_verdict": 1,
+            "gained_from_verdict_only": 2,
+            "kept_strict": 39,
+            "lost": 4,
+            "lost_to_no_verdict": 4,
+            "lost_to_verdict_only": 0,
+            "min_gains_even_though_first_already_had": {
+              "answered": 3,
+              "available": 0,
+              "cited": 0
+            },
+            "n": 56,
+            "strict_after": 42,
+            "strict_before": 43
+          },
+          "members": {
+            "correct_after": 319,
+            "correct_before": 320,
+            "gained": 0,
+            "gained_from_no_verdict": 0,
+            "gained_from_verdict_only": 0,
+            "kept_strict": 319,
+            "lost": 1,
+            "lost_to_no_verdict": 1,
+            "lost_to_verdict_only": 0,
+            "n": 320,
+            "strict_after": 319,
+            "strict_before": 320
+          },
+          "pairs": {
+            "correct_after": 159,
+            "correct_before": 160,
+            "gained": 0,
+            "gained_from_no_verdict": 0,
+            "gained_from_verdict_only": 0,
+            "kept_strict": 159,
+            "lost": 1,
+            "lost_to_no_verdict": 1,
+            "lost_to_verdict_only": 0,
+            "n": 160,
+            "strict_after": 159,
+            "strict_before": 160
+          },
+          "regular": {
+            "correct_after": 51,
+            "correct_before": 53,
+            "gained": 0,
+            "gained_from_no_verdict": 0,
+            "gained_from_verdict_only": 0,
+            "kept_strict": 51,
+            "lost": 2,
+            "lost_to_no_verdict": 2,
+            "lost_to_verdict_only": 0,
+            "n": 56,
+            "strict_after": 51,
+            "strict_before": 53
+          }
+        },
+        "base_to_V3C": {
+          "challenge": {
+            "correct_after": 49,
+            "correct_before": 17,
+            "gained": 43,
+            "gained_from_no_verdict": 28,
+            "gained_from_verdict_only": 15,
+            "kept_strict": 0,
+            "lost": 0,
+            "lost_to_no_verdict": 0,
+            "lost_to_verdict_only": 0,
+            "min_gains_even_though_first_already_had": {
+              "answered": 39,
+              "available": 22,
+              "cited": 0
+            },
+            "n": 56,
+            "strict_after": 43,
+            "strict_before": 0
+          },
+          "members": {
+            "correct_after": 320,
+            "correct_before": 128,
+            "gained": 273,
+            "gained_from_no_verdict": 192,
+            "gained_from_verdict_only": 81,
+            "kept_strict": 47,
+            "lost": 0,
+            "lost_to_no_verdict": 0,
+            "lost_to_verdict_only": 0,
+            "n": 320,
+            "strict_after": 320,
+            "strict_before": 47
+          },
+          "pairs": {
+            "correct_after": 160,
+            "correct_before": 23,
+            "gained": 153,
+            "gained_from_no_verdict": 137,
+            "gained_from_verdict_only": 16,
+            "kept_strict": 7,
+            "lost": 0,
+            "lost_to_no_verdict": 0,
+            "lost_to_verdict_only": 0,
+            "n": 160,
+            "strict_after": 160,
+            "strict_before": 7
+          },
+          "regular": {
+            "correct_after": 53,
+            "correct_before": 15,
+            "gained": 48,
+            "gained_from_no_verdict": 39,
+            "gained_from_verdict_only": 9,
+            "kept_strict": 5,
+            "lost": 1,
+            "lost_to_no_verdict": 1,
+            "lost_to_verdict_only": 0,
+            "n": 56,
+            "strict_after": 53,
+            "strict_before": 6
+          }
+        },
+        "base_to_V3D": {
+          "challenge": {
+            "correct_after": 42,
+            "correct_before": 17,
+            "gained": 42,
+            "gained_from_no_verdict": 28,
+            "gained_from_verdict_only": 14,
+            "kept_strict": 0,
+            "lost": 0,
+            "lost_to_no_verdict": 0,
+            "lost_to_verdict_only": 0,
+            "min_gains_even_though_first_already_had": {
+              "answered": 38,
+              "available": 18,
+              "cited": 0
+            },
+            "n": 56,
+            "strict_after": 42,
+            "strict_before": 0
+          },
+          "members": {
+            "correct_after": 319,
+            "correct_before": 128,
+            "gained": 272,
+            "gained_from_no_verdict": 192,
+            "gained_from_verdict_only": 80,
+            "kept_strict": 47,
+            "lost": 0,
+            "lost_to_no_verdict": 0,
+            "lost_to_verdict_only": 0,
+            "n": 320,
+            "strict_after": 319,
+            "strict_before": 47
+          },
+          "pairs": {
+            "correct_after": 159,
+            "correct_before": 23,
+            "gained": 152,
+            "gained_from_no_verdict": 137,
+            "gained_from_verdict_only": 15,
+            "kept_strict": 7,
+            "lost": 0,
+            "lost_to_no_verdict": 0,
+            "lost_to_verdict_only": 0,
+            "n": 160,
+            "strict_after": 159,
+            "strict_before": 7
+          },
+          "regular": {
+            "correct_after": 51,
+            "correct_before": 15,
+            "gained": 46,
+            "gained_from_no_verdict": 38,
+            "gained_from_verdict_only": 8,
+            "kept_strict": 5,
+            "lost": 1,
+            "lost_to_no_verdict": 1,
+            "lost_to_verdict_only": 0,
+            "n": 56,
+            "strict_after": 51,
+            "strict_before": 6
+          }
+        },
+        "evidence_free": {
+          "V3C": {
+            "actual": "99/112",
+            "challenge": {
+              "attempted": 56,
+              "cited_sufficient": 48,
+              "cited_without_credit": 5,
+              "enough_without_citation": 0,
+              "rule_matches_opened": 48,
+              "strict": 43
+            },
+            "challenge_n": 56,
+            "pairs_n": 160,
+            "scope_for_gain": "3/56",
+            "two_correct": 160,
+            "verdicts": 49,
+            "with_free_evidence": "15/16"
+          },
+          "V3D": {
+            "actual": "279/320",
+            "challenge": {
+              "attempted": 56,
+              "cited_sufficient": 51,
+              "cited_without_credit": 9,
+              "enough_without_citation": 0,
+              "rule_matches_opened": 51,
+              "strict": 42
+            },
+            "challenge_n": 56,
+            "pairs_n": 160,
+            "scope_for_gain": "0",
+            "two_correct": 159,
+            "verdicts": 42,
+            "with_free_evidence": "279/320"
+          },
+          "base": {
+            "actual": "7/320",
+            "challenge": {
+              "attempted": 52,
+              "cited_sufficient": 1,
+              "cited_without_credit": 1,
+              "enough_without_citation": 26,
+              "rule_matches_opened": 27,
+              "strict": 0
+            },
+            "challenge_n": 56,
+            "pairs_n": 160,
+            "scope_for_gain": "113/560",
+            "two_correct": 23,
+            "verdicts": 17,
+            "with_free_evidence": "501/2240"
+          }
+        },
+        "regular_to_challenge": {
+          "V3C": {
+            "correct_after": 49,
+            "correct_before": 53,
+            "gained": 0,
+            "gained_from_no_verdict": 0,
+            "gained_from_verdict_only": 0,
+            "kept_strict": 43,
+            "lost": 10,
+            "lost_to_no_verdict": 4,
+            "lost_to_verdict_only": 6,
+            "n": 56,
+            "strict_after": 43,
+            "strict_before": 53
+          },
+          "V3D": {
+            "correct_after": 42,
+            "correct_before": 51,
+            "gained": 1,
+            "gained_from_no_verdict": 1,
+            "gained_from_verdict_only": 0,
+            "kept_strict": 41,
+            "lost": 10,
+            "lost_to_no_verdict": 10,
+            "lost_to_verdict_only": 0,
+            "n": 56,
+            "strict_after": 42,
+            "strict_before": 51
+          },
+          "base": {
+            "correct_after": 17,
+            "correct_before": 15,
+            "gained": 0,
+            "gained_from_no_verdict": 0,
+            "gained_from_verdict_only": 0,
+            "kept_strict": 0,
+            "lost": 6,
+            "lost_to_no_verdict": 1,
+            "lost_to_verdict_only": 5,
+            "n": 56,
+            "strict_after": 0,
+            "strict_before": 6
+          }
+        }
+      }
+    },
+    "split": "dev"
+  }
+}

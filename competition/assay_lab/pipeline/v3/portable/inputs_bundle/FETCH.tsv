@@ -1,0 +1,6 @@
+# path (under files/)	sha256	URL  -- fetched by fetch_inputs.sh, never shipped
+overnight_assay/grvalues.csv	e420c0a8efd73e2e49687378e8ee51f1fd5aa433c3b28568eddb28b1b6feb9be	https://raw.githubusercontent.com/labsyspharm/brca-profiling/1e5e073fde2f367c63e7e2ead96ee7bb9353d21f/data/grvalues.csv
+overnight_assay/source_rl/grvalues_merged.csv	aaede3177caf1b6705c172240e86c5b6bb228cf4a74f8a0d6987e357c0739bd8	https://raw.githubusercontent.com/labsyspharm/MCF10A_DR_reproducibility/f72504c86f57b9ff1adead8a3feade2b235dbf05/grvalues_merged.csv
+day1_tests/assay_v2/hf/qwen3-8b/tokenizer.json	aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4	https://huggingface.co/Qwen/Qwen3-8B/resolve/b968826d9c46dd6066d109eabc6255188de91218/tokenizer.json
+day1_tests/assay_v2/hf/qwen3-8b/tokenizer_config.json	d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101	https://huggingface.co/Qwen/Qwen3-8B/resolve/b968826d9c46dd6066d109eabc6255188de91218/tokenizer_config.json
+day1_tests/assay_v2/hf/qwen3-8b/config.json	f7c4eadfbbf522470667b797a3c89be2524832d2d599797248dc304fff447c30	https://huggingface.co/Qwen/Qwen3-8B/resolve/b968826d9c46dd6066d109eabc6255188de91218/config.json

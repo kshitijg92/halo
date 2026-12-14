@@ -1,0 +1,119 @@
+{
+ "a1: V3 kill train vs V3 open kill": {
+  "n_items": 100,
+  "items_with_shared_row": 0,
+  "items_with_shared_row_strict_full_key": 0,
+  "rows_shared": 0
+ },
+ "a2: V3 kill train vs kill dev (M1-M4 test)": {
+  "n_items": 100,
+  "items_with_shared_row": 67,
+  "items_with_shared_row_strict_full_key": 67,
+  "rows_shared": 12655
+ },
+ "a2.M1: V3 kill train vs kill_test_M1": {
+  "n_items": 25,
+  "items_with_shared_row": 25,
+  "items_with_shared_row_strict_full_key": 25,
+  "rows_shared": 4089
+ },
+ "a2.M2: V3 kill train vs kill_test_M2": {
+  "n_items": 25,
+  "items_with_shared_row": 12,
+  "items_with_shared_row_strict_full_key": 12,
+  "rows_shared": 2787
+ },
+ "a2.M3: V3 kill train vs kill_test_M3": {
+  "n_items": 25,
+  "items_with_shared_row": 9,
+  "items_with_shared_row_strict_full_key": 9,
+  "rows_shared": 1638
+ },
+ "a2.M4: V3 kill train vs kill_test_M4": {
+  "n_items": 25,
+  "items_with_shared_row": 21,
+  "items_with_shared_row_strict_full_key": 21,
+  "rows_shared": 4141
+ },
+ "b1: V3 v2 train vs V3 open v2": {
+  "n_items": 525,
+  "items_with_shared_row": 0,
+  "items_with_shared_row_strict_full_key": 0,
+  "rows_shared": 0
+ },
+ "b2: V3 v2 train vs v2_test (pilot)": {
+  "n_items": 40,
+  "items_with_shared_row": 24,
+  "items_with_shared_row_strict_full_key": 24,
+  "rows_shared": 13728
+ },
+ "b3: V3 v2 train vs v2_ext": {
+  "n_items": 41,
+  "items_with_shared_row": 28,
+  "items_with_shared_row_strict_full_key": 28,
+  "rows_shared": 16016
+ },
+ "c1: V3 growth train vs V3 open growth": {
+  "n_items": 600,
+  "items_with_shared_row": 0,
+  "items_with_shared_row_strict_full_key": 0,
+  "rows_shared": 0
+ },
+ "c2: V3 CP train vs V3 open CP": {
+  "n_items": 300,
+  "items_with_shared_row": 0,
+  "items_with_shared_row_strict_full_key": 0,
+  "rows_shared": 0
+ },
+ "c3: V3 growth train vs growth_dev_regular": {
+  "n_items": 56,
+  "items_with_shared_row": 0,
+  "items_with_shared_row_strict_full_key": 0,
+  "rows_shared": 0
+ },
+ "c3: V3 growth train vs growth_dev_challenge": {
+  "n_items": 56,
+  "items_with_shared_row": 0,
+  "items_with_shared_row_strict_full_key": 0,
+  "rows_shared": 0
+ },
+ "c3: V3 growth train vs growth_paraphrase_dev": {
+  "n_items": 56,
+  "items_with_shared_row": 0,
+  "items_with_shared_row_strict_full_key": 0,
+  "rows_shared": 0
+ }
+}
+{
+ "kill_test_M3:k3te_024 vs v3train:kill:6f58555fb5bb15800749b40a": {
+  "halo_shared_in_2000_char_cut": "27 of 28",
+  "shared_rows_full_table": 72,
+  "n_rows": 504,
+  "train_rows": 258
+ },
+ "kill_test_M4:k4te_011 vs v3train:kill:5e900324b97f3fdb938d259e": {
+  "halo_shared_in_2000_char_cut": "26 of 28",
+  "shared_rows_full_table": 36,
+  "n_rows": 490,
+  "train_rows": 212
+ },
+ "column_shuffle_self_match": "100/100 tables give identical row keys after a random column permutation",
+ "within_train_key_reuse": {
+  "kill": {
+   "distinct_keys": 190594,
+   "keys_in_2plus_train_items": 93969
+  },
+  "v2": {
+   "distinct_keys": 157957,
+   "keys_in_2plus_train_items": 61107
+  },
+  "growth": {
+   "distinct_keys": 15434,
+   "keys_in_2plus_train_items": 1328
+  },
+  "cp": {
+   "distinct_keys": 852,
+   "keys_in_2plus_train_items": 852
+  }
+ }
+}

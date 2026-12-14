@@ -1,0 +1,5 @@
+c2abd890bcb76aa3bea161ee3e570ff715a97ae8f394f03ca6b015c1905504dc  assay_lab/v3/train/VLLM_VALIDATION_PLAN_A1_V3T.md
+5e04dfd45a322cd02e8b3200066d7e2cc02f767b4cc6f75a812dd7a999a0f3fe  assay_lab/v3/train/spec_v3t_vllm_server_dev_main.json
+ae3b42205914ddac8a1b066769334b6bcf060be9dc4d76879be7d37700d2fd53  assay_lab/v3/train/spec_v3t_vllm_server_dev_conc1.json
+33952acbb2b7eea8294505a0eb0e415cc1033cb3c265fe8b49c1d3fbb9fc8c71  assay_lab/modal/launch_v3t_vllm_server_mode.sh
+# hashed Sun Dec  6 01:47:53 PST 2026 by the coordinator; decisions on lane questions: Q1 layout step-1 as HF reference accepted; Q2 out root vllm_server_v3t accepted

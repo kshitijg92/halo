@@ -1,0 +1,234 @@
+{
+ "assay_lab_eval": "1.0",
+ "primary": 0.0377,
+ "primary_metric": "mean of per-family strict rates: growth challenge layout (cases) and Cell Painting matched pairs",
+ "partial": false,
+ "split": "final",
+ "seed": 2,
+ "budget": "A: thinking off, greedy; growth 128 and Cell Painting 400 new tokens per turn",
+ "engine": {
+  "engine": "hf-bf16",
+  "attn_implementation": "sdpa",
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "torch": "2.11.0+cu130",
+  "mem_budget_gib": 40.0,
+  "reserved_cap_gib": 70.0
+ },
+ "model": {
+  "model": "Qwen/Qwen3-8B",
+  "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "base_model": "Qwen/Qwen3-8B",
+  "base_revision": "b968826d9c46dd6066d109eabc6255188de91218"
+ },
+ "families": {
+  "growth": {
+   "challenge": {
+    "strict": 4,
+    "n": 67,
+    "rate": 0.0597,
+    "verdict_accuracy": 25,
+    "invalid_action_rate": 0.0166,
+    "seconds": 21.6,
+    "batching": {
+     "budget": 42949672960.0,
+     "calls": 3,
+     "peak_reserved_gib": 26.17,
+     "budget_shrinks": 0
+    }
+   },
+   "regular": {
+    "strict": 2,
+    "n": 67,
+    "rate": 0.0299,
+    "verdict_accuracy": 26,
+    "invalid_action_rate": 0.0149,
+    "seconds": 11.0,
+    "batching": {
+     "budget": 42949672960.0,
+     "calls": 3,
+     "peak_reserved_gib": 27.04,
+     "budget_shrinks": 0
+    }
+   },
+   "paraphrase": null
+  },
+  "cellpainting": {
+   "pairs": {
+    "strict": 3,
+    "n": 192,
+    "rate": 0.0156,
+    "member_strict": 46,
+    "members": 384,
+    "member_verdict_accuracy": 162,
+    "seconds": 236.8,
+    "batching": {
+     "budget": 42949672960.0,
+     "calls": 20,
+     "peak_reserved_gib": 64.96,
+     "budget_shrinks": 0
+    }
+   },
+   "paraphrase_units": null
+  }
+ },
+ "data_sha256": {
+  "growth/final/challenge.jsonl": "02900f796b6c53d31749d278ca9a9380be5df1d56dd4ae1efe3eb9248945ecd9",
+  "growth/final/hidden.jsonl": "6a411ee083a91b3cb6b80c029617f509922d3e3b62e3ad9825da88cf06556c7f",
+  "growth/final/regular.jsonl": "da775f1e08a77d33b93fe1e9f2c596d101b27d0ad38afeca03b862a268dbc6f6",
+  "cellpainting/cases/final_public.jsonl": "e40cc4923ee963c8f4a73ac551487b60e2ab95bd5220afea80e5799d97da8519",
+  "cellpainting/cases/final_hidden.jsonl": "46dea0fc4cee5b6e3319dbc9ff48f6ab865c0df41708dbdb5bca8b10a52475f3",
+  "cellpainting/data/items_final.jsonl": "49232842998882f4705e9e098804f9d33c5e9b016938f21d2d8c485b6c8cd77d",
+  "cellpainting/data/outputs_final.json": "54952ddfb81ee496570586f1a57dd995f4b55e732f33b73313b6c76f3e14f372"
+ },
+ "load_seconds": 9.5,
+ "wall_seconds": 803.5,
+ "finished": "2026-12-11T07:01:32+00:00",
+ "v3_sealed": {
+  "dir": "/workspace/participant/halo-assay-investigator/assay_lab/v3/sealed",
+  "cp_data_root": "/workspace/participant/halo-assay-investigator/assay_lab/v3/sealed/cp_work",
+  "families": {
+   "growth": {
+    "file": "rendered/growth_ho_sealed.jsonl",
+    "episodes": 1300,
+    "by_render": {
+     "eval_wording": {
+      "strict": 67,
+      "n": 650,
+      "rate": 0.1031,
+      "verdict_accuracy": 222,
+      "cluster_bootstrap_95": {
+       "clusters": 14,
+       "lo": 0.0857,
+       "hi": 0.1201
+      }
+     },
+     "eval_wording/GH-L": {
+      "strict": 25,
+      "n": 250,
+      "rate": 0.1,
+      "verdict_accuracy": 88,
+      "cluster_bootstrap_95": {
+       "clusters": 5,
+       "lo": 0.07,
+       "hi": 0.1312
+      }
+     },
+     "eval_wording/GH-X": {
+      "strict": 42,
+      "n": 400,
+      "rate": 0.105,
+      "verdict_accuracy": 134,
+      "cluster_bootstrap_95": {
+       "clusters": 9,
+       "lo": 0.0835,
+       "hi": 0.1259
+      }
+     },
+     "train_wording": {
+      "strict": 78,
+      "n": 650,
+      "rate": 0.12,
+      "verdict_accuracy": 235,
+      "cluster_bootstrap_95": {
+       "clusters": 14,
+       "lo": 0.1031,
+       "hi": 0.1382
+      }
+     },
+     "train_wording/GH-L": {
+      "strict": 32,
+      "n": 250,
+      "rate": 0.128,
+      "verdict_accuracy": 96,
+      "cluster_bootstrap_95": {
+       "clusters": 5,
+       "lo": 0.0956,
+       "hi": 0.163
+      }
+     },
+     "train_wording/GH-X": {
+      "strict": 46,
+      "n": 400,
+      "rate": 0.115,
+      "verdict_accuracy": 139,
+      "cluster_bootstrap_95": {
+       "clusters": 9,
+       "lo": 0.0974,
+       "hi": 0.1315
+      }
+     }
+    },
+    "batching": [
+     {
+      "budget": 42949672960.0,
+      "calls": 8,
+      "peak_reserved_gib": 62.57,
+      "budget_shrinks": 0
+     },
+     {
+      "budget": 42949672960.0,
+      "calls": 8,
+      "peak_reserved_gib": 66.42,
+      "budget_shrinks": 0
+     }
+    ]
+   },
+   "cellpainting": {
+    "file": "rendered/cp_ho_sealed.jsonl",
+    "episodes": 600,
+    "by_render": {
+     "eval_wording": {
+      "strict": 12,
+      "n": 150,
+      "rate": 0.08,
+      "member_strict": 91,
+      "members": 300
+     },
+     "eval_wording/CH-P": {
+      "strict": 12,
+      "n": 150,
+      "rate": 0.08,
+      "member_strict": 91,
+      "members": 300
+     },
+     "train_wording": {
+      "strict": 8,
+      "n": 150,
+      "rate": 0.0533,
+      "member_strict": 72,
+      "members": 300
+     },
+     "train_wording/CH-P": {
+      "strict": 8,
+      "n": 150,
+      "rate": 0.0533,
+      "member_strict": 72,
+      "members": 300
+     }
+    },
+    "batching": [
+     {
+      "budget": 42949672960.0,
+      "calls": 16,
+      "peak_reserved_gib": 63.7,
+      "budget_shrinks": 0
+     },
+     {
+      "budget": 42949672960.0,
+      "calls": 16,
+      "peak_reserved_gib": 64.84,
+      "budget_shrinks": 0
+     }
+    ]
+   }
+  },
+  "sha256sums_checked": 4,
+  "data_sha256": {
+   "rendered/growth_ho_sealed.jsonl": "c9487c8bb585ff2a5ee344bae3d3c0d0f8890b6d00976ad794a5ee6301016217",
+   "rendered/cp_ho_sealed.jsonl": "1a8963b59b6a2973c7b00d235eeb6314e94d09b63cff6ac3052c38d8af796540",
+   "cp_work/data/items_v3hs.jsonl": "9d3244f4cc565fb0856ef8aaf72c13846ca28a4e9a9ac8e3a51076e5bf116aa2",
+   "cp_work/data/outputs_v3hs.json": "7e42130a1652c5998857db1133aff20cef039034fc7e7d5ee101b6bde434e7b9"
+  },
+  "partial": false
+ }
+}

@@ -1,0 +1,1007 @@
+{
+  "modified_files": {
+    "competition/assay_lab/pipeline/eval/references/baseten/analyze_panel.py": {
+      "original": "a4d53d3db5fa1600651c63e0cdd3d6ef5390c67bba94c5af466318022eff5c53",
+      "release": "abb36dcf52a2c8f386dc67e09d35a1c71d4fb2c36811d9c4f48d26d2b4e5002b"
+    },
+    "competition/assay_lab/pipeline/eval/references/baseten/launch_panel.sh": {
+      "original": "77a8f81d298078b545e4b8dd0c16f86042caaad0334314f1317a27c2c8e23c22",
+      "release": "f08b5ae3a0bfc263d6420238b11843fde3aedc392ae1fedc5f46c9569ae6dbbb"
+    },
+    "competition/assay_lab/pipeline/eval/references/baseten/panel.py": {
+      "original": "6cde00d2a2786005129cdd68e5554d5ed1134d3ac172f5ecc038647a77a7ac10",
+      "release": "ef304c5d790bb2002a135512f8637ea5551e6bbf77c875519b61208666d415b5"
+    },
+    "competition/assay_lab/pipeline/eval/references/baseten/panel_modal.py": {
+      "original": "892b77402f297c60d94b55cb1ebcbd4528cdb203a0ffe873a6e2c3ebca99460a",
+      "release": "ca18753a1c5b27d0847c763097358e0194db125bb308764666a4d3f313f5d351"
+    },
+    "competition/assay_lab/pipeline/eval/references/baseten/run_dev_api.py": {
+      "original": "de14653401eecd82401058f68f23abd5d7d1fe8fc1f9d2ddfe3cec1df82d6432",
+      "release": "583d14b74ea440669ba592df8bfa7f0f625b7f84cf4183f0f8c95ccd3a4054b2"
+    },
+    "competition/assay_lab/pipeline/eval/references/baseten/run_v3_api.py": {
+      "original": "d35dd8627f13fd0282e2a4b29bf4c7bb708ea79d65876d4753b0e39e206a6c90",
+      "release": "0af512efd5884dbd941955801cebfe42c6980e28322df71431a3027f2a7edc1a"
+    },
+    "competition/assay_lab/pipeline/eval/references/baseten/smoke.py": {
+      "original": "9686801059fae0e5b1a447f85cb308334ac3fcd781e914251291f42057d2b6ef",
+      "release": "5cfa4b96d17ce0b2f64761b886505d4c89a74e4f6f50b9e2c6db0ac8b452b46c"
+    },
+    "competition/assay_lab/pipeline/modal/analyze.py": {
+      "original": "14c377989966d827793fe84bb06974f6f8e153409ab65df5c7d8f17c30e94167",
+      "release": "c211ea7e0e89b9eb98443c9166520449e03dd97cc52c0e97beee800c5a261e18"
+    },
+    "competition/assay_lab/pipeline/modal/archive_stage1/score_eval.py": {
+      "original": "2bfc56a8c27781bf8713e2e2db08b5e709817ec01a937ac0d68a39e4bd1cf1e3",
+      "release": "e53e083bbeca964d14e3167b4a16a3aefcd28c9e74a95577198c444816d1bad9"
+    },
+    "competition/assay_lab/pipeline/modal/archive_stage1/train_halo.py": {
+      "original": "9b7862c565c15db66343bb39b16d0138b1649df2c5c6dd4d74b8647688de22c2",
+      "release": "3efba0db8a72a13aff3a38bede0d6d60b5e355c9e08a209b0bfe4182869c1ec6"
+    },
+    "competition/assay_lab/pipeline/modal/check_dump.py": {
+      "original": "95598edd6562d1ad4b18f647a8448109e11d59a531932865d80347913350c9a9",
+      "release": "3925805dcd2d8f0cf4fa80d2e39680b8f42cc07d1df4e62efe8f7cfaa00e62c8"
+    },
+    "competition/assay_lab/pipeline/modal/eval_v2sft.py": {
+      "original": "b7759bc3eba2c030e22679e5f9c4e08b0c09c123681e98b53c678e278022a581",
+      "release": "370c207cb56af73495b43cad1b759b9538916008870d47dc1e67e1d0314adca8"
+    },
+    "competition/assay_lab/pipeline/modal/fetch.sh": {
+      "original": "ad9bfbd5699ec8fe0ffc72a615ea8083f84ce455a73d666dca1297b476e8c012",
+      "release": "47a5144d47ccb638fc7fd273127c0f2ade4860fddea52b2c11f3b73fdf242e6e"
+    },
+    "competition/assay_lab/pipeline/modal/fetch_jm.sh": {
+      "original": "4bbaaa25449460d1e6bc7c512571748d46d105d585cbb7591cb45cd3c034ee0c",
+      "release": "6c32e63568d5ecea7fa62a89898a08a71149025ee9e317ce60bfe58ed228e380"
+    },
+    "competition/assay_lab/pipeline/modal/fetch_jmr.sh": {
+      "original": "0de5058690568ba1d8184e9bd4d9d1c2f9bb589b2d80e14a4818cdf08fc179ca",
+      "release": "e4146e2b4adaa9be7422d1447ce5367ad9d72dbd31b694dcf034e18a63900016"
+    },
+    "competition/assay_lab/pipeline/modal/fetch_rep.sh": {
+      "original": "729fb92a54f283419ad674853724a1630f2d3165f397f56442b69a5d1aabdf1e",
+      "release": "176587b9da3e7d78f68c9e2e5e14af83304f8c44547f6682f61d64cdd693076d"
+    },
+    "competition/assay_lab/pipeline/modal/finish_jm.sh": {
+      "original": "2188b769a8e08abbcd62a295ee8aa2de5f8fb36cb0bc37c0ecca8ebd5cbf3c50",
+      "release": "1e1fd26b6e6dbf02aa7ad663a076ea64b789828e125cb0ec395c71f4e048b2bf"
+    },
+    "competition/assay_lab/pipeline/modal/finish_jmr.sh": {
+      "original": "c59d646c133676d10a6c15c967876c15aeed234e0e42742cfebe4333a2e49b6e",
+      "release": "4eb135e12d9e09c68076f3f78b36858640adcadf3296bd1731ccb242bf315d58"
+    },
+    "competition/assay_lab/pipeline/modal/gen_regress.py": {
+      "original": "30e3f485bf553a6ecb23a107031f22214285183c1478b761c3fac9986642fcb3",
+      "release": "f94f2a866fbfdc9434a17f00e71381b8635647b576692b28a75fa1a0a53f614f"
+    },
+    "competition/assay_lab/pipeline/modal/get_adapters.sh": {
+      "original": "7bf0888b776bb5fdd13f1840feceb0ef9c9d2bb3a4ca0aa8555a3038e404fd0a",
+      "release": "7a279dec36eacfd750362fe96e4665f71f3a5ac14df1c042f82c5aed4004d3b7"
+    },
+    "competition/assay_lab/pipeline/modal/growth_eval.py": {
+      "original": "1ca3893fb600e1d7c617d57198f2b7d3ee07a2d655708408fe439ddf6d485c76",
+      "release": "b5eea07984a5d128ab9e080ea5c6ea8f5056286968f6341ae27d6d50a83304bc"
+    },
+    "competition/assay_lab/pipeline/modal/guard_jm_loop.sh": {
+      "original": "e5e7d4a4c59cbf4f480e28fdf80a6f88d1a931d5c9d1d5f5d2ac744de41d2520",
+      "release": "14365cccbad8b51aae6b93244aa7f8da28cb1c54e4561c510d554bc9e948f86a"
+    },
+    "competition/assay_lab/pipeline/modal/guard_jmr_loop.sh": {
+      "original": "d8a79bb5b38ccf1525e4bf2463193a9f2ccfcb31798edfaa15abe6c9058032e8",
+      "release": "e7b1a5715e993a333374ebe6662353c34bc25ec82857afbc6ab76f2fcb263fe3"
+    },
+    "competition/assay_lab/pipeline/modal/guard_loop.sh": {
+      "original": "063849a92a783a73802bd905cc76413d8822c6fcb82bb24cabd64ce123e2095a",
+      "release": "63fc71348f7c6bdd0a7004005c17973d953253095712cdebd7bf7d820b77b4ed"
+    },
+    "competition/assay_lab/pipeline/modal/guard_loop_regress.sh": {
+      "original": "a0fb19d28ad12adbb1501761abfb996c0c27c62abeffbf54cde70c2c2a2e85b8",
+      "release": "98ce92b69374ba263b15a0341d484f06ea5bec4d2dda8d4ba6fb6dd85cfeeff7"
+    },
+    "competition/assay_lab/pipeline/modal/guard_v2sft_loop.sh": {
+      "original": "4252673a40f61d50624944ed15e9d24232c7bb59804b525fcfaaea274b33b04a",
+      "release": "0d47d82e4e0332484d3fe9bce9f0aaf4c5fdeac62dea218812dc9026ea070b3c"
+    },
+    "competition/assay_lab/pipeline/modal/guard_v3_loop.sh": {
+      "original": "6a79c1cd838936e1d76f491596b94adbd4f58f1b0939404fc5df023f11911f5b",
+      "release": "64d23c295fb2120dece9a98279b63b18b3022d44b9a63a5312fdda1fac52be2f"
+    },
+    "competition/assay_lab/pipeline/modal/ifevaldet_regress.py": {
+      "original": "07c8d0668fa91ac9e0d16471afe60c7e0d1a21e453ebeedcb54d534289ffea11",
+      "release": "a879612fb10a18327f91b2b35d2bc41943b931084a3794775891fd03689b5327"
+    },
+    "competition/assay_lab/pipeline/modal/lab.py": {
+      "original": "c97b8fe954aa615a973731278a3011ef4b61d158f3c60c80d904b054e81f7be1",
+      "release": "734ad49848594072632bc465cfb8b683e3cd9a22e26be381c94abeabd09220ac"
+    },
+    "competition/assay_lab/pipeline/modal/lab_regress.py": {
+      "original": "025b520c92b23cfdeb73f322f5cf5044d7091619abcdbc53dae2dfb5b6476c99",
+      "release": "1f3154526d3202224c98a1e7ac1eadf8c2c9168eb9a2d933a926b49650eca02d"
+    },
+    "competition/assay_lab/pipeline/modal/lab_v2sft.py": {
+      "original": "4bdc44a3fa3a97c6de8ad922e2b331cf4756c53aa8b1533499990b6c09a250f0",
+      "release": "1467875470ee77ec10b028d86c6e96cb6f4a23a532b32cfd822e55c08e79a04d"
+    },
+    "competition/assay_lab/pipeline/modal/lab_vllm_server.py": {
+      "original": "b69da87bfd51e5a2c74b6afccb1ccaeb8e6c85ca9cb3d88cba959af34923514d",
+      "release": "9e7d27736a65a93b8d83daafe0f7e9082392f46389a335ab2383f13f72d8cb26"
+    },
+    "competition/assay_lab/pipeline/modal/launch_jmr.sh": {
+      "original": "7e6815bd4e9fbf55b6cd18e16945c180d0a53eb8cb962c1fe75448fadd0bb40a",
+      "release": "c17d6004ca1a768217b4bb9c6968e32cb6a794e32e56dfd383d5df33135f8c2f"
+    },
+    "competition/assay_lab/pipeline/modal/launch_v3.sh": {
+      "original": "31262199d70910edd30726e5b319589588e5234c5ae89deafe2370ba189f87c5",
+      "release": "6c75111ddefdfbffcd0dcd04517e589dafcfc57f34de2f6795c674a42472601b"
+    },
+    "competition/assay_lab/pipeline/modal/launch_v3_evalcmd.sh": {
+      "original": "8359da59155d889cc29c985eac5290e86fffa189d030aa97fdb3334925437402",
+      "release": "682e79573942e6b5cc4ccde9a8ac288c593a2cc256962778b51766ddc628ec2d"
+    },
+    "competition/assay_lab/pipeline/modal/launch_v3_evalcmd_layout2.sh": {
+      "original": "b21bc13f12bb969ac713474ebd70e18e7282da9231ab17b63b005d6fe719c1ef",
+      "release": "c7adb4145751a1d30abf065d83f926047670e2921d376e5a24d6d4ff0b627289"
+    },
+    "competition/assay_lab/pipeline/modal/launch_v3t_vllm_server_mode.sh": {
+      "original": "33952acbb2b7eea8294505a0eb0e415cc1033cb3c265fe8b49c1d3fbb9fc8c71",
+      "release": "67ec909d1a7f210a8ab861a80c5e366ee8f18cb5e8b2f101337601907e1007ee"
+    },
+    "competition/assay_lab/pipeline/modal/mkspec.py": {
+      "original": "c1885e9159c74ecbe2466065cbc92883d48aac18d196881bec9ac1675d317a77",
+      "release": "cb99c148f24729d79f333e44ecf4f6b68ac77316adfc905e43b6608500c8be5a"
+    },
+    "competition/assay_lab/pipeline/modal/probe.py": {
+      "original": "b35b66232ed7ffacc7dc192bfc66e4637dd7ecaf1cf9be69982d478c4a1f1f1b",
+      "release": "b797d35b8d2c43d7dd9426c53696a8e542b86e314d454092bebe24c68c3654b4"
+    },
+    "competition/assay_lab/pipeline/modal/spawn/SPAWN_PATH.md": {
+      "original": "44039d9fdb40f1cc36d8a928c7cc41a0f33a4256e72c93cc64b455e032a4f1a7",
+      "release": "2995a92915f00fd29f0a553b31ea493a506eb3e3444c1276516481e0b41b3536"
+    },
+    "competition/assay_lab/pipeline/modal/spawn/lab_v3_spawn.py": {
+      "original": "c314265d4c1a038af87a0be536c997e3756730091949b5f61f7b07199752aa37",
+      "release": "45174a67ec2103bfd461bae441e77a95c2e135600428800bc265fbac24c80eaf"
+    },
+    "competition/assay_lab/pipeline/modal/spawn/spawn_launch.sh": {
+      "original": "f7ec41f07fc42f7b41c2822811730b187be17eb2a833858562c9f4e81b6601d4",
+      "release": "f6e8d734a1811813b6ae5db81028eaed1eba047c6353e6566b14f7631f1cb1ee"
+    },
+    "competition/assay_lab/pipeline/modal/spawn/tests/test_import.py": {
+      "original": "070558c08208306b109a815b3f3050de3202c805e0c012f9c44704ce34b00366",
+      "release": "70f7bca69bf6df7f0677dc95f450ce261d31e2266f04cce6fb2c6e9f44ed537c"
+    },
+    "competition/assay_lab/pipeline/modal/spawn/tests/test_wait_call.py": {
+      "original": "4717cd2cf99d807df6bd94733627539827051565c6d8cddd2a7bcb494e973c9b",
+      "release": "49887154c4de60707aac1370778616b90009c5e9eddf0b4994e9a7940003e542"
+    },
+    "competition/assay_lab/pipeline/modal/spawn/wait_call.py": {
+      "original": "a38ccc5ffa73cc2d340d1e5c00819cd033191f5a47800afa788ff5a4d7dc9618",
+      "release": "e9d75d6765383bb9591ea5718940608b7ffa566101f39250aeedc8f86c3022c6"
+    },
+    "competition/assay_lab/pipeline/modal/spend_jmr.py": {
+      "original": "efc9061ec10d00b93c645324b4574f2eaa55e2d1eeba4a86f88c94c9c697dd3c",
+      "release": "7faad3f580ade09233cc3d78115c1ea3d51917f3aab2f52081a7c8a7d6ba6e2e"
+    },
+    "competition/assay_lab/pipeline/modal/spend_regress.py": {
+      "original": "8017b765ec04f28943094a151278499a80db74bf303acb08b5ff90312fda7e9e",
+      "release": "ded48c621501836ca474db2d89d3c1661c76d824cd1eab8d2b973a2c8d1edbcc"
+    },
+    "competition/assay_lab/pipeline/modal/spend_table_jmr.py": {
+      "original": "04a89399de45a69fc25f8143525cfc6133ddebe3723fbee2fe3d0854c80e268d",
+      "release": "41389dd2ecc6c365d825678ea8b382b23f1faaebf535fe3f24a15ef8a746e446"
+    },
+    "competition/assay_lab/pipeline/modal/spend_v3.py": {
+      "original": "a2f00232ff469179c55a2ebd9c473de8a6c8078b247674c7361006a581e03d89",
+      "release": "1153bc1e709a1aab96b9c50e0d2df7c667de281aa06d91054d59c14076fb16ab"
+    },
+    "competition/assay_lab/pipeline/modal/train_halo.py": {
+      "original": "521460053d83fa0c3b9f96ac001963c9cf7d9ca1d27ef5fa0f7f63effe836f84",
+      "release": "c7abed117e707b358d46d25909ad5efaa2121fd5cdd05b78535cc64589467e10"
+    },
+    "competition/assay_lab/pipeline/modal/unmerged.py": {
+      "original": "8324ce4f0d09ef44d24b2a3a6e48164d67bacd1eab448c463637778c21475c79",
+      "release": "2ea13e2f5a5b1e28d9dcce1bdcd48ec55644f06f7fb3bf21947cf77d521bbabc"
+    },
+    "competition/assay_lab/pipeline/modal/validity_jm.py": {
+      "original": "7fa2ad49f39c02cae461f0c69f76abf32282d35010157c34d188abccf0db77f8",
+      "release": "6b01d2723d2aa055e1b57fa7e26957bde4369527f543301ae1fbdc5f27a35614"
+    },
+    "competition/assay_lab/pipeline/modal/validity_rep.py": {
+      "original": "767ecd2bc63a5f7e44927e6dbdb8b7bebca2944d6725c68f20a16790eba3cc75",
+      "release": "7ad69b350c5eac2e3bc7b224af588f80f90a2fda69818fbe8276b58ee8c39a55"
+    },
+    "competition/assay_lab/pipeline/modal/verify_jm.py": {
+      "original": "56b59dd276d98a1b6a7c462c26361ce12f0db71812b3d493d8bc04de0b0a0c68",
+      "release": "b6aa1dc9febb17835fbae3679288bcbba35b5e75da9ecc517da90bf609d21c60"
+    },
+    "competition/assay_lab/pipeline/modal/verify_modal.py": {
+      "original": "425b0f4d0fd4bfa2849252986406ef5621c392078d0d8ecf891c63c35d29f65c",
+      "release": "5c24e7539a775553575561bc0b5b336e9f292769118d4ac22acdb6fb0b28fa7a"
+    },
+    "competition/assay_lab/pipeline/modal/verify_repair.py": {
+      "original": "26d6133feb7b0e1bfa0ad90c3a1c79b995e8ad92aef106029a82dbe36c24c639",
+      "release": "e8de402deb8d9879c271bd5b9d2995e9516ce7a37a952cdf22df1dd9ab08a679"
+    },
+    "competition/assay_lab/pipeline/modal/vllm_gen.py": {
+      "original": "b636556232a91cd49686a08e6668a753469f3cb1ef1611105a277b33f573d5e7",
+      "release": "bb25518646eecd58c1f7f691e975e4139e68ec74c14688a568487d47b5ca2751"
+    },
+    "competition/assay_lab/pipeline/sources/SOURCES_V3.md": {
+      "original": "62b7d2b56ca6351cc9b462b3a9389306ffef0c809cffe5b246874d95ea412b78",
+      "release": "5600b1f550faba91f963ebc4c2880fe6473ed330ee55b7a1316c8e19715a5e74"
+    },
+    "competition/assay_lab/pipeline/v3/contract/selftest_w0.py": {
+      "original": "fa32dbc8162f51cf776983f671f3f8bd5f2e009c3c9a70e0a118e82d28dcd85f",
+      "release": "9e68e28fa5a6fe5ebde6aa9e46b7d0d740083c87ae6ee3a091aabcb7ff3450f2"
+    },
+    "competition/assay_lab/pipeline/v3/cp/build_code/assign_claims.py": {
+      "original": "fdcaa5e233028ac2b14d3f605201384232f0bfb0fd6b47a93a0130bf64275be0",
+      "release": "5145fe70d0a1d3f223f6eb25121b332501ff54aefdf153916ed79c1dc9b558f0"
+    },
+    "competition/assay_lab/pipeline/v3/cp/build_code/build.py": {
+      "original": "3810f36edcadaa2c1c63fc919d3f7ad388333c677b7f95b10c1be75ff0d44f02",
+      "release": "5c76ea5bd11446a53b0e4ea43a82152d22b26de13ed64bbf31df914249e8b16d"
+    },
+    "competition/assay_lab/pipeline/v3/cp/build_code/check_set.py": {
+      "original": "4248487e1b988bb8c2e71b194559918e4a56bc4cc35da9a10f4eb7998f8df501",
+      "release": "894649a7d60be9e738b9fb9cf0d45ece021d0495e0e8ed59485c1c4d73afca84"
+    },
+    "competition/assay_lab/pipeline/v3/cp/build_code/engine.py": {
+      "original": "e415a469c7b3387cb169f3d86cc7443fa5fec37cdce0fa45c2d4d27ba4de5e5a",
+      "release": "ddd205e0d9114246c5fbae54eb6cce8fbf729f0aa22469e144e31595e2be77d9"
+    },
+    "competition/assay_lab/pipeline/v3/cp/build_code/env.py": {
+      "original": "6f271f1ea9db89bc40a459982534172c7da24cdc0edf8036f3eebe5b7c7a5f67",
+      "release": "b7dccb34ef39bbb31c71791e2bbc312909e8adc9aae7fbd0fcee8be935bd932b"
+    },
+    "competition/assay_lab/pipeline/v3/cp/build_code/make_cache.py": {
+      "original": "faedd3a82c690d7a488714ea488880965cec4644eb705f6f8a2a133c52fc8fab",
+      "release": "6d48362471d5b570764ea96b84f53810abca4669ceed40b2d6d123bac4d676cf"
+    },
+    "competition/assay_lab/pipeline/v3/cp/build_code/sources.py": {
+      "original": "c13fb70ae5352ed9621e284309ecb587647caa13e02b42be4bcf43111e73c285",
+      "release": "e046f06ae4f94a615a0f5ff39328d3794b6c786d8162e1c67a49c518022bd408"
+    },
+    "competition/assay_lab/pipeline/v3/cp/gen.py": {
+      "original": "2e5e47745c9389f742a58b0d8db6689817d4625b34617491750c1a1ba36b5284",
+      "release": "99b71ad514a19403a0679c81408a1c89b5c74f430bc18eda5658556b31c80dfd"
+    },
+    "competition/assay_lab/pipeline/v3/cp/sft_render.py": {
+      "original": "a54c6c5992858f2a40c43b32197f61acc1f91105109993cc6b2c9219420fbcc8",
+      "release": "807b0b9998beaf5974933b9f6f3699b40b3a471d6e63b63c55b43d35be2f422d"
+    },
+    "competition/assay_lab/pipeline/v3/envs/_common.py": {
+      "original": "25e355e403d9a8c50807aa76e1bac126ac8937b171198a3ad06119538544935f",
+      "release": "97b8cf62668796e8b49742ab2304f31588577f2f1c5c94db3391e04b903a52ce"
+    },
+    "competition/assay_lab/pipeline/v3/eval/g4_regress_v3.py": {
+      "original": "f321ab7529cdcf2a5e1a64d7851e6be163560db0d16a5f9a4ff6439093de486b",
+      "release": "4767674e973de6cda5464b3c918ff7fa92b4a132feecf55a818361278b94a9b9"
+    },
+    "competition/assay_lab/pipeline/v3/eval/run_v3_eval.py": {
+      "original": "ee57c07a2c3614b66d6bb1d95790b6483474d3b8a2325bf139d75f6d11fd6b43",
+      "release": "a5933b2f03342a42a501e8d6b0f3d40d380adc6aca8b3bf25e84bb7264fff064"
+    },
+    "competition/assay_lab/pipeline/v3/eval/select_ckpt_v3.py": {
+      "original": "a77eb14f94641fda971e5e4b728d78e76eb2bb1964bc2106c86990616b767763",
+      "release": "18bc01cd6d2a14c1cdf51a4a88408b648850e8cbdcd84595b1c1524e8db3fd05"
+    },
+    "competition/assay_lab/pipeline/v3/eval/ship_rule_test/test_ship_rule.py": {
+      "original": "ed299d40dabb6337560ffeb0dc2b5941193e5028b175a43dba7fa7d7566fc331",
+      "release": "b6c60a340e5c0630e587e5915b1a4e904f5b1b727665d6403ccd1a71eb86d48d"
+    },
+    "competition/assay_lab/pipeline/v3/eval/ship_rule_v3.py": {
+      "original": "13f1a16d42f2fff2bbbd52eb7e046eeb6bedf1bac32da7dbbc2346d7f3803789",
+      "release": "c3aa5890c022a0942bc84a9eb8161334f7b8e44537238b5f7febd0fc55d06f72"
+    },
+    "competition/assay_lab/pipeline/v3/eval/w7/build_open.py": {
+      "original": "52bf0bdb83244b7d5b031a306609b03e90a7d557ea5371305f14c0c7eef024c7",
+      "release": "516f58a6f4f2aa07e8ded32af4882664d5c60f64d7f9f048e52b65316cda0a9f"
+    },
+    "competition/assay_lab/pipeline/v3/eval/w7/clean_replay.py": {
+      "original": "91036a912de8f5ed05fe8401314c51fcceaa15f490ff12fb2faa9721cab4c325",
+      "release": "ee53e06ceffc499c506aea3f4427e3652eb2b72bb47a067b374ccee9f4242f71"
+    },
+    "competition/assay_lab/pipeline/v3/eval/w7/manifest.py": {
+      "original": "b3c0a5654641bb9ed0620387bc45be999b6fe28ea6158d0179dce9e252cc9b54",
+      "release": "2da868423d90ff4f200ef7c995d512297898837d7c5f171c2656d852d77d115e"
+    },
+    "competition/assay_lab/pipeline/v3/eval/w7/seal_cp.py": {
+      "original": "f10b98764fdeffaa14cee7ae235cf04ed6ac7a686d2e7a0e310a7a333da8c381",
+      "release": "8460e3485e726b9552428d76dcf724b399e80c0d8fbd4e295995f2b96cc2ab59"
+    },
+    "competition/assay_lab/pipeline/v3/eval/w7/seal_gen.py": {
+      "original": "47e40f5a261dd21dc318b7387871319ae97089432a1a0287a45bc9d230f4cc73",
+      "release": "f5932ff8bb9b8e69941b07b1d85c87654ccc7a042661c1f40c9df15687aa8249"
+    },
+    "competition/assay_lab/pipeline/v3/eval/w7/snapshot.py": {
+      "original": "6ea298e97b7a299dbd6569d983b0fad5744fca37ba91a04cd6c8f8d9ef21fce6",
+      "release": "56ef9b7d566b84509615bdc621ac63231af499b195cf34a584122bbbd87a7cf3"
+    },
+    "competition/assay_lab/pipeline/v3/eval/w7/stamp.py": {
+      "original": "7a2a2fa7528430814b7c4148f836d1606b8788556b04cff91c3bb4eacb0e924a",
+      "release": "97e4aff25c74697d63e87e3552b82abab8f09e4fcdd4b80cec537896f0229da1"
+    },
+    "competition/assay_lab/pipeline/v3/fitdiag/collect.py": {
+      "original": "b4cd877155daed1c8a6bd5e8f5dfa5f72c210f5c34c5316c388945d7a33720c6",
+      "release": "c6d98d876762448b5912aafb38b197dafb98f70f1d133810bd1a7296583a9803"
+    },
+    "competition/assay_lab/pipeline/v3/fitdiag/labels.py": {
+      "original": "7a226682e5031cf90a96e36ba6be8b7c5c3802699197ce7bb520b1086d434699",
+      "release": "b2a2b76eb22f98f90cddadfe801df9bf1e336da5ac900c1d8f6e2a7325770cdb"
+    },
+    "competition/assay_lab/pipeline/v3/fitdiag/note_first_check.py": {
+      "original": "b331e57dbefe8d868203f85485a63427bdcbab686ccdb1288b4333416b60221c",
+      "release": "c31327a1bc4682116d1cd0693ef87ee8e46b6ff68966e300af90fa065ef6f1e3"
+    },
+    "competition/assay_lab/pipeline/v3/fitdiag/reorder_check.py": {
+      "original": "a1bb00765abb08ec27648b27e03a8e8aad03bf06383a96b5e4b33c82518eaba5",
+      "release": "7de18f5762d6eb0e3551c37146937288abb6f31aa4fe5363aa5d925944ac84a2"
+    },
+    "competition/assay_lab/pipeline/v3/fitdiag/reorder_check_growth.py": {
+      "original": "9b2d5cba7ec5b135218feb6fc98facaacb1fae7a15d11d5ed63d93cea6402cdd",
+      "release": "b80e39256d3aaee9ca0468a680d9b2a848ab6f5ec0380e46d38ac4c6e8c40a57"
+    },
+    "competition/assay_lab/pipeline/v3/fitdiag/show.py": {
+      "original": "5171655967d1895b7d047dd1e64a4b4e02ac282dd258d4c08421d95799224ed8",
+      "release": "00b066cd24242c3f7154ed60ef6ac69cb3033287bb3f15b255c4626ea8c0c7dc"
+    },
+    "competition/assay_lab/pipeline/v3/fitdiag/taxonomy.py": {
+      "original": "98b9c14ab55c393c34121c3dc796578aeb2484d7c4a27e5632a5f5cbb5ba1b2e",
+      "release": "d437d4142f9b2e91ceeb07214bd2438409cdca4a168ed91e9d6663a82b6e3e6e"
+    },
+    "competition/assay_lab/pipeline/v3/gate/GATES_fixtures.json": {
+      "original": "f0a1800e656bd3dfd0c4179b1efc16a9651cf6e1eae9b411a9f0d919e37b09c4",
+      "release": "e64108e5f704b571a90b2e552a20bd6f851928a2d5327ed9ea8afa558a5ddbee"
+    },
+    "competition/assay_lab/pipeline/v3/gate/common.py": {
+      "original": "e921685922cbc8cb2d7ab844ca5a1dfe9f449c301c1f7515f04fc7ae569573cc",
+      "release": "7e4df57ba3adb0d737988219457e0cc53f24552b9ebf345d159d2d20cc02debb"
+    },
+    "competition/assay_lab/pipeline/v3/gate/g1e_halo_commands.sh": {
+      "original": "d441e11953f96938182334f9d81463b49469d077d4236a049abcad287c72783b",
+      "release": "8fa2cf5b4b515dc52fdbc5ff0a7989efe1cff6bffdc826dd9abb6b38a348e0c0"
+    },
+    "competition/assay_lab/pipeline/v3/growth/gen.py": {
+      "original": "dbe6c1633c127fe309a14005ae1ccc3a713b8e126f186f2da29fd56f798d7b66",
+      "release": "440c57a7eb41b7e07d0a0fd2203416811e949c0dfe006cbdf170b60b73251325"
+    },
+    "competition/assay_lab/pipeline/v3/growth/gen_ho_v1.py": {
+      "original": "75ce273233309bdcdfe9f0350a85f8740f0289952ee196da152f927adbabc3a0",
+      "release": "0c5d09b9bbbd9e8aa041b24d33005c1f3a3f81bfdec8fcac621f86de5a350fd4"
+    },
+    "competition/assay_lab/pipeline/v3/guard.py": {
+      "original": "e6b0599a016623548cf8a9fe8b3fb173298605eae10a674aaa6925bfcda02835",
+      "release": "434764baf766b6011d5406ae047437ff18eecc25f1b384d484bedb1ed4923893"
+    },
+    "competition/assay_lab/pipeline/v3/indep/build_indep.py": {
+      "original": "b3c45ae24aed19c818921af1a57a0b293299df8d33084fbfadfc83e0d17205b5",
+      "release": "af329ad4729ad5817a680838fa6f830dc5a5a4da11a9d273216759a00c7bb0af"
+    },
+    "competition/assay_lab/pipeline/v3/indep/check_indep.py": {
+      "original": "179dbbdb1279f6d1a2bb7bab86163ab4f694e915026cdcfb76451438bc4b7685",
+      "release": "7753884313e2702f050867be85762f4b6be3553687b2d88cba8bfaba3e6fa36e"
+    },
+    "competition/assay_lab/pipeline/v3/indep/dedup_indep.py": {
+      "original": "b0ce864d4110364bfef821f610e289bafaca595c7552db64ac814030b6dce50c",
+      "release": "9b0922ebbb608fd69add4145acafe50ca44a1fe861b04bd2517c2eb5f1352048"
+    },
+    "competition/assay_lab/pipeline/v3/indep/launch_indep.sh": {
+      "original": "7775acf1ca021521a7545e3de797b41dd704ac865c874c57fd28f0f74952603d",
+      "release": "f1ecb076d09a8d1b4f73189f2b2b527c446fb37c61e12d7fa3421e61af54d120"
+    },
+    "competition/assay_lab/pipeline/v3/indep/nebius_indep_modal.py": {
+      "original": "a4b13cbd466e284293727b20f93ea687ea9472fb9e2655994317513bc96f1335",
+      "release": "322727076cdbff0f2ea5ee643ac86532c3deb708c0f3e185fd12c59a3f53f554"
+    },
+    "competition/assay_lab/pipeline/v3/indep/wording_indep.py": {
+      "original": "f2edfa21b2acdd89057ea82307c09d1d9c5edcee87730552d308ef756d5ece87",
+      "release": "294d5db6419c4e185caa70c4a8aeb0bc0caccba93ae476147b45387b9f4c5d3a"
+    },
+    "competition/assay_lab/pipeline/v3/integrity/_guard.py": {
+      "original": "fc7e0866bcf1bf2ea3f48371a5e678ae59bfef87c4df2d49c6b274084ebf26bd",
+      "release": "859604bd602ca96faff3d4bf01b090e40adb0dae438c19914fc28f13faa8787d"
+    },
+    "competition/assay_lab/pipeline/v3/integrity/check1_rows.py": {
+      "original": "946fd15d5352c6fe8ee67b591e1fbbcc24a617355638ba7896432fd2e4a72f25",
+      "release": "720178b014b1792cafe18eedebc991b139e53729b103821bafb5667503dfc350"
+    },
+    "competition/assay_lab/pipeline/v3/integrity/check2_claims.py": {
+      "original": "5b7b8f4305173676fe2b8ac8f6530dfeec7262ba2dcf72a6df40b70595d8d949",
+      "release": "80d1724963b4e1bb5d145c0272f2aeba920bca8489a129a0c0e196aeee5c0fbb"
+    },
+    "competition/assay_lab/pipeline/v3/kill/gen.py": {
+      "original": "77c85836a11bab3e30d62e300faf366c5bb525b6210aac15eba75085a01139f5",
+      "release": "83da65961c256d8685dafc27731905d80f0b94a392218369e1bd5e4a23274fec"
+    },
+    "competition/assay_lab/pipeline/v3/kill/report.py": {
+      "original": "2d2714ae7e7dd53050eab8ca9bc67a14b5dc9fbcba2cd27258871af4f886e8f5",
+      "release": "c61e67bb67f263f488851bafdd71b67f8e1c703b788a09ec4259fa9b3e685816"
+    },
+    "competition/assay_lab/pipeline/v3/portable/PATCH.diff": {
+      "original": "f7878f6d5915773a7c8b080b793e5fd17856c22b46e535a8d6902e117b27e659",
+      "release": "f4de2456b15f77a236fb0db29249e7a132ca6ad456ef7d4432e0e83b740d77a3"
+    },
+    "competition/assay_lab/pipeline/v3/portable/README.md": {
+      "original": "7838b30206181ec9d5c9ebf39d6c75000f76fa81647338257ddb8efd87575bc4",
+      "release": "12abdb0c3cff05d3d1e5c965c1f10a88dbf4ca16a30688cd400ef6bf9d03d9b1"
+    },
+    "competition/assay_lab/pipeline/v3/portable/code/assay_lab/v3/envs/_common.py": {
+      "original": "d99689e88fe96eb17604eeaab5ed5d43fda849156239df5609b3cbfe49ab4e62",
+      "release": "96e6c7d0f4342767c0d163b467ffaedc448756b991563caea9196a516cdac723"
+    },
+    "competition/assay_lab/pipeline/v3/portable/inputs_bundle/files/assay_lab/modal/eval_v2sft.py": {
+      "original": "b7759bc3eba2c030e22679e5f9c4e08b0c09c123681e98b53c678e278022a581",
+      "release": "68d3bba0dc6b946e45c5f7dddfa5e27ad2dbcfcfd1d675a5e4d015a2ed447788"
+    },
+    "competition/assay_lab/pipeline/v3/portable/provenance/tooluse_fix/FILTER_REPORT.json": {
+      "original": "4e95e14e53ee3d19754eafa13c4a2d6b454625a5b4829efdb72a43fe87089f09",
+      "release": "9c2ccb5b161b8269d7fa87fc4e96dae7cc68e29eef0f0f6c53e50be2c9d2883f"
+    },
+    "competition/assay_lab/pipeline/v3/portable/provenance/tooluse_fix/build_rows.py": {
+      "original": "5fcfe5811b34beb0afef6623e08553f6ee01a83d269f5fcf02bfcb45083ab5f8",
+      "release": "410ba7ab5ac3aca6bec754fad9ec7fa70e530adf1f96a3aed7b5ea8e88d17604"
+    },
+    "competition/assay_lab/pipeline/v3/portable/provenance/tooluse_fix/decontam.py": {
+      "original": "90f887bccde1be9901c9957f1d53ec0fde5522794b373e5ee01f3b72b133af9b",
+      "release": "f6d57e412cd7be7516784dfaf4db24c694c51246fd3f9fc694d9b4922c07e649"
+    },
+    "competition/assay_lab/pipeline/v3/portable/provenance/tooluse_fix/filter_targets.py": {
+      "original": "96a8e6c03cb4d5e6b141f764f6f26e3e987e86bda4abe5ad84b09d4c13a71ed1",
+      "release": "95355aec30989d14c3822a94dc8ff7f2493ee67bf9c092a0953932f808e6e2a4"
+    },
+    "competition/assay_lab/pipeline/v3/portable/provenance/tooluse_fix/gen_prompts.py": {
+      "original": "4a066d0a3d8451f963645fc8a8e6893e971ea1997f9f3ca6c864564c9f56c19d",
+      "release": "3c7b18b9d874772bd26641530d55cfd3aa2cea86d8df237f4a1105fa8037e837"
+    },
+    "competition/assay_lab/pipeline/v3/portable/provenance/tooluse_fix/launch_targets.sh": {
+      "original": "0a4262cacc1dea7bab6cbb4e5d49e54570cc208a0c53a1d92bf14b4ef3517cd8",
+      "release": "4880ef101682e18baf1b8de82e49f678a582daaa3bee85c213b1736b6a27fb7a"
+    },
+    "competition/assay_lab/pipeline/v3/portable/provenance/tooluse_fix/mix_v3t.py": {
+      "original": "2d4cc79e9f0c33038e6946772ad2234cf178916d50b5108d5603e9bd9ed97c41",
+      "release": "dd1545e9c4eeac6a937d3ecfbdadcfab60632c3c15c94eccea0d8dd856ce0c08"
+    },
+    "competition/assay_lab/pipeline/v3/portable/provenance/tooluse_fix/mkspec_targets.py": {
+      "original": "0dbaebf0d07e9932921823a4de5e2d4ae51ebe1a6532a1372c1990f1be9f03fc",
+      "release": "38b46cf5aa1e08e0e0f707f9b79a51037e936fb336ec3e89a55e538a052f55ed"
+    },
+    "competition/assay_lab/pipeline/v3/portable/provenance/tooluse_fix/nebius_tooluse_modal.py": {
+      "original": "dd78d87944ed051e69cf6db1bf8ea11671bc8f3a339b2b0540d47689ad211379",
+      "release": "6bf020755bc8aa1ea46aa7bff990fc253e01f5058053d57d464d155dcbc46f3d"
+    },
+    "competition/assay_lab/pipeline/v3/portable/provenance/tooluse_fix/render_local.py": {
+      "original": "a2331fb3fc2c3db8eaced755ceefeeead9e2f81e639044d9aa4cac22a7aee059",
+      "release": "7da15c49462dc864b8e9ef8ca935bfc850c3afaf8f9464cfa3bbb5198fffe76c"
+    },
+    "competition/assay_lab/pipeline/v3/portable/provenance/tooluse_fix/v3t_common.py": {
+      "original": "6ef27fe8ad63f5251870fb1aee0a5174c22c75b76529e272f52b9391cd848fe5",
+      "release": "9a5f82a0e058d8b007b35b8a46f9cee589bbe5bf331d58ed9f63cdf887ddc522"
+    },
+    "competition/assay_lab/pipeline/v3/portable/tools/make_portable.py": {
+      "original": "6bcb29196baabbff88374e091731fa7eadbfe1197f4d1b1911c37192323aaa89",
+      "release": "a3d882e061d0d7e97c745ed800cc2c55af4c0c9c69fb1e4a98992d7d7a3e2341"
+    },
+    "competition/assay_lab/pipeline/v3/rebuild_clean.py": {
+      "original": "7215ae52f48a33e94b7077ec78ac2be47282bfaaed5f8ad680b6aa4aea7bc05b",
+      "release": "928c55f7622347446793e33243718d12abf9f64a67c903ff9cce372b0bb1ec92"
+    },
+    "competition/assay_lab/pipeline/v3/rebuild_sources.py": {
+      "original": "eb333f9817445fec04da34a30f426fd1a98d5307ee91efc0e752ef3106d2380c",
+      "release": "39129256190cc7a4cc7700fbdb64aef929af5aaa4b9f7403c922ffda68bcbbe0"
+    },
+    "competition/assay_lab/pipeline/v3/sources_almanac/adapter.py": {
+      "original": "d447cad37e1f1f030c25223c07de9e7d32384756e9b74bce30230cd7162b5bc5",
+      "release": "29b5de318d19f958f4f39f55e2485f7feec62c394779a3d68698ca6afc4aff8e"
+    },
+    "competition/assay_lab/pipeline/v3/sources_almanac/build_canon.py": {
+      "original": "81c722804bc3759d4bb49d90c4fcb1ff75b1d11966f7cfb95ceea329aac92678",
+      "release": "6fc5b2c7e66af4ea0fad34f38b177593adcd1d6cf560f8d0cd481c657101985d"
+    },
+    "competition/assay_lab/pipeline/v3/sources_almanac/capacity.py": {
+      "original": "612056c7d090f589cfc2b676e0c2823548b62f99ad515987e71cd9b6477eb463",
+      "release": "ce241146403b59883901ce2b5e3ef598b46271a45e85256fa18a0b7591cd4d1f"
+    },
+    "competition/assay_lab/pipeline/v3/sources_almanac/exact_stats.py": {
+      "original": "ae553c9140e3471c013d978c66bd90c0479d04c29300c27e0c754317da70207b",
+      "release": "3fe78fff6274e1bbc67bd02d932e1fa0d79a649c6084bed51e060fde0c724398"
+    },
+    "competition/assay_lab/pipeline/v3/sources_almanac/ledger_addition.py": {
+      "original": "def8357c26298f5aede636c8ace024c70626d9dc7a54c555cd3eb22c252f2797",
+      "release": "bbd105d0b2564cfd5c7bbe7d6c56ec9159d070870172ef48e9e7ce6fb66704eb"
+    },
+    "competition/assay_lab/pipeline/v3/sources_almanac/peek.py": {
+      "original": "6019ca8ea31d1315684e012c91d7daa0949e49c6b104b6f7f7068f45b69b74e8",
+      "release": "0306ec298394e86277346adec664793e435722c90f41d4cda40ff1af20be748e"
+    },
+    "competition/assay_lab/pipeline/v3/sources_almanac/peek2.py": {
+      "original": "3c4e7230d56070d4888b2e91cbe923a2ac2458e80e5bd82eba4bb7e5f48df8a9",
+      "release": "58bdc8f07bedbc422f8d970ed4abe16b574404f1ad6a24c611c73c94ef2b619c"
+    },
+    "competition/assay_lab/pipeline/v3/sources_almanac/profile.py": {
+      "original": "4de70d2adcdd9362950998e5cf4a2d78ebd65e1a9cffd675c792a6e592d4e7fb",
+      "release": "9de3b5029dbf03f44a949899ec91f6cad3b10d56346d6914a6fe0bc741c4f97a"
+    },
+    "competition/assay_lab/pipeline/v3/sources_almanac/profile2.py": {
+      "original": "f9eb33d02478716af39fe51d2ac817ba1a3b92877dbffdf308c047a4d0deb8a9",
+      "release": "a17a08789d1018c69fe9ab9e0040e68f377ab955541d09bacdef76057169caff"
+    },
+    "competition/assay_lab/pipeline/v3/sources_almanac/prompt_check.py": {
+      "original": "93a133e5022170f965219697cc8ae26d91e8310c2af3f86c3dacb58470db89c7",
+      "release": "abdac1e906d09d567a725f582b22a8de728f69615b0f45a739dc14ab1bf58c4c"
+    },
+    "competition/assay_lab/pipeline/v3/sources_almanac/source_note.py": {
+      "original": "872627fccd299b3c79c0d54f26dd34e3109032ea2f8131cb0bf7580061193944",
+      "release": "a50c85bc94cfb2b82cfb9c464229ba353073a21f846095576909998a69603dc1"
+    },
+    "competition/assay_lab/pipeline/v3/sources_almanac/summarize_profile.py": {
+      "original": "1db46dba8c6a5892012b79ad38ca0188a56264add455c70338f223d89ca26193",
+      "release": "a918a3d1aeabb793b3eee0f21b756c23d18ba23a78243f93c717742eeb032679"
+    },
+    "competition/assay_lab/pipeline/v3/tooluse_fix/build_rows.py": {
+      "original": "5fcfe5811b34beb0afef6623e08553f6ee01a83d269f5fcf02bfcb45083ab5f8",
+      "release": "410ba7ab5ac3aca6bec754fad9ec7fa70e530adf1f96a3aed7b5ea8e88d17604"
+    },
+    "competition/assay_lab/pipeline/v3/tooluse_fix/decontam.py": {
+      "original": "90f887bccde1be9901c9957f1d53ec0fde5522794b373e5ee01f3b72b133af9b",
+      "release": "f6d57e412cd7be7516784dfaf4db24c694c51246fd3f9fc694d9b4922c07e649"
+    },
+    "competition/assay_lab/pipeline/v3/tooluse_fix/eval/analyze_open_v3t.py": {
+      "original": "62fb280c4710da6240b3e38ba167b5c144c6f4f028d77113b88d5732fdb6d795",
+      "release": "fe9394433c48fff03c876c7d9789cd743f2a11ce4e48fb7cc98cbbf8a7abf58c"
+    },
+    "competition/assay_lab/pipeline/v3/tooluse_fix/eval/analyze_tooluse_v3t.py": {
+      "original": "cade01b108991f1d0a48488244f25d4ee6e82f3e866174b482b351090020f8be",
+      "release": "6c821a04c30119b2d07a00b76c76bada4591c039a310a0f86df2456e4b48c263"
+    },
+    "competition/assay_lab/pipeline/v3/tooluse_fix/eval/gen_tooluse_v3t.py": {
+      "original": "26f20edc115149f829bf448ddd3fc9d363eb79244897947d571e475a15f418ec",
+      "release": "c4a973c50a5b675974102d9d8184aeea78841381a7b9bb68ca23644101a6f1fc"
+    },
+    "competition/assay_lab/pipeline/v3/tooluse_fix/eval/launch_eval_v3t.sh": {
+      "original": "905ae1c50a3c29679136ce023bfd10725838aa78dd876b6cbdfc1afe28fa0cb7",
+      "release": "221cdff8e2eb6615135d88a249e0557ed2b892fc15bc48e7f9154e0f6d3a5dbb"
+    },
+    "competition/assay_lab/pipeline/v3/tooluse_fix/eval/launch_eval_v3t_s2.sh": {
+      "original": "95997a7a60abaee5551910788b990810aadbbbafd2684a2c94295ff0df82445b",
+      "release": "97b1c90aaa75761ae2f6f1cce55beb592fcc78854c31e41eb0b2501e74ac82e3"
+    },
+    "competition/assay_lab/pipeline/v3/tooluse_fix/eval/launch_eval_v3t_s2_spawn.sh": {
+      "original": "f8c9fba272af4a0a34801130299b8875940fd27d06375b52d3e5fc31f0b510d9",
+      "release": "b16890dc57044ca770a5dde500795f4c37661f8c0ac298d1221a57b6d8ff7984"
+    },
+    "competition/assay_lab/pipeline/v3/tooluse_fix/eval/launch_open_v3t.sh": {
+      "original": "046a5eec3b6d4a9bdc8674e52877bfc5bea333c02e8d4c9eed0ce50947eaedb5",
+      "release": "f119ffa63def32b77a978d4d4e89279df3abdbea8a78706d88e43cdf3d9a5064"
+    },
+    "competition/assay_lab/pipeline/v3/tooluse_fix/eval/mkspec_eval_v3t.py": {
+      "original": "d9657f88d9e79b77316abcc90b4651177303f943734bd5c32742c41802102f2a",
+      "release": "d7d1148483d7c85771ab7f842a22febac2782e37802c217eedfe2aea4605c92d"
+    },
+    "competition/assay_lab/pipeline/v3/tooluse_fix/eval/mkspec_eval_v3t_s2.py": {
+      "original": "fd7a884511f89d6eb01d327d7d636dd9fa67c661e1f97c15575ea5d984759ae0",
+      "release": "2885da115c5e6d6bfd55e0ab90c4a36dd0ca6b98e3d8758aab677307ced7e293"
+    },
+    "competition/assay_lab/pipeline/v3/tooluse_fix/eval/mkspec_open_v3t.py": {
+      "original": "cb877724b05476616ba374d82d10154f50b091c4c56eb90f96263e99ecd615e1",
+      "release": "7a3dd0639c04124aa6ec20a9584cf7987975fb8ecc9bc0bb951a9cb385f75ff9"
+    },
+    "competition/assay_lab/pipeline/v3/tooluse_fix/eval/render_local_eval.py": {
+      "original": "b63ebf559e0acdbec80df35705c9183eca8b4b90afc844f4e64a0f4d0004bbd3",
+      "release": "da21b559f568b3e5b30db851daaedca905f5f55f04e6f038dd9720a2ce19bb30"
+    },
+    "competition/assay_lab/pipeline/v3/tooluse_fix/eval/spec_eval_v3t_s2.json": {
+      "original": "ba3ac19a87b6260e9b3f50dc5b136107367c6fb77c2a02852a6c9eaaea4ec78a",
+      "release": "f2c92a8343e7d390b9cec6ea01544af455c56047aa08dc1abddddb8c69336042"
+    },
+    "competition/assay_lab/pipeline/v3/tooluse_fix/eval/spec_eval_v3t_s2.meta.json": {
+      "original": "0873e17f874475deab3eccbe9d8ece83ecda5b0d933e2dd9406f5fdea91cd7f3",
+      "release": "79a30e8c81c9ced9bf00be49836b13819538332c1e5e16047804638e1901d2f7"
+    },
+    "competition/assay_lab/pipeline/v3/tooluse_fix/eval/spec_open_v3t.json": {
+      "original": "4fbe720af7e3aab27e7f4585b435b65af821c1f0ba67abf0572b4f02b9d0a38a",
+      "release": "d8242b8d2c59410df8ecc469234eec0f0d790c78846eb69e3cc4b349d8e354a2"
+    },
+    "competition/assay_lab/pipeline/v3/tooluse_fix/eval/spec_open_v3t.meta.json": {
+      "original": "9ffb660116dcf7a588eb1704fa400b90ec4a38b331d8c53379fed24f05af4d46",
+      "release": "192303fff0c46e1ba46c75ad0e8bd7396cb2f0e87f0901eb2140c9a0c0122b50"
+    },
+    "competition/assay_lab/pipeline/v3/tooluse_fix/eval/tests/test_analyze_equiv.py": {
+      "original": "ee327e165cbc8d90f117e0150ca4456062690dd17452c920bf72a4260def007e",
+      "release": "d1da375acaf03e4b8b863d03ca4cfa10cd0e43cf1f6a6c1a52bfea6a4f536fe7"
+    },
+    "competition/assay_lab/pipeline/v3/tooluse_fix/eval/tests/test_analyze_open_v3t.py": {
+      "original": "9e23b798d8a92c9992d0b1c226314acacd5cb8c95aa983d84229584be4986e23",
+      "release": "78a0a1818061832e87207ce6e6f55eda180b06c73d2a5e625fea94e1bab06c3e"
+    },
+    "competition/assay_lab/pipeline/v3/tooluse_fix/filter_targets.py": {
+      "original": "96a8e6c03cb4d5e6b141f764f6f26e3e987e86bda4abe5ad84b09d4c13a71ed1",
+      "release": "95355aec30989d14c3822a94dc8ff7f2493ee67bf9c092a0953932f808e6e2a4"
+    },
+    "competition/assay_lab/pipeline/v3/tooluse_fix/gen_prompts.py": {
+      "original": "4a066d0a3d8451f963645fc8a8e6893e971ea1997f9f3ca6c864564c9f56c19d",
+      "release": "3c7b18b9d874772bd26641530d55cfd3aa2cea86d8df237f4a1105fa8037e837"
+    },
+    "competition/assay_lab/pipeline/v3/tooluse_fix/launch_targets.sh": {
+      "original": "0a4262cacc1dea7bab6cbb4e5d49e54570cc208a0c53a1d92bf14b4ef3517cd8",
+      "release": "4880ef101682e18baf1b8de82e49f678a582daaa3bee85c213b1736b6a27fb7a"
+    },
+    "competition/assay_lab/pipeline/v3/tooluse_fix/launch_train_v3t.sh": {
+      "original": "c273f83db500f5129742941a6d1761206c19879963aceb78c02411a27c123a12",
+      "release": "11427c90e7fe694d7ad595e465ded5b8b21ccd36c9432c2fa36e990604acdd2d"
+    },
+    "competition/assay_lab/pipeline/v3/tooluse_fix/launch_train_v3t_s2.sh": {
+      "original": "23540ce5c931e7f5890b26d6f897457675d8824227dff3118310ef434036dda8",
+      "release": "c154d549ae188e36351b947c9ccca9fdb9700d9cea5d5fdeb686e65ddf8e2d3e"
+    },
+    "competition/assay_lab/pipeline/v3/tooluse_fix/launch_train_v3t_s2_spawn.sh": {
+      "original": "cde213fc90754cbac3101fd56ff16625ed2ad5531a0516844479160a66042227",
+      "release": "dcab56d8a0c6537a9be30a36622164274068137327984956b969fc9a87149a20"
+    },
+    "competition/assay_lab/pipeline/v3/tooluse_fix/mix_v3t.py": {
+      "original": "2d4cc79e9f0c33038e6946772ad2234cf178916d50b5108d5603e9bd9ed97c41",
+      "release": "dd1545e9c4eeac6a937d3ecfbdadcfab60632c3c15c94eccea0d8dd856ce0c08"
+    },
+    "competition/assay_lab/pipeline/v3/tooluse_fix/mkspec_targets.py": {
+      "original": "0dbaebf0d07e9932921823a4de5e2d4ae51ebe1a6532a1372c1990f1be9f03fc",
+      "release": "38b46cf5aa1e08e0e0f707f9b79a51037e936fb336ec3e89a55e538a052f55ed"
+    },
+    "competition/assay_lab/pipeline/v3/tooluse_fix/mkspec_train_v3t.py": {
+      "original": "277873ec11ccd67fe9a4406cd9f666532cb0ce952a057cf4b5ffc1965d452915",
+      "release": "79dcc5dbeda705cd5027b1774d5b40bd550f9dd0a1aad85c546b69cb9e8e2479"
+    },
+    "competition/assay_lab/pipeline/v3/tooluse_fix/mkspec_train_v3t_s2.py": {
+      "original": "7ac00349c9d804f1a27ab8afb896ce04736710655018e13a2477277e46b7d7a0",
+      "release": "ac4bba656cee98d4543a2f8da1ca1968250ead1ba8c5eb40d1c19dd6cd39f37a"
+    },
+    "competition/assay_lab/pipeline/v3/tooluse_fix/nebius_tooluse_modal.py": {
+      "original": "dd78d87944ed051e69cf6db1bf8ea11671bc8f3a339b2b0540d47689ad211379",
+      "release": "6bf020755bc8aa1ea46aa7bff990fc253e01f5058053d57d464d155dcbc46f3d"
+    },
+    "competition/assay_lab/pipeline/v3/tooluse_fix/overlap/overlap_sets.py": {
+      "original": "d5bb62c3cda0f2b3ad8fa4588505bd364b64e3f7dbed3930f7bf8f12b186c177",
+      "release": "941c18cc78b297561122443f38556de3f4b709f9ba1f5e69172e6145185ad6d9"
+    },
+    "competition/assay_lab/pipeline/v3/tooluse_fix/overlap/rebuild_count_variants.py": {
+      "original": "61a8a354c0d26fc573d8393f2c71379a39b230ef67e37aa1556ca37340b4fcc8",
+      "release": "de0a5845f0d9b9fe8a6d00491f4d104b55bf78c0182569092df41e87d13f1013"
+    },
+    "competition/assay_lab/pipeline/v3/tooluse_fix/render_local.py": {
+      "original": "a2331fb3fc2c3db8eaced755ceefeeead9e2f81e639044d9aa4cac22a7aee059",
+      "release": "7da15c49462dc864b8e9ef8ca935bfc850c3afaf8f9464cfa3bbb5198fffe76c"
+    },
+    "competition/assay_lab/pipeline/v3/tooluse_fix/ship_rule_v3t.py": {
+      "original": "9c55c419883f1680e37b50ecaf87f558a4031c5ba9caf43132836113b75b0830",
+      "release": "a48a4979b0c50c51c867fa215e3363a947023fcc99f7985d3e6fe508fee46650"
+    },
+    "competition/assay_lab/pipeline/v3/tooluse_fix/spec_train_v3t_s2.json": {
+      "original": "7e07f16a887a8605b63c53e593b5298477b4ac533c68d7ad71fac0a0a70e452a",
+      "release": "5abb30cb3ee21a0f7500d6e6cdeb368369aca98739ffd8557a78ab6242394c51"
+    },
+    "competition/assay_lab/pipeline/v3/tooluse_fix/spec_train_v3t_s2.meta.json": {
+      "original": "340133af070703769f338f5d3447415844ae6ccb43e1cbd4c8791381730cec30",
+      "release": "cc7a0487fe0922d0674f6474d41011fd155d0c5903bd349a2002667be0b985e2"
+    },
+    "competition/assay_lab/pipeline/v3/tooluse_fix/tests/test_eval_v3t_check.py": {
+      "original": "e2ad95302c9e91a5e92b74c64612769170f5b4e3c9fe61f335d01edc3bcd9f71",
+      "release": "779d7a260e8360ccca64a21de061c7cc98be4d9d9741fa719779acb5dbb548d0"
+    },
+    "competition/assay_lab/pipeline/v3/tooluse_fix/tests/test_ship_rule_v3t.py": {
+      "original": "7b48bf8267cd5ad0489aa0373fb0d24c3babee65aa574d87b9c6fc3be459f681",
+      "release": "23bcb62449e8cc47b7f7059c1acb12fbbe757ae65a465fc346946be049fd98dd"
+    },
+    "competition/assay_lab/pipeline/v3/tooluse_fix/tests/test_ship_rule_v3t_s2.py": {
+      "original": "436debd951c0d0338b9d169eb06c62ec082d308afc672a046ed72e2e506024c7",
+      "release": "1a7595527961819e3212635a2746aa8318aa01ea43cc045996fd0ed7dcc5dbc4"
+    },
+    "competition/assay_lab/pipeline/v3/tooluse_fix/train/qwen3-8b-assay-v3t-lora.modal.yaml": {
+      "original": "e396b4a4d0ea91241aa79e9ac8b796bf1c0c24180502b7f3e85e0f4a8e8dc09a",
+      "release": "3dfc648e0d360b3a4086c787353446cbf8d373f335d58ec4bedee073b30e1486"
+    },
+    "competition/assay_lab/pipeline/v3/tooluse_fix/train/qwen3-8b-assay-v3t-s2-lora.modal.yaml": {
+      "original": "db5865d5bc0a54f30f94539540d0f3d09f7e16e89132d4ad1465d783f876b23f",
+      "release": "ece226ad78a39437904d14a8e76e707dfb09169714e5a324aac9a1937ef3e908"
+    },
+    "competition/assay_lab/pipeline/v3/tooluse_fix/train_v3t_check.py": {
+      "original": "8a4fb64597598db2f976fa54c35a36f3909a8ddfa85b1765296d42ad213f7e2a",
+      "release": "3d80b328bca8ef103c78acbdcad9b98887080d6ad47cde69fc0052ee1a60e8ed"
+    },
+    "competition/assay_lab/pipeline/v3/tooluse_fix/v3t_common.py": {
+      "original": "6ef27fe8ad63f5251870fb1aee0a5174c22c75b76529e272f52b9391cd848fe5",
+      "release": "9a5f82a0e058d8b007b35b8a46f9cee589bbe5bf331d58ed9f63cdf887ddc522"
+    },
+    "competition/assay_lab/pipeline/v3/tooluse_fix_clean/clean_rows.py": {
+      "original": "dd945b62bd82a28f1975069dab13f62e9e97ce15c5dfdddb76db1f46fc965525",
+      "release": "33a9552d2b97e35483d75b73a2e85b65088da6ba7bbc6920d08c67b416b2075a"
+    },
+    "competition/assay_lab/pipeline/v3/tooluse_fix_clean/eval/launch_eval_v3tc.sh": {
+      "original": "aab53eabb3ea550867130ebb5d89dc3f8cf3c3e3c9b0c36254ff9b4a21276eb6",
+      "release": "ee90cd8e5e263006300b923e8256c1b686b6755c920bc2bbeff987abe5334347"
+    },
+    "competition/assay_lab/pipeline/v3/tooluse_fix_clean/eval/mkspec_eval_v3tc.py": {
+      "original": "7fa52c0f8b53d9cb652d664bb8d02f42d9325f8580402d58ad76efd8124f70e4",
+      "release": "e9a2d447aaf1c5c3c607bf9ac049b81991688a061a318f9d3cabb52b761945a1"
+    },
+    "competition/assay_lab/pipeline/v3/tooluse_fix_clean/eval/overlap_v3tc.py": {
+      "original": "54d49d4df4f44f4388181cae4c29df716fbd9de837bb9849877fd591f09794c2",
+      "release": "22746451ed1606e6d1d4a9fb58d44f0a8d0b210405149569eb8620ba3dec3099"
+    },
+    "competition/assay_lab/pipeline/v3/tooluse_fix_clean/eval/relabel_v3tc.py": {
+      "original": "8829b3c4496b6f728e3ef4983016334e89c75970e3aaf14ddbfc21758879c7d8",
+      "release": "e5c52acfec31cf189aa6f228aeed4b32e01de780d815893c6ccc84774c5ce62e"
+    },
+    "competition/assay_lab/pipeline/v3/tooluse_fix_clean/eval/spec_eval_v3tc.json": {
+      "original": "1c3d98d94f2331b014c171662e40195d3338b264f374b8a4241981bd305c013b",
+      "release": "bec7db7eaf552bda51568878a8d26a944658ff3b6f8a88f4ac68666b2d5919d9"
+    },
+    "competition/assay_lab/pipeline/v3/tooluse_fix_clean/eval/spec_eval_v3tc.meta.json": {
+      "original": "bc5bd3cec433c8396d048bae9d51dc0cb2f5725e5def6956d968a1b4daaf4bb6",
+      "release": "751293bc70a4ab6e0f1efe703d54565d7fa90418482525119069d8f9035a6193"
+    },
+    "competition/assay_lab/pipeline/v3/tooluse_fix_clean/launch_train_v3tc.sh": {
+      "original": "b5dd6cd343ab269e2327c048e225ddf3fa49fa875241de24494bf1b7e4332fc1",
+      "release": "65e5d01658d4f1adae84b00e8dfe6d30f46d5cc9abaf9549755154a9cca3cb66"
+    },
+    "competition/assay_lab/pipeline/v3/tooluse_fix_clean/mkspec_train_v3tc.py": {
+      "original": "2308de80b407123f794356b362366cfec7f2913e53a61dad83dc12bcb2e35782",
+      "release": "06c1335a095981a9b871f883e646d51477f89a2a9f3610d4df9920f614bf7943"
+    },
+    "competition/assay_lab/pipeline/v3/tooluse_fix_clean/ship_rule_v3tc.py": {
+      "original": "50fe6c43e091db1afce562d2329edb0cf9aa7d2a12c70cac263732aaa5a8b8ed",
+      "release": "e5abe4cc19fc044d8c69ac165d5173ee5318d14c99a22fa3dd59143581c4bd79"
+    },
+    "competition/assay_lab/pipeline/v3/tooluse_fix_clean/spec_train_v3tc.json": {
+      "original": "e5c9b7b50ca71e377a32ceb7133e411409f5f57c15f4bdde1517fe0362704441",
+      "release": "916e2e45d2da2dda11fbae7f9b15e6963f271a54b8f565ce8f1c2d0f49b26bbc"
+    },
+    "competition/assay_lab/pipeline/v3/tooluse_fix_clean/spec_train_v3tc.meta.json": {
+      "original": "21de24feeb062689d1c5b8360ecbc84804d27e7a8c18c91d636c19317535c6eb",
+      "release": "e51689c1e76c23102f54e589a176f09ff8a7fba5c8a81a8a5f13a5eec0328b7d"
+    },
+    "competition/assay_lab/pipeline/v3/tooluse_fix_clean/train/qwen3-8b-assay-v3tc-lora.modal.yaml": {
+      "original": "84254254434db13e8fdb2668297b51b6f0ddcdd2a4207ca171f8f1c8f64b8c2d",
+      "release": "669eab0888d783269bbbc5a0a0b4d1cc37e9101d3bcd434adcbe46bed6dd3556"
+    },
+    "competition/assay_lab/pipeline/v3/train/TRAINER_DIFF.txt": {
+      "original": "df0a14a247e2823420689066677f451de101db9c2a7c3a15b1b25ebc5b44370e",
+      "release": "dc948b5896ef5dc1955cbe979ea0f3ea77023cc91493d7a76ed446fc7fd12136"
+    },
+    "competition/assay_lab/pipeline/v3/train/VLLM_VALIDATION_PLAN_A1_V3T.md": {
+      "original": "c2abd890bcb76aa3bea161ee3e570ff715a97ae8f394f03ca6b015c1905504dc",
+      "release": "fb5b1de58ff59275dc48286972afcde7e17e8e1dbf3d2e496473f7bcbb840871"
+    },
+    "competition/assay_lab/pipeline/v3/train/lab_v3.py": {
+      "original": "c20b592a886a17aefbfe794edf2ece11c0a91646ecbe6bc4d3b3c6ab54327ecb",
+      "release": "c86ce2449b0bb31020b43ff0fcc30c1928af189396f60eb4ab221a83589b8462"
+    },
+    "competition/assay_lab/pipeline/v3/train/launch_v3t_evalcmd_layout2.sh": {
+      "original": "9801adc8c7d946a76d7c156efdebfb8790c0c41890869f7f148e65c79d8d9691",
+      "release": "08e1058f2f5526302054cfa81b1e569bcfc54ae6b9af95c3917c9c7c62025673"
+    },
+    "competition/assay_lab/pipeline/v3/train/make_probe.py": {
+      "original": "03d9717f2a124aaea99e0cdbd16f888f9d723c5a8275908032862247cba73ca0",
+      "release": "103b7a10a95c9fb753a06f8055fbd118358e064defe3dd65b22b9fe943df32eb"
+    },
+    "competition/assay_lab/pipeline/v3/train/mix_v3.py": {
+      "original": "fc4b31e5a141c4e1abca4d5b39e111103dc42c3d81b98ed60d13f98fc8e4f365",
+      "release": "d923b153c526979fd1c1d90c31b087dd8547537a8941b998db30be267bec785f"
+    },
+    "competition/assay_lab/pipeline/v3/train/mkspec_v3.py": {
+      "original": "7792868686a269619aaf8c7c06f1c81a1276355b52903b79e06ac275a86aa823",
+      "release": "7a40e7e107bcf94b0c6db491957a64f23dd9f9c29897843160c3630de13f3faa"
+    },
+    "competition/assay_lab/pipeline/v3/train/parity.py": {
+      "original": "7d0597975bfbb88557eee80cb0751f5d5e919c93f44bdef9d9b99ce4d003e695",
+      "release": "93583bd9c8186fbcb6534ff7c849845c0c6a368b206fd9e15c39b2f5bfd79d85"
+    },
+    "competition/assay_lab/pipeline/v3/train/render_sft.py": {
+      "original": "a167619325293993f9af97ada9eb56bc461aee0426525859ec9e65d6c68f90a8",
+      "release": "26c529fdacfdc6e6e951f3b49e136e8d45659ccf43a341097fd22dcca79f7cd2"
+    },
+    "competition/assay_lab/pipeline/v3/train/spec_v3_evalcmd_dev.json": {
+      "original": "30a7eccf78d3af963be019160a1ef00df4373de5a23d06ee9bffb4aec9d50957",
+      "release": "86b00b2796b47419748dad8531f852d6b41d38668c1d5475e36ae79f5893fb42"
+    },
+    "competition/assay_lab/pipeline/v3/train/spec_v3_open_refs.json": {
+      "original": "4231d348336cec58a1ea155b4bc54152deaf1cdcd35cf0986ae1ec0d96e536c5",
+      "release": "9da9ec30548fffe4c0e566c44aff8e772747fbc9b916bc531a3036ee8ad6e6f0"
+    },
+    "competition/assay_lab/pipeline/v3/train/spec_v3_open_refs_min.json": {
+      "original": "5fe19590bfc2e55383241bac6c7c9ce6d04a141154d825a26fffadd6bc1281f8",
+      "release": "bc724ba54db85f795487a629b642b46cdda8ff570b8c37ea29edea0418f6ea96"
+    },
+    "competition/assay_lab/pipeline/v3/train/spec_v3_s20261202.json": {
+      "original": "23fdaba99107e6b78a3449c876f97af10c82a1dea8fdd9b0b1a52672e40f071d",
+      "release": "0177ad90e38ae7c46f373005e461da6925bbdc8ac0dc3c3c53aa597adbf9b41d"
+    },
+    "competition/assay_lab/pipeline/v3/train/spec_v3_s20261202.meta.json": {
+      "original": "766205c51dd150947c21e4d32555d8fe725df18f99132e37f09cd1a3a69bccf0",
+      "release": "6a4cdf4e1b0497c85badce844136c797168064c4c12f2ca058aab44fb14f2a5a"
+    },
+    "competition/assay_lab/pipeline/v3/train/spec_v3_s20261203_trim.json": {
+      "original": "d71aea76b3e12a7a8895ddebe03a174f4bb98233ec08ee3e9421b6440ba338f9",
+      "release": "877dfb502a16e414f1ba6702f7b83db7fbc248f384a3862f7975b30be83be179"
+    },
+    "competition/assay_lab/pipeline/v3/train/spec_v3_s20261204_trim.json": {
+      "original": "27683d883dff3287752e3f8434fbf665392bf5f4d3394cd2190fc32a68301724",
+      "release": "0b4ba5cbb3b469b61450e9cd9cca4f183add055cc8dc287acafee6c787aa9b47"
+    },
+    "competition/assay_lab/pipeline/v3/train/spec_v3_v2rerun_V3.json": {
+      "original": "6dab2b4e46c2010e90d2c48129ffec95b80788ea799379e323d0f15e79a38c8a",
+      "release": "f4d413b9c99691996dbbfe2f29a42f6c02627825c1561a7402f19f5ca6b531ee"
+    },
+    "competition/assay_lab/pipeline/v3/train/spec_v3_v2rerun_refs.json": {
+      "original": "38940581627cf978110a0d3171d76d9dc341353a3cb28789b90318357b16048b",
+      "release": "f8485d906ec6952a4050836425df1212a13ed577baec897722596b937b8564a9"
+    },
+    "competition/assay_lab/pipeline/v3/train/spec_v3t_evalcmd_layout2.json": {
+      "original": "94b1dd8cb374613789230654c3911075e7855c2ffd2546299dac925e974b0acc",
+      "release": "5eed6bea07f201d3da3ab4e4aee66609626a8012362a9194e68624a0ac6fb2f9"
+    },
+    "competition/assay_lab/pipeline/v3/train/spec_v3t_vllm_server_dev_conc1.json": {
+      "original": "ae3b42205914ddac8a1b066769334b6bcf060be9dc4d76879be7d37700d2fd53",
+      "release": "0f02d0b137d5b2fe7a0a1b0b3e0771189d3b75f3b9abeb30897a9254a86160f7"
+    },
+    "competition/assay_lab/pipeline/v3/train/spec_v3t_vllm_server_dev_main.json": {
+      "original": "5e04dfd45a322cd02e8b3200066d7e2cc02f767b4cc6f75a812dd7a999a0f3fe",
+      "release": "c63bffdf32085f22230c6530dee5bed11b79889dfd55e317159803cc35700289"
+    },
+    "competition/assay_lab/pipeline/v3/train/trace_image_files.py": {
+      "original": "7d2279312a53ce689198a0ed4ec29ca515bf4159ca43aab9392212fc5107a5da",
+      "release": "cfcb2f19e6e16e833a22edc9450380b6ef900f6b42c3af112f57ea30661736b1"
+    },
+    "competition/assay_lab/pipeline/v3/train/train_halo_v3.py": {
+      "original": "bd1be1f1dfdb41b7134c92a4a0d311f90732d35610593f985e578e54703757b2",
+      "release": "5c2b51cbf0c38470bfe0c57dc7c3214b3737b857b92acec278290ef851645f24"
+    },
+    "competition/assay_lab/pipeline/v3/v2/build/build_report.py": {
+      "original": "ee80f1bdaa21dbb7366da0f3b99d5984be13dd8942821d33169d48e0d8d6a479",
+      "release": "9504161619a2fb07ee79210fb692ab105cc300e5391828500c2fd0caf51cc950"
+    },
+    "competition/assay_lab/pipeline/v3/v2/build/hidden_field.py": {
+      "original": "617375f0c105a135e087c50758ff7d285451adb495d28519f9f9fbaf718eb7ba",
+      "release": "ed0a3eaa6bcd341f960019d1ad1105deb701b3ea03dda7ceb371da711b395321"
+    },
+    "competition/assay_lab/pipeline/v3/v2/build/param_crosstab.py": {
+      "original": "7e4b0ae6da0f5c9c9222b70a6827d9bfb362d717274be1763f5d8473601c2718",
+      "release": "c8af113337918cad3c20f70927c4d4d6fedfc1a4c0cb967caccbb121439fa65c"
+    },
+    "competition/assay_lab/pipeline/v3/v2/build/protected_overlap.py": {
+      "original": "56f1466cccef2c1e54134af18d482eb4857d0ceae9fe70ccff798bc1f17900aa",
+      "release": "12944ef4677dc689008ffb0a93d30172ea7594364fc06929430b7d8bc5463dbe"
+    },
+    "competition/assay_lab/pipeline/v3/v2/build/write_strings.py": {
+      "original": "07862ffee62043a2c1c63061171c869958f1837a4156ad7edc9ba1cbaf80ad59",
+      "release": "d4141e51feb5b6aa2329fafaeff89a81262ddd4facba343f84afcfe2fa4b0e6e"
+    },
+    "competition/assay_lab/pipeline/v3/v2/code/oracle.py": {
+      "original": "ad0440258e225eb6b5cac3b2b2bdba615301ca48aac7e7968107f1902789a4de",
+      "release": "757cbe9856b93cac427ed6b5730917369e4014ab1cdff1a41ebcbe0ddd4e6b16"
+    },
+    "competition/assay_lab/pipeline/v3/v2/code/sources.py": {
+      "original": "d034c9351e3064227f3e0fe0834156da45cfcf493ec20056cf622430ae69570c",
+      "release": "83a99c99b1f1df3c6534dea4c002d1753bb241bdd28f47778979567caa3dafe3"
+    },
+    "competition/assay_lab/pipeline/v3/v2/code/verify_independent.py": {
+      "original": "f633ca1e03afefaa209504e5e71cb9efdd5fdc4d7acd45b7ccba10f1cac26ae4",
+      "release": "5577e76fb61b272ba753fe99c619c1040505bfcd47ca94b7dd0a956ba505f092"
+    },
+    "competition/assay_lab/pipeline/v3/v2/gen.py": {
+      "original": "722e7257cb3e89a48a42ef429bb5bec25c24e514a60b5e3c1301a896da3a2bc3",
+      "release": "f143c2237f091cc8f5031af8031fc50452e203138d6df3a8ecbc39a9b9e1d947"
+    },
+    "competition/assay_lab/pipeline/v3/wording/assemble.py": {
+      "original": "040981e26497a26a12f6860c68b88c912b8c28bb7215e04a038da27c0d6ef3b2",
+      "release": "7fc632a28512d95a7b121a28edf3fa74fab39caa0fe3913c2ef7f667aaf3f4eb"
+    },
+    "competition/assay_lab/pipeline/v3/wording/common.py": {
+      "original": "85757a2f6997cb82f9de2192e97dcc63e5c942559b6a177b54a097680e7e1e62",
+      "release": "c0e489c62a9bd7614c4d2b56a639b215593f2dc36c28f24eb524e1d398cf0baf"
+    },
+    "competition/assay_lab/pipeline/v3/wording/coverage.py": {
+      "original": "e33806fad44157b699761b666f1d9e5d433188b4de1187c0032c27e2eb49d07a",
+      "release": "bd3efa9ceee2c8451ee553544c6fbb0c5768612257f7a5b007ef35e00ed0053f"
+    },
+    "competition/assay_lab/pipeline/v3/wording/g1b_fixup.py": {
+      "original": "4f397cc6c277306ea2e3e00eaf9c455ae152f89f92ffc382209992a168ff65d3",
+      "release": "3eca607f16afbc16fde4c1945e622593ed2845841566e4cad2e811b9b0d58e85"
+    },
+    "competition/assay_lab/pipeline/v3/wording/g1b_replica.py": {
+      "original": "baf5f588d56de656965bdf005ec7fb888d426732e93fdfdd833ff7b52e099a3f",
+      "release": "1d58f930791c9679878cc3bd4d9f58319552fe124321573027aa566a0d0b39c4"
+    },
+    "competition/assay_lab/pipeline/v3/wording/growth_sem.py": {
+      "original": "0bace2a1c07cfab4ef43044572fffec20c6c632d62b20e0ebace37a9aadb5950",
+      "release": "d847e57cebcbeb8ef2e837b67e128280587e2d8879627de9f1808612b09d697d"
+    },
+    "competition/assay_lab/pipeline/v3/wording/nebius_modal.py": {
+      "original": "84c053d4857d034857288b71aab9e61107cc822a48c487d9853f0e052b36ca92",
+      "release": "a62381190002fa1c7ba1e4286fe4ed47e132914cf6b10ec6649d72dc6eeaaf71"
+    },
+    "competition/assay_lab/pipeline/v3/wording/pipeline.py": {
+      "original": "a0d12d4a58d6e78803a90ce9c40b063b5fa51e8539e534c93a22acc0e245a76d",
+      "release": "fddae168f426dcc3be2176ba8f3f700aaf0b3de6af5aea71ec6eed5413635771"
+    },
+    "competition/assay_lab/pipeline/v3/wording/rerender.py": {
+      "original": "9528feb4f9eda317f7486770b7c801687f54bd0493bb96f1ab4627919fa5e0da",
+      "release": "871addd29734d7a4d9a1226c8e3866a9ef27b573c625345f450b9d619cf246ee"
+    },
+    "competition/assay_lab/pipeline/v3/wording/verify_rendered.py": {
+      "original": "1b3fbf2550cc3a9b80cb1a3831eba1c8dd1bd6ae57fd083f37b768ff3b3290e6",
+      "release": "2114cd6e09df8148f14647f4460f78033690006f9649c53f5a10844303234a5d"
+    },
+    "competition/assay_lab/results/final_2026-12-10/analysis_final.json": {
+      "original": "1a62a2a8de5cf354a8dd2a45d1c1f2649067c27e1534a94ec00680995b90a935",
+      "release": "927284455306ee001cb1c89aa74908f2af3c4a9e85dac9f4e88cc285f2efe677"
+    },
+    "competition/assay_lab/results/final_2026-12-10/cp_baselines_final.json": {
+      "original": "7d3d6c61c8c7680347f873c800f47bf5992592a0bc3d7268124ade00cbc83999",
+      "release": "e0919c2e740f05f54141d9e222c59ede45987946bd2d4411f2cb023d252a45ed"
+    },
+    "competition/assay_lab/results/final_2026-12-10/final_hf.log": {
+      "original": "3c99c5ef1f1630e1c827d992578cc0ed546830bd5e0dc89dc912da1353a848ed",
+      "release": "4089d68882f95f723acc7d031485045fbbb7a98876e1280b2a776c9788c8b761"
+    },
+    "competition/assay_lab/results/final_2026-12-10/final_hf_seeds.log": {
+      "original": "b5f415652ba3be0102c7a7143e430ac6a35ad6e16123f5ec4c65e3bb16fe72e9",
+      "release": "5dd24f027b9d5785d7c1207d6b34802ac750308f91a1076412f85a65ea433d60"
+    },
+    "competition/assay_lab/results/final_2026-12-10/runs/V3T_seed1_v3sealed/result.json": {
+      "original": "a30f2a3ee0f55b6b525da9a114172a563b9b336e0fcb5f1d415b669c2d8fdf56",
+      "release": "3dd480b44dca0189d33dd778e88e14c5dc3e5b719b9e0854f88b046d04b11ae6"
+    },
+    "competition/assay_lab/results/final_2026-12-10/runs/V3T_seed2_v3sealed/result.json": {
+      "original": "a5972ff8cf41845170201a2495660218c90724f83a58a1ea5b27bc18e77b90d3",
+      "release": "95a64913bc71a81aba8bbc2df940586ee3adbe3307c4d5cf5ef3c1819b8850fd"
+    },
+    "competition/assay_lab/results/final_2026-12-10/runs/V3T_seed3/result.json": {
+      "original": "667076099ab1f345b6ca9dae52b3ab57bc2c40a722c5dd3889ee9031761cab0b",
+      "release": "784cd4eeb53f2c508f7dd885647abccc15716b9d41db08d85fe1e0f847914568"
+    },
+    "competition/assay_lab/results/final_2026-12-10/runs/V3_seed3/result.json": {
+      "original": "6e0df4598fb3f5b0b4c8c242a4e5795683e76f6c5012cdea90f77de9197a144c",
+      "release": "68beebbe2434dbaa997485f8e0e881ab82c88c199638b7a11493c8fdbe3d1735"
+    },
+    "competition/assay_lab/results/final_2026-12-10/runs/base_seed1_v3sealed/result.json": {
+      "original": "d45b20856acd73d6591866fc0f1e4f279dc9066df9c393202522af30fabdc206",
+      "release": "6463a275201c9954775cd852761243ac96e5d2642e548e8827d3217d0eb32e29"
+    },
+    "competition/assay_lab/results/final_2026-12-10/runs/base_seed2_v3sealed/result.json": {
+      "original": "20c549a4c599f3707ac81cae07ecd4da25ecc6353c9ba8e5eda1935b3b0d89dc",
+      "release": "e5504b47632b91ceb06c2f1a8d1283d3818f95ac90a590e702e18de10a54b5cb"
+    },
+    "competition/assay_lab/results/final_2026-12-10/runs/base_seed3/result.json": {
+      "original": "0635d431cc9c4ccffb3af755dfbb6eb672994406b57cef4f9734d1b3e811a7cb",
+      "release": "c504a5fd86d4ac8eb1ad3d59ac4277c6ac7da3724bd55afd36ae7ab28b63491c"
+    },
+    "competition/assay_lab/results/final_2026-12-10/scores_seeds.json": {
+      "original": "361b2982061193e7c62e965b9b81d075b7e4e58f48b139de241ce6d68a9a2802",
+      "release": "0b54055676c14d6e220ef18bbc613c49996606fca9cab1efa384768ee6c6e9d9"
+    }
+  },
+  "omitted_redundant_paths": [],
+  "private_digests": {
+    "competition/assay_lab/pipeline/eval/references/baseten/PREREG_BASETEN_PANEL_DRAFT.md": "c760bea8a36d8f70cfc0ed256235280dd2ab6e2979c1b421b07954f669645400",
+    "competition/assay_lab/pipeline/v3/tooluse_fix/AMENDMENT_V3T_S2_RESTART_ADDENDUM.md": "91e05dcf02988c8a24b988446f807806c4108980a42bc29bfb553ec05dfd1fc0",
+    "competition/assay_lab/pipeline/v3/tooluse_fix/PREREG_V3T_DRAFT.md": "f7e3caa49498ebb22b632454db24900171a4cf4b16877a398497529cda2ab84d"
+  },
+  "relocation": {
+    "exact_pins": {
+      "assay_lab/modal/eval_v2sft.py": [
+        "inputs_bundle/files/assay_lab/modal/eval_v2sft.py",
+        "b7759bc3eba2c030e22679e5f9c4e08b0c09c123681e98b53c678e278022a581",
+        "68d3bba0dc6b946e45c5f7dddfa5e27ad2dbcfcfd1d675a5e4d015a2ed447788"
+      ],
+      "assay_lab/v3/envs/_common.py": [
+        "code/assay_lab/v3/envs/_common.py",
+        "d99689e88fe96eb17604eeaab5ed5d43fda849156239df5609b3cbfe49ab4e62",
+        "96e6c7d0f4342767c0d163b467ffaedc448756b991563caea9196a516cdac723"
+      ]
+    },
+    "portable_code": "3ee5133571e79e1220fb051083e63aa38dac5915bff42303ac398402eabdd96b",
+    "registered_code": "e768ef5951496d388600eb2209b9eac56fad4243d5dd08f6d85e93f53ee9c161"
+  },
+  "track": "ft-hf"
+}

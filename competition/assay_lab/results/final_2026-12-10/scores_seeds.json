@@ -1,0 +1,711 @@
+{
+ "script_sha256": "ab47c61b5c758a44cecb20d6eedb6c00b4faeb8af047130f2c08ebebc496927b",
+ "new": "/workspace/participant/halo-assay-investigator/assay_lab/release/final_hf/sealed_seeds/outputs/final_hf_seeds",
+ "dec10": "/workspace/participant/halo-assay-investigator/assay_lab/release/final_hf/outputs/final_hf",
+ "acceptance": {
+  "base_seed1": {
+   "result_json_present": true,
+   "split_final": true,
+   "partial_false": true,
+   "seed": true,
+   "engine_hf": true,
+   "data_sha256_matches_SHA256SUMS": true,
+   "base_revision": true,
+   "n_challenge": true,
+   "n_regular": true,
+   "n_cp_pairs": true,
+   "model_is_hub_base_at_rev": true,
+   "v3_sealed_complete": true,
+   "v3_sealed_sha256sums_checked_4": true,
+   "v3_sealed_data_sha256_equals_dec10_seed3": true,
+   "v3_sealed_growth_episodes": true,
+   "recount_growth_eval_wording": true,
+   "recount_growth_train_wording": true,
+   "members_unique_growth": true,
+   "v3_sealed_cellpainting_episodes": true,
+   "recount_cellpainting_eval_wording": true,
+   "recount_cellpainting_train_wording": true,
+   "members_unique_cellpainting": true
+  },
+  "base_seed2": {
+   "result_json_present": true,
+   "split_final": true,
+   "partial_false": true,
+   "seed": true,
+   "engine_hf": true,
+   "data_sha256_matches_SHA256SUMS": true,
+   "base_revision": true,
+   "n_challenge": true,
+   "n_regular": true,
+   "n_cp_pairs": true,
+   "model_is_hub_base_at_rev": true,
+   "v3_sealed_complete": true,
+   "v3_sealed_sha256sums_checked_4": true,
+   "v3_sealed_data_sha256_equals_dec10_seed3": true,
+   "v3_sealed_growth_episodes": true,
+   "recount_growth_eval_wording": true,
+   "recount_growth_train_wording": true,
+   "members_unique_growth": true,
+   "v3_sealed_cellpainting_episodes": true,
+   "recount_cellpainting_eval_wording": true,
+   "recount_cellpainting_train_wording": true,
+   "members_unique_cellpainting": true
+  },
+  "base_seed3": {
+   "result_json_present": true,
+   "split_final": true,
+   "partial_false": true,
+   "seed": true,
+   "engine_hf": true,
+   "data_sha256_matches_SHA256SUMS": true,
+   "base_revision": true,
+   "n_challenge": true,
+   "n_regular": true,
+   "n_cp_pairs": true,
+   "model_is_hub_base_at_rev": true,
+   "v3_sealed_complete": true,
+   "v3_sealed_sha256sums_checked_4": true,
+   "v3_sealed_data_sha256_equals_dec10_seed3": true,
+   "v3_sealed_growth_episodes": true,
+   "recount_growth_eval_wording": true,
+   "recount_growth_train_wording": true,
+   "members_unique_growth": true,
+   "v3_sealed_cellpainting_episodes": true,
+   "recount_cellpainting_eval_wording": true,
+   "recount_cellpainting_train_wording": true,
+   "members_unique_cellpainting": true
+  },
+  "V3T_seed1": {
+   "result_json_present": true,
+   "split_final": true,
+   "partial_false": true,
+   "seed": true,
+   "engine_hf": true,
+   "data_sha256_matches_SHA256SUMS": true,
+   "base_revision": true,
+   "n_challenge": true,
+   "n_regular": true,
+   "n_cp_pairs": true,
+   "adapter_sha256": true,
+   "v3_sealed_complete": true,
+   "v3_sealed_sha256sums_checked_4": true,
+   "v3_sealed_data_sha256_equals_dec10_seed3": true,
+   "v3_sealed_growth_episodes": true,
+   "recount_growth_eval_wording": true,
+   "recount_growth_train_wording": true,
+   "members_unique_growth": true,
+   "v3_sealed_cellpainting_episodes": true,
+   "recount_cellpainting_eval_wording": true,
+   "recount_cellpainting_train_wording": true,
+   "members_unique_cellpainting": true
+  },
+  "V3T_seed2": {
+   "result_json_present": true,
+   "split_final": true,
+   "partial_false": true,
+   "seed": true,
+   "engine_hf": true,
+   "data_sha256_matches_SHA256SUMS": true,
+   "base_revision": true,
+   "n_challenge": true,
+   "n_regular": true,
+   "n_cp_pairs": true,
+   "adapter_sha256": true,
+   "v3_sealed_complete": true,
+   "v3_sealed_sha256sums_checked_4": true,
+   "v3_sealed_data_sha256_equals_dec10_seed3": true,
+   "v3_sealed_growth_episodes": true,
+   "recount_growth_eval_wording": true,
+   "recount_growth_train_wording": true,
+   "members_unique_growth": true,
+   "v3_sealed_cellpainting_episodes": true,
+   "recount_cellpainting_eval_wording": true,
+   "recount_cellpainting_train_wording": true,
+   "members_unique_cellpainting": true
+  },
+  "V3T_seed3": {
+   "result_json_present": true,
+   "split_final": true,
+   "partial_false": true,
+   "seed": true,
+   "engine_hf": true,
+   "data_sha256_matches_SHA256SUMS": true,
+   "base_revision": true,
+   "n_challenge": true,
+   "n_regular": true,
+   "n_cp_pairs": true,
+   "adapter_sha256": true,
+   "v3_sealed_complete": true,
+   "v3_sealed_sha256sums_checked_4": true,
+   "v3_sealed_data_sha256_equals_dec10_seed3": true,
+   "v3_sealed_growth_episodes": true,
+   "recount_growth_eval_wording": true,
+   "recount_growth_train_wording": true,
+   "members_unique_growth": true,
+   "v3_sealed_cellpainting_episodes": true,
+   "recount_cellpainting_eval_wording": true,
+   "recount_cellpainting_train_wording": true,
+   "members_unique_cellpainting": true
+  }
+ },
+ "runs": {
+  "base_seed1": {
+   "source": "sealed-seeds job",
+   "dir": "/workspace/participant/halo-assay-investigator/assay_lab/release/final_hf/sealed_seeds/outputs/final_hf_seeds/base_seed1",
+   "primary": 0.0377,
+   "wall_seconds": 852.2,
+   "finished": "2026-12-11T06:34:58+00:00",
+   "sealed_complete": true,
+   "sealed_by_render": {
+    "growth": {
+     "eval_wording": {
+      "strict": 67,
+      "n": 650
+     },
+     "eval_wording/GH-L": {
+      "strict": 25,
+      "n": 250
+     },
+     "eval_wording/GH-X": {
+      "strict": 42,
+      "n": 400
+     },
+     "train_wording": {
+      "strict": 78,
+      "n": 650
+     },
+     "train_wording/GH-L": {
+      "strict": 32,
+      "n": 250
+     },
+     "train_wording/GH-X": {
+      "strict": 46,
+      "n": 400
+     }
+    },
+    "cellpainting": {
+     "eval_wording": {
+      "strict": 12,
+      "n": 150
+     },
+     "eval_wording/CH-P": {
+      "strict": 12,
+      "n": 150
+     },
+     "train_wording": {
+      "strict": 8,
+      "n": 150
+     },
+     "train_wording/CH-P": {
+      "strict": 8,
+      "n": 150
+     }
+    }
+   }
+  },
+  "base_seed2": {
+   "source": "sealed-seeds job",
+   "dir": "/workspace/participant/halo-assay-investigator/assay_lab/release/final_hf/sealed_seeds/outputs/final_hf_seeds/base_seed2",
+   "primary": 0.0377,
+   "wall_seconds": 803.5,
+   "finished": "2026-12-11T07:01:32+00:00",
+   "sealed_complete": true,
+   "sealed_by_render": {
+    "growth": {
+     "eval_wording": {
+      "strict": 67,
+      "n": 650
+     },
+     "eval_wording/GH-L": {
+      "strict": 25,
+      "n": 250
+     },
+     "eval_wording/GH-X": {
+      "strict": 42,
+      "n": 400
+     },
+     "train_wording": {
+      "strict": 78,
+      "n": 650
+     },
+     "train_wording/GH-L": {
+      "strict": 32,
+      "n": 250
+     },
+     "train_wording/GH-X": {
+      "strict": 46,
+      "n": 400
+     }
+    },
+    "cellpainting": {
+     "eval_wording": {
+      "strict": 12,
+      "n": 150
+     },
+     "eval_wording/CH-P": {
+      "strict": 12,
+      "n": 150
+     },
+     "train_wording": {
+      "strict": 8,
+      "n": 150
+     },
+     "train_wording/CH-P": {
+      "strict": 8,
+      "n": 150
+     }
+    }
+   }
+  },
+  "base_seed3": {
+   "source": "Dec 10 final job",
+   "dir": "/workspace/participant/halo-assay-investigator/assay_lab/release/final_hf/outputs/final_hf/base_seed3",
+   "primary": 0.0377,
+   "wall_seconds": 856.7,
+   "finished": "2026-12-10T23:40:36+00:00",
+   "sealed_complete": true,
+   "sealed_by_render": {
+    "growth": {
+     "eval_wording": {
+      "strict": 67,
+      "n": 650
+     },
+     "eval_wording/GH-L": {
+      "strict": 25,
+      "n": 250
+     },
+     "eval_wording/GH-X": {
+      "strict": 42,
+      "n": 400
+     },
+     "train_wording": {
+      "strict": 78,
+      "n": 650
+     },
+     "train_wording/GH-L": {
+      "strict": 32,
+      "n": 250
+     },
+     "train_wording/GH-X": {
+      "strict": 46,
+      "n": 400
+     }
+    },
+    "cellpainting": {
+     "eval_wording": {
+      "strict": 12,
+      "n": 150
+     },
+     "eval_wording/CH-P": {
+      "strict": 12,
+      "n": 150
+     },
+     "train_wording": {
+      "strict": 8,
+      "n": 150
+     },
+     "train_wording/CH-P": {
+      "strict": 8,
+      "n": 150
+     }
+    }
+   }
+  },
+  "V3T_seed1": {
+   "source": "sealed-seeds job",
+   "dir": "/workspace/participant/halo-assay-investigator/assay_lab/release/final_hf/sealed_seeds/outputs/final_hf_seeds/V3T_seed1",
+   "primary": 0.9254,
+   "wall_seconds": 763.9,
+   "finished": "2026-12-11T06:47:54+00:00",
+   "sealed_complete": true,
+   "sealed_by_render": {
+    "growth": {
+     "eval_wording": {
+      "strict": 579,
+      "n": 650
+     },
+     "eval_wording/GH-L": {
+      "strict": 227,
+      "n": 250
+     },
+     "eval_wording/GH-X": {
+      "strict": 352,
+      "n": 400
+     },
+     "train_wording": {
+      "strict": 582,
+      "n": 650
+     },
+     "train_wording/GH-L": {
+      "strict": 230,
+      "n": 250
+     },
+     "train_wording/GH-X": {
+      "strict": 352,
+      "n": 400
+     }
+    },
+    "cellpainting": {
+     "eval_wording": {
+      "strict": 148,
+      "n": 150
+     },
+     "eval_wording/CH-P": {
+      "strict": 148,
+      "n": 150
+     },
+     "train_wording": {
+      "strict": 149,
+      "n": 150
+     },
+     "train_wording/CH-P": {
+      "strict": 149,
+      "n": 150
+     }
+    }
+   }
+  },
+  "V3T_seed2": {
+   "source": "sealed-seeds job",
+   "dir": "/workspace/participant/halo-assay-investigator/assay_lab/release/final_hf/sealed_seeds/outputs/final_hf_seeds/V3T_seed2",
+   "primary": 0.9254,
+   "wall_seconds": 774.4,
+   "finished": "2026-12-11T07:14:41+00:00",
+   "sealed_complete": true,
+   "sealed_by_render": {
+    "growth": {
+     "eval_wording": {
+      "strict": 579,
+      "n": 650
+     },
+     "eval_wording/GH-L": {
+      "strict": 227,
+      "n": 250
+     },
+     "eval_wording/GH-X": {
+      "strict": 352,
+      "n": 400
+     },
+     "train_wording": {
+      "strict": 582,
+      "n": 650
+     },
+     "train_wording/GH-L": {
+      "strict": 230,
+      "n": 250
+     },
+     "train_wording/GH-X": {
+      "strict": 352,
+      "n": 400
+     }
+    },
+    "cellpainting": {
+     "eval_wording": {
+      "strict": 148,
+      "n": 150
+     },
+     "eval_wording/CH-P": {
+      "strict": 148,
+      "n": 150
+     },
+     "train_wording": {
+      "strict": 149,
+      "n": 150
+     },
+     "train_wording/CH-P": {
+      "strict": 149,
+      "n": 150
+     }
+    }
+   }
+  },
+  "V3T_seed3": {
+   "source": "Dec 10 final job",
+   "dir": "/workspace/participant/halo-assay-investigator/assay_lab/release/final_hf/outputs/final_hf/V3T_seed3",
+   "primary": 0.9254,
+   "wall_seconds": 871.4,
+   "finished": "2026-12-10T23:11:35+00:00",
+   "sealed_complete": true,
+   "sealed_by_render": {
+    "growth": {
+     "eval_wording": {
+      "strict": 579,
+      "n": 650
+     },
+     "eval_wording/GH-L": {
+      "strict": 227,
+      "n": 250
+     },
+     "eval_wording/GH-X": {
+      "strict": 352,
+      "n": 400
+     },
+     "train_wording": {
+      "strict": 582,
+      "n": 650
+     },
+     "train_wording/GH-L": {
+      "strict": 230,
+      "n": 250
+     },
+     "train_wording/GH-X": {
+      "strict": 352,
+      "n": 400
+     }
+    },
+    "cellpainting": {
+     "eval_wording": {
+      "strict": 148,
+      "n": 150
+     },
+     "eval_wording/CH-P": {
+      "strict": 148,
+      "n": 150
+     },
+     "train_wording": {
+      "strict": 149,
+      "n": 150
+     },
+     "train_wording/CH-P": {
+      "strict": 149,
+      "n": 150
+     }
+    }
+   }
+  }
+ },
+ "points": [
+  {
+   "family": "growth",
+   "render": "eval_wording",
+   "label_text": "held-out growth sets GH-L and GH-X, eval wording, strict rate",
+   "arms": {
+    "base": {
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "per_seed": {
+      "1": "67/650",
+      "2": "67/650",
+      "3": "67/650"
+     },
+     "identical_per_case": true,
+     "n_member_differences": 0,
+     "differences": [],
+     "mean_exact": "67/650",
+     "mean_float": 0.10307692307692308,
+     "value_cut": "0.1031"
+    },
+    "V3T": {
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "per_seed": {
+      "1": "579/650",
+      "2": "579/650",
+      "3": "579/650"
+     },
+     "identical_per_case": true,
+     "n_member_differences": 0,
+     "differences": [],
+     "mean_exact": "579/650",
+     "mean_float": 0.8907692307692308,
+     "value_cut": "0.8907"
+    }
+   },
+   "label": "held-out growth sets GH-L and GH-X, eval wording, strict rate, 3 runs per side (identical per case): base 67/650, V3T 579/650"
+  },
+  {
+   "family": "growth",
+   "render": "train_wording",
+   "label_text": "held-out growth sets GH-L and GH-X, train wording, strict rate",
+   "arms": {
+    "base": {
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "per_seed": {
+      "1": "78/650",
+      "2": "78/650",
+      "3": "78/650"
+     },
+     "identical_per_case": true,
+     "n_member_differences": 0,
+     "differences": [],
+     "mean_exact": "3/25",
+     "mean_float": 0.12,
+     "value_cut": "0.12"
+    },
+    "V3T": {
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "per_seed": {
+      "1": "582/650",
+      "2": "582/650",
+      "3": "582/650"
+     },
+     "identical_per_case": true,
+     "n_member_differences": 0,
+     "differences": [],
+     "mean_exact": "291/325",
+     "mean_float": 0.8953846153846153,
+     "value_cut": "0.8953"
+    }
+   },
+   "label": "held-out growth sets GH-L and GH-X, train wording, strict rate, 3 runs per side (identical per case): base 78/650, V3T 582/650"
+  },
+  {
+   "family": "cellpainting",
+   "render": "eval_wording",
+   "label_text": "held-out Cell Painting set CH-P, eval wording, matched-pair strict rate",
+   "arms": {
+    "base": {
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "per_seed": {
+      "1": "12/150",
+      "2": "12/150",
+      "3": "12/150"
+     },
+     "identical_per_case": true,
+     "n_member_differences": 0,
+     "differences": [],
+     "mean_exact": "2/25",
+     "mean_float": 0.08,
+     "value_cut": "0.08"
+    },
+    "V3T": {
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "per_seed": {
+      "1": "148/150",
+      "2": "148/150",
+      "3": "148/150"
+     },
+     "identical_per_case": true,
+     "n_member_differences": 0,
+     "differences": [],
+     "mean_exact": "74/75",
+     "mean_float": 0.9866666666666667,
+     "value_cut": "0.9866"
+    }
+   },
+   "label": "held-out Cell Painting set CH-P, eval wording, matched-pair strict rate, 3 runs per side (identical per case): base 12/150, V3T 148/150"
+  },
+  {
+   "family": "cellpainting",
+   "render": "train_wording",
+   "label_text": "held-out Cell Painting set CH-P, train wording, matched-pair strict rate",
+   "arms": {
+    "base": {
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "per_seed": {
+      "1": "8/150",
+      "2": "8/150",
+      "3": "8/150"
+     },
+     "identical_per_case": true,
+     "n_member_differences": 0,
+     "differences": [],
+     "mean_exact": "4/75",
+     "mean_float": 0.05333333333333334,
+     "value_cut": "0.0534"
+    },
+    "V3T": {
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "per_seed": {
+      "1": "149/150",
+      "2": "149/150",
+      "3": "149/150"
+     },
+     "identical_per_case": true,
+     "n_member_differences": 0,
+     "differences": [],
+     "mean_exact": "149/150",
+     "mean_float": 0.9933333333333333,
+     "value_cut": "0.9933"
+    }
+   },
+   "label": "held-out Cell Painting set CH-P, train wording, matched-pair strict rate, 3 runs per side (identical per case): base 8/150, V3T 149/150"
+  }
+ ],
+ "agreement": {},
+ "final_split_byproduct": {
+  "base_seed1": {
+   "present": true,
+   "primary_new": 0.0377,
+   "primary_dec10": 0.0377,
+   "counts_new_vs_dec10": {
+    "growth_challenge": "4/67 vs 4/67",
+    "growth_regular": "2/67 vs 2/67",
+    "cp_pairs": "3/192 vs 3/192"
+   },
+   "identical_per_case": true,
+   "n_differences": 0,
+   "differences": []
+  },
+  "base_seed2": {
+   "present": true,
+   "primary_new": 0.0377,
+   "primary_dec10": 0.0377,
+   "counts_new_vs_dec10": {
+    "growth_challenge": "4/67 vs 4/67",
+    "growth_regular": "2/67 vs 2/67",
+    "cp_pairs": "3/192 vs 3/192"
+   },
+   "identical_per_case": true,
+   "n_differences": 0,
+   "differences": []
+  },
+  "V3T_seed1": {
+   "present": true,
+   "primary_new": 0.9254,
+   "primary_dec10": 0.9254,
+   "counts_new_vs_dec10": {
+    "growth_challenge": "57/67 vs 57/67",
+    "growth_regular": "59/67 vs 59/67",
+    "cp_pairs": "192/192 vs 192/192"
+   },
+   "identical_per_case": true,
+   "n_differences": 0,
+   "differences": []
+  },
+  "V3T_seed2": {
+   "present": true,
+   "primary_new": 0.9254,
+   "primary_dec10": 0.9254,
+   "counts_new_vs_dec10": {
+    "growth_challenge": "57/67 vs 57/67",
+    "growth_regular": "59/67 vs 59/67",
+    "cp_pairs": "192/192 vs 192/192"
+   },
+   "identical_per_case": true,
+   "n_differences": 0,
+   "differences": []
+  }
+ },
+ "all_acceptance_pass": true
+}

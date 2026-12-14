@@ -1,0 +1,86 @@
+{
+ "assay_lab_eval": "1.0",
+ "primary": 0.0377,
+ "primary_metric": "mean of per-family strict rates: growth challenge layout (cases) and Cell Painting matched pairs",
+ "partial": false,
+ "split": "final",
+ "seed": 2,
+ "budget": "A: thinking off, greedy; growth 128 and Cell Painting 400 new tokens per turn",
+ "engine": {
+  "engine": "hf-bf16",
+  "attn_implementation": "sdpa",
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "torch": "2.11.0+cu130",
+  "mem_budget_gib": 40.0,
+  "reserved_cap_gib": 70.0
+ },
+ "model": {
+  "model": "Qwen/Qwen3-8B",
+  "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "base_model": "Qwen/Qwen3-8B",
+  "base_revision": "b968826d9c46dd6066d109eabc6255188de91218"
+ },
+ "families": {
+  "growth": {
+   "challenge": {
+    "strict": 4,
+    "n": 67,
+    "rate": 0.0597,
+    "verdict_accuracy": 25,
+    "invalid_action_rate": 0.0166,
+    "seconds": 30.5,
+    "batching": {
+     "budget": 42949672960.0,
+     "calls": 3,
+     "peak_reserved_gib": 26.17,
+     "budget_shrinks": 0
+    }
+   },
+   "regular": {
+    "strict": 2,
+    "n": 67,
+    "rate": 0.0299,
+    "verdict_accuracy": 26,
+    "invalid_action_rate": 0.0149,
+    "seconds": 14.6,
+    "batching": {
+     "budget": 42949672960.0,
+     "calls": 3,
+     "peak_reserved_gib": 27.04,
+     "budget_shrinks": 0
+    }
+   },
+   "paraphrase": null
+  },
+  "cellpainting": {
+   "pairs": {
+    "strict": 3,
+    "n": 192,
+    "rate": 0.0156,
+    "member_strict": 46,
+    "members": 384,
+    "member_verdict_accuracy": 162,
+    "seconds": 258.5,
+    "batching": {
+     "budget": 42949672960.0,
+     "calls": 20,
+     "peak_reserved_gib": 64.96,
+     "budget_shrinks": 0
+    }
+   },
+   "paraphrase_units": null
+  }
+ },
+ "data_sha256": {
+  "growth/final/challenge.jsonl": "02900f796b6c53d31749d278ca9a9380be5df1d56dd4ae1efe3eb9248945ecd9",
+  "growth/final/hidden.jsonl": "6a411ee083a91b3cb6b80c029617f509922d3e3b62e3ad9825da88cf06556c7f",
+  "growth/final/regular.jsonl": "da775f1e08a77d33b93fe1e9f2c596d101b27d0ad38afeca03b862a268dbc6f6",
+  "cellpainting/cases/final_public.jsonl": "e40cc4923ee963c8f4a73ac551487b60e2ab95bd5220afea80e5799d97da8519",
+  "cellpainting/cases/final_hidden.jsonl": "46dea0fc4cee5b6e3319dbc9ff48f6ab865c0df41708dbdb5bca8b10a52475f3",
+  "cellpainting/data/items_final.jsonl": "49232842998882f4705e9e098804f9d33c5e9b016938f21d2d8c485b6c8cd77d",
+  "cellpainting/data/outputs_final.json": "54952ddfb81ee496570586f1a57dd995f4b55e732f33b73313b6c76f3e14f372"
+ },
+ "load_seconds": 2.8,
+ "wall_seconds": 307.1,
+ "finished": "2026-12-10T22:46:41+00:00"
+}

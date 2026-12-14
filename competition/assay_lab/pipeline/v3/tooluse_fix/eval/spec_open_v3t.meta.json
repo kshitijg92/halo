@@ -1,0 +1,84 @@
+{
+ "tool": "assay_lab/v3/tooluse_fix/eval/mkspec_open_v3t.py",
+ "tool_sha256": "cb877724b05476616ba374d82d10154f50b091c4c56eb90f96263e99ecd615e1",
+ "date": "Sun Dec  6 01:25:34 PST 2026",
+ "status": "PREPARED, NOT LAUNCHED",
+ "amendment": "AMENDMENT_V3T_A1.md \u00a7A1.4 (sha256 ac634da9...)",
+ "derived_from": {
+  "v3_spec": "/workspace/participant/halo-assay-investigator/assay_lab/v3/train/spec_v3_s20261202.json",
+  "sha256": "23fdaba99107e6b78a3449c876f97af10c82a1dea8fdd9b0b1a52672e40f071d",
+  "v2_rerun_spec": "/workspace/participant/halo-assay-investigator/assay_lab/v3/train/spec_v3_v2rerun_V3.json",
+  "v2_rerun_sha256": "6dab2b4e46c2010e90d2c48129ffec95b80788ea799379e323d0f15e79a38c8a"
+ },
+ "substitutions": [
+  "V3_s20261202_sel -> V3T_s20261202",
+  "SELECTED:/vol/out/v3/selected_s20261202.json -> /vol/runs/V3T_s20261202/checkpoint-2622",
+  "/vol/out/v3/open/V3_s20261202 -> /vol/out/v3/tooluse_fix/eval_open/V3T_s20261202",
+  "v2 stall 300 -> 1200 (AMENDMENT_V3_A3)",
+  "step 0 eval_v3t_check.py added (seed 1's eval step 0, out eval_open/)"
+ ],
+ "order": "V3's spec order: cp, v2, kill (every episode step continue_on_error, as V3's)",
+ "label": "V3T_s20261202",
+ "checkpoint": "/vol/runs/V3T_s20261202/checkpoint-2622",
+ "out": "/vol/out/v3/tooluse_fix/eval_open/V3T_s20261202",
+ "spec": "/workspace/participant/halo-assay-investigator/assay_lab/v3/tooluse_fix/eval/spec_open_v3t.json",
+ "spec_sha256": "4fbe720af7e3aab27e7f4585b435b65af821c1f0ba67abf0572b4f02b9d0a38a",
+ "extra_files": "/workspace/participant/halo-assay-investigator/assay_lab/v3/tooluse_fix/eval/extra_files_eval_v3t.txt",
+ "extra_files_sha256": "ba1fa63fcfd8b1796fe1da537e44ebcb05d957fdbf334dac39775d082c74d2f8",
+ "files_sha256": {
+  "assay_lab/v3/tooluse_fix/eval/eval_v3t_check.py": "fc46b9095a8b50186ab3646fca6547c64bba6eb808802d5078588c46160810eb",
+  "assay_lab/v3/eval/run_v3_eval.py": "ee57c07a2c3614b66d6bb1d95790b6483474d3b8a2325bf139d75f6d11fd6b43",
+  "assay_lab/v3/envs/_common.py": "25e355e403d9a8c50807aa76e1bac126ac8937b171198a3ad06119538544935f",
+  "assay_lab/v3/tooluse_fix/eval/mkspec_open_v3t.py": "cb877724b05476616ba374d82d10154f50b091c4c56eb90f96263e99ecd615e1",
+  "assay_lab/v3/tooluse_fix/eval/analyze_open_v3t.py": "62fb280c4710da6240b3e38ba167b5c144c6f4f028d77113b88d5732fdb6d795",
+  "assay_lab/v3/eval/open/kill.jsonl": "825533e7ae0f6f2ec7ada3e4a70577ec386b24497bedff344e10f1cce8f4044c",
+  "assay_lab/v3/eval/open/v2.jsonl": "13a5a2f3f4b5a3cd63f36a26039d0fb145b8bc0f51f6ae72dedab3dc666fcbe3",
+  "assay_lab/v3/eval/open/cp.jsonl": "3aa00e7f47a532788ac9d70323c2f1fa577f596f469f9862e36de0f076e97b95"
+ },
+ "app": "assay-lab-v3-tooluse-fix-open",
+ "label_spend": "v3_tooluse_fix_open_v3t",
+ "steps": [
+  {
+   "name": "check",
+   "expected_s": 4.3,
+   "limit": 300,
+   "stall": 240,
+   "continue_on_error": false
+  },
+  {
+   "name": "cp",
+   "expected_s": 359,
+   "limit": 1350,
+   "stall": 300,
+   "continue_on_error": true
+  },
+  {
+   "name": "v2",
+   "expected_s": 1692,
+   "limit": 8145,
+   "stall": 1200,
+   "continue_on_error": true
+  },
+  {
+   "name": "kill",
+   "expected_s": 520,
+   "limit": 1770,
+   "stall": 300,
+   "continue_on_error": true
+  }
+ ],
+ "cost": {
+  "basis": "coordinator's V3 measured steps: kill 520 s, v2 rerun 1,692 s, CP-open 359 s; step 0 4.3 s (seed 1)",
+  "rate_usd_per_h": 4.395,
+  "container_overhead_s": 90,
+  "expected_s": 2575.3,
+  "expected_usd": 3.25,
+  "worst_case_all_limits_s": 11565,
+  "worst_case_usd": 14.23
+ },
+ "launch": "systemd-run --user --unit=v3-tooluse-fix-open bash /workspace/participant/halo-assay-investigator/assay_lab/v3/tooluse_fix/eval/launch_open_v3t.sh   (independent of seed 2; can run now)",
+ "after_the_run": [
+  "1 fetch: modal volume get assay-lab-dec04 out/v3/tooluse_fix/eval_open /workspace/participant/halo-assay-investigator/assay_lab/v3/tooluse_fix/eval_open/fetched/ --force   (a new local dir: seed 1's eval/fetched/ is not touched; if the CLI nests it, use the nested dir)",
+  "2 analysis: cd /workspace/participant/halo-assay-investigator/assay_lab/v3/tooluse_fix && /workspace/participant/agentenv-posttraining-lab/.venv/bin/python -I -B eval/analyze_open_v3t.py --v3t-dir eval_open/fetched/V3T_s20261202 --out eval_open/OPEN_V3T.json"
+ ]
+}

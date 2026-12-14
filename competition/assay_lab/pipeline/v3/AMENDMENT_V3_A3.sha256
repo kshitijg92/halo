@@ -1,0 +1,5 @@
+0a72307a2ddbddd6c62445931dbf361aa31fcfbefa96deca802b364ecea50713  AMENDMENT_V3_A3.md
+38940581627cf978110a0d3171d76d9dc341353a3cb28789b90318357b16048b  train/spec_v3_v2rerun_refs.json
+hashed at: Fri Dec  4 20:07:12 PST 2026
+6dab2b4e46c2010e90d2c48129ffec95b80788ea799379e323d0f15e79a38c8a  train/spec_v3_v2rerun_V3.json
+# A3 second clause: V3's own v2 open-set step stall-killed at 300 s; rerun on the selected checkpoint with stall 1200 only. hashed at: Fri Dec  4 22:54:42 PST 2026

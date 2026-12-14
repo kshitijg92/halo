@@ -1,0 +1,635 @@
+{
+ "written_by": "W7 (eval set builder)",
+ "date": "Fri Dec  4 18:54:37 PST 2026",
+ "interface": {
+  "files": "eval/open/<family>.jsonl; every held-out case twice (render=train_wording, render=eval_wording), same case_id and pair_key; all train_wording rows first, then all eval_wording rows (run_v3_eval.waves -> exactly 2 waves)",
+  "axes.heldout_set": "growth GH-L|GH-X (W1's); cp CH-P; v2 VH:<trainops|heldoutops>:<brca|center1> (from W4's axes.cell); kill MH:<M1|M2|M3|M4> (from W5's axes.mechanic)",
+  "hidden.cluster": "bootstrap cluster read by envs/_common.cluster_id (prefixed '<family>:'); only these two fields were added (growth: none added, W1's hidden.cluster kept); nothing else in an episode changed",
+  "cluster_rules": "(the only field envs/_common.cluster_id reads before its fallback):\n  growth  W1's own hidden.cluster, kept: GH-L = the cell line, GH-X = the HMS center-1 plate\n  cp      the plate barcodes of the PAIR: union of cp_barcode units over every member of the pair_key (both renders), '+'-joined\n  v2/kill the cell line(s) the claim names: every cond.line inside claim_spec.semantics (AND/OR/M2 parts included), sorted, '+'-joined;\n          a claim that names no line (cross-line operators, center-1 TREND) falls back to the episode's cell_line units"
+ },
+ "inputs": {
+  "growth": {
+   "file": "assay_lab/v3/wording/rendered/growth_ho_open.jsonl",
+   "sha256": "44780c73fade09b342c3d130efc4c04703c7b28d2e99cdd15df97039d17fdb7c",
+   "sha256_now": "44780c73fade09b342c3d130efc4c04703c7b28d2e99cdd15df97039d17fdb7c"
+  },
+  "cp": {
+   "file": "assay_lab/v3/wording/rendered/cp_ho_open.jsonl",
+   "sha256": "33ef1a82a6d5f69cbb6debed293b58fad36df1109e6316039092d4795f95f9f9",
+   "sha256_now": "33ef1a82a6d5f69cbb6debed293b58fad36df1109e6316039092d4795f95f9f9"
+  },
+  "v2": {
+   "file": "assay_lab/v3/wording/rendered/v2_ho_open.jsonl",
+   "sha256": "4f010d2929be510a45a4a954cf2fbe828ed515ffcdd773b10cb5ee5fc5ca061e",
+   "sha256_now": "4f010d2929be510a45a4a954cf2fbe828ed515ffcdd773b10cb5ee5fc5ca061e"
+  },
+  "kill": {
+   "file": "assay_lab/v3/wording/rendered/kill_ho_open.jsonl",
+   "sha256": "bece53e9c4c5f324a111730c7388e238bc4688cd09fd2ab4968da4dda24bd5dc",
+   "sha256_now": "bece53e9c4c5f324a111730c7388e238bc4688cd09fd2ab4968da4dda24bd5dc"
+  }
+ },
+ "outputs": {
+  "growth": {
+   "file": "assay_lab/v3/eval/open/growth.jsonl",
+   "sha256": "fd8a020a0f2f749648b8df86209350fa90f4c0f950d93dce1fb2da0b7ba36da8",
+   "episodes": 1200,
+   "cases": 600,
+   "json_style": "compact",
+   "cluster_rule_counts": {
+    "plate": 600,
+    "line": 600
+   }
+  },
+  "cp": {
+   "file": "assay_lab/v3/eval/open/cp.jsonl",
+   "sha256": "3aa00e7f47a532788ac9d70323c2f1fa577f596f469f9862e36de0f076e97b95",
+   "episodes": 600,
+   "cases": 300,
+   "json_style": "default",
+   "cluster_rule_counts": {
+    "pair_plates": 600
+   }
+  },
+  "v2": {
+   "file": "assay_lab/v3/eval/open/v2.jsonl",
+   "sha256": "13a5a2f3f4b5a3cd63f36a26039d0fb145b8bc0f51f6ae72dedab3dc666fcbe3",
+   "episodes": 1050,
+   "cases": 525,
+   "json_style": "default_sorted",
+   "cluster_rule_counts": {
+    "unit_lines": 516,
+    "claim_lines": 534
+   }
+  },
+  "kill": {
+   "file": "assay_lab/v3/eval/open/kill.jsonl",
+   "sha256": "825533e7ae0f6f2ec7ada3e4a70577ec386b24497bedff344e10f1cce8f4044c",
+   "episodes": 200,
+   "cases": 100,
+   "json_style": "default",
+   "cluster_rule_counts": {
+    "claim_lines": 200
+   }
+  }
+ },
+ "counts": {
+  "growth": {
+   "GH-L": {
+    "eval_wording": {
+     "refuted": 100,
+     "supported": 100,
+     "unresolved": 100,
+     "total": 300
+    },
+    "train_wording": {
+     "refuted": 100,
+     "supported": 100,
+     "unresolved": 100,
+     "total": 300
+    }
+   },
+   "GH-X": {
+    "eval_wording": {
+     "refuted": 100,
+     "supported": 100,
+     "unresolved": 100,
+     "total": 300
+    },
+    "train_wording": {
+     "refuted": 100,
+     "supported": 100,
+     "unresolved": 100,
+     "total": 300
+    }
+   }
+  },
+  "cp": {
+   "CH-P": {
+    "eval_wording": {
+     "refuted": 124,
+     "supported": 126,
+     "unresolved": 50,
+     "total": 300
+    },
+    "train_wording": {
+     "refuted": 124,
+     "supported": 126,
+     "unresolved": 50,
+     "total": 300
+    }
+   }
+  },
+  "v2": {
+   "VH:heldoutops:brca": {
+    "eval_wording": {
+     "refuted": 66,
+     "supported": 68,
+     "unresolved": 66,
+     "total": 200
+    },
+    "train_wording": {
+     "refuted": 66,
+     "supported": 68,
+     "unresolved": 66,
+     "total": 200
+    }
+   },
+   "VH:heldoutops:center1": {
+    "eval_wording": {
+     "refuted": 14,
+     "supported": 18,
+     "unresolved": 18,
+     "total": 50
+    },
+    "train_wording": {
+     "refuted": 14,
+     "supported": 18,
+     "unresolved": 18,
+     "total": 50
+    }
+   },
+   "VH:trainops:brca": {
+    "eval_wording": {
+     "refuted": 66,
+     "supported": 66,
+     "unresolved": 68,
+     "total": 200
+    },
+    "train_wording": {
+     "refuted": 66,
+     "supported": 66,
+     "unresolved": 68,
+     "total": 200
+    }
+   },
+   "VH:trainops:center1": {
+    "eval_wording": {
+     "refuted": 25,
+     "supported": 25,
+     "unresolved": 25,
+     "total": 75
+    },
+    "train_wording": {
+     "refuted": 25,
+     "supported": 25,
+     "unresolved": 25,
+     "total": 75
+    }
+   }
+  },
+  "kill": {
+   "MH:M1": {
+    "eval_wording": {
+     "refuted": 8,
+     "supported": 8,
+     "unresolved": 9,
+     "total": 25
+    },
+    "train_wording": {
+     "refuted": 8,
+     "supported": 8,
+     "unresolved": 9,
+     "total": 25
+    }
+   },
+   "MH:M2": {
+    "eval_wording": {
+     "refuted": 8,
+     "supported": 8,
+     "unresolved": 9,
+     "total": 25
+    },
+    "train_wording": {
+     "refuted": 8,
+     "supported": 8,
+     "unresolved": 9,
+     "total": 25
+    }
+   },
+   "MH:M3": {
+    "eval_wording": {
+     "refuted": 8,
+     "supported": 8,
+     "unresolved": 9,
+     "total": 25
+    },
+    "train_wording": {
+     "refuted": 8,
+     "supported": 8,
+     "unresolved": 9,
+     "total": 25
+    }
+   },
+   "MH:M4": {
+    "eval_wording": {
+     "refuted": 8,
+     "supported": 9,
+     "unresolved": 8,
+     "total": 25
+    },
+    "train_wording": {
+     "refuted": 8,
+     "supported": 9,
+     "unresolved": 8,
+     "total": 25
+    }
+   }
+  }
+ },
+ "clusters": {
+  "growth": {
+   "GH-L": {
+    "n_clusters": 6,
+    "episodes_per_cluster": {
+     "AU565": 94,
+     "BT474": 94,
+     "CAL51": 122,
+     "HCC1395": 98,
+     "UACC893": 90,
+     "ZR751": 102
+    }
+   },
+   "GH-X": {
+    "n_clusters": 9,
+    "episodes_per_cluster": {
+     "180615_MC_06": 70,
+     "180615_MC_07": 68,
+     "180615_MC_08": 72,
+     "180619_MC_10": 72,
+     "180619_MC_11": 66,
+     "180619_MC_12": 76,
+     "180622_MC_14": 66,
+     "180622_MC_15": 58,
+     "180622_MC_16": 52
+    }
+   }
+  },
+  "cp": {
+   "CH-P": {
+    "n_clusters": 3,
+    "episodes_per_cluster": {
+     "BR00116993": 4,
+     "BR00116993+BR00116994": 584,
+     "BR00116994": 12
+    }
+   }
+  },
+  "v2": {
+   "VH:heldoutops:brca": {
+    "n_clusters": 45,
+    "episodes_per_cluster": {
+     "AU565": 22,
+     "AU565+BT474+CAL51": 2,
+     "AU565+BT474+CAL51+HCC1395": 4,
+     "AU565+BT474+CAL51+HCC1395+UACC893": 22,
+     "AU565+BT474+CAL51+HCC1395+ZR751": 8,
+     "AU565+BT474+CAL51+UACC893": 10,
+     "AU565+BT474+CAL51+UACC893+ZR751": 12,
+     "AU565+BT474+CAL51+ZR751": 10,
+     "AU565+BT474+HCC1395": 4,
+     "AU565+BT474+HCC1395+UACC893+ZR751": 14,
+     "AU565+BT474+HCC1395+ZR751": 12,
+     "AU565+BT474+UACC893": 2,
+     "AU565+BT474+UACC893+ZR751": 4,
+     "AU565+BT474+ZR751": 10,
+     "AU565+CAL51+HCC1395": 2,
+     "AU565+CAL51+HCC1395+UACC893": 14,
+     "AU565+CAL51+HCC1395+UACC893+ZR751": 16,
+     "AU565+CAL51+HCC1395+ZR751": 4,
+     "AU565+CAL51+UACC893": 2,
+     "AU565+CAL51+UACC893+ZR751": 6,
+     "AU565+HCC1395+UACC893": 8,
+     "AU565+HCC1395+UACC893+ZR751": 4,
+     "AU565+HCC1395+ZR751": 4,
+     "AU565+UACC893+ZR751": 2,
+     "BT474": 46,
+     "BT474+CAL51+HCC1395": 4,
+     "BT474+CAL51+HCC1395+UACC893": 14,
+     "BT474+CAL51+HCC1395+UACC893+ZR751": 14,
+     "BT474+CAL51+HCC1395+ZR751": 4,
+     "BT474+CAL51+UACC893": 2,
+     "BT474+CAL51+UACC893+ZR751": 2,
+     "BT474+CAL51+ZR751": 8,
+     "BT474+HCC1395+UACC893": 2,
+     "BT474+HCC1395+UACC893+ZR751": 4,
+     "BT474+HCC1395+ZR751": 2,
+     "BT474+UACC893+ZR751": 2,
+     "CAL51": 4,
+     "CAL51+HCC1395+UACC893": 10,
+     "CAL51+HCC1395+UACC893+ZR751": 4,
+     "CAL51+HCC1395+ZR751": 2,
+     "CAL51+UACC893+ZR751": 12,
+     "HCC1395": 18,
+     "HCC1395+UACC893+ZR751": 4,
+     "UACC893": 18,
+     "ZR751": 26
+    }
+   },
+   "VH:heldoutops:center1": {
+    "n_clusters": 1,
+    "episodes_per_cluster": {
+     "MCF10A": 100
+    }
+   },
+   "VH:trainops:brca": {
+    "n_clusters": 21,
+    "episodes_per_cluster": {
+     "AU565": 42,
+     "AU565+BT474": 2,
+     "AU565+CAL51": 6,
+     "AU565+HCC1395": 2,
+     "AU565+UACC893": 4,
+     "AU565+ZR751": 8,
+     "BT474": 50,
+     "BT474+CAL51": 6,
+     "BT474+HCC1395": 10,
+     "BT474+UACC893": 8,
+     "BT474+ZR751": 2,
+     "CAL51": 50,
+     "CAL51+HCC1395": 8,
+     "CAL51+UACC893": 4,
+     "CAL51+ZR751": 12,
+     "HCC1395": 56,
+     "HCC1395+UACC893": 8,
+     "HCC1395+ZR751": 8,
+     "UACC893": 62,
+     "UACC893+ZR751": 4,
+     "ZR751": 48
+    }
+   },
+   "VH:trainops:center1": {
+    "n_clusters": 1,
+    "episodes_per_cluster": {
+     "MCF10A": 150
+    }
+   }
+  },
+  "kill": {
+   "MH:M1": {
+    "n_clusters": 6,
+    "episodes_per_cluster": {
+     "AU565": 10,
+     "BT474": 10,
+     "CAL51": 6,
+     "HCC1395": 6,
+     "UACC893": 8,
+     "ZR751": 10
+    }
+   },
+   "MH:M2": {
+    "n_clusters": 19,
+    "episodes_per_cluster": {
+     "AU565": 2,
+     "AU565+BT474": 2,
+     "AU565+BT474+CAL51": 2,
+     "AU565+BT474+HCC1395": 2,
+     "AU565+BT474+HCC1395+UACC893+ZR751": 2,
+     "AU565+CAL51": 2,
+     "AU565+CAL51+ZR751": 2,
+     "AU565+HCC1395": 4,
+     "AU565+UACC893": 4,
+     "AU565+UACC893+ZR751": 2,
+     "BT474+CAL51+HCC1395+UACC893+ZR751": 6,
+     "BT474+HCC1395+UACC893+ZR751": 2,
+     "CAL51": 2,
+     "CAL51+HCC1395": 4,
+     "CAL51+HCC1395+ZR751": 2,
+     "CAL51+UACC893+ZR751": 2,
+     "HCC1395": 4,
+     "HCC1395+ZR751": 2,
+     "UACC893": 2
+    }
+   },
+   "MH:M3": {
+    "n_clusters": 6,
+    "episodes_per_cluster": {
+     "AU565": 14,
+     "BT474": 2,
+     "CAL51": 4,
+     "HCC1395": 14,
+     "UACC893": 6,
+     "ZR751": 10
+    }
+   },
+   "MH:M4": {
+    "n_clusters": 5,
+    "episodes_per_cluster": {
+     "AU565": 8,
+     "BT474": 6,
+     "CAL51": 10,
+     "HCC1395": 10,
+     "ZR751": 16
+    }
+   }
+  }
+ },
+ "quota_check": {
+  "growth": {
+   "cases_per_render": {
+    "GH-X": 300,
+    "GH-L": 300
+   },
+   "quota": {
+    "GH-L": 300,
+    "GH-X": 300
+   },
+   "met": true,
+   "file_items_ge_20": true
+  },
+  "cp": {
+   "cases_per_render": {
+    "CH-P (pairs)": 150
+   },
+   "quota": {
+    "CH-P (pairs)": 150
+   },
+   "met": true,
+   "file_items_ge_20": true
+  },
+  "v2": {
+   "cases_per_render": {
+    "VH:trainops:center1": 75,
+    "VH:trainops:brca": 200,
+    "VH:heldoutops:brca": 200,
+    "VH:heldoutops:center1": 50
+   },
+   "quota": {
+    "VH:trainops:brca": 200,
+    "VH:heldoutops:brca": 200,
+    "VH:trainops:center1": 75,
+    "VH:heldoutops:center1": 50
+   },
+   "met": true,
+   "file_items_ge_20": true
+  },
+  "kill": {
+   "cases_per_render": {
+    "MH:M1": 25,
+    "MH:M2": 25,
+    "MH:M3": 25,
+    "MH:M4": 25
+   },
+   "quota": {
+    "MH:M1": 25,
+    "MH:M2": 25,
+    "MH:M3": 25,
+    "MH:M4": 25
+   },
+   "met": true,
+   "file_items_ge_20": true
+  }
+ },
+ "oracle_replay": {
+  "growth": {
+   "n": 1200,
+   "strict": 1200,
+   "strict_rate": 1.0,
+   "verdict_accuracy": 1200,
+   "episodes_with_invalid_action": 0,
+   "strict_per_heldout_set": {
+    "GH-L": "600/600",
+    "GH-X": "600/600"
+   },
+   "recall_per_class": {
+    "refuted": "400/400",
+    "supported": "400/400",
+    "unresolved": "400/400"
+   },
+   "cluster_bootstrap_strict_rate_95": {
+    "clusters": 15,
+    "B": 2000,
+    "seed": 20261204,
+    "lo": 1.0,
+    "hi": 1.0
+   },
+   "episodes_sha256": "fd8a020a0f2f749648b8df86209350fa90f4c0f950d93dce1fb2da0b7ba36da8",
+   "runner_sha256": "ee57c07a2c3614b66d6bb1d95790b6483474d3b8a2325bf139d75f6d11fd6b43",
+   "generator": "scripted",
+   "date": "Fri Dec  4 18:35:01 PST 2026",
+   "summary_file": "assay_lab/v3/eval/open/oracle_replay/w7_oracle__growth__growth.summary.json",
+   "episodes_sha256_matches_output": true
+  },
+  "cp": {
+   "n": 600,
+   "strict": 600,
+   "strict_rate": 1.0,
+   "verdict_accuracy": 600,
+   "episodes_with_invalid_action": 0,
+   "strict_per_heldout_set": {
+    "CH-P": "600/600"
+   },
+   "recall_per_class": {
+    "refuted": "248/248",
+    "supported": "252/252",
+    "unresolved": "100/100"
+   },
+   "cluster_bootstrap_strict_rate_95": {
+    "clusters": 3,
+    "B": 2000,
+    "seed": 20261204,
+    "lo": 1.0,
+    "hi": 1.0
+   },
+   "episodes_sha256": "3aa00e7f47a532788ac9d70323c2f1fa577f596f469f9862e36de0f076e97b95",
+   "runner_sha256": "ee57c07a2c3614b66d6bb1d95790b6483474d3b8a2325bf139d75f6d11fd6b43",
+   "generator": "scripted",
+   "date": "Fri Dec  4 18:35:14 PST 2026",
+   "summary_file": "assay_lab/v3/eval/open/oracle_replay/w7_oracle__cp__cp.summary.json",
+   "episodes_sha256_matches_output": true
+  },
+  "v2": {
+   "n": 1050,
+   "strict": 1050,
+   "strict_rate": 1.0,
+   "verdict_accuracy": 1050,
+   "episodes_with_invalid_action": 0,
+   "strict_per_heldout_set": {
+    "VH:heldoutops:brca": "400/400",
+    "VH:heldoutops:center1": "100/100",
+    "VH:trainops:brca": "400/400",
+    "VH:trainops:center1": "150/150"
+   },
+   "recall_per_class": {
+    "refuted": "342/342",
+    "supported": "354/354",
+    "unresolved": "354/354"
+   },
+   "cluster_bootstrap_strict_rate_95": {
+    "clusters": 61,
+    "B": 2000,
+    "seed": 20261204,
+    "lo": 1.0,
+    "hi": 1.0
+   },
+   "episodes_sha256": "13a5a2f3f4b5a3cd63f36a26039d0fb145b8bc0f51f6ae72dedab3dc666fcbe3",
+   "runner_sha256": "ee57c07a2c3614b66d6bb1d95790b6483474d3b8a2325bf139d75f6d11fd6b43",
+   "generator": "scripted",
+   "date": "Fri Dec  4 18:35:24 PST 2026",
+   "summary_file": "assay_lab/v3/eval/open/oracle_replay/w7_oracle__v2__v2.summary.json",
+   "episodes_sha256_matches_output": true
+  },
+  "kill": {
+   "n": 200,
+   "strict": 200,
+   "strict_rate": 1.0,
+   "verdict_accuracy": 200,
+   "episodes_with_invalid_action": 0,
+   "strict_per_heldout_set": {
+    "MH:M1": "50/50",
+    "MH:M2": "50/50",
+    "MH:M3": "50/50",
+    "MH:M4": "50/50"
+   },
+   "recall_per_class": {
+    "refuted": "64/64",
+    "supported": "66/66",
+    "unresolved": "70/70"
+   },
+   "cluster_bootstrap_strict_rate_95": {
+    "clusters": 21,
+    "B": 2000,
+    "seed": 20261204,
+    "lo": 1.0,
+    "hi": 1.0
+   },
+   "episodes_sha256": "825533e7ae0f6f2ec7ada3e4a70577ec386b24497bedff344e10f1cce8f4044c",
+   "runner_sha256": "ee57c07a2c3614b66d6bb1d95790b6483474d3b8a2325bf139d75f6d11fd6b43",
+   "generator": "scripted",
+   "date": "Fri Dec  4 18:35:28 PST 2026",
+   "summary_file": "assay_lab/v3/eval/open/oracle_replay/w7_oracle__kill__kill.summary.json",
+   "episodes_sha256_matches_output": true
+  }
+ },
+ "notes": [
+  "Only GH-L and GH-X enter the ship rule (DESIGN_V3 section 4); CP, v2 and kill clusters are descriptive.",
+  "growth: GH-L 6 line clusters, GH-X 9 plate clusters (W1's hidden.cluster, as DESIGN_V3 section 4).",
+  "cp: 3 clusters (pair plate sets BR00116993, BR00116994, both); a pair never splits across clusters; ~2 physical plates per side, so the CH-P interval is descriptive.",
+  "v2 center-1 cells (VH:*:center1): one cell line (MCF10A), so one cluster and a zero-width bootstrap interval; report those cells as point estimates. Episodes there span 2-5 of the 9 scientist-A plates each, so a plate cluster is not a partition either.",
+  "v2 BRCA cells: claims that name no line (cross-line operators: mostly CONSISTENCY / AT_LEAST_K) are clustered by the line set of their table, so clusters overlap in lines and the interval is somewhat too narrow; descriptive.",
+  "kill: M1/M3/M4 claims name one line (5-6 clusters per mechanic); M2 composites name 1-5 lines (19 line-set clusters).",
+  "Both renders of a case and both members of a cp pair always share the cluster (asserted in w7lib.label_and_order)."
+ ],
+ "oracle_replay_command": "~/agentenv-posttraining-lab/.venv/bin/python -I -B assay_lab/v3/eval/run_v3_eval.py --episodes assay_lab/v3/eval/open/<fam>.jsonl --family <fam> --out assay_lab/v3/eval/open/oracle_replay --label w7_oracle --model day1_tests/assay_v2/hf/qwen3-8b --generator scripted (systemd-run --user --scope -p MemoryMax=12G)",
+ "sealed_pointer": {
+  "stamp": "assay_lab/v3/sealed/SEALED.stamp",
+  "stamp_sha256 (as reported by stamp.py)": "fb84df7352c30fcbd6eab53b0186f500d58571c30da2bd15aecd70c8e5b99f30",
+  "sha256sums": "assay_lab/v3/sealed/SHA256SUMS",
+  "note": "sealed sets: counts and hashes only, in the stamp"
+ },
+ "w7_scripts_sha256": {
+  "build_open.py": "52bf0bdb83244b7d5b031a306609b03e90a7d557ea5371305f14c0c7eef024c7",
+  "check_sealed.py": "ccb23b5c479d1f44007eaf72e840e7106f342b595b81bed7386857df9fedbdd2",
+  "clean_replay.py": "91036a912de8f5ed05fe8401314c51fcceaa15f490ff12fb2faa9721cab4c325",
+  "g1b_fixup_sealed.py": "f4eba126999bde90d5d084c3d2dfbe051fc4a8cbb212f49970e0400ed4406def",
+  "manifest.py": "b3c0a5654641bb9ed0620387bc45be999b6fe28ea6158d0179dce9e252cc9b54",
+  "replay_sealed.py": "e1c87c28ec453928b4c05981cb6d2243eae2de76d7b8148cb5ce1323f871caff",
+  "rerender_sealed.py": "4679bc388ecd5d33158c9c507cd7391280b241607feac690eac32c2a02b8deb1",
+  "seal_cp.py": "f10b98764fdeffaa14cee7ae235cf04ed6ac7a686d2e7a0e310a7a333da8c381",
+  "seal_gen.py": "47e40f5a261dd21dc318b7387871319ae97089432a1a0287a45bc9d230f4cc73",
+  "sealio.py": "cb6b99bb38818ace2b14e7dbef9daf2c4a9dad676edb1639aca71bf1d5b9194d",
+  "snapshot.py": "6ea298e97b7a299dbd6569d983b0fad5744fca37ba91a04cd6c8f8d9ef21fce6",
+  "stamp.py": "7a2a2fa7528430814b7c4148f836d1606b8788556b04cff91c3bb4eacb0e924a",
+  "w7lib.py": "23dc5c1e2f467376d8d0a9ef0be25464ba2b5d235b8301245f224bf4c0ae9482"
+ }
+}

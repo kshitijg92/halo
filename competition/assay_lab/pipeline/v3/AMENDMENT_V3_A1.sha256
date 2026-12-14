@@ -1,0 +1,6 @@
+de0c19de98e8be9983af6c93725a52c21e38a2ba14a4834b997ea3ffe8635527  AMENDMENT_V3_A1.md
+hashed at: Fri Dec  4 19:15:42 PST 2026
+# A1.2 ship-rule analysis script, hashed before any V3 or reference result file was opened (coordinator re-ran its 59 tests: 59/59 pass):
+13f1a16d42f2fff2bbbd52eb7e046eeb6bedf1bac32da7dbbc2346d7f3803789  eval/ship_rule_v3.py
+ed299d40dabb6337560ffeb0dc2b5941193e5028b175a43dba7fa7d7566fc331  eval/ship_rule_test/test_ship_rule.py
+hashed at: Fri Dec  4 19:40:23 PST 2026

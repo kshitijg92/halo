@@ -1,0 +1,9 @@
+# V4 pins (added Dec 6 2026; target v4 only), paths relative to assay_lab/v3. Derived from the frozen assay_lab/v4/build/expected_v4.sha256
+# (sha256 fbdc4ccf..., in assay_lab/v4/PREREG_V4.sha256) by prefixing ../v4/data/; v4_sft.jsonl = V4_SFT_MANIFEST.json sha256.
+fadf64c4168de3413194d8b34285d43b4ebaa20cb2d031f60eed0245b357f713  ../v4/data/kill_extra_raw.jsonl
+92304a25705fd7606364cd3ca8fcd9dde1c154fd88808853a8719ab6f0ca0b2b  ../v4/data/kill_extra_raw.jsonl.meta.json
+47145808578418331a3a2e7eb8086318f71765c4fff7579676a96c57f3083c4b  ../v4/data/kill_extra_train.jsonl
+06865089a078bb3fae9b7f4f5c4f5990c4a430647ff8d152e784e05222028b33  ../v4/data/v4_sft.jsonl
+40fb80a267b942a5353f285c811a9c682c9884b2c14a09042d73febb7972cad4  ../v4/data/v4_sft.jsonl.meta.jsonl
+0dfe4392037f0b95bde7c82a170b4b24bbad862349dba7262b4f229b1778bfb3  ../v4/data/V4_SFT_MANIFEST.json
+960149aadd220c1ebe57f8486d3f53745cf4917b6552093fb6dd1a4ade589bfb  ../v4/data/V4_DROPPED.json

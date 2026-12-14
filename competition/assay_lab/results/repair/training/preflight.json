@@ -1,0 +1,68 @@
+{
+  "amendment": "d7c337b2826fbded845b5dff0f24e7847e4b6718d1fa99965e0fefef6400b16b",
+  "clean": {
+    "assistant_turns": 17128,
+    "examples": 13023,
+    "max_tokens": 2988,
+    "pairs_of_delimiters": 17128,
+    "quoted_examples": 2853,
+    "quoted_turns_skipped": 5147,
+    "target_tokens_with_eos_and_marker": 1120947,
+    "tokens": 16031466
+  },
+  "counts": {
+    "abstain": 93,
+    "alphabetize": 93,
+    "capacity": 93,
+    "clock": 93,
+    "condition": 93,
+    "correction": 93,
+    "deduplicate": 93,
+    "inventory": 93,
+    "lookup": 93,
+    "nested": 93,
+    "order": 93,
+    "preference": 93,
+    "record": 93,
+    "revision": 93,
+    "route": 93,
+    "sequence": 93,
+    "sorting": 93,
+    "spanish": 93,
+    "typed": 93,
+    "typed_boolean": 93,
+    "unit_price": 93
+  },
+  "delimiter_ids": [
+    151667,
+    271,
+    151668,
+    271
+  ],
+  "generator": "cea807ffaf6cd99c3052ecf9d568fbe301486820577696aee5335e7d3245338e",
+  "marker_ids": [
+    151644,
+    77091,
+    198,
+    151667
+  ],
+  "original": "21ddde0a6d4ae7e312e9a5ff90abf196f17392b2fe47abe746f546252e2a3587",
+  "plan": "3fb8b801875e0516beaa4c4e0eefec6790224e52a62d641d118a33bee507168d",
+  "recipe": "85e059953827f05e92690a61a7ac62c3e364e375e7e34c55fb82fb5d4062081c",
+  "rehearsal": {
+    "assistant_turns": 1953,
+    "examples": 1953,
+    "max_tokens": 115,
+    "pairs_of_delimiters": 1953,
+    "quoted_examples": 0,
+    "quoted_turns_skipped": 0,
+    "target_tokens_with_eos_and_marker": 75490,
+    "tokens": 170737
+  },
+  "rows": 14976,
+  "steps": 1872,
+  "suffix": "fb5ee192d3e6b10438f9af89ab15c3d88e40dba4369befb82410c40003f26f48",
+  "template": "580b2e2d87f75242b6fe6006360ed254653746285a706513560e9fb4fb6595b4",
+  "tokenizer": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+  "training": "a877212ee4a4f0de017db5e85d60ad053194a998d33f5eefa71d8f8731b7a496"
+}

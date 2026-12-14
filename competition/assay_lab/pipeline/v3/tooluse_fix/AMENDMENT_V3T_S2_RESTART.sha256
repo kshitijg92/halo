@@ -1,0 +1,12 @@
+1a4dcc5b90227c937048a7ad2503bf42778c0ce949c6e802b39f8203681ad0cb  AMENDMENT_V3T_S2_RESTART.md
+bb8d7470f4654d6581275bc48f3a0cf29d8981418c438ed4c0919b29d5f6b002  S2_ATTEMPT1_ABORTED.sha256
+cde213fc90754cbac3101fd56ff16625ed2ad5531a0516844479160a66042227  launch_train_v3t_s2_spawn.sh
+f7ec41f07fc42f7b41c2822811730b187be17eb2a833858562c9f4e81b6601d4  ../../modal/spawn/spawn_launch.sh
+c314265d4c1a038af87a0be536c997e3756730091949b5f61f7b07199752aa37  ../../modal/spawn/lab_v3_spawn.py
+a38ccc5ffa73cc2d340d1e5c00819cd033191f5a47800afa788ff5a4d7dc9618  ../../modal/spawn/wait_call.py
+# hashed Sun Dec  6 03:43:32 PST 2026 by the coordinator
+f8c9fba272af4a0a34801130299b8875940fd27d06375b52d3e5fc31f0b510d9  eval/launch_eval_v3t_s2_spawn.sh
+# eval spawn launcher appended Sun Dec  6 04:19:08 PST 2026 by the coordinator (only the modal line differs from launch_eval_v3t_s2.sh)
+# path fixed Sun Dec  6 06:44:24 PST 2026 by the coordinator: the eval launcher line was written from inside eval/ without the eval/ prefix; hash unchanged
+91e05dcf02988c8a24b988446f807806c4108980a42bc29bfb553ec05dfd1fc0  AMENDMENT_V3T_S2_RESTART_ADDENDUM.md
+# addendum hashed Sun Dec  6 06:44:24 PST 2026 by the coordinator

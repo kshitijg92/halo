@@ -1,0 +1,48 @@
+# Qwen3-8B V3D. One H200, 14,976 rows, 936 optimizer steps per pass.
+# Match the header with the opening tag. Evaluate step 1872 only.
+model_name_or_path: Qwen/Qwen3-8B
+dataset:
+- kshgupta1/assay-lab-train-v3d@train
+conversation_field: messages
+chat_template: competition/assay_lab/train/repair.jinja
+force_chat_template: true
+train_on_completions_only: true
+assistant_message_template: '<|im_start|>assistant
+
+  <think>'
+test_size: null
+use_peft: true
+lora_r: 16
+lora_alpha: 32
+lora_target_modules:
+- q_proj
+- k_proj
+- v_proj
+- o_proj
+- gate_proj
+- up_proj
+- down_proj
+seed: 20261202
+learning_rate: 6.5e-05
+lr_scheduler_type: cosine
+warmup_steps: 5
+num_train_epochs: 2
+max_steps: 1872
+per_device_train_batch_size: 4
+gradient_accumulation_steps: 4
+max_length: 3072
+packing: false
+bf16: true
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+output_dir: /tmp/assay-lab-v3d-s20261202-%Y%m%d-%H%M%S-%f
+eval_strategy: 'no'
+save_strategy: steps
+save_steps: 468
+save_total_limit: 7
+save_only_model: true
+logging_steps: 5
+logging_first_step: true
+report_to: none
+dataloader_num_workers: 0

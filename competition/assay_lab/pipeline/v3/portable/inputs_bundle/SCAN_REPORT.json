@@ -1,0 +1,1181 @@
+{
+ "probes": {
+  "P1_heldout_item_id": 5400,
+  "P6_heldout_claim": 1809,
+  "P7_bfcl_question": 920,
+  "P7_bfcl_function": 883,
+  "P2_eval_wording_id": 1038,
+  "P3_heldout_unit": 33,
+  "P4_eval_compound": 204,
+  "P5_final_sealed_sha": 3
+ },
+ "bundled": {
+  "assay_lab/cellpainting/code/env.py": {
+   "bytes": 9338,
+   "type": "text",
+   "hits": {}
+  },
+  "assay_lab/cellpainting/code/menu.py": {
+   "bytes": 17615,
+   "type": "text",
+   "hits": {}
+  },
+  "assay_lab/cellpainting/code/run_base.py": {
+   "bytes": 12254,
+   "type": "text",
+   "hits": {}
+  },
+  "assay_lab/cellpainting/data/cache_train.json": {
+   "bytes": 766054,
+   "type": "text",
+   "hits": {
+    "P4_eval_compound": {
+     "total": 2675,
+     "distinct": 200,
+     "top": {
+      "eval_compound|BRD-K87632963": 48,
+      "eval_compound|BRD-K50055394": 48,
+      "eval_compound|BRD-K93942811": 48,
+      "eval_compound|BRD-K76908866": 48,
+      "banned_compound|BRD-K32730239": 48,
+      "eval_compound|BRD-K19477839": 48
+     }
+    }
+   }
+  },
+  "assay_lab/cellpainting/data/cache_train.npz": {
+   "bytes": 81124084,
+   "type": "npz",
+   "members_numeric": true,
+   "hits": {}
+  },
+  "assay_lab/cellpainting/data/compound_partition.json": {
+   "bytes": 6269,
+   "type": "text",
+   "hits": {
+    "P4_eval_compound": {
+     "total": 2,
+     "distinct": 1,
+     "top": {
+      "banned_compound|BRD-K32730239": 2
+     }
+    }
+   }
+  },
+  "assay_lab/modal/eval_v2sft.py": {
+   "bytes": 7551,
+   "type": "text",
+   "hits": {}
+  },
+  "assay_lab/rigor_kit/halo_rigor/__init__.py": {
+   "bytes": 539,
+   "type": "text",
+   "hits": {}
+  },
+  "assay_lab/rigor_kit/halo_rigor/checks/__init__.py": {
+   "bytes": 363,
+   "type": "text",
+   "hits": {}
+  },
+  "assay_lab/rigor_kit/halo_rigor/checks/baseline.py": {
+   "bytes": 4482,
+   "type": "text",
+   "hits": {}
+  },
+  "assay_lab/rigor_kit/halo_rigor/checks/compare.py": {
+   "bytes": 10732,
+   "type": "text",
+   "hits": {}
+  },
+  "assay_lab/rigor_kit/halo_rigor/checks/determinism.py": {
+   "bytes": 3367,
+   "type": "text",
+   "hits": {}
+  },
+  "assay_lab/rigor_kit/halo_rigor/checks/leakage.py": {
+   "bytes": 21038,
+   "type": "text",
+   "hits": {}
+  },
+  "assay_lab/rigor_kit/halo_rigor/checks/prereg.py": {
+   "bytes": 13716,
+   "type": "text",
+   "hits": {}
+  },
+  "assay_lab/rigor_kit/halo_rigor/checks/recipe.py": {
+   "bytes": 4667,
+   "type": "text",
+   "hits": {}
+  },
+  "assay_lab/rigor_kit/halo_rigor/core.py": {
+   "bytes": 4595,
+   "type": "text",
+   "hits": {}
+  },
+  "assay_lab/rigor_kit/halo_rigor/halo.py": {
+   "bytes": 9574,
+   "type": "text",
+   "hits": {}
+  },
+  "assay_lab/rigor_kit/halo_rigor/io.py": {
+   "bytes": 4231,
+   "type": "text",
+   "hits": {}
+  },
+  "assay_lab/rigor_kit/halo_rigor/runs.py": {
+   "bytes": 5179,
+   "type": "text",
+   "hits": {}
+  },
+  "assay_lab/rigor_kit/halo_rigor/stats.py": {
+   "bytes": 1426,
+   "type": "text",
+   "hits": {
+    "P7_bfcl_function": {
+     "total": 1,
+     "distinct": 1,
+     "top": {
+      "bfcl_main.function|math.sqrt": 1
+     }
+    }
+   }
+  },
+  "assay_lab/v2/code/engine.py": {
+   "bytes": 29059,
+   "type": "text",
+   "hits": {
+    "P7_bfcl_function": {
+     "total": 3,
+     "distinct": 1,
+     "top": {
+      "bfcl_main.function|statistics.median": 3
+     }
+    }
+   }
+  },
+  "assay_lab/v2/data/canon_brca.json": {
+   "bytes": 12719436,
+   "type": "text",
+   "hits": {}
+  },
+  "assay_lab/v2/kill/code/engine.py": {
+   "bytes": 29059,
+   "type": "text",
+   "hits": {
+    "P7_bfcl_function": {
+     "total": 3,
+     "distinct": 1,
+     "top": {
+      "bfcl_main.function|statistics.median": 3
+     }
+    }
+   }
+  },
+  "assay_lab/v2/kill/code/kengine.py": {
+   "bytes": 9775,
+   "type": "text",
+   "hits": {}
+  },
+  "assay_lab/v3/contract/schema.json": {
+   "bytes": 2421,
+   "type": "text",
+   "hits": {}
+  },
+  "assay_lab/v3/kill/slot_spec.json": {
+   "bytes": 13055,
+   "type": "text",
+   "hits": {}
+  },
+  "assay_lab/v3/ledger/additions/cp_new_plates.json": {
+   "bytes": 723,
+   "type": "text",
+   "hits": {
+    "P3_heldout_unit": {
+     "total": 12,
+     "distinct": 12,
+     "top": {
+      "cp_barcode:ho_sealed|BR00116991": 1,
+      "cp_barcode:ho_sealed|BR00116991A": 1,
+      "cp_barcode:ho_sealed|BR00116991B": 1,
+      "cp_barcode:ho_sealed|BR00116992": 1,
+      "cp_barcode:ho_sealed|BR00116992A": 1,
+      "cp_barcode:ho_sealed|BR00116992B": 1
+     }
+    }
+   },
+   "expected": "ledger addition: labels the D6 CP plates (names only)"
+  },
+  "assay_lab/v3/ledger/units.json": {
+   "bytes": 7310,
+   "type": "text",
+   "hits": {
+    "P3_heldout_unit": {
+     "total": 96,
+     "distinct": 85,
+     "top": {
+      "brca_line:ho_open|AU565": 2,
+      "brca_line:ho_open|BT474": 2,
+      "brca_line:ho_sealed|BT549": 2,
+      "brca_line:ho_open|CAL51": 2,
+      "brca_line:ho_sealed|EFM19": 2,
+      "brca_line:ho_open|HCC1395": 2
+     }
+    },
+    "P4_eval_compound": {
+     "total": 1,
+     "distinct": 1,
+     "top": {
+      "banned_compound|BRD-K32730239": 1
+     }
+    }
+   },
+   "expected": "the unit ledger: names every unit and its label (that is how the train chain refuses held-out units)"
+  },
+  "assay_lab/v3/strings/allowlist.json": {
+   "bytes": 1511,
+   "type": "text",
+   "hits": {}
+  },
+  "assay_lab/v3/strings/registry.d/jmr_pool.jsonl": {
+   "bytes": 36223,
+   "type": "text",
+   "hits": {}
+  },
+  "assay_lab/v3/strings/registry.d/kill.jsonl": {
+   "bytes": 69298,
+   "type": "text",
+   "hits": {}
+  },
+  "assay_lab/v3/strings/registry.d/v2.jsonl": {
+   "bytes": 90261,
+   "type": "text",
+   "hits": {}
+  },
+  "assay_lab/v3/strings/registry.d/wording.jsonl": {
+   "bytes": 828460,
+   "type": "text",
+   "hits": {}
+  },
+  "assay_lab/v3/strings/registry.jsonl": {
+   "bytes": 1573,
+   "type": "text",
+   "hits": {}
+  },
+  "assay_lab/v3/tooluse_fix/rows/tooluse_rehearsal.jsonl": {
+   "bytes": 5434476,
+   "type": "text",
+   "hits": {
+    "P7_bfcl_function": {
+     "total": 136,
+     "distinct": 25,
+     "top": {
+      "bfcl_main.function|book_flight": 20,
+      "bfcl_main.function|convert_currency": 20,
+      "bfcl_main.function|car_rental": 16,
+      "bfcl_holdout.function|t_test": 10,
+      "bfcl_holdout.function|geocode_address": 9,
+      "bfcl_main.function|get_exchange_rate": 7
+     }
+    }
+   }
+  },
+  "assay_lab/v3/tooluse_fix/rows/tooluse_rehearsal.jsonl.meta.jsonl": {
+   "bytes": 996533,
+   "type": "text",
+   "hits": {}
+  },
+  "assay_lab/v3/v2/data/canon_brca.json": {
+   "bytes": 13929522,
+   "type": "text",
+   "hits": {}
+  },
+  "assay_lab/v3/v2/data/canon_cp_train.json": {
+   "bytes": 710148,
+   "type": "text",
+   "hits": {
+    "P4_eval_compound": {
+     "total": 4,
+     "distinct": 1,
+     "top": {
+      "banned_compound|BRD-K32730239": 4
+     }
+    }
+   }
+  },
+  "assay_lab/v3/v2/data/canon_mc.json": {
+   "bytes": 131506,
+   "type": "text",
+   "hits": {}
+  },
+  "assay_lab/v3/v2/slot_spec.json": {
+   "bytes": 20376,
+   "type": "text",
+   "hits": {}
+  },
+  "assay_lab/v3/wording/eval_retry.json": {
+   "bytes": 2,
+   "type": "text",
+   "hits": {}
+  },
+  "overnight_assay/chat.jinja": {
+   "bytes": 330,
+   "type": "text",
+   "hits": {}
+  },
+  "overnight_assay/growth_stage0/growth.py": {
+   "bytes": 7695,
+   "type": "text",
+   "hits": {}
+  },
+  "overnight_assay/growth_stage0/model_dev.py": {
+   "bytes": 3746,
+   "type": "text",
+   "hits": {}
+  },
+  "overnight_assay/protocol.json": {
+   "bytes": 2021,
+   "type": "text",
+   "hits": {
+    "P3_heldout_unit": {
+     "total": 19,
+     "distinct": 19,
+     "top": {
+      "brca_line:ho_open|UACC893": 1,
+      "brca_line:ho_sealed|HCC1419": 1,
+      "brca_line:ho_sealed|PDX1206": 1,
+      "brca_line:ho_open|HCC1395": 1,
+      "brca_line:ho_sealed|HCC1954": 1,
+      "brca_line:ho_open|ZR751": 1
+     }
+    }
+   },
+   "expected": "growth Stage-0 protocol: the BRCA line split (names only; the growth env refuses non-train lines)"
+  },
+  "submission/halo/competition/assay_lab/envs/cellpainting/env.py": {
+   "bytes": 9338,
+   "type": "text",
+   "hits": {}
+  },
+  "submission/halo/competition/assay_lab/envs/cellpainting/menu.py": {
+   "bytes": 17615,
+   "type": "text",
+   "hits": {}
+  }
+ },
+ "fetched": {
+  "day1_tests/assay_v2/hf/qwen3-8b/config.json": {
+   "bytes": 728,
+   "type": "text",
+   "hits": {}
+  },
+  "day1_tests/assay_v2/hf/qwen3-8b/tokenizer.json": {
+   "bytes": 11422654,
+   "type": "text",
+   "hits": {}
+  },
+  "day1_tests/assay_v2/hf/qwen3-8b/tokenizer_config.json": {
+   "bytes": 9732,
+   "type": "text",
+   "hits": {}
+  },
+  "overnight_assay/grvalues.csv": {
+   "bytes": 20277849,
+   "type": "text",
+   "hits": {
+    "P3_heldout_unit": {
+     "total": 38064,
+     "distinct": 19,
+     "top": {
+      "brca_line:ho_sealed|HCC1954": 3444,
+      "brca_line:dev_existing|MDAMB436": 2166,
+      "brca_line:ho_open|CAL51": 2166,
+      "brca_line:ho_open|HCC1395": 2165,
+      "brca_line:ho_sealed|HCC1419": 2164,
+      "brca_line:dev_existing|CAMA1": 2164
+     }
+    }
+   }
+  },
+  "overnight_assay/source_rl/grvalues_merged.csv": {
+   "bytes": 88115,
+   "type": "text",
+   "hits": {}
+  }
+ },
+ "code": {
+  "CODE_MAP.json": {
+   "bytes": 15543,
+   "type": "text",
+   "hits": {}
+  },
+  "PATCH.diff": {
+   "bytes": 25892,
+   "type": "text",
+   "hits": {
+    "P4_eval_compound": {
+     "total": 1,
+     "distinct": 1,
+     "top": {
+      "banned_compound|BRD-K32730239": 1
+     }
+    },
+    "P3_heldout_unit": {
+     "total": 4,
+     "distinct": 4,
+     "top": {
+      "cp_barcode:ho_open|BR00116993": 1,
+      "cp_barcode:ho_open|BR00116994": 1,
+      "cp_barcode:ho_sealed|BR00116991": 1,
+      "cp_barcode:ho_sealed|BR00116992": 1
+     }
+    }
+   }
+  },
+  "README.md": {
+   "bytes": 16491,
+   "type": "text",
+   "hits": {}
+  },
+  "VERIFY_REPORT.txt": {
+   "bytes": 5448,
+   "type": "text",
+   "hits": {}
+  },
+  "code/assay_lab/v3/contract/axes.py": {
+   "bytes": 1480,
+   "type": "text",
+   "hits": {}
+  },
+  "code/assay_lab/v3/contract/validate.py": {
+   "bytes": 3522,
+   "type": "text",
+   "hits": {}
+  },
+  "code/assay_lab/v3/cp/build_code/ORIGINAL_SHA256SUMS": {
+   "bytes": 778,
+   "type": "text",
+   "hits": {}
+  },
+  "code/assay_lab/v3/cp/build_code/assign_claims.py": {
+   "bytes": 4105,
+   "type": "text",
+   "hits": {}
+  },
+  "code/assay_lab/v3/cp/build_code/build.py": {
+   "bytes": 29041,
+   "type": "text",
+   "hits": {
+    "P4_eval_compound": {
+     "total": 1,
+     "distinct": 1,
+     "top": {
+      "banned_compound|BRD-K32730239": 1
+     }
+    }
+   }
+  },
+  "code/assay_lab/v3/cp/build_code/cache_io.py": {
+   "bytes": 7175,
+   "type": "text",
+   "hits": {}
+  },
+  "code/assay_lab/v3/cp/build_code/check_set.py": {
+   "bytes": 6742,
+   "type": "text",
+   "hits": {}
+  },
+  "code/assay_lab/v3/cp/build_code/engine.py": {
+   "bytes": 12298,
+   "type": "text",
+   "hits": {}
+  },
+  "code/assay_lab/v3/cp/build_code/env.py": {
+   "bytes": 9434,
+   "type": "text",
+   "hits": {}
+  },
+  "code/assay_lab/v3/cp/build_code/make_cache.py": {
+   "bytes": 4804,
+   "type": "text",
+   "hits": {
+    "P4_eval_compound": {
+     "total": 1,
+     "distinct": 1,
+     "top": {
+      "banned_compound|BRD-K32730239": 1
+     }
+    },
+    "P3_heldout_unit": {
+     "total": 1,
+     "distinct": 1,
+     "top": {
+      "cp_barcode:ho_sealed|BR00116991A": 1
+     }
+    }
+   }
+  },
+  "code/assay_lab/v3/cp/build_code/menu.py": {
+   "bytes": 17615,
+   "type": "text",
+   "hits": {}
+  },
+  "code/assay_lab/v3/cp/build_code/proofs.py": {
+   "bytes": 6257,
+   "type": "text",
+   "hits": {}
+  },
+  "code/assay_lab/v3/cp/build_code/sources.py": {
+   "bytes": 9587,
+   "type": "text",
+   "hits": {
+    "P3_heldout_unit": {
+     "total": 66,
+     "distinct": 34,
+     "top": {
+      "cp_barcode:dev_existing|BR00112197": 7,
+      "cp_barcode:final_existing|BR00117010": 3,
+      "cp_barcode:final_existing|BR00116622": 3,
+      "cp_barcode:final_existing|BR00116625": 3,
+      "cp_barcode:final_existing|BR00116627": 3,
+      "cp_barcode:final_existing|BR00116628": 3
+     }
+    }
+   }
+  },
+  "code/assay_lab/v3/cp/build_code/templates_train.py": {
+   "bytes": 19957,
+   "type": "text",
+   "hits": {}
+  },
+  "code/assay_lab/v3/cp/frames_train.py": {
+   "bytes": 5310,
+   "type": "text",
+   "hits": {}
+  },
+  "code/assay_lab/v3/cp/gen.py": {
+   "bytes": 31615,
+   "type": "text",
+   "hits": {
+    "P4_eval_compound": {
+     "total": 2,
+     "distinct": 1,
+     "top": {
+      "banned_compound|BRD-K32730239": 2
+     }
+    },
+    "P3_heldout_unit": {
+     "total": 2,
+     "distinct": 2,
+     "top": {
+      "cp_barcode:ho_open|BR00116993": 1,
+      "cp_barcode:ho_sealed|BR00116991": 1
+     }
+    }
+   }
+  },
+  "code/assay_lab/v3/cp/routes.py": {
+   "bytes": 11428,
+   "type": "text",
+   "hits": {}
+  },
+  "code/assay_lab/v3/cp/sft_render.py": {
+   "bytes": 16988,
+   "type": "text",
+   "hits": {}
+  },
+  "code/assay_lab/v3/envs/_common.py": {
+   "bytes": 8445,
+   "type": "text",
+   "hits": {}
+  },
+  "code/assay_lab/v3/envs/_engine.py": {
+   "bytes": 8306,
+   "type": "text",
+   "hits": {}
+  },
+  "code/assay_lab/v3/envs/cp_adapter.py": {
+   "bytes": 5837,
+   "type": "text",
+   "hits": {}
+  },
+  "code/assay_lab/v3/envs/growth_adapter.py": {
+   "bytes": 4762,
+   "type": "text",
+   "hits": {}
+  },
+  "code/assay_lab/v3/envs/kill_adapter.py": {
+   "bytes": 813,
+   "type": "text",
+   "hits": {}
+  },
+  "code/assay_lab/v3/envs/v2_adapter.py": {
+   "bytes": 802,
+   "type": "text",
+   "hits": {}
+  },
+  "code/assay_lab/v3/gate/textnorm.py": {
+   "bytes": 1198,
+   "type": "text",
+   "hits": {}
+  },
+  "code/assay_lab/v3/growth/gen.py": {
+   "bytes": 67927,
+   "type": "text",
+   "hits": {
+    "P3_heldout_unit": {
+     "total": 14,
+     "distinct": 14,
+     "top": {
+      "brca_line:ho_open|ZR751": 1,
+      "brca_line:ho_open|UACC893": 1,
+      "brca_line:ho_open|AU565": 1,
+      "brca_line:ho_open|HCC1395": 1,
+      "brca_line:ho_open|BT474": 1,
+      "brca_line:ho_open|CAL51": 1
+     }
+    }
+   }
+  },
+  "code/assay_lab/v3/guard.py": {
+   "bytes": 3915,
+   "type": "text",
+   "hits": {}
+  },
+  "code/assay_lab/v3/kill/code/engine.py": {
+   "bytes": 29059,
+   "type": "text",
+   "hits": {
+    "P7_bfcl_function": {
+     "total": 3,
+     "distinct": 1,
+     "top": {
+      "bfcl_main.function|statistics.median": 3
+     }
+    }
+   }
+  },
+  "code/assay_lab/v3/kill/code/gen.py": {
+   "bytes": 54346,
+   "type": "text",
+   "hits": {
+    "P3_heldout_unit": {
+     "total": 8,
+     "distinct": 1,
+     "top": {
+      "cp_barcode:dev_existing|BR00112197": 8
+     }
+    }
+   }
+  },
+  "code/assay_lab/v3/kill/code/grammar.py": {
+   "bytes": 20501,
+   "type": "text",
+   "hits": {
+    "P7_bfcl_function": {
+     "total": 1,
+     "distinct": 1,
+     "top": {
+      "bfcl_main.function|statistics.median": 1
+     }
+    }
+   }
+  },
+  "code/assay_lab/v3/kill/code/kengine.py": {
+   "bytes": 9775,
+   "type": "text",
+   "hits": {}
+  },
+  "code/assay_lab/v3/kill/code/kgen.py": {
+   "bytes": 137547,
+   "type": "text",
+   "hits": {}
+  },
+  "code/assay_lab/v3/kill/code/koracle.py": {
+   "bytes": 11217,
+   "type": "text",
+   "hits": {}
+  },
+  "code/assay_lab/v3/kill/code/kprompt.py": {
+   "bytes": 2832,
+   "type": "text",
+   "hits": {}
+  },
+  "code/assay_lab/v3/kill/code/prompt.py": {
+   "bytes": 3050,
+   "type": "text",
+   "hits": {}
+  },
+  "code/assay_lab/v3/kill/gen.py": {
+   "bytes": 4990,
+   "type": "text",
+   "hits": {}
+  },
+  "code/assay_lab/v3/ledger/ledger.py": {
+   "bytes": 6845,
+   "type": "text",
+   "hits": {
+    "P3_heldout_unit": {
+     "total": 1,
+     "distinct": 1,
+     "top": {
+      "lab:ho_open|hms_center1_sciA": 1
+     }
+    }
+   }
+  },
+  "code/assay_lab/v3/strings/registry.py": {
+   "bytes": 2892,
+   "type": "text",
+   "hits": {}
+  },
+  "code/assay_lab/v3/tooluse_fix/mix_v3t.py": {
+   "bytes": 6894,
+   "type": "text",
+   "hits": {}
+  },
+  "code/assay_lab/v3/tooluse_fix/v3t_common.py": {
+   "bytes": 7017,
+   "type": "text",
+   "hits": {}
+  },
+  "code/assay_lab/v3/train/jm_check.py": {
+   "bytes": 3466,
+   "type": "text",
+   "hits": {}
+  },
+  "code/assay_lab/v3/train/mix_v3.py": {
+   "bytes": 5338,
+   "type": "text",
+   "hits": {}
+  },
+  "code/assay_lab/v3/train/render_sft.py": {
+   "bytes": 9173,
+   "type": "text",
+   "hits": {}
+  },
+  "code/assay_lab/v3/train/schedule_v3.py": {
+   "bytes": 1722,
+   "type": "text",
+   "hits": {}
+  },
+  "code/assay_lab/v3/train/tokens.py": {
+   "bytes": 14002,
+   "type": "text",
+   "hits": {}
+  },
+  "code/assay_lab/v3/v2/code/cases.py": {
+   "bytes": 2058,
+   "type": "text",
+   "hits": {}
+  },
+  "code/assay_lab/v3/v2/code/engine.py": {
+   "bytes": 29059,
+   "type": "text",
+   "hits": {
+    "P7_bfcl_function": {
+     "total": 3,
+     "distinct": 1,
+     "top": {
+      "bfcl_main.function|statistics.median": 3
+     }
+    }
+   }
+  },
+  "code/assay_lab/v3/v2/code/gen.py": {
+   "bytes": 36668,
+   "type": "text",
+   "hits": {}
+  },
+  "code/assay_lab/v3/v2/code/grammar.py": {
+   "bytes": 23742,
+   "type": "text",
+   "hits": {
+    "P7_bfcl_function": {
+     "total": 1,
+     "distinct": 1,
+     "top": {
+      "bfcl_main.function|statistics.median": 1
+     }
+    }
+   }
+  },
+  "code/assay_lab/v3/v2/code/oracle.py": {
+   "bytes": 1410,
+   "type": "text",
+   "hits": {}
+  },
+  "code/assay_lab/v3/v2/code/prompt.py": {
+   "bytes": 3050,
+   "type": "text",
+   "hits": {}
+  },
+  "code/assay_lab/v3/v2/code/routes.py": {
+   "bytes": 11763,
+   "type": "text",
+   "hits": {}
+  },
+  "code/assay_lab/v3/v2/code/sources.py": {
+   "bytes": 14538,
+   "type": "text",
+   "hits": {
+    "P3_heldout_unit": {
+     "total": 3,
+     "distinct": 3,
+     "top": {
+      "lab:ho_open|hms_center1_sciA": 1,
+      "lab:ho_sealed|hms_center1_sciB": 1,
+      "lab:ho_sealed|hms_center1_sciC": 1
+     }
+    }
+   }
+  },
+  "code/assay_lab/v3/v2/code/verify_independent.py": {
+   "bytes": 6776,
+   "type": "text",
+   "hits": {
+    "P7_bfcl_function": {
+     "total": 1,
+     "distinct": 1,
+     "top": {
+      "bfcl_main.function|statistics.median": 1
+     }
+    }
+   }
+  },
+  "code/assay_lab/v3/v2/code/wording.py": {
+   "bytes": 35964,
+   "type": "text",
+   "hits": {}
+  },
+  "code/assay_lab/v3/v2/gen.py": {
+   "bytes": 26790,
+   "type": "text",
+   "hits": {}
+  },
+  "code/assay_lab/v3/wording/rerender.py": {
+   "bytes": 27419,
+   "type": "text",
+   "hits": {}
+  },
+  "code/assay_lab/v3/wording/slotgroups.py": {
+   "bytes": 1561,
+   "type": "text",
+   "hits": {}
+  },
+  "expected.sha256": {
+   "bytes": 2310,
+   "type": "text",
+   "hits": {}
+  },
+  "fetch_inputs.sh": {
+   "bytes": 2457,
+   "type": "text",
+   "hits": {}
+  },
+  "provenance/tooluse_fix/BUILD.md": {
+   "bytes": 5358,
+   "type": "text",
+   "hits": {}
+  },
+  "provenance/tooluse_fix/FILTER_REPORT.json": {
+   "bytes": 5057,
+   "type": "text",
+   "hits": {}
+  },
+  "provenance/tooluse_fix/SOURCES.sha256": {
+   "bytes": 1353,
+   "type": "text",
+   "hits": {}
+  },
+  "provenance/tooluse_fix/V3T_SFT_MANIFEST.json": {
+   "bytes": 1978,
+   "type": "text",
+   "hits": {}
+  },
+  "provenance/tooluse_fix/build_rows.py": {
+   "bytes": 4629,
+   "type": "text",
+   "hits": {}
+  },
+  "provenance/tooluse_fix/decontam.py": {
+   "bytes": 10275,
+   "type": "text",
+   "hits": {}
+  },
+  "provenance/tooluse_fix/filter_targets.py": {
+   "bytes": 9133,
+   "type": "text",
+   "hits": {}
+  },
+  "provenance/tooluse_fix/gen_prompts.py": {
+   "bytes": 39999,
+   "type": "text",
+   "hits": {
+    "P7_bfcl_function": {
+     "total": 1,
+     "distinct": 1,
+     "top": {
+      "bfcl_main.function|calculate_area": 1
+     }
+    }
+   }
+  },
+  "provenance/tooluse_fix/gen_targets.py": {
+   "bytes": 11264,
+   "type": "text",
+   "hits": {}
+  },
+  "provenance/tooluse_fix/launch_targets.sh": {
+   "bytes": 2757,
+   "type": "text",
+   "hits": {}
+  },
+  "provenance/tooluse_fix/mix_v3t.py": {
+   "bytes": 6837,
+   "type": "text",
+   "hits": {}
+  },
+  "provenance/tooluse_fix/mkspec_targets.py": {
+   "bytes": 2531,
+   "type": "text",
+   "hits": {}
+  },
+  "provenance/tooluse_fix/nebius_tooluse_modal.py": {
+   "bytes": 8503,
+   "type": "text",
+   "hits": {}
+  },
+  "provenance/tooluse_fix/render_local.py": {
+   "bytes": 4505,
+   "type": "text",
+   "hits": {}
+  },
+  "provenance/tooluse_fix/rows/ROWS_MANIFEST.json": {
+   "bytes": 1126,
+   "type": "text",
+   "hits": {}
+  },
+  "provenance/tooluse_fix/v3t_common.py": {
+   "bytes": 6961,
+   "type": "text",
+   "hits": {}
+  },
+  "rebuild.sh": {
+   "bytes": 10178,
+   "type": "text",
+   "hits": {}
+  },
+  "requirements.txt": {
+   "bytes": 1265,
+   "type": "text",
+   "hits": {}
+  },
+  "tools/assemble_bundle.py": {
+   "bytes": 13816,
+   "type": "text",
+   "hits": {}
+  },
+  "tools/bundle_filters.py": {
+   "bytes": 5109,
+   "type": "text",
+   "hits": {}
+  },
+  "tools/convert_cache.py": {
+   "bytes": 1535,
+   "type": "text",
+   "hits": {}
+  },
+  "tools/make_cache_train.py": {
+   "bytes": 7023,
+   "type": "text",
+   "hits": {}
+  },
+  "tools/make_portable.py": {
+   "bytes": 17023,
+   "type": "text",
+   "hits": {}
+  },
+  "tools/sandbox_rebuild.sh": {
+   "bytes": 3124,
+   "type": "text",
+   "hits": {}
+  },
+  "tools/scan_bundle.py": {
+   "bytes": 19264,
+   "type": "text",
+   "hits": {}
+  },
+  "tools/stages.sh": {
+   "bytes": 4910,
+   "type": "text",
+   "hits": {}
+  },
+  "tools/upstream_cp_raw.tsv": {
+   "bytes": 5819,
+   "type": "text",
+   "hits": {}
+  },
+  "verify_run_v3/JM_CHECK.json": {
+   "bytes": 1851,
+   "type": "text",
+   "hits": {}
+  },
+  "verify_run_v3/REBUILD_REPORT.txt": {
+   "bytes": 3658,
+   "type": "text",
+   "hits": {}
+  },
+  "verify_run_v3/checks.txt": {
+   "bytes": 1963,
+   "type": "text",
+   "hits": {}
+  },
+  "verify_run_v3/console.log": {
+   "bytes": 3879,
+   "type": "text",
+   "hits": {}
+  },
+  "verify_run_v3/systemd_run.txt": {
+   "bytes": 368,
+   "type": "text",
+   "hits": {}
+  },
+  "verify_run_v3/timings.tsv": {
+   "bytes": 3152,
+   "type": "text",
+   "hits": {}
+  },
+  "verify_run_v3/upstream_cache.log": {
+   "bytes": 1427,
+   "type": "text",
+   "hits": {}
+  },
+  "verify_run_v3t/REBUILD_REPORT.txt": {
+   "bytes": 4298,
+   "type": "text",
+   "hits": {}
+  },
+  "verify_run_v3t/V3T_SFT_MANIFEST.rebuilt.json": {
+   "bytes": 1978,
+   "type": "text",
+   "hits": {}
+  },
+  "verify_run_v3t/checks.txt": {
+   "bytes": 2306,
+   "type": "text",
+   "hits": {}
+  },
+  "verify_run_v3t/console.log": {
+   "bytes": 4519,
+   "type": "text",
+   "hits": {}
+  },
+  "verify_run_v3t/rehearsal.log": {
+   "bytes": 1381,
+   "type": "text",
+   "hits": {}
+  },
+  "verify_run_v3t/systemd_run.txt": {
+   "bytes": 363,
+   "type": "text",
+   "hits": {}
+  },
+  "verify_run_v3t/timings.tsv": {
+   "bytes": 3367,
+   "type": "text",
+   "hits": {}
+  },
+  "verify_run_v3t/upstream_cache.log": {
+   "bytes": 1427,
+   "type": "text",
+   "hits": {}
+  }
+ },
+ "summary": {
+  "bundled": {
+   "files": 47,
+   "bytes": 117128546,
+   "hits_by_probe": {
+    "P4_eval_compound": 2682,
+    "P7_bfcl_function": 143,
+    "P3_heldout_unit": 127
+   },
+   "files_with_hits": [
+    "assay_lab/cellpainting/data/cache_train.json",
+    "assay_lab/cellpainting/data/compound_partition.json",
+    "assay_lab/rigor_kit/halo_rigor/stats.py",
+    "assay_lab/v2/code/engine.py",
+    "assay_lab/v2/kill/code/engine.py",
+    "assay_lab/v3/ledger/additions/cp_new_plates.json",
+    "assay_lab/v3/ledger/units.json",
+    "assay_lab/v3/tooluse_fix/rows/tooluse_rehearsal.jsonl",
+    "assay_lab/v3/v2/data/canon_cp_train.json",
+    "overnight_assay/protocol.json"
+   ]
+  },
+  "fetched": {
+   "files": 5,
+   "bytes": 31799078,
+   "hits_by_probe": {
+    "P3_heldout_unit": 38064
+   },
+   "files_with_hits": [
+    "overnight_assay/grvalues.csv"
+   ]
+  },
+  "code": {
+   "files": 106,
+   "bytes": 1167015,
+   "hits_by_probe": {
+    "P4_eval_compound": 5,
+    "P3_heldout_unit": 99,
+    "P7_bfcl_function": 10
+   },
+   "files_with_hits": [
+    "PATCH.diff",
+    "code/assay_lab/v3/cp/build_code/build.py",
+    "code/assay_lab/v3/cp/build_code/make_cache.py",
+    "code/assay_lab/v3/cp/build_code/sources.py",
+    "code/assay_lab/v3/cp/gen.py",
+    "code/assay_lab/v3/growth/gen.py",
+    "code/assay_lab/v3/kill/code/engine.py",
+    "code/assay_lab/v3/kill/code/gen.py",
+    "code/assay_lab/v3/kill/code/grammar.py",
+    "code/assay_lab/v3/ledger/ledger.py",
+    "code/assay_lab/v3/v2/code/engine.py",
+    "code/assay_lab/v3/v2/code/grammar.py",
+    "code/assay_lab/v3/v2/code/sources.py",
+    "code/assay_lab/v3/v2/code/verify_independent.py",
+    "provenance/tooluse_fix/gen_prompts.py"
+   ]
+  }
+ },
+ "records_by_ledger_label": {
+  "assay_lab/v3/v2/data/canon_brca.json": {
+   "line:train": 76179
+  },
+  "assay_lab/v2/data/canon_brca.json": {
+   "line:train": 76179
+  },
+  "assay_lab/v3/v2/data/canon_mc.json": {
+   "lab:train": 572
+  },
+  "assay_lab/v3/v2/data/canon_cp_train.json": {
+   "compound:banned": 4,
+   "compound:train": 2164,
+   "lab:shared_by_plate": 2687,
+   "plate:train": 2687
+  },
+  "assay_lab/cellpainting/data/cache_train.json": {
+   "plate:train": 5742,
+   "well:control": 759,
+   "well:excluded:compound:banned": 44,
+   "well:excluded:compound:eval_shared": 2771,
+   "well:trt:compound:banned": 4,
+   "well:trt:compound:train": 2164
+  }
+ },
+ "text_probe_skipped_lines": [
+  "MCF10A"
+ ]
+}

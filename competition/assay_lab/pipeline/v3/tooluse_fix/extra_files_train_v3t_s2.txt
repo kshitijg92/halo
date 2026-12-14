@@ -1,0 +1,1 @@
+assay_lab/v3/tooluse_fix/v3t_sft.jsonl,assay_lab/v3/tooluse_fix/train_v3t_check.py,assay_lab/v3/tooluse_fix/train/qwen3-8b-assay-v3t-s2-lora.modal.yaml,assay_lab/v3/train/schedule_v3.py

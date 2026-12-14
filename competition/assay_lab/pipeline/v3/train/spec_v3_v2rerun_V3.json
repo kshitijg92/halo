@@ -1,0 +1,31 @@
+[
+ {
+  "cmd": [
+   "PY",
+   "-u",
+   "-I",
+   "-B",
+   "/workspace/participant/halo-assay-investigator/assay_lab/v3/eval/run_v3_eval.py",
+   "--episodes",
+   "/workspace/participant/halo-assay-investigator/assay_lab/v3/eval/open/v2.jsonl",
+   "--family",
+   "v2",
+   "--out",
+   "/vol/out/v3/open/V3_s20261202",
+   "--label",
+   "V3_s20261202_sel",
+   "--model",
+   "/vol/qwen3-8b",
+   "--mem-budget-gib",
+   "40",
+   "--reserved-cap-gib",
+   "70",
+   "--adapter",
+   "SELECTED:/vol/out/v3/selected_s20261202.json"
+  ],
+  "cwd": "/workspace/participant/halo-assay-investigator/assay_lab/eval/runner",
+  "limit": 8145,
+  "stall": 1200,
+  "continue_on_error": true
+ }
+]

@@ -1,0 +1,181 @@
+{
+ "ok": true,
+ "date": "Fri Dec  4 19:04:13 PST 2026",
+ "runtime_s": 17.7,
+ "baseline_statuses": {
+  "G0": "pass",
+  "G1a": "pass",
+  "G1b": "pending_driver",
+  "G1c": "pass",
+  "G1d": "pass",
+  "G1e": "proxy_only",
+  "G2": "pass",
+  "G3": "fail",
+  "G4": "deferred_needs_checkpoint",
+  "G5": "pass",
+  "G6": "pass",
+  "G7": "fail"
+ },
+ "baseline_note": "fixtures are small: G3 (CP/v2/kill menus not covered by old oracle routes) and G7 (cell minimums, verdict shares) fail at baseline by size; G1b reads the live registry.d, so builders' real G1b hits show at baseline too. Each plant is judged by its own marker appearing in a failing gate, and the marker must be absent from the baseline output.",
+ "plants": {
+  "G0": {
+   "gate": "G0",
+   "planted": "growth episode cites a wrong endpoint value",
+   "baseline_status": "pass",
+   "planted_status": "fail",
+   "caught": true,
+   "evidence": "f73981f701eea3beeb8d0402 named"
+  },
+  "G1a": {
+   "gate": "G1a",
+   "planted": "train episode lists the ho_open line ZR751",
+   "baseline_status": "pass",
+   "planted_status": "fail",
+   "caught": true,
+   "evidence": "a3daf3788a8e02a135982ea5 named"
+  },
+  "G1a_challenge_order": {
+   "gate": "G1a",
+   "planted": "growth train episode uses the challenge column order",
+   "baseline_status": "pass",
+   "planted_status": "fail",
+   "caught": true,
+   "evidence": "928c7b90740405c145513e12 named"
+  },
+  "G1b": {
+   "gate": "G1b",
+   "planted": "a train-pool frame copies a protected challenge sentence",
+   "baseline_status": "pending_driver",
+   "planted_status": "fail",
+   "caught": true,
+   "evidence": "registry:fxplant:g1b named"
+  },
+  "G1c": {
+   "gate": "G1c",
+   "planted": "a held-out episode repeats a training case",
+   "baseline_status": "pass",
+   "planted_status": "fail",
+   "caught": true,
+   "evidence": "plantg1c40405c145513e12 named"
+  },
+  "G1c_table_rows": {
+   "gate": "G1c",
+   "planted": "a held-out item whose table rows are copied from a train item",
+   "baseline_status": "pass",
+   "planted_status": "fail",
+   "caught": true,
+   "evidence": "66f0366e38a4be9f610e7b5c named"
+  },
+  "G1d": {
+   "gate": "G1d",
+   "planted": "two rows share a prompt with different targets",
+   "baseline_status": "pass",
+   "planted_status": "fail",
+   "caught": true,
+   "evidence": "e28264fa0e33233beacaf006 named"
+  },
+  "G1e": {
+   "gate": "G1e",
+   "planted": "a held-out item text equals a training item text",
+   "baseline_status": "proxy_only",
+   "planted_status": "fail",
+   "caught": true,
+   "evidence": "plantg1ee947cb868a39129 named"
+  },
+  "G2_sealed_copy": {
+   "gate": "G2",
+   "planted": "a ho_sealed episode outside sealed/",
+   "baseline_status": "pass",
+   "planted_status": "fail",
+   "caught": true,
+   "evidence": "file named"
+  },
+  "G2_final_unit": {
+   "gate": "G2",
+   "planted": "CP train episode names a final barcode",
+   "baseline_status": "pass",
+   "planted_status": "fail",
+   "caught": true,
+   "evidence": "451e4e679120d2697d54348b named"
+  },
+  "G2_refusal": {
+   "gate": "G2",
+   "planted": "one guard refusal in the log",
+   "baseline_status": "pass",
+   "planted_status": "fail",
+   "caught": true,
+   "evidence": "guard_refusals_logged = 1"
+  },
+  "G2_purpose": {
+   "gate": "G2",
+   "planted": "sealed access with purpose 'curiosity'",
+   "baseline_status": "pass",
+   "planted_status": "fail",
+   "caught": true,
+   "evidence": "sealed_access_disallowed = ['curiosity']"
+  },
+  "G3": {
+   "gate": "G3",
+   "planted": "growth control:vehicle in < 40 training targets",
+   "baseline_status": "fail",
+   "planted_status": "fail",
+   "caught": true,
+   "evidence": "growth:control:vehicle named"
+  },
+  "G5_render": {
+   "gate": "G5",
+   "planted": "public claim differs from its registry render",
+   "baseline_status": "pass",
+   "planted_status": "fail",
+   "caught": true,
+   "evidence": "245a31976f202b19fa5d03c5 named"
+  },
+  "G5_cap": {
+   "gate": "G5",
+   "planted": "13 agent-code frames for one (family, claim_type, pool)",
+   "baseline_status": "pass",
+   "planted_status": "fail",
+   "caught": true,
+   "evidence": "agent_code_cap_exceeded = {'registry_plant.jsonl:fixture/x/train': 13}"
+  },
+  "G6": {
+   "gate": "G6",
+   "planted": "a v2 row estimated above 2,800 tokens",
+   "baseline_status": "pass",
+   "planted_status": "fail",
+   "caught": true,
+   "evidence": "26440009091b878e2778fdd7#0 named"
+  },
+  "G7": {
+   "gate": "G7",
+   "planted": "a public field spells out the verdict",
+   "baseline_status": "fail",
+   "planted_status": "fail",
+   "caught": true,
+   "evidence": "growth/train:field:description.note named"
+  }
+ },
+ "sealed_hash_compare_dummy": {
+  "ok": true,
+  "exit": 0,
+  "leaked_literals": 0,
+  "numeric_only": true,
+  "train_exact_matches": 1,
+  "stdout_keys": [
+   "n_literals",
+   "pools",
+   "pools_sha256",
+   "threshold"
+  ]
+ },
+ "g5_composite_render_mutations": {
+  "baseline": "pass",
+  "v2_part_slot_mutated": true,
+  "kill_fill_slot_mutated": true,
+  "v2_parts_dropped_free_text": true,
+  "kill_fills_dropped_free_text": true,
+  "ok": true
+ },
+ "g1b_cp_final_status_without_driver_run": "pending_driver",
+ "g4": "G4 is deferred_needs_checkpoint in the build phase (sha256 pins + post-training command); no plant."
+}

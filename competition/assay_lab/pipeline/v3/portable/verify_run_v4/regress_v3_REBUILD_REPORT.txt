@@ -1,0 +1,44 @@
+V3 portable rebuild  start Sun Dec  6 02:35:47 PST 2026
+portable: /tmp/replay/work/portable
+inputs:   /tmp/replay/work/portable/inputs_bundle
+out:      /tmp/replay/work/out_v3
+python 3.11.14 (/tmp/replay/scratch/pv3/venv/bin/python); 25 pinned packages; mismatches: 0
+inputs: 47 bundled files OK, 5 fetched files OK; code OK
+work tree: 117 files, 144M  (staging 373 ms)
+target: v3; stages: growth cp v2 kill rerender render tokens mix
+--- per-stage seconds (date-timed) ---
+growth           rc=0   24.087 s
+cp               rc=0   89.825 s
+v2               rc=0  278.887 s
+kill             rc=0    9.240 s
+rerender_growth  rc=0    1.913 s
+rerender_cp      rc=0    1.602 s
+rerender_v2      rc=0    6.385 s
+rerender_kill    rc=0    3.157 s
+render           rc=0    6.007 s
+tokens           rc=0   47.001 s
+mix              rc=0    1.394 s
+--- checks against expected.sha256 ---
+MATCH growth growth/train.jsonl 4dc65a133e7d4dde980f89e2ba08f588efbe293b000f02814982e356251356b1
+MATCH growth strings/registry.d/growth.jsonl 3e9101a88988034a663f4c671d19267aa037c2de53ae9ad5be842040bf9120ba
+MATCH cp cp/train.jsonl f03b419cdb1177530114f621c0727b147edb7fead9c124b7ffc634de4cd4ef5a
+MATCH cp cp/work/data/items_v3tr.jsonl 28449cae501cc356d495402ff164128225118a9bac4d1556a7d36c71ab175cd4
+MATCH cp cp/work/data/outputs_v3tr.json 817b72ac63fe4a3637582bdf800181259e5183b1c5f35ff30d4bc6a778dd5bfd
+MATCH cp strings/registry.d/cp.jsonl 7195cf141e4d82a4d0e5fba1458898f5d8ed947f654180d03d55b69cb27e269b
+MATCH v2 v2/train.jsonl aeda92f9a5d3a95c719c707bcf800787c3622cc12ce44b0a745f83154233350c
+MATCH kill kill/train.jsonl 5c90ef83cb924cd64f9b217bf71539a3a71f5d8c93437190ebeb9a013e5017df
+MATCH rerender wording/rendered/growth_train.jsonl fe36e77dcad15b05f85e1f78c9db57b943fa01c533531b3e50b5acd6dfcc7380
+MATCH rerender wording/rendered/cp_train.jsonl 9a1569cf9f8abff60b82b531bdd4635d11f2fb16add39b8d783ccd651d969985
+MATCH rerender wording/rendered/v2_train.jsonl 1e54a8cbf556f3ad930166abddd2e7b62774f75cd38a5b6d0c2057602fda5878
+MATCH rerender wording/rendered/kill_train.jsonl f47560c967f13b62c5c3b533645720f0878dbbb181ec789271b5b58aa38df489
+MATCH render train/rows/growth_train.jsonl 999a6783297f0356829a42b67873489d3168315accc2b7fb161d88fbd8194fbd
+MATCH render train/rows/cp_train.jsonl 9ea9a436af37c80759ac6feb8bf3bc7daceedf0ecb2b29dfe60db35cdf0284aa
+MATCH render train/rows/v2_train.jsonl f44d6492a64f1468c9cba60890eadd951c60d8638c9086af8e17b52227913dd7
+MATCH render train/rows/kill_train.jsonl 51c5fac41d8a2c6b652515604f62c86edf30f14d09bd44badcd753bddb26e27c
+UNPINNED tokens train/TOKENS.json f1d0768357c52c2e6118fcff3daf89dccef9abe4b00f4aaba50e65c28abb5ac3
+MATCH mix train/v3_sft.jsonl 9eccdd1ea39a9dc9ed80d07b6d248df5e41c57bc6255474bcd1e7a1d16e1c5ea
+MATCH mix train/v3_sft.jsonl.meta.jsonl 05fd790604eaea9f4270f916eeddb21d219e6520de141d9647a98365eb2d559f
+v3_sft.jsonl sha256 9eccdd1ea39a9dc9ed80d07b6d248df5e41c57bc6255474bcd1e7a1d16e1c5ea  (V3_SFT_MANIFEST.json: 9eccdd1ea39a9dc9ed80d07b6d248df5e41c57bc6255474bcd1e7a1d16e1c5ea)  BYTE-IDENTICAL
+target v3: chain rc=0; pinned outputs matched: 18/18; mismatches: 0; JM check: skipped
+time: staging 373 ms, chain 469913 ms, total 470353 ms
+V3 portable rebuild  end Sun Dec  6 02:43:37 PST 2026

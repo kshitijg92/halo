@@ -1,0 +1,664 @@
+{
+ "tool": "assay_lab/v3/train/make_probe.py",
+ "tool_sha256": "03d9717f2a124aaea99e0cdbd16f888f9d723c5a8275908032862247cba73ca0",
+ "seed": 20261202,
+ "per_family": 100,
+ "date": "Fri Dec  4 18:23:30 PST 2026",
+ "families": {
+  "growth": {
+   "input": "assay_lab/v3/wording/rendered/growth_train.jsonl",
+   "input_sha256": "fe36e77dcad15b05f85e1f78c9db57b943fa01c533531b3e50b5acd6dfcc7380",
+   "episodes_in_input": 2400,
+   "strata": {
+    "both|refuted": {
+     "size": 200,
+     "picked": 9
+    },
+    "both|supported": {
+     "size": 200,
+     "picked": 9
+    },
+    "both|unresolved": {
+     "size": 200,
+     "picked": 9
+    },
+    "either|refuted": {
+     "size": 200,
+     "picked": 9
+    },
+    "either|supported": {
+     "size": 200,
+     "picked": 8
+    },
+    "either|unresolved": {
+     "size": 200,
+     "picked": 8
+    },
+    "half|refuted": {
+     "size": 200,
+     "picked": 8
+    },
+    "half|supported": {
+     "size": 200,
+     "picked": 8
+    },
+    "half|unresolved": {
+     "size": 200,
+     "picked": 8
+    },
+    "loss|refuted": {
+     "size": 200,
+     "picked": 8
+    },
+    "loss|supported": {
+     "size": 200,
+     "picked": 8
+    },
+    "loss|unresolved": {
+     "size": 200,
+     "picked": 8
+    }
+   },
+   "episode_ids": [
+    "2fca8206c689b061dce57a4a",
+    "815b8b11ddf4b6015832ec1e",
+    "7c605c861329b6f3e5e16ff8",
+    "945c9cf24bb4528978128f79",
+    "2a04c94990a5704eeb70c68d",
+    "8b0c8f39f746c667e5526531",
+    "7b412df2bc7b87e7b41d80b0",
+    "60c1b2f8c9008c832a70b350",
+    "9088a9c74bce7ab54dd549fb",
+    "92a3b55f4da7f1e6c3d2b445",
+    "9adb0b9f8054a7534c16fd92",
+    "2ecf7c7bf25f2506238a0876",
+    "b988d34908e4b89a6e4d8e7f",
+    "ab77a71de559835dbf7806f5",
+    "3b36913d5f435256aff5a31e",
+    "75fa4340d77ffda7973bd914",
+    "ce82217b37b909553b3c11d7",
+    "ebf38290a1e159e9c8995145",
+    "4528f816b21c977fed3f72a1",
+    "0fc2202144d53af490dfdfed",
+    "e6e058959da43fa751929569",
+    "d3a36d7b26f386419ccc1791",
+    "f78072ea7bfff15646f25423",
+    "6d3904c320fc0239e2ceb282",
+    "466ea7a28aaa8fb63dce5cdb",
+    "0560d425c5a3e8b4aa295581",
+    "e9c35e01ceca6b66f243f8fc",
+    "6c170386376ed0edceecc867",
+    "d43b61db5a17e316d78a0832",
+    "e31d2cc0e265d88dc25018b3",
+    "8f0c0cde036a677986f464ff",
+    "1551f1705869a3f7b569074d",
+    "254dff89f299bfe84e12470c",
+    "e41eee4ee5eba0330fef9829",
+    "b26c92898b62602cb1c1413b",
+    "d7e5a8a9adff014c3f4e5466",
+    "0e0c45198cc5e094bac2fe7c",
+    "bf1d1a438570f1203f9bd0bf",
+    "82071072749eb3315bdbf0d5",
+    "bfc5b98bb76172bfb7c9631e",
+    "dd1507dac30a149bb1636383",
+    "523d5bd3340607d6013fcba6",
+    "502da19715d62adde5ba60b6",
+    "c3d67105c43d575ec4629646",
+    "ac185767c5f7b587a5a36454",
+    "bdf9ab762613addb267844f7",
+    "01d29d604ed580cb13242c86",
+    "55a2e8612057f4b4e3cea9e6",
+    "34ba51d34127a8e8cfcc321a",
+    "c7f8ca8fdcccbdab4c7941fe",
+    "f8bb5b93fe9bce3193aad516",
+    "b909e14e6f0b51f7dcb358e2",
+    "30721683cdc822f117ec19ec",
+    "71a64bf4016a69c1231cda16",
+    "6f0ceceaf73585cc2604f858",
+    "835c52ad6ddd6cbddbc160b0",
+    "9afb1b5d3fa00c2d85223806",
+    "dedc714b2fb500d9313e0984",
+    "b72d06d3988e23c5d746ae0d",
+    "98518264cb0c5148ce1dbf51",
+    "9dbba4eaf0603578d4e1545c",
+    "103b71e78c964e9fc4e1e238",
+    "ad95829008324d8fae32595b",
+    "d43ea313d1b23987946e5c2e",
+    "ac80b9fb6a6d66366c419d6c",
+    "7f6d12ba7d399e6da27dedc1",
+    "ab685310b4432292a49312fe",
+    "337bfc65c1ffcf5cb79b31c0",
+    "b4e8ad962c9b266451e51c84",
+    "225f3dff795f08602c3d251c",
+    "0087fdb7da1389d0f479996b",
+    "8157b4db4d23a20a4e018ce2",
+    "38f1def206c07605358e12f9",
+    "1903062f567b428f2e780ace",
+    "0cf47e42ed28251d6f1e16af",
+    "3dd1fb1c761cb45bb6da20f9",
+    "b7423d2874134d06dcf9c0d6",
+    "a8eee032d670216754ff44ff",
+    "afed5b13082d303f7c2de48c",
+    "c2d0b172431334ee2221c755",
+    "c823769e2c07e19bcf87bc95",
+    "6bb827d2399e62f20bcfe0cc",
+    "cca119fd1cc250cee0306ce3",
+    "53aee6d42909ab64dd782c47",
+    "ca082ca75b4e88413f3c5268",
+    "8d06189eb5928aca488ff84a",
+    "d942b7a5e4bd716f5ac5846d",
+    "60586f31007e1418937983ee",
+    "faf8ba97261f4bb49c8e2a75",
+    "959389204ad4b56c58523129",
+    "e326d4bc1dc8682dfe0812a1",
+    "b29f7609d52f5be526276052",
+    "cfa2868d103a5325fa850fb8",
+    "0a1bf8d501786e1e123a5fe6",
+    "a6dee26601927324a7aaded4",
+    "ab5c6282bf53cc169421d459",
+    "0725c49d8600ba176df8b600",
+    "103df9db5cf80e31ba422bfb",
+    "792cf926766afc23df15b47a",
+    "420bb34e29446a59db36afbc"
+   ]
+  },
+  "cp": {
+   "input": "assay_lab/v3/wording/rendered/cp_train.jsonl",
+   "input_sha256": "9a1569cf9f8abff60b82b531bdd4635d11f2fb16add39b8d783ccd651d969985",
+   "episodes_in_input": 1200,
+   "strata": {
+    "activity|refuted": {
+     "size": 186,
+     "picked": 16
+    },
+    "activity|supported": {
+     "size": 184,
+     "picked": 15
+    },
+    "activity|unresolved": {
+     "size": 70,
+     "picked": 6
+    },
+    "replicate|refuted": {
+     "size": 190,
+     "picked": 16
+    },
+    "replicate|supported": {
+     "size": 190,
+     "picked": 16
+    },
+    "replicate|unresolved": {
+     "size": 80,
+     "picked": 7
+    },
+    "specificity|refuted": {
+     "size": 112,
+     "picked": 9
+    },
+    "specificity|supported": {
+     "size": 110,
+     "picked": 9
+    },
+    "specificity|unresolved": {
+     "size": 78,
+     "picked": 6
+    }
+   },
+   "episode_ids": [
+    "8624599cd47be97d02027e97",
+    "bc0a2e87e12ea33ba8be236d",
+    "2b71773b05e40f1bea0dd5d2",
+    "a525b0f292fac64b0b8e2a94",
+    "5c928f7b265a9eb8e45f38af",
+    "f802dd5ae34f7004e2e5f7f1",
+    "7ef0f6a5ef74c2325073b6a2",
+    "5338b7ff0b7a935407ce7bcd",
+    "64839d983980ec8dca7c3d33",
+    "ed59c265bde39cb4a2dd2f80",
+    "144de12a9a9f91d709d67073",
+    "3a36e509f4359caff4ee8b02",
+    "1b0fbdbb25306ebaca734520",
+    "31b5103a847e0fbf04bd96bd",
+    "38ca21e2cee59a016fcbd830",
+    "617897d9c95e336b484c5cf8",
+    "0e3c5f5eb0f0aac8e18e31b1",
+    "57e3c5e6cfd7ae467b24d377",
+    "d6946ad3fb1c0f1ce4668ce0",
+    "a256a7c36d327101a4679323",
+    "908c753da8f880a70978b121",
+    "d90bdaaff0fefcc97263feb9",
+    "923d9bc50550b45ac36c84cb",
+    "10c10fdbd9da0d647ca419db",
+    "8a9155ba70bacc71a06bac77",
+    "2628af9d2c1f11e9bf0fb7c3",
+    "26f8d038e1945fc430ee51c2",
+    "354f75727323473cb5e5ba60",
+    "830c26ea65088371718eb8fb",
+    "97a0a98818401e811218dbb1",
+    "98ef42f4a587034c81593bce",
+    "1ffd738dfc22ec58131078e3",
+    "4859f6f220cf8dcd835b070a",
+    "2b5dd3584a38041d42725c44",
+    "93f02af8257f2bcb514e2d81",
+    "75e9e4c26334cd4f8a522c41",
+    "827f8c438a329282a12d7bc1",
+    "b423a625175b35756319ddd4",
+    "be281bed37af9279f6e34dfb",
+    "5fb8c200a0cb79a27a72ef94",
+    "1fbb7453359cfe7c7ffacf57",
+    "785da50420968f6233fa510a",
+    "1ba031e86e6cc441f6e3a09e",
+    "64ffd675d503eee256706979",
+    "bbd1f6e61093b901e4944822",
+    "8a849e8904d4a406a8faeec4",
+    "7da7e9ee5a9afe236b0ed0d8",
+    "532b7e0ad77635c32b26f391",
+    "32bb645dacd0130f5ee3915c",
+    "1752571695e0e9f2c35876d9",
+    "36b0bedaa38b500d77652115",
+    "b341fbf699bb232432f42c63",
+    "2f0210dc692dad7b3d12a777",
+    "c1e4ec4f288c446d649bcd1c",
+    "e7d25a912d691644b0467bac",
+    "2be9c415f7b17293ff366938",
+    "2ed5cb4558fcad0d2a972a7a",
+    "29e267cef90528dd78d56903",
+    "69bcce2534beb2b7ad461280",
+    "fe0305dd0d635801b143f6cc",
+    "1d96755378aeb5793d1e8d47",
+    "26a1e9c8520a49e904f5b2cd",
+    "f56e3199da8e6269d8727772",
+    "474eb2e3eb4cea6a54a20aff",
+    "8049b2a423dfd76e94522b42",
+    "415fe4a2dfd4854c31de0ee7",
+    "3467033944783ad7ea109d1c",
+    "9a3f45cf08582081c6498405",
+    "4cfc2dfb778ca238baacd63e",
+    "2c780b2e7ad0da6068c657b4",
+    "269534fe4c72f42b871543c2",
+    "fd12618ff592f715ac82ed64",
+    "a92a14dcdb0a478001c4dc1f",
+    "c6076c6db2f6eab2e4076f15",
+    "99348037960f9b760749e3b2",
+    "6ffde72c3bf5d73800ed60e4",
+    "4af9dbfede3c4ebb97b54b1f",
+    "e45df923a601f75613cc4850",
+    "d5df483ceb710cad73ca8124",
+    "55b6bdf3e394801b1d82172c",
+    "c223aa637519182ea5461120",
+    "5f12e0e260ebc52568b30439",
+    "95c0c22337f0fd568cf07b29",
+    "e0a896c2ce1863793609a60a",
+    "196e2c13e3bf61c718316eb5",
+    "17afed69ef9a125d3b9ecc65",
+    "3ee10806d9f1ad11a216cdd6",
+    "e241ea5d4295d6355462ea8a",
+    "20e1b7c2c844011c6caccdc8",
+    "c7a20088017d28f9f49b32bf",
+    "49d7ef5a5352f091a8d74eb5",
+    "5c063c2d9705759a5d182545",
+    "5eac8ec4356f8bf12956eebd",
+    "1662d9989a3da8e9bc666e1a",
+    "feaa21342dceae4424f05e40",
+    "a01e238d33944823993cffb7",
+    "8f058a438976a22b44f51c38",
+    "d5b85555be48fb1ff8de39a6",
+    "9eefe1fd1b499d58f6f96a52",
+    "e573ec1983418716461ddf1e"
+   ]
+  },
+  "v2": {
+   "input": "assay_lab/v3/wording/rendered/v2_train.jsonl",
+   "input_sha256": "1e54a8cbf556f3ad930166abddd2e7b62774f75cd38a5b6d0c2057602fda5878",
+   "episodes_in_input": 1600,
+   "strata": {
+    "AND|refuted": {
+     "size": 84,
+     "picked": 6
+    },
+    "AND|supported": {
+     "size": 83,
+     "picked": 5
+    },
+    "AND|unresolved": {
+     "size": 83,
+     "picked": 5
+    },
+    "CTRL_RATIO.cpneg|refuted": {
+     "size": 67,
+     "picked": 4
+    },
+    "CTRL_RATIO.cpneg|supported": {
+     "size": 67,
+     "picked": 4
+    },
+    "CTRL_RATIO.cpneg|unresolved": {
+     "size": 66,
+     "picked": 4
+    },
+    "CTRL_RATIO.netloss|refuted": {
+     "size": 67,
+     "picked": 4
+    },
+    "CTRL_RATIO.netloss|supported": {
+     "size": 67,
+     "picked": 4
+    },
+    "CTRL_RATIO.netloss|unresolved": {
+     "size": 66,
+     "picked": 4
+    },
+    "CTRL_RATIO.vehicle|refuted": {
+     "size": 66,
+     "picked": 4
+    },
+    "CTRL_RATIO.vehicle|supported": {
+     "size": 67,
+     "picked": 4
+    },
+    "CTRL_RATIO.vehicle|unresolved": {
+     "size": 67,
+     "picked": 4
+    },
+    "LEVEL|refuted": {
+     "size": 84,
+     "picked": 6
+    },
+    "LEVEL|supported": {
+     "size": 84,
+     "picked": 6
+    },
+    "LEVEL|unresolved": {
+     "size": 82,
+     "picked": 5
+    },
+    "OR|refuted": {
+     "size": 83,
+     "picked": 5
+    },
+    "OR|supported": {
+     "size": 84,
+     "picked": 6
+    },
+    "OR|unresolved": {
+     "size": 83,
+     "picked": 5
+    },
+    "REPLICATE|refuted": {
+     "size": 84,
+     "picked": 5
+    },
+    "REPLICATE|supported": {
+     "size": 84,
+     "picked": 5
+    },
+    "REPLICATE|unresolved": {
+     "size": 82,
+     "picked": 5
+    }
+   },
+   "episode_ids": [
+    "ee1bdae52df55e616543091d",
+    "2a7ffc4c4fe5d53b4120aae6",
+    "1d3900490eda79fee3f631c1",
+    "44ac5e15a28940d489cc2cf7",
+    "f2bad39ca33dc069de131d61",
+    "58122222841a82d8d3b4e26a",
+    "838bfad3e677cbd947b1abca",
+    "357c2fff88230772543fc814",
+    "4417471a5108219919021a1a",
+    "a0e97908283ec78d124a1a9a",
+    "d4e3393ad115fc6ec33e9a8c",
+    "f43dd9dfb47b2d50c0cbe1df",
+    "9db373abf5fb379f0008508b",
+    "c249ebf77f4b653967763a4c",
+    "8f66d351e506dd87247796cd",
+    "9ca1a98fd519328ebe5904fc",
+    "216dbba29af82d084cc5859e",
+    "e366c62a2daaf9fae6071dd7",
+    "6f28dce5ca15bf020ef88ed7",
+    "d9c4af5b37515d31d997f569",
+    "8a9c938dcffe9e8bc1416941",
+    "94043844c9a2603626379b99",
+    "e98a6e80c3f82af41ad3dfbe",
+    "fec6815165e3ee04e38eb9d5",
+    "9eb44dac5d2384423b47b185",
+    "eaecb8ebde6ef968032a7f78",
+    "1ed716c01c89094fccd7da5b",
+    "750be501e6b39aa891c145df",
+    "a6e39fa5a2fd687cdf4e637e",
+    "6ff180023a6aef8790ae9172",
+    "fb9d2916cb89a4e8e2799041",
+    "60293ab08373fe4ecdf1d39c",
+    "06e8bd931df6e1627b7ba2bb",
+    "51394234f0decf7ead0a82b8",
+    "b50efc541d3476a2f3156b8a",
+    "88d2b63ded16093acd51e26f",
+    "c64881927b8d55a23a285b1d",
+    "85dc6b7cb1ba8dc0d8324abb",
+    "6ca32c0dc7119a4e7ef9e676",
+    "dde120bb7678d8cd7d7ff56d",
+    "c9494a0d51ce4d2c10d09952",
+    "c5e5c11795a50d30b4f7ba03",
+    "812320de1224ac94484d2fd0",
+    "5abe16f801f54dd0693094f6",
+    "9f40eb5559cdc323bbe2a427",
+    "5a6ede104d1059298de99c7f",
+    "dd95ddc8aad9530f37f3bba8",
+    "2a6d16722057f076f6950dd8",
+    "ea2324bdc1c1f85c8616aa55",
+    "5597b2f08fed5de1b7e7582e",
+    "baa6e73cde3b60f3debd2c53",
+    "9f269fd020abe85e5104369b",
+    "ad58ba8b0997632ff690c2bc",
+    "2db4a7de5eec4618bbfb6a8e",
+    "ebe6362bd782cbf4fac2e51e",
+    "d3a05057f901106376576e49",
+    "1f4562c40bc795021334dd47",
+    "5105b3bdc772748a5213c6af",
+    "936540c21ee5e1b9a351f649",
+    "585f644e9dc77c9eb7e6f4ac",
+    "ad7a47be817fd40efc59dada",
+    "40cb4091c50c645d684adf8f",
+    "3c55cf865feefea0ff325d74",
+    "601d73bb3d7b7103877888b6",
+    "a5f351a50da4f5c0c2a486d2",
+    "b5358ccb56a9a312516258bb",
+    "4dbda2bc12ce8c262b5f4bea",
+    "c4cae3073f3a3b86112e9502",
+    "be949d51238b055097bbf602",
+    "19e6955b61f22dddf8347166",
+    "27331cb6840ba168634c6ada",
+    "0151b391445a155253f9a50d",
+    "8f88770ead87706e2f9b9db7",
+    "0f66d0f8a070491d725c9b87",
+    "abdb126fa0803f4e56b47781",
+    "bd77c17f94aaca61fe28f5be",
+    "3010bee0b938f0faf47aae5b",
+    "f7312b488c9146dd0c677cb0",
+    "31388edd73c29705cbfc16c7",
+    "71d0ea16918224d08d44daf5",
+    "ebc8f72c696c2db7b7095115",
+    "3d69015e87cee63c1baea5df",
+    "74918e725da1223b5d8c830c",
+    "fea127cc228486e5931f7388",
+    "33c447894f3a57de39475ffb",
+    "f9811990ee27d2f36175a009",
+    "c256821e0635737386c3d33c",
+    "7a7b614fcbddb3ba05b0413b",
+    "d46a0f035ce4d785257cc462",
+    "7db24b0e89441250e92f341e",
+    "8d4c94b7c18ffd5c3ac946db",
+    "95a9f5f1d0880751376358fe",
+    "b661c03aded11074b5ad9cdb",
+    "170facce9e1eca36b93b1e43",
+    "804d299d6161d0dc1c2d1bda",
+    "c0f1c4eb11eb86f909590ea1",
+    "5dafce319cefecd7859cd09f",
+    "8fc55cae83cc32bed4b55651",
+    "197e3ffe341361f39d187078",
+    "728d00b46431eccf4a046127"
+   ]
+  },
+  "kill": {
+   "input": "assay_lab/v3/wording/rendered/kill_train.jsonl",
+   "input_sha256": "f47560c967f13b62c5c3b533645720f0878dbbb181ec789271b5b58aa38df489",
+   "episodes_in_input": 600,
+   "strata": {
+    "M1|refuted": {
+     "size": 50,
+     "picked": 9
+    },
+    "M1|supported": {
+     "size": 50,
+     "picked": 9
+    },
+    "M1|unresolved": {
+     "size": 50,
+     "picked": 9
+    },
+    "M2|refuted": {
+     "size": 50,
+     "picked": 9
+    },
+    "M2|supported": {
+     "size": 50,
+     "picked": 8
+    },
+    "M2|unresolved": {
+     "size": 50,
+     "picked": 8
+    },
+    "M3_growth_qc|refuted": {
+     "size": 50,
+     "picked": 8
+    },
+    "M3_growth_qc|supported": {
+     "size": 50,
+     "picked": 8
+    },
+    "M3_growth_qc|unresolved": {
+     "size": 50,
+     "picked": 8
+    },
+    "M4|refuted": {
+     "size": 50,
+     "picked": 8
+    },
+    "M4|supported": {
+     "size": 50,
+     "picked": 8
+    },
+    "M4|unresolved": {
+     "size": 50,
+     "picked": 8
+    }
+   },
+   "episode_ids": [
+    "8740c8fe4cc99fae79995232",
+    "7a6fde3389b014c5d2a8b910",
+    "d4a84f038ed4a346b117946e",
+    "2e246b9642d37867eaef79b5",
+    "cb4951336aff7748b573ceb5",
+    "3bcd633be21181c215c2fb9c",
+    "f48176d67406a68d21d22dc8",
+    "7d438fd9d102d2992067d11b",
+    "d4fadc765a68ebb6aa3da31b",
+    "3a62669bcc7da6fd1573bd67",
+    "ebe50ce3e81278b43bf40366",
+    "3415b37fe1d5485bc267c678",
+    "13d8cb0567f83f1f6a5dd2bd",
+    "c3ff45076a4b7eae2c2c0ee7",
+    "58b9b787f782b8bb4d34b423",
+    "b4752c5a591f66f27991baa0",
+    "61eabf107066328b778f6758",
+    "b6676c07ed91eee854a17072",
+    "73d747e13d58dd1bb8fa8fa3",
+    "423f7e62fb27210899bc3665",
+    "ade4cb6c18f84bad59b57d4d",
+    "3acb95d2b9e7d7c60b42ebe4",
+    "c9e7cd544ad492e10dc430ad",
+    "b36a1d68b6a7f0007603c54b",
+    "e9aa883b9a52435f0117618d",
+    "54c47b31c399443c4ac4a23f",
+    "5cf40fad8f8b5c802ba53709",
+    "2ffdccde6c3e1a892b75ed49",
+    "b36afdbedee35a825ba292b1",
+    "c8992e8fd44bf09994ff3363",
+    "b85a3ad9c0745101d1af4ad2",
+    "298ef23a54343d083149af02",
+    "f2077727005de64749491854",
+    "1ac53d394db14c59ad76f4f8",
+    "18e4761f674e9df133aab867",
+    "ad91c7f975f5d8ca57bd9c16",
+    "dd4df7fab2d7e90004a21a99",
+    "8688b92181767bc0fd0eff3e",
+    "acd885c8940e8ae17620b449",
+    "dd1101eeb6c90ca02d4d66a0",
+    "e5d49cd5135c7973feb2a19c",
+    "c9bc18506f38284aa5e4c618",
+    "7de09b62d82f144de0583c60",
+    "4f04b08285114432657434b4",
+    "ac7ec0d02ae903df7fda563e",
+    "95eeb58ebf018d160348c031",
+    "c0c1b6851f0df9200b125fba",
+    "3f2030ccb24b36dc5207a95d",
+    "09091da69a70ce08b1272981",
+    "5ef12472abbf2db4592fb35f",
+    "fd82b41e32dd225cf37e069b",
+    "f19881901e6dfeb59cf97398",
+    "74e88da08230cc831200f921",
+    "70d04a8dca630346d1db0243",
+    "9318c34410fadd03e3b21d9b",
+    "6210e3e2fee991787a6eb98e",
+    "dbf18ea16957f0c9245e5e73",
+    "03246a73e39b91e957d5add8",
+    "c4c5e182129e4ed0dc114c8e",
+    "e7c166ec532f7c0466720eda",
+    "3f0cbc2dd00791e8971e0183",
+    "5d7c6cef34bc971b31b20d1f",
+    "d5b5b45dda2c6a1e5ca53a8c",
+    "b53fd80bfbc6236caafb819a",
+    "08a681827a7594451790dde1",
+    "2cf0aa7ff48f33a8b1116d0e",
+    "b23a86b21017caae80eac9b0",
+    "019ff39e8702e595a169b3a7",
+    "d55e1096821adfa3a24d2443",
+    "e2e98556a11c6eaebb0270e7",
+    "b7355d2c2c6190e06947a5a4",
+    "5e900324b97f3fdb938d259e",
+    "6c7e51d24a9dbd17fd5d34df",
+    "df91ceea7d837bec98f39b6c",
+    "ef957e7d5e1ebbb7dbd5cbd3",
+    "bee7b5cafea8d79ef9ac99a7",
+    "d26b2b6785ebd42de6271e78",
+    "8ce93a2d44278a82dc706ac4",
+    "a3275ed57e47d5fd78e00cf7",
+    "b25e21f93ddcf06dbe4f44e5",
+    "a133cba3378e8ad9ccdacad8",
+    "3165160f6cceb3544854b344",
+    "141c9492fde1874e9e69e531",
+    "58486f0939212707653829af",
+    "0316c4ff89148c4efae98d23",
+    "e8e45d240c5e66addb7a7372",
+    "5d82052fb9a9827a4883151c",
+    "30495a44b298ce6c1b943623",
+    "2eefca5714ce3a028fd648bb",
+    "91098947242ba9d044467372",
+    "1ca17dbf0ea919b693001211",
+    "829f6a5902d550530be7ce80",
+    "67f45119135cb70923cd0068",
+    "1c9b65a4ea96f8f2c4282e33",
+    "5c9249528d2806d57552ca61",
+    "be1d7f64880a4ffceee443ba",
+    "7bf0206f6004de7463835be8",
+    "c7cb85d73e9b6fc3480c2fea",
+    "dda16e25ab40d4238c0dca4f",
+    "c79ea039e5de8cce94aef794"
+   ]
+  }
+ },
+ "file": "assay_lab/v3/train/probe400.jsonl",
+ "sha256": "aa788def7b97f7c8a559cc76efed4f3edd5ab0a8fc34614e06a281e6420915f0",
+ "episodes": 400
+}

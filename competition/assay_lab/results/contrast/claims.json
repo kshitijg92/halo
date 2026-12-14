@@ -1,0 +1,1 @@
+{"both":"The starting count exceeds the treated endpoint, and doubling that endpoint does not exceed the matched untreated count.","either":"At least one comparison holds. The starting count exceeds the treated endpoint, or the matched untreated count is at least twice that endpoint."}

@@ -1,0 +1,122 @@
+{
+ "tool": "assay_lab/v3/tooluse_fix/eval/mkspec_eval_v3t_s2.py",
+ "tool_sha256": "fd7a884511f89d6eb01d327d7d636dd9fa67c661e1f97c15575ea5d984759ae0",
+ "date": "Sun Dec  6 01:25:34 PST 2026",
+ "status": "PREPARED, NOT LAUNCHED",
+ "amendment": "AMENDMENT_V3T_A1.md \u00a7A1.3 (sha256 ac634da9...)",
+ "derived_from": {
+  "spec": "/workspace/participant/halo-assay-investigator/assay_lab/v3/tooluse_fix/eval/spec_eval_v3t.json",
+  "sha256": "755bc424c470fc10960d3aafb1ba190e8b6826926118a52c85ff0b670c98837e"
+ },
+ "substitutions": [
+  "V3T_s20261202 -> V3T_s20261203",
+  "/vol/out/v3/tooluse_fix/eval/ -> /vol/out/v3/tooluse_fix/eval_s2/",
+  "tool-use models base,V3T_s20261202,V3_s20261202 -> base,V3T_s20261203 (V3 arm dropped), run through eval/relabel_v3t.py (hashed gen_tooluse_v3t.py imported unchanged)"
+ ],
+ "label": "V3T_s20261203",
+ "dev_label": "V3T_s20261203_A",
+ "checkpoint": "/vol/runs/V3T_s20261203/checkpoint-2622",
+ "spec": "/workspace/participant/halo-assay-investigator/assay_lab/v3/tooluse_fix/eval/spec_eval_v3t_s2.json",
+ "spec_sha256": "ba3ac19a87b6260e9b3f50dc5b136107367c6fb77c2a02852a6c9eaaea4ec78a",
+ "extra_files": "/workspace/participant/halo-assay-investigator/assay_lab/v3/tooluse_fix/eval/extra_files_eval_v3t_s2.txt",
+ "extra_files_sha256": "4b1220f66bc7b22ae50f4815bb9e643cdd952a2b788114ed0ac1d2197ec9787b",
+ "extra_files_note": "seed 1's list (39 files, unchanged) + eval/relabel_v3t.py",
+ "files_sha256": {
+  "assay_lab/v3/tooluse_fix/eval/gen_tooluse_v3t.py": "26f20edc115149f829bf448ddd3fc9d363eb79244897947d571e475a15f418ec",
+  "assay_lab/v3/tooluse_fix/eval/analyze_tooluse_v3t.py": "cade01b108991f1d0a48488244f25d4ee6e82f3e866174b482b351090020f8be",
+  "assay_lab/v3/tooluse_fix/eval/eval_v3t_check.py": "fc46b9095a8b50186ab3646fca6547c64bba6eb808802d5078588c46160810eb",
+  "assay_lab/v3/tooluse_fix/ship_rule_v3t.py": "9c55c419883f1680e37b50ecaf87f558a4031c5ba9caf43132836113b75b0830",
+  "assay_lab/v3/tooluse_fix/ship_rule_v3t_s2.py": "5059eaee827e70f5dbf579113e22e53fab2fd6ba2493b2e014e736aa92b1cc22",
+  "assay_lab/v3/tooluse_fix/eval/relabel_v3t.py": "e90b49db89aeae4de86f84239171099fa2de7bc15f85aa46c3ce9c8aeb5b6979",
+  "assay_lab/v3/tooluse_fix/eval/mkspec_eval_v3t_s2.py": "fd7a884511f89d6eb01d327d7d636dd9fa67c661e1f97c15575ea5d984759ae0"
+ },
+ "pinned_inputs_sha256": {
+  "assay_lab/v3/indep/growth_indep.jsonl": "aaf3194828bb9ec0690b2b10b2ce8ee952bd85229505f4ad4eec75256ed6b6d0",
+  "assay_lab/v3/eval/open/growth.jsonl": "fd8a020a0f2f749648b8df86209350fa90f4c0f950d93dce1fb2da0b7ba36da8",
+  "assay_lab/regress/tooluse/items/bfcl_tooluse.jsonl": "2f2abf27abd52b9465375c7f52c03ed1647d8785ad22176d71300277d1389f68",
+  "assay_lab/regress/tooluse/holdout/bfcl_tooluse_holdout.jsonl": "a8c2f11eb7e42e5a9807511c8d75bc3d3e9e8087927a6f505a7b40013e9f1ae5",
+  "assay_lab/v3/eval/g4_regress_v3.py": "f321ab7529cdcf2a5e1a64d7851e6be163560db0d16a5f9a4ff6439093de486b",
+  "assay_lab/v3/eval/run_v3_eval.py": "ee57c07a2c3614b66d6bb1d95790b6483474d3b8a2325bf139d75f6d11fd6b43",
+  "assay_lab/modal/unmerged.py": "8324ce4f0d09ef44d24b2a3a6e48164d67bacd1eab448c463637778c21475c79",
+  "assay_lab/modal/gen_regress.py": "30e3f485bf553a6ecb23a107031f22214285183c1478b761c3fac9986642fcb3"
+ },
+ "app": "assay-lab-v3-tooluse-fix-eval-s2",
+ "label_spend": "v3_tooluse_fix_eval_s2",
+ "steps": [
+  {
+   "name": "check",
+   "expected_s": 5,
+   "basis": "seed 1: 4.3 s",
+   "limit": 300,
+   "stall": 240,
+   "continue_on_error": false
+  },
+  {
+   "name": "tooluse base + V3T_s2",
+   "expected_s": 375,
+   "basis": "seed 1: base 156.7 + V3T 191.3 model-s + ~25 s load/render (V3 arm dropped)",
+   "limit": 1800,
+   "stall": 600,
+   "continue_on_error": true
+  },
+  {
+   "name": "growth_dev_challenge",
+   "expected_s": 44,
+   "basis": "seed 1: 44.0 s",
+   "limit": 300,
+   "stall": 240,
+   "continue_on_error": true
+  },
+  {
+   "name": "cp_dev",
+   "expected_s": 193,
+   "basis": "seed 1: 192.7 s",
+   "limit": 400,
+   "stall": 240,
+   "continue_on_error": true
+  },
+  {
+   "name": "open_growth (GH-L, GH-X)",
+   "expected_s": 198,
+   "basis": "seed 1: 198.4 s",
+   "limit": 1170,
+   "stall": 1200,
+   "continue_on_error": true
+  },
+  {
+   "name": "GH-I",
+   "expected_s": 66,
+   "basis": "seed 1: 66.0 s",
+   "limit": 1200,
+   "stall": 600,
+   "continue_on_error": true
+  },
+  {
+   "name": "G4 gen",
+   "expected_s": 385,
+   "basis": "seed 1: 385.0 s",
+   "limit": 2700,
+   "stall": 600,
+   "continue_on_error": true
+  }
+ ],
+ "cost": {
+  "rate_usd_per_h": 4.395,
+  "container_overhead_s": 90,
+  "expected_s": 1266,
+  "expected_usd": 1.66,
+  "worst_case_all_limits_s": 7870,
+  "worst_case_usd": 9.72,
+  "ifeval_cpu_job": "< $0.05"
+ },
+ "launch": "systemd-run --user --unit=v3-tooluse-fix-eval-s2 bash /workspace/participant/halo-assay-investigator/assay_lab/v3/tooluse_fix/eval/launch_eval_v3t_s2.sh   (after seed-2 training, once runs/V3T_s20261203_meta is on the volume)",
+ "after_the_run": [
+  "1 fetch: modal volume get assay-lab-dec04 out/v3/tooluse_fix/eval_s2 /workspace/participant/halo-assay-investigator/assay_lab/v3/tooluse_fix/eval_s2/fetched/ --force   (expected layout fetched/{CHECKPOINT_V3T.json, tooluse/, growth/, cp/, open/, indep/, regress/}; if the CLI nests it, use the nested dir)",
+  "  and:   modal volume get assay-lab-dec04 runs/V3T_s20261203_meta /workspace/participant/halo-assay-investigator/assay_lab/v3/tooluse_fix/eval_s2/fetched/V3T_meta/ --force",
+  "2 IFEval (Modal CPU, unchanged lab_regress.py): cd /workspace/participant/halo-assay-investigator/assay_lab/modal && APP=assay-lab-regress-v3t-s2-ifeval /workspace/participant/.local/bin/modal run lab_regress.py::score_ifeval --run /workspace/participant/halo-assay-investigator/assay_lab/v3/tooluse_fix/eval_s2/fetched/regress",
+  "2-fallback (as seed 1's pre-registered fallback): modal volume get assay-lab-dec04 out/v3/tooluse_fix/eval_s2/regress /workspace/participant/halo-assay-investigator/assay_lab/regress/raw/main_v3t_s2/ --force; then cd /workspace/participant/halo-assay-investigator/assay_lab/modal && APP=assay-lab-regress-v3t-s2-ifeval /workspace/participant/.local/bin/modal run lab_regress.py::score_ifeval --run main_v3t_s2",
+  "3 G4 score: /workspace/participant/agentenv-posttraining-lab/.venv/bin/python -I -B /workspace/participant/halo-assay-investigator/assay_lab/v3/eval/g4_regress_v3.py score --label V3T_s20261203 --raw /workspace/participant/halo-assay-investigator/assay_lab/v3/tooluse_fix/eval_s2/fetched/regress --run main_v3t_s2 --g4-dir /workspace/participant/halo-assay-investigator/assay_lab/v3/tooluse_fix/eval_s2/g4   (after 2-fallback: --raw /workspace/participant/halo-assay-investigator/assay_lab/regress/raw/main_v3t_s2)",
+  "4 tool-use tables: /workspace/participant/agentenv-posttraining-lab/.venv/bin/python -I -B /workspace/participant/halo-assay-investigator/assay_lab/v3/tooluse_fix/eval/relabel_v3t.py --v3t-label V3T_s20261203 /workspace/participant/halo-assay-investigator/assay_lab/v3/tooluse_fix/eval/analyze_tooluse_v3t.py --raw /workspace/participant/halo-assay-investigator/assay_lab/v3/tooluse_fix/eval_s2/fetched/tooluse --run v3t_s2 --set both --v3t-adapter /vol/runs/V3T_s20261203/checkpoint-2622 --out-dir /workspace/participant/halo-assay-investigator/assay_lab/v3/tooluse_fix/eval_s2/analysis",
+  "5 ship rule, VALIDATION run (seed-2 labels; ship forced false by the label override, A1.3): cd /workspace/participant/halo-assay-investigator/assay_lab/v3/tooluse_fix && /workspace/participant/agentenv-posttraining-lab/.venv/bin/python -I -B ship_rule_v3t_s2.py --out eval_s2/SHIP_RULE_V3T_s2_validation.json --manifest V3T_SFT_MANIFEST.json --train-summary eval_s2/fetched/V3T_meta/train_summary.json --checkpoint-json eval_s2/fetched/CHECKPOINT_V3T.json --eval-spec eval/spec_eval_v3t_s2.json --tooluse-raw eval_s2/fetched/tooluse --g4-json eval_s2/g4/g4_V3T_s20261203.json --g4-validity eval_s2/fetched/regress/validity.json --v3t-growth-dev eval_s2/fetched/growth --v3-growth-dev ../results/dev/growth --v3t-cp-dev eval_s2/fetched/cp/V3T_s20261203_A_dev --v3-cp-dev ../results/dev/V3_s20261202_A_dev --v3t-open eval_s2/fetched/open/V3T_s20261203 --v3-open ../results/open/V3_s20261202 --v3t-indep eval_s2/fetched/indep/V3T_s20261203 --v3-indep ../results/indep/V3_s20261202 --base-growth-dev ../../modal/results/growth --base-cp-dev ../../modal/results/cp/base_A_dev --base-open ../results/open/base --base-indep ../results/indep/base --v3t-label V3T_s20261203 --v3t-dev-label V3T_s20261203_A"
+ ]
+}

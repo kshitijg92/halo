@@ -1,0 +1,28 @@
+{
+ "title": "V3 episode record (one JSON object per line)",
+ "required": ["episode_id", "family", "env", "split", "units", "public", "hidden", "claim_spec", "claim_render",
+              "axes", "trajectory", "oracle", "generator", "render", "pair_key"],
+ "fields": {
+  "episode_id": "str, unique across all V3 files; contract/axes.episode_id(family, generator, seed, key)",
+  "family": "growth | cp | v2 | kill",
+  "env": "<env name>@<sha256 prefix of the frozen env file>, e.g. growth_stage0@<first 12 hex of growth.py>",
+  "split": "train | ho_open | ho_sealed",
+  "units": "list of {type, value[, lab]} covering EVERY data unit the episode touches (target, distractors, every table row's lab/line/plate, compounds, operators). See ledger/ledger.py",
+  "public": "the exact public case object the family's frozen env expects (growth: case_id,family,claim,description,menu,budget; cp/v2/kill: their own)",
+  "hidden": "the exact hidden object the frozen scorer reads",
+  "claim_spec": "{claim_type, semantics (machine-readable formal claim), slots (values used to fill wording)}",
+  "claim_render": "{string_id, slots} naming the registry string that produced public claim text; gate re-renders and compares. Use a list for multi-string claims",
+  "axes": "dict with at least: claim_type, operator (or null), verdict, schema_id, column_order (list), column_order_class (train|heldout), n_rows, plan_shape, n_actions, nulls (int), wording_pool (train|eval|frozen)",
+  "trajectory": "list of oracle assistant actions (dicts) in order, ending with the verdict action",
+  "oracle": "{strict: true, verdict_accuracy: true, ...} from replaying trajectory through the frozen scorer",
+  "generator": "{name, seed, code_sha256}",
+  "render": "train_wording | eval_wording | placeholder (placeholder = before W2 re-render)",
+  "pair_key": "str; held-out episodes rendered twice (train vs eval wording) share pair_key; train episodes: equal to episode_id"
+ },
+ "families": {
+  "growth": {"env_file": "overnight_assay/growth_stage0/growth.py", "verdicts": ["supported", "refuted", "unresolved"]},
+  "cp": {"env_file": "assay_lab/cellpainting/code/env.py", "verdicts": ["supported", "refuted", "unresolved"]},
+  "v2": {"env_file": "assay_lab/v2/code/engine.py", "verdicts": ["supported", "refuted", "unresolved"]},
+  "kill": {"env_file": "assay_lab/v2/kill/code/kengine.py", "verdicts": ["supported", "refuted", "unresolved"]}
+ }
+}

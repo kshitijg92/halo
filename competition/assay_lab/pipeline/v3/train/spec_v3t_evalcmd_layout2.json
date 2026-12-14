@@ -1,0 +1,70 @@
+[
+ {
+  "cmd": [
+   "PY",
+   "-I",
+   "-B",
+   "/workspace/participant/halo-assay-investigator/submission/local/stage_v3t_adapter.py",
+   "--src",
+   "/vol/runs/V3T_s20261202/checkpoint-2622",
+   "--dst",
+   "/vol/staged/V3T_s20261202_layout2",
+   "--card",
+   "/workspace/participant/halo-assay-investigator/submission/local/model_card_v3t.md"
+  ],
+  "cwd": "/tmp",
+  "limit": 300,
+  "stall": 120,
+  "continue_on_error": false
+ },
+ {
+  "cmd": [
+   "PY",
+   "/workspace/participant/halo-assay-investigator/submission/halo/competition/assay_lab/run_eval.py",
+   "--model",
+   "/vol/staged/V3T_s20261202_layout2",
+   "--data",
+   "/workspace/participant/halo-assay-investigator/submission/eval_data_dev",
+   "--split",
+   "dev",
+   "--seed",
+   "1",
+   "--out",
+   "/vol/out/v3/evalcmd_layout2/V3T_s20261202"
+  ],
+  "cwd": "/workspace/participant/halo-assay-investigator/submission/halo",
+  "limit": 1800,
+  "stall": 900,
+  "continue_on_error": true,
+  "env": {
+   "HF_HUB_OFFLINE": "0"
+  }
+ },
+ {
+  "cmd": [
+   "PY",
+   "/workspace/participant/halo-assay-investigator/submission/halo/competition/assay_lab/run_eval.py",
+   "--model",
+   "/vol/staged/V3T_s20261202_layout2",
+   "--data",
+   "/workspace/participant/halo-assay-investigator/submission/eval_data_dev",
+   "--split",
+   "dev",
+   "--seed",
+   "1",
+   "--out",
+   "/vol/out/v3/evalcmd_layout2/V3T_s20261202_v3open",
+   "--v3-sealed",
+   "/workspace/participant/halo-assay-investigator/submission/v3_open_mirror",
+   "--cp-data-root",
+   "/workspace/participant/halo-assay-investigator/assay_lab/v3/cp/work"
+  ],
+  "cwd": "/workspace/participant/halo-assay-investigator/submission/halo",
+  "limit": 3000,
+  "stall": 900,
+  "continue_on_error": true,
+  "env": {
+   "HF_HUB_OFFLINE": "0"
+  }
+ }
+]

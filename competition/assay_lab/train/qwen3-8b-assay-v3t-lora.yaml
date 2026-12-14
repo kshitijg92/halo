@@ -1,0 +1,55 @@
+# V3T s20261202: V3's Halo SFT recipe on V3's 11,991 rows + 1993 tool-use rehearsal rows (13984 rows, 2622 updates = 3.0 passes). Written by competition/assay_lab/pipeline/v3/tooluse_fix/mkspec_train_v3t.py (dataset id filled in afterwards).
+# Manifest form: equal to competition/assay_lab/train/qwen3-8b-assay-v3-lora.yaml except dataset, max_steps, save_steps, output_dir.
+# Launch from the Halo repo root: python scripts/training/sft.py <this file>
+model_name_or_path: Qwen/Qwen3-8B
+dataset:
+- kshgupta1/assay-lab-train-v3t@train
+conversation_field: messages
+chat_template: competition/assay_lab/envs/growth/chat.jinja
+force_chat_template: true
+train_on_completions_only: true
+assistant_message_template: '<|im_start|>assistant
+
+  <think>
+
+
+  </think>
+
+
+  '
+test_size: null
+use_peft: true
+lora_r: 16
+lora_alpha: 32
+lora_target_modules:
+- q_proj
+- k_proj
+- v_proj
+- o_proj
+- gate_proj
+- up_proj
+- down_proj
+seed: 20261202
+learning_rate: 0.0001
+lr_scheduler_type: cosine
+warmup_steps: 5
+num_train_epochs: 2
+max_steps: 2622
+per_device_train_batch_size: 4
+gradient_accumulation_steps: 4
+max_length: 3072
+packing: false
+bf16: true
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+output_dir: outputs/assay-lab-v3t-s20261202
+eval_strategy: 'no'
+save_strategy: steps
+save_steps: 437
+save_total_limit: 7
+save_only_model: true
+logging_steps: 5
+logging_first_step: true
+report_to: none
+dataloader_num_workers: 0

@@ -1,0 +1,3409 @@
+{
+  "adapter_sha256": "86f3381c953add0e64d126510f14c51c6cd9543c83df44edb201b94be3a7f5cd",
+  "arms": {
+    "V3D": {
+      "arc_off": {
+        "groups": {
+          "all": {
+            "absent": 96,
+            "at_cap": 1,
+            "closed": 0,
+            "correct": 87,
+            "credit_in_unclosed": 0,
+            "legacy_correct": 87,
+            "malformed": 0,
+            "n": 96,
+            "new_tokens": 242,
+            "parsed": 96,
+            "strict": 86,
+            "unclosed": 0,
+            "unclosed_at_cap": 0,
+            "unclosed_at_eos": 0
+          }
+        },
+        "seconds": 3.6
+      },
+      "arc_on": {
+        "groups": {
+          "all": {
+            "absent": 0,
+            "at_cap": 0,
+            "closed": 96,
+            "correct": 90,
+            "credit_in_unclosed": 0,
+            "legacy_correct": 90,
+            "malformed": 0,
+            "n": 96,
+            "new_tokens": 4456,
+            "parsed": 96,
+            "strict": 90,
+            "unclosed": 0,
+            "unclosed_at_cap": 0,
+            "unclosed_at_eos": 0
+          },
+          "prefix_128": {
+            "absent": 0,
+            "at_cap": 5,
+            "closed": 91,
+            "correct": 86,
+            "credit_in_unclosed": 0,
+            "legacy_correct": 86,
+            "malformed": 0,
+            "n": 96,
+            "new_tokens": 4224,
+            "parsed": 91,
+            "strict": 86,
+            "unclosed": 5,
+            "unclosed_at_cap": 5,
+            "unclosed_at_eos": 0
+          },
+          "prefix_2048": {
+            "absent": 0,
+            "at_cap": 0,
+            "closed": 96,
+            "correct": 90,
+            "credit_in_unclosed": 0,
+            "legacy_correct": 90,
+            "malformed": 0,
+            "n": 96,
+            "new_tokens": 4456,
+            "parsed": 96,
+            "strict": 90,
+            "unclosed": 0,
+            "unclosed_at_cap": 0,
+            "unclosed_at_eos": 0
+          },
+          "prefix_512": {
+            "absent": 0,
+            "at_cap": 0,
+            "closed": 96,
+            "correct": 90,
+            "credit_in_unclosed": 0,
+            "legacy_correct": 90,
+            "malformed": 0,
+            "n": 96,
+            "new_tokens": 4456,
+            "parsed": 96,
+            "strict": 90,
+            "unclosed": 0,
+            "unclosed_at_cap": 0,
+            "unclosed_at_eos": 0
+          }
+        },
+        "seconds": 31.11
+      },
+      "bfcl": {
+        "groups": {
+          "ast": {
+            "absent": 96,
+            "at_cap": 0,
+            "bare_json": 0,
+            "checker_error": 0,
+            "closed": 0,
+            "correct": 91,
+            "has_tag": 95,
+            "malformed": 0,
+            "n": 96,
+            "new_tokens": 7675,
+            "unclosed": 0,
+            "unclosed_at_cap": 0,
+            "unclosed_at_eos": 0
+          },
+          "irrelevance": {
+            "absent": 48,
+            "at_cap": 1,
+            "bare_json": 0,
+            "checker_error": 0,
+            "closed": 0,
+            "correct": 37,
+            "has_tag": 11,
+            "malformed": 0,
+            "n": 48,
+            "new_tokens": 4259,
+            "plain_complete": 36,
+            "unclosed": 0,
+            "unclosed_at_cap": 0,
+            "unclosed_at_eos": 0
+          },
+          "multiple": {
+            "absent": 24,
+            "at_cap": 0,
+            "bare_json": 0,
+            "checker_error": 0,
+            "closed": 0,
+            "correct": 23,
+            "has_tag": 24,
+            "malformed": 0,
+            "n": 24,
+            "new_tokens": 906,
+            "unclosed": 0,
+            "unclosed_at_cap": 0,
+            "unclosed_at_eos": 0
+          },
+          "parallel": {
+            "absent": 24,
+            "at_cap": 0,
+            "bare_json": 0,
+            "checker_error": 0,
+            "closed": 0,
+            "correct": 21,
+            "has_tag": 23,
+            "malformed": 0,
+            "n": 24,
+            "new_tokens": 3035,
+            "unclosed": 0,
+            "unclosed_at_cap": 0,
+            "unclosed_at_eos": 0
+          },
+          "parallel_multiple": {
+            "absent": 24,
+            "at_cap": 0,
+            "bare_json": 0,
+            "checker_error": 0,
+            "closed": 0,
+            "correct": 23,
+            "has_tag": 24,
+            "malformed": 0,
+            "n": 24,
+            "new_tokens": 2847,
+            "unclosed": 0,
+            "unclosed_at_cap": 0,
+            "unclosed_at_eos": 0
+          },
+          "simple": {
+            "absent": 24,
+            "at_cap": 0,
+            "bare_json": 0,
+            "checker_error": 0,
+            "closed": 0,
+            "correct": 24,
+            "has_tag": 24,
+            "malformed": 0,
+            "n": 24,
+            "new_tokens": 887,
+            "unclosed": 0,
+            "unclosed_at_cap": 0,
+            "unclosed_at_eos": 0
+          }
+        },
+        "seconds": 80.46
+      },
+      "gsm8k": {
+        "groups": {
+          "all": {
+            "absent": 96,
+            "at_cap": 0,
+            "closed": 0,
+            "correct": 91,
+            "credit_in_unclosed": 0,
+            "legacy_correct": 91,
+            "malformed": 0,
+            "n": 96,
+            "new_tokens": 24210,
+            "parsed": 96,
+            "strict": 91,
+            "unclosed": 0,
+            "unclosed_at_cap": 0,
+            "unclosed_at_eos": 0
+          }
+        },
+        "seconds": 64.7
+      },
+      "mmlu": {
+        "groups": {
+          "all": {
+            "absent": 128,
+            "at_cap": 19,
+            "closed": 0,
+            "correct": 87,
+            "credit_in_unclosed": 0,
+            "legacy_correct": 87,
+            "malformed": 0,
+            "n": 128,
+            "new_tokens": 1218,
+            "parsed": 115,
+            "strict": 82,
+            "unclosed": 0,
+            "unclosed_at_cap": 0,
+            "unclosed_at_eos": 0
+          }
+        },
+        "seconds": 11.14
+      },
+      "mock_json": {
+        "groups": {
+          "calls": {
+            "absent": 128,
+            "at_cap": 0,
+            "bare_json": 109,
+            "closed": 0,
+            "content_in_any_form": 109,
+            "correct": 109,
+            "fenced_json": 0,
+            "has_tag": 0,
+            "malformed": 0,
+            "n": 128,
+            "native": 0,
+            "new_tokens": 2773,
+            "unclosed": 0,
+            "unclosed_at_cap": 0,
+            "unclosed_at_eos": 0
+          },
+          "direct": {
+            "absent": 32,
+            "at_cap": 0,
+            "closed": 0,
+            "correct": 32,
+            "has_tag": 0,
+            "malformed": 0,
+            "n": 32,
+            "new_tokens": 163,
+            "unclosed": 0,
+            "unclosed_at_cap": 0,
+            "unclosed_at_eos": 0
+          },
+          "form_0": {
+            "absent": 32,
+            "at_cap": 0,
+            "bare_json": 32,
+            "closed": 0,
+            "content_in_any_form": 32,
+            "correct": 32,
+            "fenced_json": 0,
+            "has_tag": 0,
+            "malformed": 0,
+            "n": 32,
+            "native": 0,
+            "new_tokens": 666,
+            "unclosed": 0,
+            "unclosed_at_cap": 0,
+            "unclosed_at_eos": 0
+          },
+          "form_1": {
+            "absent": 32,
+            "at_cap": 0,
+            "bare_json": 32,
+            "closed": 0,
+            "content_in_any_form": 32,
+            "correct": 32,
+            "fenced_json": 0,
+            "has_tag": 0,
+            "malformed": 0,
+            "n": 32,
+            "native": 0,
+            "new_tokens": 758,
+            "unclosed": 0,
+            "unclosed_at_cap": 0,
+            "unclosed_at_eos": 0
+          },
+          "form_2": {
+            "absent": 32,
+            "at_cap": 0,
+            "bare_json": 15,
+            "closed": 0,
+            "content_in_any_form": 15,
+            "correct": 15,
+            "fenced_json": 0,
+            "has_tag": 0,
+            "malformed": 0,
+            "n": 32,
+            "native": 0,
+            "new_tokens": 679,
+            "unclosed": 0,
+            "unclosed_at_cap": 0,
+            "unclosed_at_eos": 0
+          },
+          "form_3": {
+            "absent": 32,
+            "at_cap": 0,
+            "bare_json": 30,
+            "closed": 0,
+            "content_in_any_form": 30,
+            "correct": 30,
+            "fenced_json": 0,
+            "has_tag": 0,
+            "malformed": 0,
+            "n": 32,
+            "native": 0,
+            "new_tokens": 670,
+            "unclosed": 0,
+            "unclosed_at_cap": 0,
+            "unclosed_at_eos": 0
+          }
+        },
+        "seconds": 7.9
+      },
+      "mock_native": {
+        "groups": {
+          "calls": {
+            "absent": 128,
+            "at_cap": 0,
+            "bare_json": 0,
+            "closed": 0,
+            "content_in_any_form": 128,
+            "correct": 128,
+            "fenced_json": 0,
+            "has_tag": 128,
+            "malformed": 0,
+            "n": 128,
+            "native": 128,
+            "new_tokens": 3928,
+            "unclosed": 0,
+            "unclosed_at_cap": 0,
+            "unclosed_at_eos": 0
+          },
+          "direct": {
+            "absent": 32,
+            "at_cap": 0,
+            "closed": 0,
+            "correct": 32,
+            "has_tag": 0,
+            "malformed": 0,
+            "n": 32,
+            "new_tokens": 163,
+            "unclosed": 0,
+            "unclosed_at_cap": 0,
+            "unclosed_at_eos": 0
+          },
+          "form_0": {
+            "absent": 32,
+            "at_cap": 0,
+            "bare_json": 0,
+            "closed": 0,
+            "content_in_any_form": 32,
+            "correct": 32,
+            "fenced_json": 0,
+            "has_tag": 32,
+            "malformed": 0,
+            "n": 32,
+            "native": 32,
+            "new_tokens": 954,
+            "unclosed": 0,
+            "unclosed_at_cap": 0,
+            "unclosed_at_eos": 0
+          },
+          "form_1": {
+            "absent": 32,
+            "at_cap": 0,
+            "bare_json": 0,
+            "closed": 0,
+            "content_in_any_form": 32,
+            "correct": 32,
+            "fenced_json": 0,
+            "has_tag": 32,
+            "malformed": 0,
+            "n": 32,
+            "native": 32,
+            "new_tokens": 1046,
+            "unclosed": 0,
+            "unclosed_at_cap": 0,
+            "unclosed_at_eos": 0
+          },
+          "form_2": {
+            "absent": 32,
+            "at_cap": 0,
+            "bare_json": 0,
+            "closed": 0,
+            "content_in_any_form": 32,
+            "correct": 32,
+            "fenced_json": 0,
+            "has_tag": 32,
+            "malformed": 0,
+            "n": 32,
+            "native": 32,
+            "new_tokens": 968,
+            "unclosed": 0,
+            "unclosed_at_cap": 0,
+            "unclosed_at_eos": 0
+          },
+          "form_3": {
+            "absent": 32,
+            "at_cap": 0,
+            "bare_json": 0,
+            "closed": 0,
+            "content_in_any_form": 32,
+            "correct": 32,
+            "fenced_json": 0,
+            "has_tag": 32,
+            "malformed": 0,
+            "n": 32,
+            "native": 32,
+            "new_tokens": 960,
+            "unclosed": 0,
+            "unclosed_at_cap": 0,
+            "unclosed_at_eos": 0
+          }
+        },
+        "seconds": 12.16
+      }
+    },
+    "base": {
+      "arc_off": {
+        "groups": {
+          "all": {
+            "absent": 96,
+            "at_cap": 14,
+            "closed": 0,
+            "correct": 80,
+            "credit_in_unclosed": 0,
+            "legacy_correct": 80,
+            "malformed": 0,
+            "n": 96,
+            "new_tokens": 1185,
+            "parsed": 88,
+            "strict": 24,
+            "unclosed": 0,
+            "unclosed_at_cap": 0,
+            "unclosed_at_eos": 0
+          }
+        },
+        "seconds": 10.6
+      },
+      "arc_on": {
+        "groups": {
+          "all": {
+            "absent": 0,
+            "at_cap": 0,
+            "closed": 96,
+            "correct": 65,
+            "credit_in_unclosed": 0,
+            "legacy_correct": 65,
+            "malformed": 0,
+            "n": 96,
+            "new_tokens": 88124,
+            "parsed": 68,
+            "strict": 22,
+            "unclosed": 0,
+            "unclosed_at_cap": 0,
+            "unclosed_at_eos": 0
+          },
+          "prefix_128": {
+            "absent": 0,
+            "at_cap": 96,
+            "closed": 0,
+            "correct": 0,
+            "credit_in_unclosed": 4,
+            "legacy_correct": 4,
+            "malformed": 0,
+            "n": 96,
+            "new_tokens": 12288,
+            "parsed": 0,
+            "strict": 0,
+            "unclosed": 96,
+            "unclosed_at_cap": 96,
+            "unclosed_at_eos": 0
+          },
+          "prefix_2048": {
+            "absent": 0,
+            "at_cap": 9,
+            "closed": 89,
+            "correct": 62,
+            "credit_in_unclosed": 2,
+            "legacy_correct": 64,
+            "malformed": 0,
+            "n": 96,
+            "new_tokens": 80355,
+            "parsed": 63,
+            "strict": 22,
+            "unclosed": 7,
+            "unclosed_at_cap": 7,
+            "unclosed_at_eos": 0
+          },
+          "prefix_512": {
+            "absent": 0,
+            "at_cap": 63,
+            "closed": 50,
+            "correct": 39,
+            "credit_in_unclosed": 8,
+            "legacy_correct": 47,
+            "malformed": 0,
+            "n": 96,
+            "new_tokens": 44527,
+            "parsed": 42,
+            "strict": 16,
+            "unclosed": 46,
+            "unclosed_at_cap": 46,
+            "unclosed_at_eos": 0
+          }
+        },
+        "seconds": 413.06
+      },
+      "bfcl": {
+        "groups": {
+          "ast": {
+            "absent": 96,
+            "at_cap": 0,
+            "bare_json": 0,
+            "checker_error": 0,
+            "closed": 0,
+            "correct": 92,
+            "has_tag": 96,
+            "malformed": 0,
+            "n": 96,
+            "new_tokens": 7628,
+            "unclosed": 0,
+            "unclosed_at_cap": 0,
+            "unclosed_at_eos": 0
+          },
+          "irrelevance": {
+            "absent": 48,
+            "at_cap": 1,
+            "bare_json": 0,
+            "checker_error": 0,
+            "closed": 0,
+            "correct": 37,
+            "has_tag": 11,
+            "malformed": 0,
+            "n": 48,
+            "new_tokens": 4075,
+            "plain_complete": 36,
+            "unclosed": 0,
+            "unclosed_at_cap": 0,
+            "unclosed_at_eos": 0
+          },
+          "multiple": {
+            "absent": 24,
+            "at_cap": 0,
+            "bare_json": 0,
+            "checker_error": 0,
+            "closed": 0,
+            "correct": 24,
+            "has_tag": 24,
+            "malformed": 0,
+            "n": 24,
+            "new_tokens": 906,
+            "unclosed": 0,
+            "unclosed_at_cap": 0,
+            "unclosed_at_eos": 0
+          },
+          "parallel": {
+            "absent": 24,
+            "at_cap": 0,
+            "bare_json": 0,
+            "checker_error": 0,
+            "closed": 0,
+            "correct": 22,
+            "has_tag": 24,
+            "malformed": 0,
+            "n": 24,
+            "new_tokens": 3027,
+            "unclosed": 0,
+            "unclosed_at_cap": 0,
+            "unclosed_at_eos": 0
+          },
+          "parallel_multiple": {
+            "absent": 24,
+            "at_cap": 0,
+            "bare_json": 0,
+            "checker_error": 0,
+            "closed": 0,
+            "correct": 22,
+            "has_tag": 24,
+            "malformed": 0,
+            "n": 24,
+            "new_tokens": 2808,
+            "unclosed": 0,
+            "unclosed_at_cap": 0,
+            "unclosed_at_eos": 0
+          },
+          "simple": {
+            "absent": 24,
+            "at_cap": 0,
+            "bare_json": 0,
+            "checker_error": 0,
+            "closed": 0,
+            "correct": 24,
+            "has_tag": 24,
+            "malformed": 0,
+            "n": 24,
+            "new_tokens": 887,
+            "unclosed": 0,
+            "unclosed_at_cap": 0,
+            "unclosed_at_eos": 0
+          }
+        },
+        "seconds": 85.87
+      },
+      "gsm8k": {
+        "groups": {
+          "all": {
+            "absent": 96,
+            "at_cap": 1,
+            "closed": 0,
+            "correct": 89,
+            "credit_in_unclosed": 0,
+            "legacy_correct": 89,
+            "malformed": 0,
+            "n": 96,
+            "new_tokens": 27813,
+            "parsed": 96,
+            "strict": 89,
+            "unclosed": 0,
+            "unclosed_at_cap": 0,
+            "unclosed_at_eos": 0
+          }
+        },
+        "seconds": 44.74
+      },
+      "mmlu": {
+        "groups": {
+          "all": {
+            "absent": 128,
+            "at_cap": 82,
+            "closed": 0,
+            "correct": 58,
+            "credit_in_unclosed": 0,
+            "legacy_correct": 58,
+            "malformed": 0,
+            "n": 128,
+            "new_tokens": 4232,
+            "parsed": 74,
+            "strict": 20,
+            "unclosed": 0,
+            "unclosed_at_cap": 0,
+            "unclosed_at_eos": 0
+          }
+        },
+        "seconds": 7.73
+      },
+      "mock_json": {
+        "groups": {
+          "calls": {
+            "absent": 128,
+            "at_cap": 0,
+            "bare_json": 120,
+            "closed": 0,
+            "content_in_any_form": 120,
+            "correct": 120,
+            "fenced_json": 0,
+            "has_tag": 0,
+            "malformed": 0,
+            "n": 128,
+            "native": 0,
+            "new_tokens": 4245,
+            "unclosed": 0,
+            "unclosed_at_cap": 0,
+            "unclosed_at_eos": 0
+          },
+          "direct": {
+            "absent": 32,
+            "at_cap": 0,
+            "closed": 0,
+            "correct": 32,
+            "has_tag": 0,
+            "malformed": 0,
+            "n": 32,
+            "new_tokens": 163,
+            "unclosed": 0,
+            "unclosed_at_cap": 0,
+            "unclosed_at_eos": 0
+          },
+          "form_0": {
+            "absent": 32,
+            "at_cap": 0,
+            "bare_json": 32,
+            "closed": 0,
+            "content_in_any_form": 32,
+            "correct": 32,
+            "fenced_json": 0,
+            "has_tag": 0,
+            "malformed": 0,
+            "n": 32,
+            "native": 0,
+            "new_tokens": 1029,
+            "unclosed": 0,
+            "unclosed_at_cap": 0,
+            "unclosed_at_eos": 0
+          },
+          "form_1": {
+            "absent": 32,
+            "at_cap": 0,
+            "bare_json": 32,
+            "closed": 0,
+            "content_in_any_form": 32,
+            "correct": 32,
+            "fenced_json": 0,
+            "has_tag": 0,
+            "malformed": 0,
+            "n": 32,
+            "native": 0,
+            "new_tokens": 1157,
+            "unclosed": 0,
+            "unclosed_at_cap": 0,
+            "unclosed_at_eos": 0
+          },
+          "form_2": {
+            "absent": 32,
+            "at_cap": 0,
+            "bare_json": 24,
+            "closed": 0,
+            "content_in_any_form": 24,
+            "correct": 24,
+            "fenced_json": 0,
+            "has_tag": 0,
+            "malformed": 0,
+            "n": 32,
+            "native": 0,
+            "new_tokens": 1042,
+            "unclosed": 0,
+            "unclosed_at_cap": 0,
+            "unclosed_at_eos": 0
+          },
+          "form_3": {
+            "absent": 32,
+            "at_cap": 0,
+            "bare_json": 32,
+            "closed": 0,
+            "content_in_any_form": 32,
+            "correct": 32,
+            "fenced_json": 0,
+            "has_tag": 0,
+            "malformed": 0,
+            "n": 32,
+            "native": 0,
+            "new_tokens": 1017,
+            "unclosed": 0,
+            "unclosed_at_cap": 0,
+            "unclosed_at_eos": 0
+          }
+        },
+        "seconds": 7.99
+      },
+      "mock_native": {
+        "groups": {
+          "calls": {
+            "absent": 128,
+            "at_cap": 0,
+            "bare_json": 0,
+            "closed": 0,
+            "content_in_any_form": 128,
+            "correct": 128,
+            "fenced_json": 0,
+            "has_tag": 128,
+            "malformed": 0,
+            "n": 128,
+            "native": 128,
+            "new_tokens": 3928,
+            "unclosed": 0,
+            "unclosed_at_cap": 0,
+            "unclosed_at_eos": 0
+          },
+          "direct": {
+            "absent": 32,
+            "at_cap": 0,
+            "closed": 0,
+            "correct": 32,
+            "has_tag": 0,
+            "malformed": 0,
+            "n": 32,
+            "new_tokens": 163,
+            "unclosed": 0,
+            "unclosed_at_cap": 0,
+            "unclosed_at_eos": 0
+          },
+          "form_0": {
+            "absent": 32,
+            "at_cap": 0,
+            "bare_json": 0,
+            "closed": 0,
+            "content_in_any_form": 32,
+            "correct": 32,
+            "fenced_json": 0,
+            "has_tag": 32,
+            "malformed": 0,
+            "n": 32,
+            "native": 32,
+            "new_tokens": 954,
+            "unclosed": 0,
+            "unclosed_at_cap": 0,
+            "unclosed_at_eos": 0
+          },
+          "form_1": {
+            "absent": 32,
+            "at_cap": 0,
+            "bare_json": 0,
+            "closed": 0,
+            "content_in_any_form": 32,
+            "correct": 32,
+            "fenced_json": 0,
+            "has_tag": 32,
+            "malformed": 0,
+            "n": 32,
+            "native": 32,
+            "new_tokens": 1046,
+            "unclosed": 0,
+            "unclosed_at_cap": 0,
+            "unclosed_at_eos": 0
+          },
+          "form_2": {
+            "absent": 32,
+            "at_cap": 0,
+            "bare_json": 0,
+            "closed": 0,
+            "content_in_any_form": 32,
+            "correct": 32,
+            "fenced_json": 0,
+            "has_tag": 32,
+            "malformed": 0,
+            "n": 32,
+            "native": 32,
+            "new_tokens": 968,
+            "unclosed": 0,
+            "unclosed_at_cap": 0,
+            "unclosed_at_eos": 0
+          },
+          "form_3": {
+            "absent": 32,
+            "at_cap": 0,
+            "bare_json": 0,
+            "closed": 0,
+            "content_in_any_form": 32,
+            "correct": 32,
+            "fenced_json": 0,
+            "has_tag": 32,
+            "malformed": 0,
+            "n": 32,
+            "native": 32,
+            "new_tokens": 960,
+            "unclosed": 0,
+            "unclosed_at_cap": 0,
+            "unclosed_at_eos": 0
+          }
+        },
+        "seconds": 7.8
+      }
+    }
+  },
+  "batch": 32,
+  "budget_seconds": 2880,
+  "caps": {
+    "arc_off": 48,
+    "arc_on": 8192,
+    "bfcl": 512,
+    "gsm8k": 768,
+    "mmlu": 48,
+    "mock_json": 128,
+    "mock_native": 128
+  },
+  "complete": true,
+  "config_sha256": "f9f0436c5ba2b2e905c08acab4fbcba336b5cdab065a43a2662aa7141b569c93",
+  "input_checks": {
+    "arc_off": {
+      "max_prompt": 146,
+      "n": 96,
+      "prompts_sha256": "5c58451fc510fd75dc65bc1055fe37a1e68c89dacb4ca8ec0d41878f2171cb5a",
+      "token_ids_sha256": "978148c8b5d0ab2c1d890fd74dbaf835dab6d4c49e7f60244dff893227385af4"
+    },
+    "arc_on": {
+      "max_prompt": 142,
+      "n": 96,
+      "prompts_sha256": "6d86de2ece455b099cde1e3b9d7dce996f66814d1fecb349fd8d782443a21eaa",
+      "token_ids_sha256": "e7e6794c73e5590769b1e4352e2816b7e4f17723abed60ec0520ee60af7ed660"
+    },
+    "bfcl": {
+      "max_prompt": 806,
+      "n": 144,
+      "prompts_sha256": "8578c3c2b3e9a21247b863c698b325cf7ecbaed3e0ed43c84d626ee402ad36b1",
+      "token_ids_sha256": "34f1c7fdea9a2f61531ea94110af4c31eb993675416ac0b60c3479232105b066"
+    },
+    "gsm8k": {
+      "max_prompt": 150,
+      "n": 96,
+      "prompts_sha256": "b39688df388fd64ba64f23e17b62b76c6cff7c56ff1a4cc8f0381902565a7fff",
+      "token_ids_sha256": "d40e22f41e9e1a2000b4cb09fe708fa8075cbc4528922cdc09746ec454b59d50"
+    },
+    "mmlu": {
+      "max_prompt": 235,
+      "n": 128,
+      "prompts_sha256": "eecd17a6340cf81e746325395641f1646fefe0ec6b1884104393a6149cb88e9f",
+      "token_ids_sha256": "b16e0651c05f12e8696b5ea236249ff47c8cb7a6c28b79b799e25c2b103cf555"
+    },
+    "mock_json": {
+      "max_prompt": 203,
+      "n": 160,
+      "prompts_sha256": "fc3e3bd59d653508c8a6a74db2d0df3fb4a1e8836f1523d4dd4a2413d633f9ee",
+      "token_ids_sha256": "022707628ea2d8287b42f6baae3285b95eef3b049997cbf46fb6a5b521bd17b2"
+    },
+    "mock_native": {
+      "max_prompt": 439,
+      "n": 160,
+      "prompts_sha256": "4d3ff2192dccf27fe2db065183b97a0a4aea6c94718a90fba1f690c463192d4e",
+      "token_ids_sha256": "742742f9d25884a2fc887254ced4264107c6722cd5ee9e5f0ee434dc3ac47ad3"
+    }
+  },
+  "load_seconds": 23.2,
+  "manifest_sha256": "a67d8f337754ff649a7b90a20295b8a280879960effb92eb5a79f9c49cdbc4fb",
+  "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "paired": {
+    "arc_off": {
+      "all": {
+        "absent": {
+          "base_only": 0,
+          "both": 96,
+          "delta_points": 0.0,
+          "n": 96,
+          "neither": 0,
+          "tuned_only": 0
+        },
+        "at_cap": {
+          "base_only": 13,
+          "both": 1,
+          "delta_points": -13.5417,
+          "n": 96,
+          "neither": 82,
+          "tuned_only": 0
+        },
+        "closed": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 96,
+          "neither": 96,
+          "tuned_only": 0
+        },
+        "correct": {
+          "base_only": 1,
+          "both": 79,
+          "delta_points": 7.2917,
+          "n": 96,
+          "neither": 8,
+          "tuned_only": 8
+        },
+        "credit_in_unclosed": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 96,
+          "neither": 96,
+          "tuned_only": 0
+        },
+        "legacy_correct": {
+          "base_only": 1,
+          "both": 79,
+          "delta_points": 7.2917,
+          "n": 96,
+          "neither": 8,
+          "tuned_only": 8
+        },
+        "malformed": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 96,
+          "neither": 96,
+          "tuned_only": 0
+        },
+        "parsed": {
+          "base_only": 0,
+          "both": 88,
+          "delta_points": 8.3333,
+          "n": 96,
+          "neither": 0,
+          "tuned_only": 8
+        },
+        "strict": {
+          "base_only": 0,
+          "both": 24,
+          "delta_points": 64.5833,
+          "n": 96,
+          "neither": 10,
+          "tuned_only": 62
+        },
+        "unclosed": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 96,
+          "neither": 96,
+          "tuned_only": 0
+        },
+        "unclosed_at_cap": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 96,
+          "neither": 96,
+          "tuned_only": 0
+        },
+        "unclosed_at_eos": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 96,
+          "neither": 96,
+          "tuned_only": 0
+        }
+      }
+    },
+    "arc_on": {
+      "all": {
+        "absent": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 96,
+          "neither": 96,
+          "tuned_only": 0
+        },
+        "at_cap": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 96,
+          "neither": 96,
+          "tuned_only": 0
+        },
+        "closed": {
+          "base_only": 0,
+          "both": 96,
+          "delta_points": 0.0,
+          "n": 96,
+          "neither": 0,
+          "tuned_only": 0
+        },
+        "correct": {
+          "base_only": 4,
+          "both": 61,
+          "delta_points": 26.0417,
+          "n": 96,
+          "neither": 2,
+          "tuned_only": 29
+        },
+        "credit_in_unclosed": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 96,
+          "neither": 96,
+          "tuned_only": 0
+        },
+        "legacy_correct": {
+          "base_only": 4,
+          "both": 61,
+          "delta_points": 26.0417,
+          "n": 96,
+          "neither": 2,
+          "tuned_only": 29
+        },
+        "malformed": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 96,
+          "neither": 96,
+          "tuned_only": 0
+        },
+        "parsed": {
+          "base_only": 0,
+          "both": 68,
+          "delta_points": 29.1667,
+          "n": 96,
+          "neither": 0,
+          "tuned_only": 28
+        },
+        "strict": {
+          "base_only": 0,
+          "both": 22,
+          "delta_points": 70.8333,
+          "n": 96,
+          "neither": 6,
+          "tuned_only": 68
+        },
+        "unclosed": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 96,
+          "neither": 96,
+          "tuned_only": 0
+        },
+        "unclosed_at_cap": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 96,
+          "neither": 96,
+          "tuned_only": 0
+        },
+        "unclosed_at_eos": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 96,
+          "neither": 96,
+          "tuned_only": 0
+        }
+      },
+      "prefix_128": {
+        "absent": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 96,
+          "neither": 96,
+          "tuned_only": 0
+        },
+        "at_cap": {
+          "base_only": 91,
+          "both": 5,
+          "delta_points": -94.7917,
+          "n": 96,
+          "neither": 0,
+          "tuned_only": 0
+        },
+        "closed": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 94.7917,
+          "n": 96,
+          "neither": 5,
+          "tuned_only": 91
+        },
+        "correct": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 89.5833,
+          "n": 96,
+          "neither": 10,
+          "tuned_only": 86
+        },
+        "credit_in_unclosed": {
+          "base_only": 4,
+          "both": 0,
+          "delta_points": -4.1667,
+          "n": 96,
+          "neither": 92,
+          "tuned_only": 0
+        },
+        "legacy_correct": {
+          "base_only": 2,
+          "both": 2,
+          "delta_points": 85.4167,
+          "n": 96,
+          "neither": 8,
+          "tuned_only": 84
+        },
+        "malformed": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 96,
+          "neither": 96,
+          "tuned_only": 0
+        },
+        "parsed": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 94.7917,
+          "n": 96,
+          "neither": 5,
+          "tuned_only": 91
+        },
+        "strict": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 89.5833,
+          "n": 96,
+          "neither": 10,
+          "tuned_only": 86
+        },
+        "unclosed": {
+          "base_only": 91,
+          "both": 5,
+          "delta_points": -94.7917,
+          "n": 96,
+          "neither": 0,
+          "tuned_only": 0
+        },
+        "unclosed_at_cap": {
+          "base_only": 91,
+          "both": 5,
+          "delta_points": -94.7917,
+          "n": 96,
+          "neither": 0,
+          "tuned_only": 0
+        },
+        "unclosed_at_eos": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 96,
+          "neither": 96,
+          "tuned_only": 0
+        }
+      },
+      "prefix_2048": {
+        "absent": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 96,
+          "neither": 96,
+          "tuned_only": 0
+        },
+        "at_cap": {
+          "base_only": 9,
+          "both": 0,
+          "delta_points": -9.375,
+          "n": 96,
+          "neither": 87,
+          "tuned_only": 0
+        },
+        "closed": {
+          "base_only": 0,
+          "both": 89,
+          "delta_points": 7.2917,
+          "n": 96,
+          "neither": 0,
+          "tuned_only": 7
+        },
+        "correct": {
+          "base_only": 1,
+          "both": 61,
+          "delta_points": 29.1667,
+          "n": 96,
+          "neither": 5,
+          "tuned_only": 29
+        },
+        "credit_in_unclosed": {
+          "base_only": 2,
+          "both": 0,
+          "delta_points": -2.0833,
+          "n": 96,
+          "neither": 94,
+          "tuned_only": 0
+        },
+        "legacy_correct": {
+          "base_only": 2,
+          "both": 62,
+          "delta_points": 27.0833,
+          "n": 96,
+          "neither": 4,
+          "tuned_only": 28
+        },
+        "malformed": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 96,
+          "neither": 96,
+          "tuned_only": 0
+        },
+        "parsed": {
+          "base_only": 0,
+          "both": 63,
+          "delta_points": 34.375,
+          "n": 96,
+          "neither": 0,
+          "tuned_only": 33
+        },
+        "strict": {
+          "base_only": 0,
+          "both": 22,
+          "delta_points": 70.8333,
+          "n": 96,
+          "neither": 6,
+          "tuned_only": 68
+        },
+        "unclosed": {
+          "base_only": 7,
+          "both": 0,
+          "delta_points": -7.2917,
+          "n": 96,
+          "neither": 89,
+          "tuned_only": 0
+        },
+        "unclosed_at_cap": {
+          "base_only": 7,
+          "both": 0,
+          "delta_points": -7.2917,
+          "n": 96,
+          "neither": 89,
+          "tuned_only": 0
+        },
+        "unclosed_at_eos": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 96,
+          "neither": 96,
+          "tuned_only": 0
+        }
+      },
+      "prefix_512": {
+        "absent": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 96,
+          "neither": 96,
+          "tuned_only": 0
+        },
+        "at_cap": {
+          "base_only": 63,
+          "both": 0,
+          "delta_points": -65.625,
+          "n": 96,
+          "neither": 33,
+          "tuned_only": 0
+        },
+        "closed": {
+          "base_only": 0,
+          "both": 50,
+          "delta_points": 47.9167,
+          "n": 96,
+          "neither": 0,
+          "tuned_only": 46
+        },
+        "correct": {
+          "base_only": 1,
+          "both": 38,
+          "delta_points": 53.125,
+          "n": 96,
+          "neither": 5,
+          "tuned_only": 52
+        },
+        "credit_in_unclosed": {
+          "base_only": 8,
+          "both": 0,
+          "delta_points": -8.3333,
+          "n": 96,
+          "neither": 88,
+          "tuned_only": 0
+        },
+        "legacy_correct": {
+          "base_only": 1,
+          "both": 46,
+          "delta_points": 44.7917,
+          "n": 96,
+          "neither": 5,
+          "tuned_only": 44
+        },
+        "malformed": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 96,
+          "neither": 96,
+          "tuned_only": 0
+        },
+        "parsed": {
+          "base_only": 0,
+          "both": 42,
+          "delta_points": 56.25,
+          "n": 96,
+          "neither": 0,
+          "tuned_only": 54
+        },
+        "strict": {
+          "base_only": 0,
+          "both": 16,
+          "delta_points": 77.0833,
+          "n": 96,
+          "neither": 6,
+          "tuned_only": 74
+        },
+        "unclosed": {
+          "base_only": 46,
+          "both": 0,
+          "delta_points": -47.9167,
+          "n": 96,
+          "neither": 50,
+          "tuned_only": 0
+        },
+        "unclosed_at_cap": {
+          "base_only": 46,
+          "both": 0,
+          "delta_points": -47.9167,
+          "n": 96,
+          "neither": 50,
+          "tuned_only": 0
+        },
+        "unclosed_at_eos": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 96,
+          "neither": 96,
+          "tuned_only": 0
+        }
+      }
+    },
+    "bfcl": {
+      "ast": {
+        "absent": {
+          "base_only": 0,
+          "both": 96,
+          "delta_points": 0.0,
+          "n": 96,
+          "neither": 0,
+          "tuned_only": 0
+        },
+        "at_cap": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 96,
+          "neither": 96,
+          "tuned_only": 0
+        },
+        "bare_json": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 96,
+          "neither": 96,
+          "tuned_only": 0
+        },
+        "checker_error": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 96,
+          "neither": 96,
+          "tuned_only": 0
+        },
+        "closed": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 96,
+          "neither": 96,
+          "tuned_only": 0
+        },
+        "correct": {
+          "base_only": 2,
+          "both": 90,
+          "delta_points": -1.0417,
+          "n": 96,
+          "neither": 3,
+          "tuned_only": 1
+        },
+        "has_tag": {
+          "base_only": 1,
+          "both": 95,
+          "delta_points": -1.0417,
+          "n": 96,
+          "neither": 0,
+          "tuned_only": 0
+        },
+        "malformed": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 96,
+          "neither": 96,
+          "tuned_only": 0
+        },
+        "unclosed": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 96,
+          "neither": 96,
+          "tuned_only": 0
+        },
+        "unclosed_at_cap": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 96,
+          "neither": 96,
+          "tuned_only": 0
+        },
+        "unclosed_at_eos": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 96,
+          "neither": 96,
+          "tuned_only": 0
+        }
+      },
+      "irrelevance": {
+        "absent": {
+          "base_only": 0,
+          "both": 48,
+          "delta_points": 0.0,
+          "n": 48,
+          "neither": 0,
+          "tuned_only": 0
+        },
+        "at_cap": {
+          "base_only": 0,
+          "both": 1,
+          "delta_points": 0.0,
+          "n": 48,
+          "neither": 47,
+          "tuned_only": 0
+        },
+        "bare_json": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 48,
+          "neither": 48,
+          "tuned_only": 0
+        },
+        "checker_error": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 48,
+          "neither": 48,
+          "tuned_only": 0
+        },
+        "closed": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 48,
+          "neither": 48,
+          "tuned_only": 0
+        },
+        "correct": {
+          "base_only": 0,
+          "both": 37,
+          "delta_points": 0.0,
+          "n": 48,
+          "neither": 11,
+          "tuned_only": 0
+        },
+        "has_tag": {
+          "base_only": 0,
+          "both": 11,
+          "delta_points": 0.0,
+          "n": 48,
+          "neither": 37,
+          "tuned_only": 0
+        },
+        "malformed": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 48,
+          "neither": 48,
+          "tuned_only": 0
+        },
+        "plain_complete": {
+          "base_only": 0,
+          "both": 36,
+          "delta_points": 0.0,
+          "n": 48,
+          "neither": 12,
+          "tuned_only": 0
+        },
+        "unclosed": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 48,
+          "neither": 48,
+          "tuned_only": 0
+        },
+        "unclosed_at_cap": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 48,
+          "neither": 48,
+          "tuned_only": 0
+        },
+        "unclosed_at_eos": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 48,
+          "neither": 48,
+          "tuned_only": 0
+        }
+      },
+      "multiple": {
+        "absent": {
+          "base_only": 0,
+          "both": 24,
+          "delta_points": 0.0,
+          "n": 24,
+          "neither": 0,
+          "tuned_only": 0
+        },
+        "at_cap": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 24,
+          "neither": 24,
+          "tuned_only": 0
+        },
+        "bare_json": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 24,
+          "neither": 24,
+          "tuned_only": 0
+        },
+        "checker_error": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 24,
+          "neither": 24,
+          "tuned_only": 0
+        },
+        "closed": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 24,
+          "neither": 24,
+          "tuned_only": 0
+        },
+        "correct": {
+          "base_only": 1,
+          "both": 23,
+          "delta_points": -4.1667,
+          "n": 24,
+          "neither": 0,
+          "tuned_only": 0
+        },
+        "has_tag": {
+          "base_only": 0,
+          "both": 24,
+          "delta_points": 0.0,
+          "n": 24,
+          "neither": 0,
+          "tuned_only": 0
+        },
+        "malformed": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 24,
+          "neither": 24,
+          "tuned_only": 0
+        },
+        "unclosed": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 24,
+          "neither": 24,
+          "tuned_only": 0
+        },
+        "unclosed_at_cap": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 24,
+          "neither": 24,
+          "tuned_only": 0
+        },
+        "unclosed_at_eos": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 24,
+          "neither": 24,
+          "tuned_only": 0
+        }
+      },
+      "parallel": {
+        "absent": {
+          "base_only": 0,
+          "both": 24,
+          "delta_points": 0.0,
+          "n": 24,
+          "neither": 0,
+          "tuned_only": 0
+        },
+        "at_cap": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 24,
+          "neither": 24,
+          "tuned_only": 0
+        },
+        "bare_json": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 24,
+          "neither": 24,
+          "tuned_only": 0
+        },
+        "checker_error": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 24,
+          "neither": 24,
+          "tuned_only": 0
+        },
+        "closed": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 24,
+          "neither": 24,
+          "tuned_only": 0
+        },
+        "correct": {
+          "base_only": 1,
+          "both": 21,
+          "delta_points": -4.1667,
+          "n": 24,
+          "neither": 2,
+          "tuned_only": 0
+        },
+        "has_tag": {
+          "base_only": 1,
+          "both": 23,
+          "delta_points": -4.1667,
+          "n": 24,
+          "neither": 0,
+          "tuned_only": 0
+        },
+        "malformed": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 24,
+          "neither": 24,
+          "tuned_only": 0
+        },
+        "unclosed": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 24,
+          "neither": 24,
+          "tuned_only": 0
+        },
+        "unclosed_at_cap": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 24,
+          "neither": 24,
+          "tuned_only": 0
+        },
+        "unclosed_at_eos": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 24,
+          "neither": 24,
+          "tuned_only": 0
+        }
+      },
+      "parallel_multiple": {
+        "absent": {
+          "base_only": 0,
+          "both": 24,
+          "delta_points": 0.0,
+          "n": 24,
+          "neither": 0,
+          "tuned_only": 0
+        },
+        "at_cap": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 24,
+          "neither": 24,
+          "tuned_only": 0
+        },
+        "bare_json": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 24,
+          "neither": 24,
+          "tuned_only": 0
+        },
+        "checker_error": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 24,
+          "neither": 24,
+          "tuned_only": 0
+        },
+        "closed": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 24,
+          "neither": 24,
+          "tuned_only": 0
+        },
+        "correct": {
+          "base_only": 0,
+          "both": 22,
+          "delta_points": 4.1667,
+          "n": 24,
+          "neither": 1,
+          "tuned_only": 1
+        },
+        "has_tag": {
+          "base_only": 0,
+          "both": 24,
+          "delta_points": 0.0,
+          "n": 24,
+          "neither": 0,
+          "tuned_only": 0
+        },
+        "malformed": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 24,
+          "neither": 24,
+          "tuned_only": 0
+        },
+        "unclosed": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 24,
+          "neither": 24,
+          "tuned_only": 0
+        },
+        "unclosed_at_cap": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 24,
+          "neither": 24,
+          "tuned_only": 0
+        },
+        "unclosed_at_eos": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 24,
+          "neither": 24,
+          "tuned_only": 0
+        }
+      },
+      "simple": {
+        "absent": {
+          "base_only": 0,
+          "both": 24,
+          "delta_points": 0.0,
+          "n": 24,
+          "neither": 0,
+          "tuned_only": 0
+        },
+        "at_cap": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 24,
+          "neither": 24,
+          "tuned_only": 0
+        },
+        "bare_json": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 24,
+          "neither": 24,
+          "tuned_only": 0
+        },
+        "checker_error": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 24,
+          "neither": 24,
+          "tuned_only": 0
+        },
+        "closed": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 24,
+          "neither": 24,
+          "tuned_only": 0
+        },
+        "correct": {
+          "base_only": 0,
+          "both": 24,
+          "delta_points": 0.0,
+          "n": 24,
+          "neither": 0,
+          "tuned_only": 0
+        },
+        "has_tag": {
+          "base_only": 0,
+          "both": 24,
+          "delta_points": 0.0,
+          "n": 24,
+          "neither": 0,
+          "tuned_only": 0
+        },
+        "malformed": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 24,
+          "neither": 24,
+          "tuned_only": 0
+        },
+        "unclosed": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 24,
+          "neither": 24,
+          "tuned_only": 0
+        },
+        "unclosed_at_cap": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 24,
+          "neither": 24,
+          "tuned_only": 0
+        },
+        "unclosed_at_eos": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 24,
+          "neither": 24,
+          "tuned_only": 0
+        }
+      }
+    },
+    "gsm8k": {
+      "all": {
+        "absent": {
+          "base_only": 0,
+          "both": 96,
+          "delta_points": 0.0,
+          "n": 96,
+          "neither": 0,
+          "tuned_only": 0
+        },
+        "at_cap": {
+          "base_only": 1,
+          "both": 0,
+          "delta_points": -1.0417,
+          "n": 96,
+          "neither": 95,
+          "tuned_only": 0
+        },
+        "closed": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 96,
+          "neither": 96,
+          "tuned_only": 0
+        },
+        "correct": {
+          "base_only": 2,
+          "both": 87,
+          "delta_points": 2.0833,
+          "n": 96,
+          "neither": 3,
+          "tuned_only": 4
+        },
+        "credit_in_unclosed": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 96,
+          "neither": 96,
+          "tuned_only": 0
+        },
+        "legacy_correct": {
+          "base_only": 2,
+          "both": 87,
+          "delta_points": 2.0833,
+          "n": 96,
+          "neither": 3,
+          "tuned_only": 4
+        },
+        "malformed": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 96,
+          "neither": 96,
+          "tuned_only": 0
+        },
+        "parsed": {
+          "base_only": 0,
+          "both": 96,
+          "delta_points": 0.0,
+          "n": 96,
+          "neither": 0,
+          "tuned_only": 0
+        },
+        "strict": {
+          "base_only": 2,
+          "both": 87,
+          "delta_points": 2.0833,
+          "n": 96,
+          "neither": 3,
+          "tuned_only": 4
+        },
+        "unclosed": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 96,
+          "neither": 96,
+          "tuned_only": 0
+        },
+        "unclosed_at_cap": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 96,
+          "neither": 96,
+          "tuned_only": 0
+        },
+        "unclosed_at_eos": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 96,
+          "neither": 96,
+          "tuned_only": 0
+        }
+      }
+    },
+    "mmlu": {
+      "all": {
+        "absent": {
+          "base_only": 0,
+          "both": 128,
+          "delta_points": 0.0,
+          "n": 128,
+          "neither": 0,
+          "tuned_only": 0
+        },
+        "at_cap": {
+          "base_only": 63,
+          "both": 19,
+          "delta_points": -49.2188,
+          "n": 128,
+          "neither": 46,
+          "tuned_only": 0
+        },
+        "closed": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 128,
+          "neither": 128,
+          "tuned_only": 0
+        },
+        "correct": {
+          "base_only": 2,
+          "both": 56,
+          "delta_points": 22.6562,
+          "n": 128,
+          "neither": 39,
+          "tuned_only": 31
+        },
+        "credit_in_unclosed": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 128,
+          "neither": 128,
+          "tuned_only": 0
+        },
+        "legacy_correct": {
+          "base_only": 2,
+          "both": 56,
+          "delta_points": 22.6562,
+          "n": 128,
+          "neither": 39,
+          "tuned_only": 31
+        },
+        "malformed": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 128,
+          "neither": 128,
+          "tuned_only": 0
+        },
+        "parsed": {
+          "base_only": 0,
+          "both": 74,
+          "delta_points": 32.0312,
+          "n": 128,
+          "neither": 13,
+          "tuned_only": 41
+        },
+        "strict": {
+          "base_only": 0,
+          "both": 20,
+          "delta_points": 48.4375,
+          "n": 128,
+          "neither": 46,
+          "tuned_only": 62
+        },
+        "unclosed": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 128,
+          "neither": 128,
+          "tuned_only": 0
+        },
+        "unclosed_at_cap": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 128,
+          "neither": 128,
+          "tuned_only": 0
+        },
+        "unclosed_at_eos": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 128,
+          "neither": 128,
+          "tuned_only": 0
+        }
+      }
+    },
+    "mock_json": {
+      "calls": {
+        "absent": {
+          "base_only": 0,
+          "both": 128,
+          "delta_points": 0.0,
+          "n": 128,
+          "neither": 0,
+          "tuned_only": 0
+        },
+        "at_cap": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 128,
+          "neither": 128,
+          "tuned_only": 0
+        },
+        "bare_json": {
+          "base_only": 11,
+          "both": 109,
+          "delta_points": -8.5938,
+          "n": 128,
+          "neither": 8,
+          "tuned_only": 0
+        },
+        "closed": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 128,
+          "neither": 128,
+          "tuned_only": 0
+        },
+        "content_in_any_form": {
+          "base_only": 11,
+          "both": 109,
+          "delta_points": -8.5938,
+          "n": 128,
+          "neither": 8,
+          "tuned_only": 0
+        },
+        "correct": {
+          "base_only": 11,
+          "both": 109,
+          "delta_points": -8.5938,
+          "n": 128,
+          "neither": 8,
+          "tuned_only": 0
+        },
+        "fenced_json": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 128,
+          "neither": 128,
+          "tuned_only": 0
+        },
+        "has_tag": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 128,
+          "neither": 128,
+          "tuned_only": 0
+        },
+        "malformed": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 128,
+          "neither": 128,
+          "tuned_only": 0
+        },
+        "native": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 128,
+          "neither": 128,
+          "tuned_only": 0
+        },
+        "unclosed": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 128,
+          "neither": 128,
+          "tuned_only": 0
+        },
+        "unclosed_at_cap": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 128,
+          "neither": 128,
+          "tuned_only": 0
+        },
+        "unclosed_at_eos": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 128,
+          "neither": 128,
+          "tuned_only": 0
+        }
+      },
+      "direct": {
+        "absent": {
+          "base_only": 0,
+          "both": 32,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 0,
+          "tuned_only": 0
+        },
+        "at_cap": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 32,
+          "tuned_only": 0
+        },
+        "closed": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 32,
+          "tuned_only": 0
+        },
+        "correct": {
+          "base_only": 0,
+          "both": 32,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 0,
+          "tuned_only": 0
+        },
+        "has_tag": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 32,
+          "tuned_only": 0
+        },
+        "malformed": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 32,
+          "tuned_only": 0
+        },
+        "unclosed": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 32,
+          "tuned_only": 0
+        },
+        "unclosed_at_cap": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 32,
+          "tuned_only": 0
+        },
+        "unclosed_at_eos": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 32,
+          "tuned_only": 0
+        }
+      },
+      "form_0": {
+        "absent": {
+          "base_only": 0,
+          "both": 32,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 0,
+          "tuned_only": 0
+        },
+        "at_cap": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 32,
+          "tuned_only": 0
+        },
+        "bare_json": {
+          "base_only": 0,
+          "both": 32,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 0,
+          "tuned_only": 0
+        },
+        "closed": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 32,
+          "tuned_only": 0
+        },
+        "content_in_any_form": {
+          "base_only": 0,
+          "both": 32,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 0,
+          "tuned_only": 0
+        },
+        "correct": {
+          "base_only": 0,
+          "both": 32,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 0,
+          "tuned_only": 0
+        },
+        "fenced_json": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 32,
+          "tuned_only": 0
+        },
+        "has_tag": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 32,
+          "tuned_only": 0
+        },
+        "malformed": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 32,
+          "tuned_only": 0
+        },
+        "native": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 32,
+          "tuned_only": 0
+        },
+        "unclosed": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 32,
+          "tuned_only": 0
+        },
+        "unclosed_at_cap": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 32,
+          "tuned_only": 0
+        },
+        "unclosed_at_eos": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 32,
+          "tuned_only": 0
+        }
+      },
+      "form_1": {
+        "absent": {
+          "base_only": 0,
+          "both": 32,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 0,
+          "tuned_only": 0
+        },
+        "at_cap": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 32,
+          "tuned_only": 0
+        },
+        "bare_json": {
+          "base_only": 0,
+          "both": 32,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 0,
+          "tuned_only": 0
+        },
+        "closed": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 32,
+          "tuned_only": 0
+        },
+        "content_in_any_form": {
+          "base_only": 0,
+          "both": 32,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 0,
+          "tuned_only": 0
+        },
+        "correct": {
+          "base_only": 0,
+          "both": 32,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 0,
+          "tuned_only": 0
+        },
+        "fenced_json": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 32,
+          "tuned_only": 0
+        },
+        "has_tag": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 32,
+          "tuned_only": 0
+        },
+        "malformed": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 32,
+          "tuned_only": 0
+        },
+        "native": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 32,
+          "tuned_only": 0
+        },
+        "unclosed": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 32,
+          "tuned_only": 0
+        },
+        "unclosed_at_cap": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 32,
+          "tuned_only": 0
+        },
+        "unclosed_at_eos": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 32,
+          "tuned_only": 0
+        }
+      },
+      "form_2": {
+        "absent": {
+          "base_only": 0,
+          "both": 32,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 0,
+          "tuned_only": 0
+        },
+        "at_cap": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 32,
+          "tuned_only": 0
+        },
+        "bare_json": {
+          "base_only": 9,
+          "both": 15,
+          "delta_points": -28.125,
+          "n": 32,
+          "neither": 8,
+          "tuned_only": 0
+        },
+        "closed": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 32,
+          "tuned_only": 0
+        },
+        "content_in_any_form": {
+          "base_only": 9,
+          "both": 15,
+          "delta_points": -28.125,
+          "n": 32,
+          "neither": 8,
+          "tuned_only": 0
+        },
+        "correct": {
+          "base_only": 9,
+          "both": 15,
+          "delta_points": -28.125,
+          "n": 32,
+          "neither": 8,
+          "tuned_only": 0
+        },
+        "fenced_json": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 32,
+          "tuned_only": 0
+        },
+        "has_tag": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 32,
+          "tuned_only": 0
+        },
+        "malformed": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 32,
+          "tuned_only": 0
+        },
+        "native": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 32,
+          "tuned_only": 0
+        },
+        "unclosed": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 32,
+          "tuned_only": 0
+        },
+        "unclosed_at_cap": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 32,
+          "tuned_only": 0
+        },
+        "unclosed_at_eos": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 32,
+          "tuned_only": 0
+        }
+      },
+      "form_3": {
+        "absent": {
+          "base_only": 0,
+          "both": 32,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 0,
+          "tuned_only": 0
+        },
+        "at_cap": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 32,
+          "tuned_only": 0
+        },
+        "bare_json": {
+          "base_only": 2,
+          "both": 30,
+          "delta_points": -6.25,
+          "n": 32,
+          "neither": 0,
+          "tuned_only": 0
+        },
+        "closed": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 32,
+          "tuned_only": 0
+        },
+        "content_in_any_form": {
+          "base_only": 2,
+          "both": 30,
+          "delta_points": -6.25,
+          "n": 32,
+          "neither": 0,
+          "tuned_only": 0
+        },
+        "correct": {
+          "base_only": 2,
+          "both": 30,
+          "delta_points": -6.25,
+          "n": 32,
+          "neither": 0,
+          "tuned_only": 0
+        },
+        "fenced_json": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 32,
+          "tuned_only": 0
+        },
+        "has_tag": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 32,
+          "tuned_only": 0
+        },
+        "malformed": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 32,
+          "tuned_only": 0
+        },
+        "native": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 32,
+          "tuned_only": 0
+        },
+        "unclosed": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 32,
+          "tuned_only": 0
+        },
+        "unclosed_at_cap": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 32,
+          "tuned_only": 0
+        },
+        "unclosed_at_eos": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 32,
+          "tuned_only": 0
+        }
+      }
+    },
+    "mock_native": {
+      "calls": {
+        "absent": {
+          "base_only": 0,
+          "both": 128,
+          "delta_points": 0.0,
+          "n": 128,
+          "neither": 0,
+          "tuned_only": 0
+        },
+        "at_cap": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 128,
+          "neither": 128,
+          "tuned_only": 0
+        },
+        "bare_json": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 128,
+          "neither": 128,
+          "tuned_only": 0
+        },
+        "closed": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 128,
+          "neither": 128,
+          "tuned_only": 0
+        },
+        "content_in_any_form": {
+          "base_only": 0,
+          "both": 128,
+          "delta_points": 0.0,
+          "n": 128,
+          "neither": 0,
+          "tuned_only": 0
+        },
+        "correct": {
+          "base_only": 0,
+          "both": 128,
+          "delta_points": 0.0,
+          "n": 128,
+          "neither": 0,
+          "tuned_only": 0
+        },
+        "fenced_json": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 128,
+          "neither": 128,
+          "tuned_only": 0
+        },
+        "has_tag": {
+          "base_only": 0,
+          "both": 128,
+          "delta_points": 0.0,
+          "n": 128,
+          "neither": 0,
+          "tuned_only": 0
+        },
+        "malformed": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 128,
+          "neither": 128,
+          "tuned_only": 0
+        },
+        "native": {
+          "base_only": 0,
+          "both": 128,
+          "delta_points": 0.0,
+          "n": 128,
+          "neither": 0,
+          "tuned_only": 0
+        },
+        "unclosed": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 128,
+          "neither": 128,
+          "tuned_only": 0
+        },
+        "unclosed_at_cap": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 128,
+          "neither": 128,
+          "tuned_only": 0
+        },
+        "unclosed_at_eos": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 128,
+          "neither": 128,
+          "tuned_only": 0
+        }
+      },
+      "direct": {
+        "absent": {
+          "base_only": 0,
+          "both": 32,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 0,
+          "tuned_only": 0
+        },
+        "at_cap": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 32,
+          "tuned_only": 0
+        },
+        "closed": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 32,
+          "tuned_only": 0
+        },
+        "correct": {
+          "base_only": 0,
+          "both": 32,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 0,
+          "tuned_only": 0
+        },
+        "has_tag": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 32,
+          "tuned_only": 0
+        },
+        "malformed": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 32,
+          "tuned_only": 0
+        },
+        "unclosed": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 32,
+          "tuned_only": 0
+        },
+        "unclosed_at_cap": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 32,
+          "tuned_only": 0
+        },
+        "unclosed_at_eos": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 32,
+          "tuned_only": 0
+        }
+      },
+      "form_0": {
+        "absent": {
+          "base_only": 0,
+          "both": 32,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 0,
+          "tuned_only": 0
+        },
+        "at_cap": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 32,
+          "tuned_only": 0
+        },
+        "bare_json": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 32,
+          "tuned_only": 0
+        },
+        "closed": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 32,
+          "tuned_only": 0
+        },
+        "content_in_any_form": {
+          "base_only": 0,
+          "both": 32,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 0,
+          "tuned_only": 0
+        },
+        "correct": {
+          "base_only": 0,
+          "both": 32,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 0,
+          "tuned_only": 0
+        },
+        "fenced_json": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 32,
+          "tuned_only": 0
+        },
+        "has_tag": {
+          "base_only": 0,
+          "both": 32,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 0,
+          "tuned_only": 0
+        },
+        "malformed": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 32,
+          "tuned_only": 0
+        },
+        "native": {
+          "base_only": 0,
+          "both": 32,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 0,
+          "tuned_only": 0
+        },
+        "unclosed": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 32,
+          "tuned_only": 0
+        },
+        "unclosed_at_cap": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 32,
+          "tuned_only": 0
+        },
+        "unclosed_at_eos": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 32,
+          "tuned_only": 0
+        }
+      },
+      "form_1": {
+        "absent": {
+          "base_only": 0,
+          "both": 32,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 0,
+          "tuned_only": 0
+        },
+        "at_cap": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 32,
+          "tuned_only": 0
+        },
+        "bare_json": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 32,
+          "tuned_only": 0
+        },
+        "closed": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 32,
+          "tuned_only": 0
+        },
+        "content_in_any_form": {
+          "base_only": 0,
+          "both": 32,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 0,
+          "tuned_only": 0
+        },
+        "correct": {
+          "base_only": 0,
+          "both": 32,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 0,
+          "tuned_only": 0
+        },
+        "fenced_json": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 32,
+          "tuned_only": 0
+        },
+        "has_tag": {
+          "base_only": 0,
+          "both": 32,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 0,
+          "tuned_only": 0
+        },
+        "malformed": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 32,
+          "tuned_only": 0
+        },
+        "native": {
+          "base_only": 0,
+          "both": 32,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 0,
+          "tuned_only": 0
+        },
+        "unclosed": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 32,
+          "tuned_only": 0
+        },
+        "unclosed_at_cap": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 32,
+          "tuned_only": 0
+        },
+        "unclosed_at_eos": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 32,
+          "tuned_only": 0
+        }
+      },
+      "form_2": {
+        "absent": {
+          "base_only": 0,
+          "both": 32,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 0,
+          "tuned_only": 0
+        },
+        "at_cap": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 32,
+          "tuned_only": 0
+        },
+        "bare_json": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 32,
+          "tuned_only": 0
+        },
+        "closed": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 32,
+          "tuned_only": 0
+        },
+        "content_in_any_form": {
+          "base_only": 0,
+          "both": 32,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 0,
+          "tuned_only": 0
+        },
+        "correct": {
+          "base_only": 0,
+          "both": 32,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 0,
+          "tuned_only": 0
+        },
+        "fenced_json": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 32,
+          "tuned_only": 0
+        },
+        "has_tag": {
+          "base_only": 0,
+          "both": 32,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 0,
+          "tuned_only": 0
+        },
+        "malformed": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 32,
+          "tuned_only": 0
+        },
+        "native": {
+          "base_only": 0,
+          "both": 32,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 0,
+          "tuned_only": 0
+        },
+        "unclosed": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 32,
+          "tuned_only": 0
+        },
+        "unclosed_at_cap": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 32,
+          "tuned_only": 0
+        },
+        "unclosed_at_eos": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 32,
+          "tuned_only": 0
+        }
+      },
+      "form_3": {
+        "absent": {
+          "base_only": 0,
+          "both": 32,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 0,
+          "tuned_only": 0
+        },
+        "at_cap": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 32,
+          "tuned_only": 0
+        },
+        "bare_json": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 32,
+          "tuned_only": 0
+        },
+        "closed": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 32,
+          "tuned_only": 0
+        },
+        "content_in_any_form": {
+          "base_only": 0,
+          "both": 32,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 0,
+          "tuned_only": 0
+        },
+        "correct": {
+          "base_only": 0,
+          "both": 32,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 0,
+          "tuned_only": 0
+        },
+        "fenced_json": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 32,
+          "tuned_only": 0
+        },
+        "has_tag": {
+          "base_only": 0,
+          "both": 32,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 0,
+          "tuned_only": 0
+        },
+        "malformed": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 32,
+          "tuned_only": 0
+        },
+        "native": {
+          "base_only": 0,
+          "both": 32,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 0,
+          "tuned_only": 0
+        },
+        "unclosed": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 32,
+          "tuned_only": 0
+        },
+        "unclosed_at_cap": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 32,
+          "tuned_only": 0
+        },
+        "unclosed_at_eos": {
+          "base_only": 0,
+          "both": 0,
+          "delta_points": 0.0,
+          "n": 32,
+          "neither": 32,
+          "tuned_only": 0
+        }
+      }
+    }
+  },
+  "prefixes": [
+    128,
+    512,
+    2048
+  ],
+  "protocol": "qwen-general-v3d-1",
+  "seconds": 813.95,
+  "seed": 20261213,
+  "versions": {
+    "device": "NVIDIA H200",
+    "peft": "0.22.0",
+    "torch": "2.11.0+cu130",
+    "transformers": "5.24.1"
+  }
+}

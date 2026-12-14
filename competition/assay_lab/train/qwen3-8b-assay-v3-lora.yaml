@@ -1,0 +1,61 @@
+# DRAFT. Assay Lab V3: Halo SFT LoRA on Qwen3-8B, the shipped run (seed 20261202, checkpoint 2250 = 3.0 passes over 11,991 rows).
+# These are the values the V3 trainer passed to Halo for that run (the CONFIG line of its Modal log), with the container paths
+# replaced: model /vol/qwen3-8b -> Qwen/Qwen3-8B; dataset (local v3_sft.jsonl, sha256 9eccdd1e...) -> its Hub copy;
+# chat_template -> envs/growth/chat.jinja (byte-identical to the template used, sha256 ff1dfe03...).
+# Launch from the repo root: python scripts/training/sft.py competition/assay_lab/train/qwen3-8b-assay-v3-lora.yaml
+# TODO before use: the dataset repo id, and a check that this commit's Halo accepts every key below (the run used the
+# Halo 1.3.0 image on Modal; this file was not run as written).
+
+# --- Model ---
+model_name_or_path: Qwen/Qwen3-8B
+
+# --- Dataset ---
+dataset:
+- TODO-hf-user/assay-lab-train@train
+conversation_field: messages
+chat_template: competition/assay_lab/envs/growth/chat.jinja
+force_chat_template: true
+train_on_completions_only: true
+assistant_message_template: "<|im_start|>assistant\n<think>\n\n</think>\n\n"
+test_size: null
+
+# --- LoRA ---
+use_peft: true
+lora_r: 16
+lora_alpha: 32
+lora_target_modules:
+- q_proj
+- k_proj
+- v_proj
+- o_proj
+- gate_proj
+- up_proj
+- down_proj
+
+# --- Training ---
+seed: 20261202
+learning_rate: 0.0001
+lr_scheduler_type: cosine
+warmup_steps: 5
+num_train_epochs: 2            # overridden by max_steps
+max_steps: 2250                # 3 passes: 6 x save_steps (assay_lab/v3/train/schedule_v3.py)
+per_device_train_batch_size: 4
+gradient_accumulation_steps: 4
+max_length: 3072
+packing: false
+bf16: true
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+
+# --- Saving and logging ---
+output_dir: outputs/assay-lab-v3-s20261202
+eval_strategy: "no"
+save_strategy: steps
+save_steps: 375
+save_total_limit: 7
+save_only_model: true
+logging_steps: 5
+logging_first_step: true
+report_to: none
+dataloader_num_workers: 0

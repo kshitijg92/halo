@@ -1,0 +1,85 @@
+{
+ "server": {
+  "argv": [
+   "vllm",
+   "serve",
+   "/vol/qwen3-8b",
+   "--dtype",
+   "bfloat16",
+   "--max-model-len",
+   "16384",
+   "--gpu-memory-utilization",
+   "0.85",
+   "--generation-config",
+   "vllm",
+   "--enable-prefix-caching",
+   "--enable-lora",
+   "--max-lora-rank",
+   "16",
+   "--max-loras",
+   "1",
+   "--lora-modules",
+   "/vol/runs/V3T_s20261202/checkpoint-2622=/vol/runs/V3T_s20261202/checkpoint-2622",
+   "--host",
+   "127.0.0.1",
+   "--port",
+   "8000"
+  ],
+  "url": "http://127.0.0.1:8000",
+  "health_limit": 900,
+  "out": "/vol/out/v3/vllm_server_v3t/server"
+ },
+ "steps": [
+  {
+   "cmd": [
+    "PY",
+    "/workspace/participant/halo-assay-investigator/submission/halo/competition/assay_lab/run_eval.py",
+    "--engine",
+    "vllm-server",
+    "--model",
+    "/vol/runs/V3T_s20261202/checkpoint-2622",
+    "--base-model",
+    "/vol/qwen3-8b",
+    "--data",
+    "/workspace/participant/halo-assay-investigator/submission/eval_data_dev",
+    "--split",
+    "dev",
+    "--seed",
+    "1",
+    "--limit",
+    "2",
+    "--out",
+    "/vol/out/v3/vllm_server_v3t/smoke_V3T_limit2_c1"
+   ],
+   "cwd": "/workspace/participant/halo-assay-investigator/submission/halo",
+   "limit": 300,
+   "stall": 300
+  },
+  {
+   "cmd": [
+    "PY",
+    "/workspace/participant/halo-assay-investigator/submission/halo/competition/assay_lab/run_eval.py",
+    "--engine",
+    "vllm-server",
+    "--model",
+    "/vol/runs/V3T_s20261202/checkpoint-2622",
+    "--base-model",
+    "/vol/qwen3-8b",
+    "--data",
+    "/workspace/participant/halo-assay-investigator/submission/eval_data_dev",
+    "--split",
+    "dev",
+    "--seed",
+    "1",
+    "--vllm-server-concurrency",
+    "1",
+    "--out",
+    "/vol/out/v3/vllm_server_v3t/V3T_s20261202_c1"
+   ],
+   "cwd": "/workspace/participant/halo-assay-investigator/submission/halo",
+   "limit": 2400,
+   "stall": 2400,
+   "continue_on_error": true
+  }
+ ]
+}

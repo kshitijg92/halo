@@ -1,0 +1,178 @@
+{
+ "tool": "assay_lab/v3/tooluse_fix/filter_targets.py",
+ "tool_sha256": "96a8e6c03cb4d5e6b141f764f6f26e3e987e86bda4abe5ad84b09d4c13a71ed1",
+ "date": "Sat Dec  5 13:35:26 PST 2026",
+ "items": "/workspace/participant/halo-assay-investigator/assay_lab/v3/tooluse_fix/candidates/v3t_candidates.jsonl",
+ "items_sha256": "85821869e43d1b0ba4ab53ba0858d1a1c081dca339120e552338a2404c2a9001",
+ "targets": "targets_raw/base/targets.jsonl",
+ "targets_sha256": "e518ad2416795c1645f75db32d752e1a3cace62c08f45ac12db0f33506dd30e1",
+ "validity_summary": {
+  "prompts_sha256_match": true,
+  "prompt_mismatch_vs_local": 0,
+  "rows_written": 3360,
+  "skipped_by_deadline": 0,
+  "versions": {
+   "torch": "2.11.0+cu130",
+   "transformers": "5.24.1"
+  },
+  "tokenizer_sha256": {
+   "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+   "tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101"
+  }
+ },
+ "bfcl_ast_sha256": "5f4f6a7c24ca6d3bdc5bafc26e70b5a871e698ac9712aa9ceaa44bf4b168251d",
+ "per_category_counts": {
+  "simple": {
+   "candidates": 344,
+   "with_target": 344,
+   "eos": 344,
+   "container_prompt_differs_from_local_render": 0,
+   "keep": 306,
+   "agree": 306,
+   "disagree_value_error:list/tuple": 3,
+   "disagree_value_error:dict_value": 7,
+   "disagree_value_error:string": 10,
+   "disagree_value_error:others": 6,
+   "disagree_type_error:nested": 6,
+   "disagree_value_error:list_dict_count": 4,
+   "disagree_value_error:dict_key": 2
+  },
+  "multiple": {
+   "candidates": 506,
+   "with_target": 506,
+   "eos": 506,
+   "container_prompt_differs_from_local_render": 0,
+   "keep": 410,
+   "agree": 410,
+   "disagree_value_error:others": 10,
+   "disagree_value_error:string": 50,
+   "disagree_dict_checker:unclear": 5,
+   "disagree_type_error:nested": 9,
+   "disagree_simple_function_checker:wrong_func_name": 2,
+   "disagree_value_error:dict_value": 10,
+   "disagree_value_error:list/tuple": 4,
+   "disagree_simple_function_checker:missing_optional": 2,
+   "disagree_multiple_function_checker:wrong_count": 3,
+   "disagree_simple_function_checker:unexpected_param": 1
+  },
+  "parallel": {
+   "candidates": 514,
+   "with_target": 514,
+   "eos": 513,
+   "container_prompt_differs_from_local_render": 0,
+   "keep": 371,
+   "agree": 371,
+   "disagree_parallel_function_checker_no_order:cannot_find_match": 131,
+   "disagree_parallel_function_checker_no_order:wrong_count": 11,
+   "drop_finish_length": 1
+  },
+  "parallel_multiple": {
+   "candidates": 1020,
+   "with_target": 1020,
+   "eos": 1020,
+   "container_prompt_differs_from_local_render": 0,
+   "keep": 614,
+   "agree": 614,
+   "disagree_parallel_function_checker_no_order:cannot_find_match": 326,
+   "disagree_parallel_function_checker_no_order:wrong_count": 80,
+   "roundtrip_drop_retokenised_ids_differ_from_prompt_plus_generated": 1
+  },
+  "irrelevance": {
+   "candidates": 976,
+   "with_target": 976,
+   "eos": 961,
+   "container_prompt_differs_from_local_render": 0,
+   "keep": 724,
+   "agree": 724,
+   "disagree_called_a_tool": 237,
+   "drop_finish_length": 15,
+   "roundtrip_drop_retokenised_ids_differ_from_prompt_plus_generated": 2
+  }
+ },
+ "agreement": {
+  "simple": {
+   "candidates": 344,
+   "eos_targets": 344,
+   "agree": 306,
+   "agreement_of_eos": 0.8895,
+   "agreement_of_candidates": 0.8895,
+   "roundtrip_drops": 0,
+   "kept": 306
+  },
+  "multiple": {
+   "candidates": 506,
+   "eos_targets": 506,
+   "agree": 410,
+   "agreement_of_eos": 0.8103,
+   "agreement_of_candidates": 0.8103,
+   "roundtrip_drops": 0,
+   "kept": 410
+  },
+  "parallel": {
+   "candidates": 514,
+   "eos_targets": 513,
+   "agree": 371,
+   "agreement_of_eos": 0.7232,
+   "agreement_of_candidates": 0.7218,
+   "roundtrip_drops": 0,
+   "kept": 371
+  },
+  "parallel_multiple": {
+   "candidates": 1020,
+   "eos_targets": 1020,
+   "agree": 614,
+   "agreement_of_eos": 0.602,
+   "agreement_of_candidates": 0.602,
+   "roundtrip_drops": 1,
+   "kept": 613
+  },
+  "irrelevance": {
+   "candidates": 976,
+   "eos_targets": 961,
+   "agree": 724,
+   "agreement_of_eos": 0.7534,
+   "agreement_of_candidates": 0.7418,
+   "roundtrip_drops": 2,
+   "kept": 722
+  }
+ },
+ "selection": {
+  "seed": 20261202,
+  "shares": {
+   "simple": 0.1,
+   "multiple": 0.15,
+   "parallel": 0.15,
+   "parallel_multiple": 0.3,
+   "irrelevance": 0.3
+  },
+  "max_total": 2000,
+  "min_total": 1500,
+  "K": 1994,
+  "per_category": {
+   "simple": 199,
+   "multiple": 299,
+   "parallel": 299,
+   "parallel_multiple": 598,
+   "irrelevance": 598
+  },
+  "total": 1993,
+  "mixed_rows": 13984,
+  "updates_per_pass": 874,
+  "output": "/workspace/participant/halo-assay-investigator/assay_lab/v3/tooluse_fix/rows/kept_items.jsonl",
+  "output_sha256": "efc461cf0b4de6a22a784e41b63077bf6760c7e2cbcd0a9b02664f0b9e380d6a",
+  "selected_share": {
+   "simple": 0.0998,
+   "multiple": 0.15,
+   "parallel": 0.15,
+   "parallel_multiple": 0.3001,
+   "irrelevance": 0.3001
+  },
+  "target_new_tokens_mean": {
+   "simple": 65.6,
+   "multiple": 61.9,
+   "parallel": 167.5,
+   "parallel_multiple": 137.2,
+   "irrelevance": 106.8
+  }
+ }
+}

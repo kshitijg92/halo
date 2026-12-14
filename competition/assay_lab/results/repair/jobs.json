@@ -1,0 +1,141 @@
+{
+  "qbridge": {
+    "attempts": {
+      "01": {
+        "provider_lifetime_s": 1950.807,
+        "status": "COMPLETED",
+        "utc_date": "2026-12-14"
+      }
+    },
+    "completed_attempt": "01",
+    "elapsed": 1918.71,
+    "hw": "h200",
+    "image": "public.ecr.aws/whitecircle/halo:hopper-1.3.0",
+    "provider": "Hugging Face Jobs",
+    "sources": {
+      "base": "b968826d9c46dd6066d109eabc6255188de91218",
+      "prior": "47658be4aa76dbc54cca9a45d6fdef7ce967b8ea",
+      "tuned": "afcf23ec8d741ce378adf47c95a5bffa0fd2f4eb"
+    },
+    "stage": "a2e494634aef850187c696e0e0bd638fea244dfd85130f905ca22895087421d7",
+    "versions": {
+      "flash-attn": "2.8.3.post1",
+      "huggingface-hub": "1.33.0",
+      "peft": "0.22.0",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.24.1"
+    },
+    "worker": "f60c02e657302a6815fab41a45aa1494b17810fc8ef96312e29ff8dad319d166"
+  },
+  "qlogic": {
+    "attempts": {
+      "01": {
+        "provider_lifetime_s": 125.467,
+        "status": "COMPLETED",
+        "utc_date": "2026-12-14"
+      }
+    },
+    "completed_attempt": "01",
+    "elapsed": 117.77,
+    "hw": "h200",
+    "image": "public.ecr.aws/whitecircle/halo:hopper-1.3.0",
+    "provider": "Hugging Face Jobs",
+    "sources": {
+      "base": "b968826d9c46dd6066d109eabc6255188de91218",
+      "tuned": "afcf23ec8d741ce378adf47c95a5bffa0fd2f4eb"
+    },
+    "stage": "ac14251fd71e108b34e708b7d8e80ed66646c7a4876e66e05da6a862297cffaf",
+    "versions": {
+      "flash-attn": "2.8.3.post1",
+      "huggingface-hub": "1.33.0",
+      "peft": "0.22.0",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.24.1"
+    },
+    "worker": "f60c02e657302a6815fab41a45aa1494b17810fc8ef96312e29ff8dad319d166"
+  },
+  "qordinary": {
+    "attempts": {
+      "01": {
+        "provider_lifetime_s": 2146.422,
+        "status": "COMPLETED",
+        "utc_date": "2026-12-14"
+      }
+    },
+    "completed_attempt": "01",
+    "elapsed": 2117.5,
+    "hw": "h200",
+    "image": "public.ecr.aws/whitecircle/halo:hopper-1.3.0",
+    "provider": "Hugging Face Jobs",
+    "sources": {
+      "base": "b968826d9c46dd6066d109eabc6255188de91218",
+      "data": "442e0012b90cd35f85df74fe1d47a0f11051b246",
+      "prior": "47658be4aa76dbc54cca9a45d6fdef7ce967b8ea",
+      "tuned": "afcf23ec8d741ce378adf47c95a5bffa0fd2f4eb"
+    },
+    "stage": "4600fb73687a21ad6e4456677529a41f0a64b0888a02fdea0d3d3033240e9532",
+    "versions": {
+      "flash-attn": "2.8.3.post1",
+      "huggingface-hub": "1.33.0",
+      "peft": "0.22.0",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.24.1"
+    },
+    "worker": "f60c02e657302a6815fab41a45aa1494b17810fc8ef96312e29ff8dad319d166"
+  },
+  "qrepair": {
+    "attempts": {
+      "01": {
+        "provider_lifetime_s": 5733.424,
+        "status": "COMPLETED",
+        "utc_date": "2026-12-13"
+      }
+    },
+    "completed_attempt": "01",
+    "elapsed": 5718.12,
+    "hw": "h200",
+    "image": "public.ecr.aws/whitecircle/halo:hopper-1.3.0",
+    "provider": "Hugging Face Jobs",
+    "sources": {
+      "base": "b968826d9c46dd6066d109eabc6255188de91218"
+    },
+    "stage": "b9f9a0a8d846f42d28eb4e3a232d084ca6124bf18b9383c4c2e12aa142cde15d",
+    "versions": {
+      "datasets": "5.0.1",
+      "flash-attn": "2.8.3.post1",
+      "huggingface-hub": "1.33.0",
+      "peft": "0.22.0",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.24.1",
+      "trl": "1.14.2"
+    },
+    "worker": "94eddf5bc324a95eedbc1797dfecae5ffeb24f8a34b1125980994b8078ffbe8d"
+  },
+  "qverify": {
+    "attempts": {
+      "01": {
+        "provider_lifetime_s": 888.735,
+        "status": "COMPLETED",
+        "utc_date": "2026-12-14"
+      }
+    },
+    "completed_attempt": "01",
+    "elapsed": 835.12,
+    "hw": "h200",
+    "image": "public.ecr.aws/whitecircle/halo:hopper-1.3.0",
+    "provider": "Hugging Face Jobs",
+    "sources": {
+      "base": "b968826d9c46dd6066d109eabc6255188de91218",
+      "tuned": "afcf23ec8d741ce378adf47c95a5bffa0fd2f4eb"
+    },
+    "stage": "2e5821a1162e04fabec2667f65b7f4aa8a4063327622fe643413a280d9acb45d",
+    "versions": {
+      "flash-attn": "2.8.3.post1",
+      "huggingface-hub": "1.33.0",
+      "peft": "0.22.0",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.24.1"
+    },
+    "worker": "f60c02e657302a6815fab41a45aa1494b17810fc8ef96312e29ff8dad319d166"
+  }
+}

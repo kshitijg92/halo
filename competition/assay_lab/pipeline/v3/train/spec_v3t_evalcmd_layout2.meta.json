@@ -1,0 +1,30 @@
+{
+ "prepared": "Dec 6 2026 (not launched); V3T copy of spec_v3_evalcmd_layout2.meta.json by lane submit-v3t",
+ "purpose": "eval-command dry run from the submission layout for the shipped model V3T seed 20261202 (/vol/runs/V3T_s20261202/checkpoint-2622): adapter staged as it will be uploaded (stage_v3t_adapter.py: base_model_name_or_path Qwen/Qwen3-8B, sha-checked 7582b656...), base model from the Hub at the pinned revision (no --base-model), manifest eval_command with --split dev; then the same command with --v3-sealed on the OPEN V3 sets (submission/v3_open_mirror). This is V3T's first run through run_eval.py; step 1's output is also the HF reference for VLLM_VALIDATION_PLAN_A1_V3T.md.",
+ "substitutions_vs_v3": "adapter path, labels (V3_s20261202 -> V3T_s20261202), staged dir, and step 0's helper and card (stage_v3t_adapter.py, model_card_v3t.md); nothing else",
+ "expect_step1": {
+  "primary": "about 0.9612 = (52/56 + 159/160)/2 [prior from other runners, not from run_eval.py]",
+  "growth": {
+   "challenge": "52 [prior: run_growth_eval.py, tooluse_fix/eval/fetched/growth]",
+   "regular": "no prior (never run on V3T)",
+   "paraphrase": "no prior (never run on V3T)"
+  },
+  "cellpainting": {
+   "pairs": "159 [prior: run_cp_eval.py, tooluse_fix/eval/fetched/cp]",
+   "paraphrase_units": "no prior (never run on V3T)"
+  },
+  "source": "SHIP_RULE_V3T.json gate (c). For V3 the two runners agreed exactly (lab runner 54/158, run_eval.py 0.9759); a few flips are possible from batching"
+ },
+ "expect_step2": {
+  "default_part": "identical to step 1 (families, primary; wall time differs)",
+  "v3_sealed_open_mirror": {
+   "growth GH-L eval wording": "273 of 300 [prior: run_v3_eval.py, SHIP_RULE_V3T.json]",
+   "growth GH-L train wording": "no prior on file in SHIP_RULE_V3T.json (records exist in tooluse_fix/eval/fetched/open; not tallied by this lane)",
+   "growth GH-X eval wording": "267 of 300 [prior: run_v3_eval.py]",
+   "growth GH-X train wording": "as GH-L train wording",
+   "cellpainting CH-P episodes over both wordings": "no prior: V3T's CP-open run under AMENDMENT_V3T_A1 §A1.4 is pending"
+  },
+  "note": "step 2 runs V3T on CP-open through the eval command; A1.4's descriptive CP-open result comes from run_v3_eval.py and is not replaced by this dry run"
+ },
+ "estimate": "step limits 300 + 1800 + 3000 s; expected about 30 + 27 (Hub base download) + 686 + 1245 s = 33 min H100 from V3's measured steps (v3_evalcmd_dev.log 686.3 s; v3_s20261202.log open growth 200.0 s, open cp 359.1 s), plus 90 s container start [estimate]"
+}

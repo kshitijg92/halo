@@ -1,0 +1,199 @@
+V3T / V3 portable rebuild - verification report (all times from `date`)
+
+=====================================================================================================================================
+PART 0. V4, target v4 (Sun Dec 6 2026; added by the portable-v4 lane; evidence in verify_run_v4/)
+=====================================================================================================================================
+
+RESULT
+  assay_lab/v4/data/v4_sft.jsonl  sha256 06865089a078bb3fae9b7f4f5c4f5990c4a430647ff8d152e784e05222028b33  (14,528 rows)
+    = V4_SFT_MANIFEST.json sha256 -> BYTE-IDENTICAL
+  27/27 pinned outputs MATCH (expected.sha256: 20 of them, incl. the 18 V3 pins; expected_v4.sha256: 7), 0 mismatches; exit 0
+  stage_v4.sh's own check of its 7 pins: 7/7 MATCH
+
+CONFIGURATION
+  portable copy relocated to /tmp/replay/work/portable (cp -R of assay_lab/v3/portable; the 5 fetched inputs copied from the
+    V3T run's relocated copy and sha-checked by rebuild.sh; the rebuild scripts, pins, CODE_MAP.json and code/ were checked equal to
+    assay_lab/v3/portable after the run). No --upstream-cache.
+  command:
+    systemd-run --user --setenv=TZ=America/Los_Angeles -p MemoryMax=12G --collect --wait -p StandardOutput=file:<log> \
+      bash portable/tools/sandbox_rebuild.sh --python <venv>/bin/python --inputs portable/inputs_bundle --out <out> --target v4
+  in-sandbox checks: /home not visible (bin dev etc lib lib64 proc sbin tmp usr ); no network (OSError: [Errno 101] Network is unreachable)
+  python 3.11.14 (the same venv as Part 1); 25 pinned packages; mismatches: 0
+  code: 65 files checked against CODE_MAP.json (58 + the 7 unchanged V4 files), mismatches [], unlisted []
+  systemd: Finished with result: success; Service runtime 10min 0.9s (incl. sandbox setup and input sha checks); CPU 10min 25.9s
+
+PER-STAGE TIMES (seconds)
+  growth 35.172 | cp 93.695 | v2 264.653 | kill 8.686 | rerender 12.881 (growth 1.801, cp 1.582, v2 6.364, kill 3.134)
+  render 6.153 | tokens 46.214 | mix 1.318 | rehearsal 24.107
+  v4 60.295: v4_killgen 15.220, v4_rerender 3.260, v4_build 41.697
+  staging 0.399; chain 553.783; total 554.348 (9 min 14 s; under the 30 min rule)
+
+REGRESSION (same relocated copy, plain rebuild.sh, not sandboxed, systemd-run TZ pinned, MemoryMax=12G)
+  --target v3t: 20/20 MATCH, v3t_sft.jsonl BYTE-IDENTICAL, exit 0, total 471.9 s; no ../v4/data written
+  --target v3:  18/18 MATCH, v3_sft.jsonl BYTE-IDENTICAL, exit 0, total 470.4 s; no ../v4/data written
+  --target v5 -> "--target must be v3t, v3 or v4", exit 2, no --out directory created
+
+SCAN (tools/scan_bundle.py, with the new P7n probe: A2.5-normalised function names of both tool-use eval sets, 728 names)
+  V4 new material (2,744 v2/kill rows of v4_sft.jsonl, kill_extra_raw.jsonl, kill_extra_train.jsonl, the 7 V4 code files):
+    0 hits on P1 held-out ids, P2 eval wording, P3 held-out units, P4 eval compounds, P5 final/sealed shas, P6 held-out claims,
+    P7 eval questions, P7 function names and P7n: 0 on every probe for the new rows. The V4 code has 1 P7 identifier hit in v4lib.py, its call to the Python standard
+    library's median function (benign).
+  V4 adds no bundled or fetched input; bundle hits equal the Part 1 scan, plus P7n 216 occurrences of 44 names, all in
+    tooluse_rehearsal.jsonl, in 132 of its 1,993 rows (>= the 115 rows of A2.1; positive control): the A2.1 overlap, inherited by V4
+    unchanged (AMENDMENT_V3T_A2 A2.5). So bundle-level function-name hits are nonzero, and none of them is new in V4.
+  reports: inputs_bundle/SCAN_REPORT_V4_NEW_ROWS.json (V4 new material); the full re-scan of the finished folder is kept with the
+    lane's records (lanes/portable-v4/), outside the scanned area; inputs_bundle/SCAN_REPORT.json left as it was (pre-P7n)
+
+ORIGINALS UNTOUCHED
+  assay_lab/v4/PREREG_V4.sha256: 51/51 pins OK after all runs (no final/sealed lines in it); V4 code was run only in /tmp copies
+
+=====================================================================================================================================
+PART 1. V3T, the default target (Sun Dec 6 2026)
+=====================================================================================================================================
+
+RESULT
+  tooluse_fix/v3t_sft.jsonl  sha256 437ab428770ba47ad76acb7e04fdb94b211acd6d4b4889a2ffe9ea4a32529b9c  (13,984 rows)
+  V3T_SFT_MANIFEST.json sha256    437ab428770ba47ad76acb7e04fdb94b211acd6d4b4889a2ffe9ea4a32529b9c  -> BYTE-IDENTICAL
+  .meta.jsonl b5a2b16c... = manifest meta_sha256; v3t_sft.jsonl is also pinned in tooluse_fix/PREREG_V3T.sha256
+  on the way: train/v3_sft.jsonl 9eccdd1e... BYTE-IDENTICAL; all 18 V3 pins MATCH
+  all 20 pinned outputs MATCH (expected.sha256), 0 mismatches; exit 0
+  rebuilt V3T_SFT_MANIFEST.json (not pinned) differs from the original only in "date" and "tool_sha256" (a646576c..., the sha of the
+    path-patched mix_v3t.py, vs 2d4cc79e... of the original); every count is equal: 13,984 rows, tokens v3 15,852,010 + tooluse
+    1,247,053, 0 rows over 3,072, 0 span mismatches, V3 part equals V3_SFT_MANIFEST.json (copy: verify_run_v3t/)
+
+CONFIGURATION OF THE VERIFIED RUN
+  portable copy relocated to /tmp/replay/scratch/portable_test_v3t/portable
+    (a plain `cp -R` of assay_lab/v3/portable; inputs fetched there with fetch_inputs.sh: 5 files 31.8 MB; raw CP profiles for the
+     upstream stage reused from the Dec 5 fetch, sha-checked by the stage)
+  command (default target, no --target given):
+    systemd-run --user --setenv=TZ=America/Los_Angeles -p MemoryMax=12G --collect --wait -p StandardOutput=file:<log> \
+      bash portable/tools/sandbox_rebuild.sh --python <venv>/bin/python --inputs portable/inputs_bundle --out <out> \
+      --upstream-cache <cpraw>
+  sandbox (bubblewrap) as on Dec 5; in-sandbox checks before the rebuild:
+      sandbox check: /home not visible (bin dev etc lib lib64 proc sbin tmp usr )
+      sandbox check: no network (OSError: [Errno 101] Network is unreachable)
+  python 3.11.14 (the same one venv); 25 pinned packages; mismatches: 0
+  code: 58 files checked against CODE_MAP.json (mismatches [], unlisted []); inputs: 47 bundled files OK, 5 fetched files OK
+  systemd: Finished with result: success; Service runtime: 8min 56.106s; CPU time consumed: 9min 33.971s
+    (MemoryMax=12G not hit; systemd's "Memory peak: 368.0K" is again not a usable figure here, so peak memory was not measured)
+  machine: Linux 6.6.87.2-microsoft-standard-WSL2, x86_64, 16 CPUs (other lanes were active; most stages ran slower than on Dec 5: v2 +9%, growth +32%)
+
+PER-STAGE TIMES (seconds)
+  upstream_cache     7.827   optional; byte-identical to the bundled cache (digest 55cd2251...)
+  growth            28.044
+  cp                88.490
+  v2               270.116
+  kill               8.430
+  rerender_growth    1.812
+  rerender_cp        1.547
+  rerender_v2        8.761
+  rerender_kill      3.688
+  render             3.281
+  tokens            45.165
+  mix                1.307   -> v3_sft.jsonl
+  rehearsal         24.104   -> v3t_sft.jsonl (mix_v3t.py in token mode: recounts all 13,984 rows' Halo tokens)
+  staging            0.401
+  total            493.576   (8 min 14 s incl. the 8 s upstream stage; the systemd unit, incl. sandbox setup and the input sha
+                             checks, ran 8 min 56 s; well under the 30 min budget)
+
+OTHER RUNS AND CHECKS (Dec 6)
+  rehearsal stage alone, on the Dec 5 verified work tree with the new code/ copied in (author check, not sandboxed): 20 of 20 pins
+        (2 new MATCH), 33.2 s
+  --target v3 (relocated copy, plain rebuild.sh, not sandboxed, no upstream stage, systemd-run TZ pinned, MemoryMax=12G):
+        18/18 MATCH, rehearsal not run, nothing written under tooluse_fix/ except the staged code and rows; exit 0; chain 461.8 s
+        (the bundle scan ran alongside for its first 3 min); report: verify_run_v3t/target_v3_REBUILD_REPORT.txt
+  --target v4 -> "--target must be v3t or v3", exit 2, no --out directory created  (the pre-V4 state; target v4 now exists, Part 0)
+  gate test: stages.sh "mix rehearsal" on a copy of the verified work tree, with the v3_sft.jsonl pin altered in a scratch copy of
+        expected.sha256 -> "MISMATCH mix train/v3_sft.jsonl", "STOP at mix", exit 1; rehearsal not run, no v3t file written
+  originals untouched after all runs: tooluse_fix/PREREG_V3T.sha256 29/29 non-final/sealed pins OK (includes mix_v3t.py,
+        rows/tooluse_rehearsal.jsonl, v3t_sft.jsonl, BUILD.md, FILTER_REPORT.json, V3T_SFT_MANIFEST.json); v3t_common.py 6ef27fe8...
+        and both .meta.jsonl files equal the shas in CODE_MAP.json / ROWS_MANIFEST.json / V3T_SFT_MANIFEST.json;
+        PREREG_V3.sha256 52/52 and AMENDMENT_V3_A1..A4 10/10 non-final/sealed pins OK (final/sealed lines filtered out first)
+  provenance/tooluse_fix/: 15 files, verbatim; SOURCES.sha256 re-checked against the originals (all OK)
+  prohibited-content scan (re-run on the V3T bundle, 2 min 42 s): inputs_bundle/SCAN_REPORT.json, summary in inputs_bundle/README.md.
+        P1, P2, P5, P6 and the new P7 eval-question probe: 0 hits in bundled, fetched and portable files (106 files at scan time).
+        New finding: the scanner sees 136 occurrences of 25 tool-use eval function names in the rehearsal rows. An author-side check
+        on kept_items.jsonl (not shipped) finds 119 function schemas in 115 of the 1,993 rows whose namespaced name has the same last
+        segment as an eval function; 2 carry an eval function's exact description. decontam.py's normalisation missed suffix matches.
+        Shipped unchanged (pinned input); owner decision.
+  evidence: verify_run_v3t/ (REBUILD_REPORT.txt, timings.tsv, checks.txt, console.log, systemd_run.txt, upstream_cache.log,
+        rehearsal.log, V3T_SFT_MANIFEST.rebuilt.json, target_v3_REBUILD_REPORT.txt, target_v3_systemd_run.txt, scan_time.txt)
+
+CHANGES AFTER THE VERIFIED V3T RUN
+  rebuild.sh: --target is validated before --out is created (was after; a bad --target left an empty --out directory). The
+        --target v3 run used the changed rebuild.sh.
+  inputs_bundle/MANIFEST.json: source string of the rows sidecar corrected (its sha is pinned in ROWS_MANIFEST.json only);
+        files/, SHA256SUMS and FETCH.tsv are byte-identical to the verified copy
+  README.md, inputs_bundle/README.md, VERIFY_REPORT.txt, inputs_bundle/SCAN_REPORT.json written after the run
+
+=====================================================================================================================================
+PART 2. V3 alone (Sat Dec 5 2026; before the rehearsal stage existed; evidence in verify_run_v3/)
+=====================================================================================================================================
+
+RESULT
+  train/v3_sft.jsonl  sha256 9eccdd1ea39a9dc9ed80d07b6d248df5e41c57bc6255474bcd1e7a1d16e1c5ea  (64,502,247 bytes, 11,991 rows)
+  V3_SFT_MANIFEST.json sha256  9eccdd1ea39a9dc9ed80d07b6d248df5e41c57bc6255474bcd1e7a1d16e1c5ea  -> BYTE-IDENTICAL
+  all 18 pinned outputs MATCH (expected.sha256), 0 mismatches; .meta.jsonl 05fd7906... = manifest meta_sha256
+  train/TOKENS.json is not pinned (differs by design: JM validation split out, paths, timestamps; every count identical)
+
+CONFIGURATION OF THE VERIFIED RUN
+  portable copy relocated to /tmp/replay/scratch/portable_test/portable
+    (a plain `cp -R` of assay_lab/v3/portable after the bundle was assembled; inputs fetched there with fetch_inputs.sh:
+     5 files 31.8 MB in 2 s; raw CP profiles for the upstream stage: 16 files 84 MB in 10 s)
+  command:
+    systemd-run --user --setenv=TZ=America/Los_Angeles -p MemoryMax=12G --collect --wait -p StandardOutput=file:<log> \
+      bash portable/tools/sandbox_rebuild.sh --python <venv>/bin/python --inputs portable/inputs_bundle --out <out> \
+      --upstream-cache <cpraw>
+  sandbox (bubblewrap): --unshare-net, root read-only, only /usr /etc /proc /dev, the portable copy, the Python install (read-only)
+    and <out> (writable) mounted; clean environment (HOME=<out>/home, HF_HUB_OFFLINE=1, TRANSFORMERS_OFFLINE=1)
+    in-sandbox checks before the rebuild:
+      sandbox check: /home not visible (bin dev etc lib lib64 proc sbin tmp usr )
+      sandbox check: no network (OSError: [Errno 101] Network is unreachable)
+  python 3.11.14 (one venv for every stage); 25 pinned packages; mismatches: 0
+  code: 56 files checked against CODE_MAP.json; inputs: 45 bundled files OK (SHA256SUMS), 5 fetched files OK (FETCH.tsv)
+  systemd: Finished with result: success; Service runtime: 7min 37.074s; CPU time consumed: 8min 29.940s
+    (MemoryMax=12G was not hit; systemd reported "Memory peak: 292.0K", which is not a usable figure under this WSL2 cgroup setup,
+     so peak memory was not measured)
+  machine: Linux 6.6.87.2-microsoft-standard-WSL2, x86_64, 16 CPUs
+
+PER-STAGE TIMES (seconds)
+  upstream_cache     9.215   optional: raw profiles -> cache_train.{json,npz}; byte-identical to the bundled cache
+                             (digest 55cd2251...; OK upstream cache {"bytes_identical_to_bundle": true})
+  growth            21.238
+  cp                85.530
+  v2               248.799
+  kill               6.876
+  rerender_growth    1.763
+  rerender_cp        1.595
+  rerender_v2        8.356
+  rerender_kill      2.878
+  render             5.943
+  tokens            43.638
+  mix                1.276
+  staging            0.356   (copy code + inputs into <out>/work)
+  total            437.915   (7 min 18 s incl. the 9 s upstream stage; without it about 7 min 09 s)
+  For a judge, add the fetch (seconds) and the one-time venv install.
+
+OTHER RUNS AND CHECKS
+  run1  relocated, no sandbox, Python open() trace, bundle with the canon_brca/wording/partition filters: 18/18 MATCH, chain 445.2 s
+  run2  drop test (unopened inputs left out): stopped at rerender_growth because wording/eval_retry.json was missing (it is read
+        through a relative path that the trace analysis had missed) -> eval_retry.json is shipped, emptied ({}); the final run passed
+  loud slot_spec: rerender with v2/slot_spec.json deleted ->
+        "rerender: required v2/slot_spec.json is missing (...)", exit 1, no output written
+  upstream cache standalone (author check): 8.2 s; npz+json byte-identical to the converted pickle and object-identical to
+        cache_train.pkl (cache_io.compare: no differences; equal content digests)
+  JM check (optional, train/jm_check.py) on the final run's work tree with --jm-root = the project repo: pass true, all reference
+        values equal (2664 JM rows, 32/32 collator-dump ids and labels, JM growth max 659 / mean 549.1, 0 rows over 3072,
+        2,968,492 tokens/epoch, 334 updates), tokenizer hashes equal the JM/repair Modal records and check_dump.py's pin; 6.0 s.
+        It reads assay_lab/modal/results/runs/JM_s20261202_meta/collator_dump.jsonl (Halo's collator input dump, not model output).
+  originals untouched after all runs: rerun_check tree list 74/74 OK; PREREG_V3.sha256 52/52 non-final/sealed pins OK;
+        AMENDMENT_V3_A1..A4 10/10 pins OK (final/sealed lines filtered out before hashing; those files were never opened)
+  prohibited-content scan: inputs_bundle/SCAN_REPORT.json (summary in inputs_bundle/README.md)
+  V3T hook (Dec 5 state, since replaced by the rehearsal stage): `stages.sh rehearsal` -> "not in this portable copy yet", exit 1
+  evidence of the verified run: verify_run_v3/ (REBUILD_REPORT.txt, timings.tsv, checks.txt, console.log, systemd_run.txt,
+        upstream_cache.log, JM_CHECK.json)
+
+CHANGES AFTER THE DEC 5 RUN, BEFORE DEC 6 (documentation and author tools only)
+  rebuild.sh: --help prints header lines 2-17 (was 2-20, which printed three code lines)
+  tools/scan_bundle.py: P2 id pattern widened to ids containing '.' or '/' (positive control 1038/1038); scan re-run
+  README.md, inputs_bundle/README.md, VERIFY_REPORT.txt, verify_run/ (renamed verify_run_v3/ on Dec 6), inputs_bundle/SCAN_REPORT.json added or edited

@@ -1,0 +1,10 @@
+Sun Dec  6 01:23:26 PST 2026
+Running as unit: v3-target-portable-rebuild-012346.service; invocation ID: 3a93e831361d4b4da75b4c19906c9f56
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 8min 22.217s
+CPU time consumed: 8min 58.166s
+Memory peak: 256.0K
+Memory swap peak: 0B
+systemd-run rc=0
+Sun Dec  6 01:31:29 PST 2026

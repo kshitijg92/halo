@@ -1,0 +1,355 @@
+{
+  "by_seed": [
+    {
+      "baseline": 0.042522,
+      "baseline_fraction": "547/12864",
+      "details": {
+        "challenge": {
+          "correct_but_nonstrict_to_strict_bounds": [
+            1,
+            21
+          ],
+          "correct_verdict_without_strict_credit": [
+            21,
+            8
+          ],
+          "n": 67,
+          "net_fewer_correct_but_nonstrict": 13,
+          "net_more_correct_verdicts": 29,
+          "net_more_strict": 42,
+          "strict": [
+            5,
+            47
+          ],
+          "strict_to_nonstrict_bounds": [
+            0,
+            5
+          ],
+          "verdict_correct": [
+            26,
+            55
+          ],
+          "wrong_verdict_to_strict_bounds": [
+            21,
+            41
+          ]
+        },
+        "members": {
+          "correct_but_nonstrict_to_strict_bounds": [
+            117,
+            118
+          ],
+          "correct_verdict_without_strict_credit": [
+            118,
+            0
+          ],
+          "n": 384,
+          "net_fewer_correct_but_nonstrict": 118,
+          "net_more_correct_verdicts": 221,
+          "net_more_strict": 339,
+          "strict": [
+            44,
+            383
+          ],
+          "strict_to_nonstrict_bounds": [
+            0,
+            1
+          ],
+          "verdict_correct": [
+            162,
+            383
+          ],
+          "wrong_verdict_to_strict_bounds": [
+            221,
+            222
+          ]
+        },
+        "pairs": {
+          "nonstrict_to_strict_bounds": [
+            189,
+            190
+          ],
+          "strict": [
+            2,
+            191
+          ],
+          "strict_to_nonstrict_bounds": [
+            0,
+            1
+          ]
+        },
+        "regular": {
+          "correct_but_nonstrict_to_strict_bounds": [
+            15,
+            24
+          ],
+          "correct_verdict_without_strict_credit": [
+            24,
+            0
+          ],
+          "n": 67,
+          "net_fewer_correct_but_nonstrict": 24,
+          "net_more_correct_verdicts": 32,
+          "net_more_strict": 56,
+          "strict": [
+            2,
+            58
+          ],
+          "strict_to_nonstrict_bounds": [
+            0,
+            2
+          ],
+          "verdict_correct": [
+            26,
+            58
+          ],
+          "wrong_verdict_to_strict_bounds": [
+            32,
+            41
+          ]
+        }
+      },
+      "difference_pp": 80.56203,
+      "seed": 1,
+      "value": 0.848142,
+      "value_fraction": "21821/25728"
+    },
+    {
+      "baseline": 0.042522,
+      "baseline_fraction": "547/12864",
+      "details": {
+        "challenge": {
+          "correct_but_nonstrict_to_strict_bounds": [
+            1,
+            21
+          ],
+          "correct_verdict_without_strict_credit": [
+            21,
+            8
+          ],
+          "n": 67,
+          "net_fewer_correct_but_nonstrict": 13,
+          "net_more_correct_verdicts": 29,
+          "net_more_strict": 42,
+          "strict": [
+            5,
+            47
+          ],
+          "strict_to_nonstrict_bounds": [
+            0,
+            5
+          ],
+          "verdict_correct": [
+            26,
+            55
+          ],
+          "wrong_verdict_to_strict_bounds": [
+            21,
+            41
+          ]
+        },
+        "members": {
+          "correct_but_nonstrict_to_strict_bounds": [
+            117,
+            118
+          ],
+          "correct_verdict_without_strict_credit": [
+            118,
+            0
+          ],
+          "n": 384,
+          "net_fewer_correct_but_nonstrict": 118,
+          "net_more_correct_verdicts": 221,
+          "net_more_strict": 339,
+          "strict": [
+            44,
+            383
+          ],
+          "strict_to_nonstrict_bounds": [
+            0,
+            1
+          ],
+          "verdict_correct": [
+            162,
+            383
+          ],
+          "wrong_verdict_to_strict_bounds": [
+            221,
+            222
+          ]
+        },
+        "pairs": {
+          "nonstrict_to_strict_bounds": [
+            189,
+            190
+          ],
+          "strict": [
+            2,
+            191
+          ],
+          "strict_to_nonstrict_bounds": [
+            0,
+            1
+          ]
+        },
+        "regular": {
+          "correct_but_nonstrict_to_strict_bounds": [
+            15,
+            24
+          ],
+          "correct_verdict_without_strict_credit": [
+            24,
+            0
+          ],
+          "n": 67,
+          "net_fewer_correct_but_nonstrict": 24,
+          "net_more_correct_verdicts": 32,
+          "net_more_strict": 56,
+          "strict": [
+            2,
+            58
+          ],
+          "strict_to_nonstrict_bounds": [
+            0,
+            2
+          ],
+          "verdict_correct": [
+            26,
+            58
+          ],
+          "wrong_verdict_to_strict_bounds": [
+            32,
+            41
+          ]
+        }
+      },
+      "difference_pp": 80.56203,
+      "seed": 2,
+      "value": 0.848142,
+      "value_fraction": "21821/25728"
+    },
+    {
+      "baseline": 0.042522,
+      "baseline_fraction": "547/12864",
+      "details": {
+        "challenge": {
+          "correct_but_nonstrict_to_strict_bounds": [
+            1,
+            21
+          ],
+          "correct_verdict_without_strict_credit": [
+            21,
+            8
+          ],
+          "n": 67,
+          "net_fewer_correct_but_nonstrict": 13,
+          "net_more_correct_verdicts": 29,
+          "net_more_strict": 42,
+          "strict": [
+            5,
+            47
+          ],
+          "strict_to_nonstrict_bounds": [
+            0,
+            5
+          ],
+          "verdict_correct": [
+            26,
+            55
+          ],
+          "wrong_verdict_to_strict_bounds": [
+            21,
+            41
+          ]
+        },
+        "members": {
+          "correct_but_nonstrict_to_strict_bounds": [
+            117,
+            118
+          ],
+          "correct_verdict_without_strict_credit": [
+            118,
+            0
+          ],
+          "n": 384,
+          "net_fewer_correct_but_nonstrict": 118,
+          "net_more_correct_verdicts": 221,
+          "net_more_strict": 339,
+          "strict": [
+            44,
+            383
+          ],
+          "strict_to_nonstrict_bounds": [
+            0,
+            1
+          ],
+          "verdict_correct": [
+            162,
+            383
+          ],
+          "wrong_verdict_to_strict_bounds": [
+            221,
+            222
+          ]
+        },
+        "pairs": {
+          "nonstrict_to_strict_bounds": [
+            189,
+            190
+          ],
+          "strict": [
+            2,
+            191
+          ],
+          "strict_to_nonstrict_bounds": [
+            0,
+            1
+          ]
+        },
+        "regular": {
+          "correct_but_nonstrict_to_strict_bounds": [
+            15,
+            24
+          ],
+          "correct_verdict_without_strict_credit": [
+            24,
+            0
+          ],
+          "n": 67,
+          "net_fewer_correct_but_nonstrict": 24,
+          "net_more_correct_verdicts": 32,
+          "net_more_strict": 56,
+          "strict": [
+            2,
+            58
+          ],
+          "strict_to_nonstrict_bounds": [
+            0,
+            2
+          ],
+          "verdict_correct": [
+            26,
+            58
+          ],
+          "wrong_verdict_to_strict_bounds": [
+            32,
+            41
+          ]
+        }
+      },
+      "difference_pp": 80.56203,
+      "seed": 3,
+      "value": 0.848142,
+      "value_fraction": "21821/25728"
+    }
+  ],
+  "mean": {
+    "baseline": 0.042522,
+    "baseline_fraction": "547/12864",
+    "difference_pp": 80.56203,
+    "value": 0.848142,
+    "value_fraction": "21821/25728"
+  },
+  "track": "ft-hf",
+  "trained": "V3C"
+}

@@ -1,0 +1,111 @@
+{
+ "tool": "assay_lab/v3/tooluse_fix_clean/mkspec_train_v3tc.py",
+ "tool_sha256": "2308de80b407123f794356b362366cfec7f2913e53a61dad83dc12bcb2e35782",
+ "date": "Sun Dec  6 01:47:38 PST 2026",
+ "status": "PREPARED, NOT LAUNCHED",
+ "data": "assay_lab/v3/tooluse_fix_clean/v3tc_sft.jsonl",
+ "data_sha256": "05a164d867fb0cc5428626ccc4f9761e86ed86d23cdc53c156164a61a07fa42d",
+ "rows": 13791,
+ "seed": 20261202,
+ "schedule": {
+  "rows": 13791,
+  "updates_per_pass": 862,
+  "save_steps": 431,
+  "max_steps": 2586,
+  "checkpoints": [
+   431,
+   862,
+   1293,
+   1724,
+   2155,
+   2586
+  ],
+  "required_checkpoints": [
+   862,
+   1293,
+   1724,
+   2155,
+   2586
+  ],
+  "required_passes_nominal": [
+   1.0,
+   1.5,
+   2.0,
+   2.5,
+   3.0
+  ],
+  "required_passes_actual": [
+   1.0,
+   1.5,
+   2.0,
+   2.5,
+   3.0
+  ],
+  "total_passes": 3.0
+ },
+ "output": "/vol/runs/V3Tc_s20261202",
+ "meta_dir": "/vol/runs/V3Tc_s20261202_meta",
+ "last_checkpoint": "/vol/runs/V3Tc_s20261202/checkpoint-2586 (2586 steps = 3.0 passes; no selection)",
+ "yaml": "assay_lab/v3/tooluse_fix_clean/train/qwen3-8b-assay-v3tc-lora.modal.yaml",
+ "yaml_sha256": "84254254434db13e8fdb2668297b51b6f0ddcdd2a4207ca171f8f1c8f64b8c2d",
+ "manifest_form_yaml": "assay_lab/v3/tooluse_fix_clean/train/qwen3-8b-assay-v3tc-lora.yaml",
+ "manifest_form_yaml_sha256": "3e68663cd63bdfcce16eeea1ef0c02a1ddcf965f718dd5b1201d34a4465d73ba",
+ "keys_differing_from_v3t_s1_modal_yaml": {
+  "dataset": {
+   "v3t": [
+    "/workspace/participant/halo-assay-investigator/assay_lab/v3/tooluse_fix/v3t_sft.jsonl"
+   ],
+   "v3tc": [
+    "/workspace/participant/halo-assay-investigator/assay_lab/v3/tooluse_fix_clean/v3tc_sft.jsonl"
+   ]
+  },
+  "max_steps": {
+   "v3t": 2622,
+   "v3tc": 2586
+  },
+  "output_dir": {
+   "v3t": "/vol/runs/V3T_s20261202",
+   "v3tc": "/vol/runs/V3Tc_s20261202"
+  },
+  "save_steps": {
+   "v3t": 437,
+   "v3tc": 431
+  }
+ },
+ "modal_yaml_equals_train_halo_v3_config": true,
+ "training_step": "the literal `python scripts/training/sft.py <yaml>` in /workspace, as V3T seed 1",
+ "files_sha256": {
+  "assay_lab/v3/tooluse_fix_clean/v3tc_sft.jsonl": "05a164d867fb0cc5428626ccc4f9761e86ed86d23cdc53c156164a61a07fa42d",
+  "assay_lab/v3/tooluse_fix/train_v3t_check.py": "8a4fb64597598db2f976fa54c35a36f3909a8ddfa85b1765296d42ad213f7e2a",
+  "assay_lab/v3/tooluse_fix_clean/train/qwen3-8b-assay-v3tc-lora.modal.yaml": "84254254434db13e8fdb2668297b51b6f0ddcdd2a4207ca171f8f1c8f64b8c2d",
+  "assay_lab/v3/train/schedule_v3.py": "685397160aaede1d935fa243e5fb32549bc5b50f2aacc96403ab246ea61bfff5"
+ },
+ "v3t_inputs_sha256": {
+  "assay_lab/v3/tooluse_fix/mkspec_train_v3t.py": "277873ec11ccd67fe9a4406cd9f666532cb0ce952a057cf4b5ffc1965d452915",
+  "assay_lab/v3/tooluse_fix/train/qwen3-8b-assay-v3t-lora.modal.yaml": "e396b4a4d0ea91241aa79e9ac8b796bf1c0c24180502b7f3e85e0f4a8e8dc09a",
+  "assay_lab/v3/tooluse_fix/train/qwen3-8b-assay-v3t-lora.yaml": "961138a51ed1a99fb9005d9d69ecd501970317c1fd5fc13ae9ba930f7459269e",
+  "assay_lab/v3/tooluse_fix/spec_train_v3t.json": "35b49259d6a7850a28b8465359183f73992482444a6a3468c3522ef6634c7aae",
+  "assay_lab/v3/tooluse_fix/train_v3t_check.py": "8a4fb64597598db2f976fa54c35a36f3909a8ddfa85b1765296d42ad213f7e2a",
+  "assay_lab/v3/tooluse_fix/v3t_sft.jsonl": "437ab428770ba47ad76acb7e04fdb94b211acd6d4b4889a2ffe9ea4a32529b9c",
+  "assay_lab/v3/train/schedule_v3.py": "685397160aaede1d935fa243e5fb32549bc5b50f2aacc96403ab246ea61bfff5"
+ },
+ "spec": "assay_lab/v3/tooluse_fix_clean/spec_train_v3tc.json",
+ "spec_sha256": "e5c9b7b50ca71e377a32ceb7133e411409f5f57c15f4bdde1517fe0362704441",
+ "extra_files": "assay_lab/v3/tooluse_fix_clean/extra_files_train_v3tc.txt",
+ "extra_files_sha256": "09f86e0cbdbe67e041883c673a6704d7786e259eaba4a179cd837919141df14f",
+ "app": "assay-lab-v3-tooluse-clean-train",
+ "label": "v3_tooluse_clean_train",
+ "estimate": {
+  "basis": "V3T seed 1's measured sft.py step 8,982.9 s (2,622 steps, 13,984 rows) x padded tokens per pass V3Tc/V3T",
+  "padded_token_ratio_vs_v3t": 0.9882,
+  "steps_ratio_vs_v3t": 0.9863,
+  "sft_s_by_padded_tokens": 8876.7,
+  "sft_s_by_steps_only": 8859.6,
+  "expected_s": 8880.5,
+  "expected_usd": 10.95,
+  "sft_step_limit_s": 11100,
+  "worst_case_all_limits_s": 12000,
+  "worst_case_usd": 14.76
+ },
+ "launch": "systemd-run --user --unit=v3-tooluse-clean-train bash /workspace/participant/halo-assay-investigator/assay_lab/v3/tooluse_fix_clean/launch_train_v3tc.sh"
+}

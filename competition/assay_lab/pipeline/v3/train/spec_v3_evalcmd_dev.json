@@ -1,0 +1,24 @@
+[
+ {
+  "cmd": [
+   "PY",
+   "/workspace/participant/halo-assay-investigator/submission/halo/competition/assay_lab/run_eval.py",
+   "--model",
+   "/vol/runs/V3_s20261202/checkpoint-2250",
+   "--base-model",
+   "/vol/qwen3-8b",
+   "--data",
+   "/workspace/participant/halo-assay-investigator/submission/eval_data_dev",
+   "--split",
+   "dev",
+   "--seed",
+   "1",
+   "--out",
+   "/vol/out/v3/evalcmd/V3_s20261202"
+  ],
+  "cwd": "/workspace/participant/halo-assay-investigator/submission/halo",
+  "limit": 1500,
+  "stall": 900,
+  "continue_on_error": true
+ }
+]

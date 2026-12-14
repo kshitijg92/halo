@@ -1,0 +1,125 @@
+{
+  "base_ceiling_vs_observed": {
+    "baseline": 0.404968,
+    "baseline_fraction": "3473/8576",
+    "difference_pp": 44.31748,
+    "value": 0.848142,
+    "value_fraction": "21821/25728"
+  },
+  "by_seed": [
+    {
+      "V3C": {
+        "ceiling_with_perfect_evidence_fraction": "23357/25728",
+        "growth_credited_verdicts": 55,
+        "growth_strict": 47,
+        "members_with_verdict_credit": 383,
+        "observed_strict_fraction": "21821/25728",
+        "pairs_with_two_credited_verdicts": [
+          191,
+          191
+        ],
+        "strict_members": 383,
+        "strict_pairs": 191
+      },
+      "base": {
+        "ceiling_with_perfect_evidence_fraction": "3473/8576",
+        "growth_credited_verdicts": 26,
+        "growth_strict": 5,
+        "members_with_verdict_credit": 162,
+        "observed_strict_fraction": "547/12864",
+        "pairs_with_two_credited_verdicts": [
+          2,
+          81
+        ],
+        "strict_members": 44,
+        "strict_pairs": 2
+      },
+      "base_ceiling_vs_observed": {
+        "baseline": 0.404968,
+        "baseline_fraction": "3473/8576",
+        "difference_pp": 44.31748,
+        "value": 0.848142,
+        "value_fraction": "21821/25728"
+      },
+      "seed": 1
+    },
+    {
+      "V3C": {
+        "ceiling_with_perfect_evidence_fraction": "23357/25728",
+        "growth_credited_verdicts": 55,
+        "growth_strict": 47,
+        "members_with_verdict_credit": 383,
+        "observed_strict_fraction": "21821/25728",
+        "pairs_with_two_credited_verdicts": [
+          191,
+          191
+        ],
+        "strict_members": 383,
+        "strict_pairs": 191
+      },
+      "base": {
+        "ceiling_with_perfect_evidence_fraction": "3473/8576",
+        "growth_credited_verdicts": 26,
+        "growth_strict": 5,
+        "members_with_verdict_credit": 162,
+        "observed_strict_fraction": "547/12864",
+        "pairs_with_two_credited_verdicts": [
+          2,
+          81
+        ],
+        "strict_members": 44,
+        "strict_pairs": 2
+      },
+      "base_ceiling_vs_observed": {
+        "baseline": 0.404968,
+        "baseline_fraction": "3473/8576",
+        "difference_pp": 44.31748,
+        "value": 0.848142,
+        "value_fraction": "21821/25728"
+      },
+      "seed": 2
+    },
+    {
+      "V3C": {
+        "ceiling_with_perfect_evidence_fraction": "23357/25728",
+        "growth_credited_verdicts": 55,
+        "growth_strict": 47,
+        "members_with_verdict_credit": 383,
+        "observed_strict_fraction": "21821/25728",
+        "pairs_with_two_credited_verdicts": [
+          191,
+          191
+        ],
+        "strict_members": 383,
+        "strict_pairs": 191
+      },
+      "base": {
+        "ceiling_with_perfect_evidence_fraction": "3473/8576",
+        "growth_credited_verdicts": 26,
+        "growth_strict": 5,
+        "members_with_verdict_credit": 162,
+        "observed_strict_fraction": "547/12864",
+        "pairs_with_two_credited_verdicts": [
+          2,
+          81
+        ],
+        "strict_members": 44,
+        "strict_pairs": 2
+      },
+      "base_ceiling_vs_observed": {
+        "baseline": 0.404968,
+        "baseline_fraction": "3473/8576",
+        "difference_pp": 44.31748,
+        "value": 0.848142,
+        "value_fraction": "21821/25728"
+      },
+      "seed": 3
+    }
+  ],
+  "counts_only": true,
+  "synthetic_check": {
+    "count_combinations": 139,
+    "max_pairs": 4,
+    "patterns": 7380
+  }
+}

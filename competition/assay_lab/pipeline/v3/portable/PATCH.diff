@@ -1,0 +1,532 @@
+--- a/assay_lab/v3/guard.py
++++ b/assay_lab/v3/guard.py
+@@ -10,8 +10,8 @@
+ import sys
+ import time
+ 
+-ROOT = "/workspace/participant/halo-assay-investigator"
+-HOME = "/workspace/participant"
++ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.realpath(__file__))))  # PORTABLE (path): <root>/assay_lab/v3/guard.py
++HOME = os.path.expanduser("~")  # PORTABLE (path)
+ V3 = ROOT + "/assay_lab/v3"
+ 
+ DENY = [
+--- a/assay_lab/v3/envs/_common.py
++++ b/assay_lab/v3/envs/_common.py
+@@ -9,7 +9,7 @@
+ """
+ import sys
+ sys.dont_write_bytecode = True
+-V3 = "/workspace/participant/halo-assay-investigator/assay_lab/v3"
++V3 = str(__import__("pathlib").Path(__file__).resolve().parents[1])  # PORTABLE (path)
+ if V3 not in sys.path:
+     sys.path.insert(0, V3)
+ import guard  # noqa: E402
+@@ -19,7 +19,7 @@
+ import json  # noqa: E402
+ from pathlib import Path  # noqa: E402
+ 
+-ROOT = Path("/workspace/participant/halo-assay-investigator")
++ROOT = Path(V3).parents[1]  # PORTABLE (path)
+ LAB = ROOT / "assay_lab"
+ V3P = Path(V3)
+ G = ROOT / "overnight_assay/growth_stage0"
+--- a/assay_lab/v3/growth/gen.py
++++ b/assay_lab/v3/growth/gen.py
+@@ -25,7 +25,7 @@
+ """
+ import sys
+ 
+-V3 = "/workspace/participant/halo-assay-investigator/assay_lab/v3"
++V3 = str(__import__("pathlib").Path(__file__).resolve().parents[1])  # PORTABLE (path)
+ sys.path.insert(0, V3)
+ import guard  # noqa: E402
+ 
+@@ -71,7 +71,7 @@
+ 
+ ENV_SHA = hashlib.sha256((G0 / "growth.py").read_bytes()).hexdigest()
+ ENV = "growth_stage0@" + ENV_SHA[:12]
+-CODE_SHA = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
++CODE_SHA = "dbe6c1633c127fe309a14005ae1ccc3a713b8e126f186f2da29fd56f798d7b66"  # PORTABLE (sha): the pinned original's value, so generator.code_sha256 and the pinned episode files stay byte-identical; see portable/CODE_MAP.json
+ INTENTS = ("loss", "half", "both", "either")
+ VERDICTS = ("supported", "refuted", "unresolved")
+ assert set(INTENTS) == set(G.KEYS) and tuple(VERDICTS) == tuple(G.LABELS)
+--- a/assay_lab/v3/cp/gen.py
++++ b/assay_lab/v3/cp/gen.py
+@@ -18,7 +18,7 @@
+ train only: strings/registry.d/cp.jsonl, cp/slot_spec.json, cp/action_roles.json; BUILD_REPORT section cp/build_report_<split>.json.
+ """
+ import sys
+-V3 = "/workspace/participant/halo-assay-investigator/assay_lab/v3"
++V3 = str(__import__("pathlib").Path(__file__).resolve().parents[1])  # PORTABLE (path)
+ sys.path.insert(0, V3)
+ import guard  # noqa: E402
+ guard.install()
+@@ -57,7 +57,7 @@
+ sys.path.insert(0, V3 + "/strings")
+ import registry as REG  # noqa: E402
+ 
+-ROOT = Path("/workspace/participant/halo-assay-investigator")
++ROOT = Path(V3).parents[1]  # PORTABLE (path)
+ FROZEN_DIR = ROOT / "submission/halo/competition/assay_lab/envs/cellpainting"
+ PIN = {"env.py": "510dc8cee1a15976e62ba3ac0e176c7267c090880041f0edf36a31e2aa092c13",
+        "menu.py": "15784624c2223376328f80dde8fdbea16967b65e5d1841f65c30dbbb35982a0d"}
+@@ -81,10 +81,8 @@
+ 
+ 
+ def code_sha() -> str:
+-    h = hashlib.sha256()
+-    for p in [CPV3 / "gen.py", CPV3 / "routes.py", CPV3 / "frames_train.py"] + sorted(BC.glob("*.py")):
+-        h.update(p.name.encode()); h.update(p.read_bytes())
+-    return h.hexdigest()
++    # PORTABLE (sha): the pinned original's value, so generator.code_sha256 and the pinned episode files stay byte-identical; see portable/CODE_MAP.json
++    return "6680b8932e37c2916016e52c75622ba86bf859e3a9cc831164d9e76f7656d12d"
+ 
+ 
+ # ---------------- frozen env (sha-pinned; identical bytes to assay_lab/cellpainting/code/env.py and menu.py) ----------------
+--- a/assay_lab/v3/cp/sft_render.py
++++ b/assay_lab/v3/cp/sft_render.py
+@@ -29,7 +29,7 @@
+ """
+ import sys
+ sys.dont_write_bytecode = True
+-V3 = "/workspace/participant/halo-assay-investigator/assay_lab/v3"
++V3 = str(__import__("pathlib").Path(__file__).resolve().parents[1])  # PORTABLE (path)
+ sys.path.insert(0, V3)
+ import guard  # noqa: E402
+ guard.install()
+@@ -40,7 +40,7 @@
+ from collections import Counter  # noqa: E402
+ from pathlib import Path  # noqa: E402
+ 
+-ROOT = Path("/workspace/participant/halo-assay-investigator")
++ROOT = Path(V3).parents[1]  # PORTABLE (path)
+ FROZEN_DIR = ROOT / "submission/halo/competition/assay_lab/envs/cellpainting"
+ PIN = {"env.py": "510dc8cee1a15976e62ba3ac0e176c7267c090880041f0edf36a31e2aa092c13",
+        "menu.py": "15784624c2223376328f80dde8fdbea16967b65e5d1841f65c30dbbb35982a0d"}
+--- a/assay_lab/v3/v2/gen.py
++++ b/assay_lab/v3/v2/gen.py
+@@ -26,7 +26,7 @@
+ from collections import Counter
+ from pathlib import Path
+ 
+-V3 = Path("/workspace/participant/halo-assay-investigator/assay_lab/v3")
++V3 = Path(str(__import__("pathlib").Path(__file__).resolve().parents[1]))  # PORTABLE (path)
+ sys.path.insert(0, str(V3))
+ import guard  # noqa: E402
+ 
+@@ -103,10 +103,8 @@
+ 
+ 
+ def code_sha():
+-    h = hashlib.sha256()
+-    for p in [Path(__file__)] + sorted((HERE / "code").glob("*.py")):
+-        h.update(p.name.encode() + b"\0" + p.read_bytes())
+-    return h.hexdigest()
++    # PORTABLE (sha): the pinned original's value, so generator.code_sha256 and the pinned episode files stay byte-identical; see portable/CODE_MAP.json
++    return "385f00c23b367cc35b89dfbe796dce2d3b57249dbf7df5a521880346c93c9714"
+ 
+ 
+ def item_rng(seed, split, i, attempt):
+--- a/assay_lab/v3/kill/gen.py
++++ b/assay_lab/v3/kill/gen.py
+@@ -1,4 +1,4 @@
+-import sys; sys.path.insert(0, "/workspace/participant/halo-assay-investigator/assay_lab/v3"); import guard; guard.install()  # noqa: E401,E702
++import sys; sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parents[1])); import guard; guard.install()  # noqa: E401,E702  PORTABLE (path)
+ """V3 kill family generator (W5). Mechanics M1 (protocol document), M2 (budget pressure), M3 growth-QC, M4 (compute the statistic).
+ 
+   ~/agentenv-posttraining-lab/.venv/bin/python -I -B assay_lab/v3/kill/gen.py --split {train,ho_open,ho_sealed} --out PATH [--dry-run] [--seed N]
+--- a/assay_lab/v3/wording/rerender.py
++++ b/assay_lab/v3/wording/rerender.py
+@@ -38,18 +38,18 @@
+ from collections import Counter
+ 
+ sys.dont_write_bytecode = True
+-sys.path.insert(0, "/workspace/participant/halo-assay-investigator/assay_lab/v3")
++sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parents[1]))  # PORTABLE (path)
+ import guard  # noqa: E402
+ 
+ guard.install()
+-sys.path.insert(0, "/workspace/participant/halo-assay-investigator/assay_lab/v3/strings")
+-sys.path.insert(0, "/workspace/participant/halo-assay-investigator/assay_lab/v3/wording")
++sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parents[1]) + "/strings")  # PORTABLE (path)
++sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parents[1]) + "/wording")  # PORTABLE (path)
+ from pathlib import Path  # noqa: E402
+ 
+ import registry  # noqa: E402
+ import slotgroups as SG  # noqa: E402
+ 
+-V3 = Path("/workspace/participant/halo-assay-investigator/assay_lab/v3")
++V3 = Path(str(__import__("pathlib").Path(__file__).resolve().parents[1]))  # PORTABLE (path)
+ SHARES = {"growth": (("frozen", 0.15), ("agent", 0.35), ("nebius", 0.50)),
+           "other": (("agent_frozen", 0.50), ("nebius", 0.50))}
+ TAG_CLASSES = ({"pos", "neg"}, {"ge", "lt", "le", "gt"})
+@@ -64,8 +64,8 @@
+ }
+ 
+ 
+-sys.path.append("/workspace/participant/halo-assay-investigator/assay_lab/v3/gate")  # appended: wording modules keep priority
+-sys.path.append("/workspace/participant/halo-assay-investigator/assay_lab/rigor_kit")
++sys.path.append(str(V3 / "gate"))  # appended: wording modules keep priority  PORTABLE (path)
++sys.path.append(str(V3.parents[1] / "assay_lab/rigor_kit"))  # PORTABLE (path)
+ import textnorm as TN  # noqa: E402
+ from halo_rigor.checks import leakage  # noqa: E402
+ 
+@@ -113,8 +113,8 @@
+         self.tags = {}  # string id -> set of tags
+         for fam in ("v2", "kill"):
+             p = V3 / fam / "slot_spec.json"
+-            if not p.exists():
+-                continue
++            if not p.exists():  # PORTABLE (loud): the original skipped a missing slot_spec silently, which changes the wording pools
++                raise SystemExit(f"rerender: required {fam}/slot_spec.json is missing ({p})")
+             for k, v in json.loads(p.read_text()).items():
+                 if not isinstance(v, dict):
+                     continue
+--- a/assay_lab/v3/train/render_sft.py
++++ b/assay_lab/v3/train/render_sft.py
+@@ -21,7 +21,7 @@
+ Writes <out-dir>/<family>_<tag>.jsonl (+ .meta.jsonl) and <out-dir>/RENDER_MANIFEST_<tag>.json."""
+ import sys
+ sys.dont_write_bytecode = True
+-V3 = "/workspace/participant/halo-assay-investigator/assay_lab/v3"
++V3 = str(__import__("pathlib").Path(__file__).resolve().parents[1])  # PORTABLE (path)
+ sys.path.insert(0, V3)
+ import guard  # noqa: E402
+ guard.install()
+--- a/assay_lab/v3/train/tokens.py
++++ b/assay_lab/v3/train/tokens.py
+@@ -16,7 +16,7 @@
+ Run: ~/agentenv-posttraining-lab/.venv/bin/python -I -B tokens.py [--rows-dir rows] -> train/TOKENS.json"""
+ import sys
+ sys.dont_write_bytecode = True
+-V3 = "/workspace/participant/halo-assay-investigator/assay_lab/v3"
++V3 = str(__import__("pathlib").Path(__file__).resolve().parents[1])  # PORTABLE (path)
+ sys.path.insert(0, V3)
+ import guard  # noqa: E402
+ guard.install()
+@@ -46,15 +46,16 @@
+ JM_FLOOR = {"growth": 3168, "cp": 2160}   # row-passes JM's checkpoint saw (DESIGN 2.0 principle 3; CP = 1,080 rows x 2 epochs)
+ 
+ 
+-def recorded_tokenizer_hashes():
++def recorded_tokenizer_hashes(lab=None):  # PORTABLE (jm): called only by train/jm_check.py (optional)
++    lab = Path(lab) if lab else C.LAB
+     out = {}
+     for name in ("jm_src.log", "rep_src.log"):
+-        p = C.LAB / "modal/logs" / name
++        p = lab / "modal/logs" / name
+         for line in p.read_text(errors="replace").splitlines():
+             if line.startswith("sha:tokenizer"):
+                 k, v = line.split(" ", 1)
+                 out.setdefault(k[4:], {})[name] = v.strip()
+-    src = (C.LAB / "modal/check_dump.py").read_text()
++    src = (lab / "modal/check_dump.py").read_text()
+     out.setdefault("tokenizer.json", {})["check_dump.py (prefix pin)"] = "aeb13307" if 'startswith("aeb13307")' in src else None
+     return out
+ 
+@@ -121,14 +122,14 @@
+     return full, trained, over, port_bad, spans_bad
+ 
+ 
+-def validate_jm(H):
+-    rows = C.load_jsonl(JMG) + C.load_jsonl(JMCP)
++def validate_jm(H, jmg=JMG, jmcp=JMCP, dump=DUMP):  # PORTABLE (jm): called only by train/jm_check.py (optional)
++    rows = C.load_jsonl(jmg) + C.load_jsonl(jmcp)
+     enc = []
+     full, trained, over, port_bad, spans_bad = measure_rows(H, rows, enc)
+     index = {}
+     for i, (ids, lab) in enumerate(enc):
+         index.setdefault(tuple(ids), (i, lab))
+-    dump = C.load_jsonl(DUMP)
++    dump = C.load_jsonl(dump)
+     match_ids = match_labels = 0
+     fails = []
+     for k, d in enumerate(dump):
+@@ -161,7 +162,7 @@
+     t0 = time.time()
+     started = subprocess.run(["date"], capture_output=True, text=True).stdout.strip()
+     tok_sha, cfg_sha = C.file_sha(C.TOKDIR / "tokenizer.json"), C.file_sha(C.TOKDIR / "tokenizer_config.json")
+-    rec = recorded_tokenizer_hashes()
++    rec = {}  # PORTABLE (jm): the JM-era Modal logs are read only by train/jm_check.py (optional)
+     tokinfo = {"path": str(C.TOKDIR / "tokenizer.json"), "sha256": tok_sha, "tokenizer_config_sha256": cfg_sha, "recorded_in_repo": rec,
+                "matches_recorded": tok_sha == TOK_SHA and all(v == tok_sha for v in rec.get("tokenizer.json", {}).values() if len(v) == 64)
+                and all(v == cfg_sha for v in rec.get("tokenizer_config.json", {}).values())}
+@@ -171,8 +172,7 @@
+     res = {"tool": "assay_lab/v3/train/tokens.py", "tool_sha256": C.file_sha(__file__), "started": started, "tokenizer": tokinfo,
+            "transformers_local": transformers.__version__, "chat_jinja_sha256": C.file_sha(C.CHAT_JINJA), "max_length": MAXLEN,
+            "method": "Halo 1.3.0 row tokenisation reproduced (see docstring); validated on JM rows against Halo's in-container collator dump"}
+-    res["jm_validation"] = validate_jm(H)
+-    print("JM validation", json.dumps({k: v for k, v in res["jm_validation"].items() if k != "failures"}), flush=True)
++    res["jm_validation"] = "split out (PORTABLE): optional train/jm_check.py validates on the JM-era rows and collator dump"
+     fams = {}
+     for fam in ("growth", "cp", "v2", "kill"):
+         p = Path(a.rows_dir) / f"{fam}_{a.tag}.jsonl"
+--- a/assay_lab/v3/train/mix_v3.py
++++ b/assay_lab/v3/train/mix_v3.py
+@@ -8,7 +8,7 @@
+ Usage: python3 -I -B mix_v3.py"""
+ import sys
+ sys.dont_write_bytecode = True
+-sys.path.insert(0, "/workspace/participant/halo-assay-investigator/assay_lab/v3")
++sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parents[1]))  # PORTABLE (path)
+ import guard  # noqa: E402  (V3 path guard: first action)
+ guard.install()
+ import hashlib  # noqa: E402
+@@ -18,7 +18,7 @@
+ from collections import Counter  # noqa: E402
+ from pathlib import Path  # noqa: E402
+ 
+-V3 = Path("/workspace/participant/halo-assay-investigator/assay_lab/v3")
++V3 = Path(str(__import__("pathlib").Path(__file__).resolve().parents[1]))  # PORTABLE (path)
+ sys.path.insert(0, str(V3 / "train"))
+ from schedule_v3 import plan  # noqa: E402
+ 
+--- a/assay_lab/v3/tooluse_fix/mix_v3t.py
++++ b/assay_lab/v3/tooluse_fix/mix_v3t.py
+@@ -11,10 +11,10 @@
+ fixed max_steps would not reveal); one completion span per assistant turn on every rehearsal row.
+ Writes: v3t_sft.jsonl, v3t_sft.jsonl.meta.jsonl (line-aligned: V3 rows -> {"v3t_pos", "source": "v3", "v3_line"} pointing into V3's own
+ sidecar; rehearsal rows -> their build_rows meta + v3t_pos), V3T_SFT_MANIFEST.json (incl. schedule_v3.plan(N)).
+-Run: /workspace/participant/agentenv-posttraining-lab/.venv/bin/python -I -B mix_v3t.py"""
++Run: <python of portable/requirements.txt> -I -B mix_v3t.py   (PORTABLE (path): was a home-directory venv)"""
+ import sys
+ sys.dont_write_bytecode = True
+-sys.path.insert(0, "/workspace/participant/halo-assay-investigator/assay_lab/v3")
++sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parents[1]))  # PORTABLE (path)
+ import guard  # noqa: E402
+ guard.install()
+ import argparse  # noqa: E402
+--- a/assay_lab/v3/tooluse_fix/v3t_common.py
++++ b/assay_lab/v3/tooluse_fix/v3t_common.py
+@@ -10,7 +10,7 @@
+ import hashlib
+ from pathlib import Path
+ 
+-ROOT = Path("/workspace/participant/halo-assay-investigator")
++ROOT = Path(__file__).resolve().parents[3]  # PORTABLE (path): <root>/assay_lab/v3/tooluse_fix/v3t_common.py
+ TOKDIR = ROOT / "day1_tests/assay_v2/hf/qwen3-8b"
+ CHAT_JINJA = ROOT / "overnight_assay/chat.jinja"
+ TOK_SHA = "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"      # = v3/train/tokens.py TOK_SHA
+--- a/assay_lab/v3/cp/build_code/assign_claims.py
++++ b/assay_lab/v3/cp/build_code/assign_claims.py
+@@ -14,7 +14,7 @@
+ from proofs import proofs
+ from sources import registry
+ 
+-CP = Path("/workspace/participant/halo-assay-investigator/assay_lab/v3/cp/work")  # V3 W3 patch: was Path(__file__).resolve().parents[1]
++CP = Path(__file__).resolve().parents[1] / "work"  # PORTABLE (path): <v3>/cp/work; V3 W3 patch: was Path(__file__).resolve().parents[1]
+ 
+ 
+ def templates_for(split):
+--- a/assay_lab/v3/cp/build_code/build.py
++++ b/assay_lab/v3/cp/build_code/build.py
+@@ -29,7 +29,7 @@
+ import menu as M
+ from engine import Ctx, run
+ 
+-CP = Path("/workspace/participant/halo-assay-investigator/assay_lab/v3/cp/work")  # V3 W3 patch: was Path(__file__).resolve().parents[1]
++CP = Path(__file__).resolve().parents[1] / "work"  # PORTABLE (path): <v3>/cp/work; V3 W3 patch: was Path(__file__).resolve().parents[1]
+ MARGIN = 0.05
+ NFEAT = 400
+ TLO, THI = 0.35, 0.65
+--- a/assay_lab/v3/cp/build_code/check_set.py
++++ b/assay_lab/v3/cp/build_code/check_set.py
+@@ -12,7 +12,7 @@
+ sys.path.insert(0, str(Path(__file__).resolve().parent))
+ import menu as M
+ 
+-CP = Path("/workspace/participant/halo-assay-investigator/assay_lab/v3/cp/work")  # V3 W3 patch: was Path(__file__).resolve().parents[1]
++CP = Path(__file__).resolve().parents[1] / "work"  # PORTABLE (path): <v3>/cp/work; V3 W3 patch: was Path(__file__).resolve().parents[1]
+ 
+ 
+ def ref_cost(ref):
+--- a/assay_lab/v3/cp/build_code/engine.py
++++ b/assay_lab/v3/cp/build_code/engine.py
+@@ -8,19 +8,27 @@
+ same_position_match_rate(a,b), replicate_similarity(a,b), activity_fraction(reference in {dmso_median,dmso_p95}, acquisition in {all,ID}),
+ activity_summary, dmso_consistency, edge_effect."""
+ from __future__ import annotations
+-import pickle
++# PORTABLE (cache): no pickle; the train cache is npz + json (cache_io.py)
+ from functools import lru_cache
+ from itertools import combinations
+ from pathlib import Path
+ import numpy as np
+ 
+-CP = Path("/workspace/participant/halo-assay-investigator/assay_lab/v3/cp/work")  # V3 W3 patch: was Path(__file__).resolve().parents[1]
++CP = Path(__file__).resolve().parents[1] / "work"  # PORTABLE (path): <v3>/cp/work; V3 W3 patch: was Path(__file__).resolve().parents[1]
+ TIE = 1e-7
+ MIN_DMSO = 16  # convention: a DMSO reference is usable only with >= 16 DMSO wells in the acquisition
+ 
+ 
+-ORIG_DATA = Path("/workspace/participant/halo-assay-investigator/assay_lab/cellpainting/data")  # V3 W3 patch: read-only source of cache_train.pkl
++ORIG_DATA = Path(__file__).resolve().parents[4] / "assay_lab/cellpainting/data"  # PORTABLE (path); read-only source of the train cache
+ MEM = {}  # V3 W3 patch: held-out caches are built in memory by v3/cp/gen.py and registered here (never pickled)
++
++
++def _load_train_cache():  # PORTABLE (cache)
++    import importlib.util
++    spec = importlib.util.spec_from_file_location("v3_cp_cache_io", Path(__file__).resolve().parent / "cache_io.py")
++    mod = importlib.util.module_from_spec(spec)
++    spec.loader.exec_module(mod)
++    return mod.load(ORIG_DATA / "cache_train")
+ 
+ 
+ @lru_cache(maxsize=3)
+@@ -28,7 +36,7 @@
+     if split in MEM:
+         return MEM[split]
+     if split == "train":
+-        return pickle.load(open(ORIG_DATA / "cache_train.pkl", "rb"))
++        return _load_train_cache()  # PORTABLE (cache): was pickle.load(open(ORIG_DATA / "cache_train.pkl", "rb"))
+     raise ValueError(f"V3 W3: no cache for split {split!r} (only train and in-memory held-out caches)")
+ 
+ 
+--- a/assay_lab/v3/cp/build_code/env.py
++++ b/assay_lab/v3/cp/build_code/env.py
+@@ -28,7 +28,7 @@
+ from pathlib import Path
+ import menu as M
+ 
+-CP = Path("/workspace/participant/halo-assay-investigator/assay_lab/v3/cp/work")  # V3 W3 patch: was Path(__file__).resolve().parents[1]
++CP = Path(__file__).resolve().parents[1] / "work"  # PORTABLE (path): <v3>/cp/work; V3 W3 patch: was Path(__file__).resolve().parents[1]
+ 
+ 
+ @lru_cache(maxsize=8)
+--- a/assay_lab/v3/cp/build_code/make_cache.py
++++ b/assay_lab/v3/cp/build_code/make_cache.py
+@@ -10,7 +10,7 @@
+ sys.path.insert(0, str(Path(__file__).resolve().parent))
+ from sources import registry, CIM
+ 
+-CP = Path("/workspace/participant/halo-assay-investigator/assay_lab/v3/cp/work")  # V3 W3 patch: was Path(__file__).resolve().parents[1]
++CP = Path(__file__).resolve().parents[1] / "work"  # PORTABLE (path): <v3>/cp/work; V3 W3 patch: was Path(__file__).resolve().parents[1]
+ SP = re.compile(r"_Location_|_Neighbors_|Center_[XYZ]|BoundingBox|Object_Number|_Count$|Children_.*_Count")
+ META = ["Metadata_Plate", "Metadata_Well", "Metadata_broad_sample", "Metadata_pert_type", "Metadata_control_type"]
+ 
+@@ -19,7 +19,7 @@
+     return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+ 
+ 
+-PART = Path("/workspace/participant/halo-assay-investigator/assay_lab/cellpainting/data/compound_partition.json")  # V3 W3 patch: read-only
++PART = Path(__file__).resolve().parents[4] / "assay_lab/cellpainting/data/compound_partition.json"  # PORTABLE (path); V3 W3 patch: read-only
+ BANNED_CORES = {"BRD-K32730239"}  # V3 W3 patch
+ 
+ 
+--- a/assay_lab/v3/cp/build_code/sources.py
++++ b/assay_lab/v3/cp/build_code/sources.py
+@@ -11,10 +11,11 @@
+ """
+ from pathlib import Path
+ 
+-CP = Path("/workspace/participant/halo-assay-investigator/assay_lab/v3/cp/work")  # V3 W3 patch: was Path(__file__).resolve().parents[1]
+-V4DL = Path("/workspace/participant/halo-assay-investigator/day1_tests/assay_v4/downloads/pilot")
+-CIM = Path("/workspace/participant/biology-eval-feasibility/continuation/crossed_position_source/task/input")
+-CPJ = Path("/workspace/participant/biology-eval-feasibility/data/cpjump1/profiles")
++CP = Path(__file__).resolve().parents[1] / "work"  # PORTABLE (path): <v3>/cp/work; V3 W3 patch: was Path(__file__).resolve().parents[1]
++_ROOT = Path(__file__).resolve().parents[4]  # PORTABLE (path): upstream raw profiles (not read by the train chain)
++V4DL = _ROOT / "day1_tests/assay_v4/downloads/pilot"  # PORTABLE (path)
++CIM = _ROOT / "upstream/crossed_position_source/task/input"  # PORTABLE (path): was ~/biology-eval-feasibility/continuation/...
++CPJ = _ROOT / "upstream/cpjump1/profiles"  # PORTABLE (path): was ~/biology-eval-feasibility/data/cpjump1/profiles
+ DL = CP / "downloads/pilot"
+ DLD = CP / "downloads/pilot_dev"
+ PILOT_SHA = "c1a5dd9304d02c18605dab11aad1440f91eaa2e2"
+@@ -89,7 +90,7 @@
+                                origin="pilot-data-public@" + PILOT_SHA))
+     # ---------------- V3 W3 (D6) held-out: CPJUMP1 A549 compound 24 h d100, never used by train/dev/final ----------------
+     # Bleaching-batch re-imagings (suffix A/B) are acquisitions of the same physical plate (barcode = parent).
+-    HO = Path("/workspace/participant/halo-assay-investigator/assay_lab/v3/cp/downloads_20261204")
++    HO = _ROOT / "assay_lab/v3/cp/downloads_20261204"  # PORTABLE (path)
+     SIDES = {"ho_open": ["BR00116993", "BR00116994"], "ho_sealed": ["BR00116991", "BR00116992"]}  # = ledger/additions/cp_new_plates.json
+     for side, plates in SIDES.items():
+         R[side] = []
+--- a/assay_lab/v3/v2/code/oracle.py
++++ b/assay_lab/v3/v2/code/oracle.py
+@@ -5,7 +5,7 @@
+ import sys
+ from pathlib import Path
+ 
+-sys.path.insert(0, "/workspace/participant/halo-assay-investigator/assay_lab/v3")
++sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parents[2]))  # PORTABLE (path)
+ import guard  # noqa: E402
+ 
+ guard.install()
+--- a/assay_lab/v3/v2/code/sources.py
++++ b/assay_lab/v3/v2/code/sources.py
+@@ -24,21 +24,21 @@
+ from collections import Counter, defaultdict
+ from pathlib import Path
+ 
+-V3 = Path("/workspace/participant/halo-assay-investigator/assay_lab/v3")
++V3 = Path(str(__import__("pathlib").Path(__file__).resolve().parents[2]))  # PORTABLE (path)
+ sys.path.insert(0, str(V3))
+ import guard  # noqa: E402
+ 
+ guard.install()
+ sys.dont_write_bytecode = True
+ 
+-ROOT = Path("/workspace/participant/halo-assay-investigator")
++ROOT = V3.parents[1]  # PORTABLE (path)
+ DATA = V3 / "v2/data"
+ UNITS = V3 / "ledger/units.json"
+ BRCA = ROOT / "overnight_assay/grvalues.csv"
+ BRCA_SHA = "e420c0a8efd73e2e49687378e8ee51f1fd5aa433c3b28568eddb28b1b6feb9be"   # overnight_assay/source_rl/protocol.json
+ MERGED = ROOT / "overnight_assay/source_rl/grvalues_merged.csv"
+ MERGED_SHA = "aaede3177caf1b6705c172240e86c5b6bb228cf4a74f8a0d6987e357c0739bd8"
+-CP_CACHE = ROOT / "assay_lab/cellpainting/data/cache_train.pkl"
++CP_CACHE = ROOT / "assay_lab/cellpainting/data/cache_train"  # PORTABLE (cache): npz + json stem (was cache_train.pkl)
+ CENTERS = {"Center 2": "mc_center2", "Center 3": "mc_center3", "Center 4": "mc_center4", "Center 5": "mc_center5"}
+ XS = ROOT / "overnight_assay/cross_study"
+ WORKBOOKS = {  # scientist -> (accession, sha256 from cross_study/prepare_study.py DIGESTS, ledger lab)
+@@ -152,10 +152,13 @@
+     non-finite -> 0; clip [-10, 10]); activity = mean |z| over the cached features (exactly the v2 recipe). `excluded` wells
+     (eval-partition compounds, relabelled by make_cache.py) and positive controls are dropped. Compound IDs are masked with a V3 salt;
+     the real Broad id is kept in `broad` (hidden; ledger units only)."""
+-    import pickle
++    import importlib.util  # PORTABLE (cache): npz + json via cp/build_code/cache_io.py instead of pickle
+     import numpy as np
+     no_final(CP_CACHE)
+-    d = pickle.load(open(CP_CACHE, "rb"))
++    spec = importlib.util.spec_from_file_location("v3_cp_cache_io", V3 / "cp/build_code/cache_io.py")
++    cio = importlib.util.module_from_spec(spec)
++    spec.loader.exec_module(cio)
++    d = cio.load(CP_CACHE)
+     assert d["split"] == "train"
+     out, masks = [], {}
+     for key, v in sorted(d["plates"].items()):
+@@ -274,7 +277,7 @@
+         print("mc by site", dict(Counter(r["site"] for r in recs)))
+     elif what == "cp":
+         recs = load_cp_train()
+-        write("cp_train", recs, {"file": str(CP_CACHE), "sha256": sha_file(CP_CACHE), "split": "train",
++        write("cp_train", recs, {"file": str(CP_CACHE) + ".npz", "sha256": sha_file(str(CP_CACHE) + ".npz"), "split": "train",  # PORTABLE (cache)
+                                  "groups": CP_GROUP_LAB, "imaging_run": CP_RUN, "mask": "CMP- + sha256('v3train|' + broad_sample)[:5]",
+                                  "builder": "v3/v2/code/sources.py load_cp_train (v2 load_cp recipe on cache_train)",
+                                  "note": "moa3 = JUMP-MOA Stain3 (U2OS, 4 wells per compound per plate); cmptr = CPJUMP1 A549 (1 well per compound per plate)"})
+--- a/assay_lab/v3/v2/code/verify_independent.py
++++ b/assay_lab/v3/v2/code/verify_independent.py
+@@ -11,7 +11,7 @@
+ import sys
+ from pathlib import Path
+ 
+-sys.path.insert(0, "/workspace/participant/halo-assay-investigator/assay_lab/v3")
++sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parents[2]))  # PORTABLE (path)
+ import guard  # noqa: E402
+ 
+ guard.install()
+--- a/assay_lab/v3/kill/code/kgen.py
++++ b/assay_lab/v3/kill/code/kgen.py
+@@ -835,10 +835,8 @@
+ 
+ def code_sha():
+     if not _CODE_SHA:
+-        h = hashlib.sha256()
+-        for f in sorted(HERE.glob("*.py")) + [f for f in (KILL3 / "gen.py",) if f.exists()]:
+-            h.update(f.name.encode() + b"\0" + f.read_bytes())
+-        _CODE_SHA.append(h.hexdigest())
++        # PORTABLE (sha): the pinned original's value, so generator.code_sha256 and the pinned episode files stay byte-identical; see portable/CODE_MAP.json
++        _CODE_SHA.append("0e431304eb981153f76b02692b2b487dec11e040e73cf1b9b36be460663ded71")
+     return _CODE_SHA[0]
+ 
+ 

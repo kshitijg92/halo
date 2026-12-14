@@ -1,0 +1,171 @@
+{
+  "V3C": {
+    "mean": {
+      "baseline": 0.042522,
+      "baseline_fraction": "547/12864",
+      "difference_pp": 80.56203,
+      "value": 0.848142,
+      "value_fraction": "21821/25728"
+    },
+    "model": "V3C",
+    "points": [
+      {
+        "baseline": 0.042522,
+        "baseline_fraction": "547/12864",
+        "difference_pp": 80.56203,
+        "label": "Equal-weight primary, seed 1",
+        "value": 0.848142,
+        "value_fraction": "21821/25728"
+      },
+      {
+        "baseline": 0.042522,
+        "baseline_fraction": "547/12864",
+        "difference_pp": 80.56203,
+        "label": "Equal-weight primary, seed 2",
+        "value": 0.848142,
+        "value_fraction": "21821/25728"
+      },
+      {
+        "baseline": 0.042522,
+        "baseline_fraction": "547/12864",
+        "difference_pp": 80.56203,
+        "label": "Equal-weight primary, seed 3",
+        "value": 0.848142,
+        "value_fraction": "21821/25728"
+      },
+      {
+        "base_counts": [
+          5,
+          5,
+          5
+        ],
+        "baseline": 0.074627,
+        "baseline_fraction": "5/67",
+        "difference_pp": 62.68657,
+        "label": "Growth, strict",
+        "n": 67,
+        "tuned_counts": [
+          47,
+          47,
+          47
+        ],
+        "value": 0.701492,
+        "value_fraction": "47/67"
+      },
+      {
+        "base_counts": [
+          26,
+          26,
+          26
+        ],
+        "baseline": 0.38806,
+        "baseline_fraction": "26/67",
+        "difference_pp": 43.28358,
+        "label": "Growth, verdict only",
+        "n": 67,
+        "tuned_counts": [
+          55,
+          55,
+          55
+        ],
+        "value": 0.820895,
+        "value_fraction": "55/67"
+      },
+      {
+        "base_counts": [
+          2,
+          2,
+          2
+        ],
+        "baseline": 0.029851,
+        "baseline_fraction": "2/67",
+        "difference_pp": 83.58209,
+        "label": "Regular layout, strict",
+        "n": 67,
+        "tuned_counts": [
+          58,
+          58,
+          58
+        ],
+        "value": 0.865671,
+        "value_fraction": "58/67"
+      },
+      {
+        "base_counts": [
+          26,
+          26,
+          26
+        ],
+        "baseline": 0.38806,
+        "baseline_fraction": "26/67",
+        "difference_pp": 47.76119,
+        "label": "Regular layout, verdict only",
+        "n": 67,
+        "tuned_counts": [
+          58,
+          58,
+          58
+        ],
+        "value": 0.865671,
+        "value_fraction": "58/67"
+      },
+      {
+        "base_counts": [
+          2,
+          2,
+          2
+        ],
+        "baseline": 0.010417,
+        "baseline_fraction": "1/96",
+        "difference_pp": 98.4375,
+        "label": "Cell Painting, strict pairs",
+        "n": 192,
+        "tuned_counts": [
+          191,
+          191,
+          191
+        ],
+        "value": 0.994791,
+        "value_fraction": "191/192"
+      },
+      {
+        "base_counts": [
+          44,
+          44,
+          44
+        ],
+        "baseline": 0.114584,
+        "baseline_fraction": "11/96",
+        "difference_pp": 88.28125,
+        "label": "Cell Painting, strict members",
+        "n": 384,
+        "tuned_counts": [
+          383,
+          383,
+          383
+        ],
+        "value": 0.997395,
+        "value_fraction": "383/384"
+      },
+      {
+        "base_counts": [
+          162,
+          162,
+          162
+        ],
+        "baseline": 0.421875,
+        "baseline_fraction": "27/64",
+        "difference_pp": 57.55208,
+        "label": "Cell Painting, verdict only",
+        "n": 384,
+        "tuned_counts": [
+          383,
+          383,
+          383
+        ],
+        "value": 0.997395,
+        "value_fraction": "383/384"
+      }
+    ]
+  }
+}

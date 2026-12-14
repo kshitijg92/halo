@@ -1,0 +1,66 @@
+{
+ "tool": "assay_lab/v3/train/jm_check.py",
+ "tokenizer_sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+ "tokenizer_config_sha256": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+ "recorded_in_repo": {
+  "tokenizer.json": {
+   "jm_src.log": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+   "rep_src.log": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+   "check_dump.py (prefix pin)": "aeb13307"
+  },
+  "tokenizer_config.json": {
+   "jm_src.log": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+   "rep_src.log": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101"
+  }
+ },
+ "matches_recorded": true,
+ "jm_validation": {
+  "jm_rows": 2664,
+  "collator_dump_examples": 32,
+  "dump_input_ids_equal_a_row": 32,
+  "dump_labels_equal_computed_labels": 32,
+  "failures": [],
+  "jm_growth_tokens": {
+   "n": 1584,
+   "total": 869821,
+   "mean": 549.1,
+   "p50": 544,
+   "p95": 638,
+   "max": 659,
+   "min": 481
+  },
+  "jm_cp_tokens": {
+   "n": 1080,
+   "total": 2098671,
+   "mean": 1943.2,
+   "p50": 1983,
+   "p95": 2156,
+   "max": 2177,
+   "min": 1740
+  },
+  "generation_md_reference": {
+   "jm_growth_max": 659,
+   "jm_growth_mean": 549.1
+  },
+  "jm_growth_matches_reference": true,
+  "rows_over_3072": 0,
+  "chat_jinja_port_mismatch": 0,
+  "rows_with_spans_ne_assistant_turns": 0,
+  "jm_total_tokens_per_epoch": 2968492,
+  "jm_updates": 334
+ },
+ "reference": {
+  "jm_rows": 2664,
+  "collator_dump_examples": 32,
+  "dump_input_ids_equal_a_row": 32,
+  "dump_labels_equal_computed_labels": 32,
+  "jm_growth_matches_reference": true,
+  "rows_over_3072": 0,
+  "chat_jinja_port_mismatch": 0,
+  "rows_with_spans_ne_assistant_turns": 0,
+  "jm_total_tokens_per_epoch": 2968492,
+  "jm_updates": 334
+ },
+ "mismatches": {},
+ "pass": true
+}

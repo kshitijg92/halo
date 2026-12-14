@@ -1,0 +1,33 @@
+# One Python environment for the whole V3 train-data rebuild: CPython 3.11.14 (python-build-standalone, as installed by uv 0.10.4).
+# Exact pins. Install with:  uv pip install --no-deps -r requirements.txt   (or pip install --no-deps -r requirements.txt)
+# Output-relevant versions (the ones V3 was built with, Dec 4 2026):
+#   numpy 2.4.6 + pandas 2.3.3  -> CP builder (originally ~/assay-agent-eval/.venv, CPython 3.11.14)
+#   numpy 2.4.6 + transformers 4.57.3 + tokenizers 0.22.2 + jinja2 3.1.6 -> v2/kill exact-token length gates, tokens.py
+#                                  (originally ~/agentenv-posttraining-lab/.venv, CPython 3.11.14)
+#   stdlib-only stages (growth, rerender, render, mix) originally ran on system CPython 3.12.3; they reproduce
+#   byte-identically on 3.11.14 (verified by the portable rebuild; see README.md).
+numpy==2.4.6
+pandas==2.3.3
+python-dateutil==3.0.0
+pytz==2026.6
+tzdata==2026.6
+six==1.17.0
+transformers==4.57.3
+tokenizers==0.22.2
+huggingface_hub==0.36.2
+hf-xet==1.5.1
+safetensors==0.8.0
+regex==2026.7.10
+filelock==3.29.7
+fsspec==2026.6.0
+packaging==26.2
+PyYAML==6.0.3
+tqdm==4.68.4
+typing_extensions==4.15.0
+requests==2.34.2
+certifi==2026.6.17
+charset-normalizer==3.4.9
+idna==3.18
+urllib3==2.7.0
+Jinja2==3.1.6
+MarkupSafe==3.0.3

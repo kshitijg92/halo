@@ -1,0 +1,826 @@
+{
+  "fresh": {
+    "V3C_to_V3D": {
+      "arc_off_all": {
+        "both_correct": 69,
+        "both_parsed": 75,
+        "feasible_tables": 4,
+        "gained_from_unparsed": [
+          0,
+          3
+        ],
+        "gained_within": [
+          1,
+          4
+        ],
+        "left_correct": [
+          69,
+          69
+        ],
+        "left_only_parsed": 0,
+        "lost_to_unparsed": [
+          0,
+          0
+        ],
+        "lost_within": [
+          0,
+          0
+        ],
+        "neither_parsed": 2,
+        "net_inside": [
+          1,
+          4
+        ],
+        "net_total": 4,
+        "right_correct": [
+          70,
+          73
+        ],
+        "right_only_parsed": 3
+      },
+      "arc_off_sensitivity": {
+        "both_correct": 68,
+        "both_parsed": 74,
+        "feasible_tables": 4,
+        "gained_from_unparsed": [
+          0,
+          3
+        ],
+        "gained_within": [
+          1,
+          4
+        ],
+        "left_correct": [
+          68,
+          68
+        ],
+        "left_only_parsed": 0,
+        "lost_to_unparsed": [
+          0,
+          0
+        ],
+        "lost_within": [
+          0,
+          0
+        ],
+        "neither_parsed": 2,
+        "net_inside": [
+          1,
+          4
+        ],
+        "net_total": 4,
+        "right_correct": [
+          69,
+          72
+        ],
+        "right_only_parsed": 3
+      },
+      "arc_on_all": {
+        "both_correct": 23,
+        "both_parsed": 25,
+        "feasible_tables": 2,
+        "gained_from_unparsed": [
+          52,
+          53
+        ],
+        "gained_within": [
+          0,
+          1
+        ],
+        "left_correct": [
+          24,
+          24
+        ],
+        "left_only_parsed": 0,
+        "lost_to_unparsed": [
+          0,
+          0
+        ],
+        "lost_within": [
+          1,
+          1
+        ],
+        "neither_parsed": 0,
+        "net_inside": [
+          -1,
+          0
+        ],
+        "net_total": 52,
+        "right_correct": [
+          23,
+          24
+        ],
+        "right_only_parsed": 55
+      },
+      "arc_on_sensitivity": {
+        "both_correct": 22,
+        "both_parsed": 24,
+        "feasible_tables": 2,
+        "gained_from_unparsed": [
+          52,
+          53
+        ],
+        "gained_within": [
+          0,
+          1
+        ],
+        "left_correct": [
+          23,
+          23
+        ],
+        "left_only_parsed": 0,
+        "lost_to_unparsed": [
+          0,
+          0
+        ],
+        "lost_within": [
+          1,
+          1
+        ],
+        "neither_parsed": 0,
+        "net_inside": [
+          -1,
+          0
+        ],
+        "net_total": 52,
+        "right_correct": [
+          22,
+          23
+        ],
+        "right_only_parsed": 55
+      },
+      "gsm8k_off_all": {
+        "both_correct": 31,
+        "both_parsed": 32,
+        "feasible_tables": 1,
+        "gained_from_unparsed": [
+          0,
+          0
+        ],
+        "gained_within": [
+          0,
+          0
+        ],
+        "left_correct": [
+          31,
+          31
+        ],
+        "left_only_parsed": 0,
+        "lost_to_unparsed": [
+          0,
+          0
+        ],
+        "lost_within": [
+          0,
+          0
+        ],
+        "neither_parsed": 0,
+        "net_inside": [
+          0,
+          0
+        ],
+        "net_total": 0,
+        "right_correct": [
+          31,
+          31
+        ],
+        "right_only_parsed": 0
+      },
+      "gsm8k_on_all": {
+        "both_correct": 30,
+        "both_parsed": 31,
+        "feasible_tables": 1,
+        "gained_from_unparsed": [
+          1,
+          1
+        ],
+        "gained_within": [
+          0,
+          0
+        ],
+        "left_correct": [
+          31,
+          31
+        ],
+        "left_only_parsed": 0,
+        "lost_to_unparsed": [
+          0,
+          0
+        ],
+        "lost_within": [
+          1,
+          1
+        ],
+        "neither_parsed": 0,
+        "net_inside": [
+          -1,
+          -1
+        ],
+        "net_total": 0,
+        "right_correct": [
+          30,
+          30
+        ],
+        "right_only_parsed": 1
+      }
+    },
+    "base_to_V3C": {
+      "arc_off_all": {
+        "both_correct": 66,
+        "both_parsed": 72,
+        "feasible_tables": 4,
+        "gained_from_unparsed": [
+          0,
+          3
+        ],
+        "gained_within": [
+          0,
+          3
+        ],
+        "left_correct": [
+          66,
+          66
+        ],
+        "left_only_parsed": 0,
+        "lost_to_unparsed": [
+          0,
+          0
+        ],
+        "lost_within": [
+          0,
+          0
+        ],
+        "neither_parsed": 5,
+        "net_inside": [
+          0,
+          3
+        ],
+        "net_total": 3,
+        "right_correct": [
+          66,
+          69
+        ],
+        "right_only_parsed": 3
+      },
+      "arc_off_sensitivity": {
+        "both_correct": 65,
+        "both_parsed": 71,
+        "feasible_tables": 4,
+        "gained_from_unparsed": [
+          0,
+          3
+        ],
+        "gained_within": [
+          0,
+          3
+        ],
+        "left_correct": [
+          65,
+          65
+        ],
+        "left_only_parsed": 0,
+        "lost_to_unparsed": [
+          0,
+          0
+        ],
+        "lost_within": [
+          0,
+          0
+        ],
+        "neither_parsed": 5,
+        "net_inside": [
+          0,
+          3
+        ],
+        "net_total": 3,
+        "right_correct": [
+          65,
+          68
+        ],
+        "right_only_parsed": 3
+      },
+      "arc_on_all": {
+        "both_correct": 20,
+        "both_parsed": 21,
+        "feasible_tables": 3,
+        "gained_from_unparsed": [
+          3,
+          4
+        ],
+        "gained_within": [
+          0,
+          1
+        ],
+        "left_correct": [
+          20,
+          21
+        ],
+        "left_only_parsed": 44,
+        "lost_to_unparsed": [
+          43,
+          44
+        ],
+        "lost_within": [
+          0,
+          1
+        ],
+        "neither_parsed": 11,
+        "net_inside": [
+          -1,
+          1
+        ],
+        "net_total": -40,
+        "right_correct": [
+          20,
+          21
+        ],
+        "right_only_parsed": 4
+      },
+      "arc_on_sensitivity": {
+        "both_correct": 19,
+        "both_parsed": 20,
+        "feasible_tables": 3,
+        "gained_from_unparsed": [
+          3,
+          4
+        ],
+        "gained_within": [
+          0,
+          1
+        ],
+        "left_correct": [
+          19,
+          20
+        ],
+        "left_only_parsed": 44,
+        "lost_to_unparsed": [
+          43,
+          44
+        ],
+        "lost_within": [
+          0,
+          1
+        ],
+        "neither_parsed": 11,
+        "net_inside": [
+          -1,
+          1
+        ],
+        "net_total": -40,
+        "right_correct": [
+          19,
+          20
+        ],
+        "right_only_parsed": 4
+      },
+      "gsm8k_off_all": {
+        "both_correct": 30,
+        "both_parsed": 32,
+        "feasible_tables": 1,
+        "gained_from_unparsed": [
+          0,
+          0
+        ],
+        "gained_within": [
+          1,
+          1
+        ],
+        "left_correct": [
+          30,
+          30
+        ],
+        "left_only_parsed": 0,
+        "lost_to_unparsed": [
+          0,
+          0
+        ],
+        "lost_within": [
+          0,
+          0
+        ],
+        "neither_parsed": 0,
+        "net_inside": [
+          1,
+          1
+        ],
+        "net_total": 1,
+        "right_correct": [
+          31,
+          31
+        ],
+        "right_only_parsed": 0
+      },
+      "gsm8k_on_all": {
+        "both_correct": 28,
+        "both_parsed": 28,
+        "feasible_tables": 1,
+        "gained_from_unparsed": [
+          3,
+          3
+        ],
+        "gained_within": [
+          0,
+          0
+        ],
+        "left_correct": [
+          28,
+          28
+        ],
+        "left_only_parsed": 1,
+        "lost_to_unparsed": [
+          1,
+          1
+        ],
+        "lost_within": [
+          0,
+          0
+        ],
+        "neither_parsed": 0,
+        "net_inside": [
+          0,
+          0
+        ],
+        "net_total": 2,
+        "right_correct": [
+          28,
+          28
+        ],
+        "right_only_parsed": 3
+      }
+    },
+    "base_to_V3D": {
+      "arc_off_all": {
+        "both_correct": 66,
+        "both_parsed": 72,
+        "feasible_tables": 6,
+        "gained_from_unparsed": [
+          1,
+          6
+        ],
+        "gained_within": [
+          1,
+          6
+        ],
+        "left_correct": [
+          66,
+          66
+        ],
+        "left_only_parsed": 0,
+        "lost_to_unparsed": [
+          0,
+          0
+        ],
+        "lost_within": [
+          0,
+          0
+        ],
+        "neither_parsed": 2,
+        "net_inside": [
+          1,
+          6
+        ],
+        "net_total": 7,
+        "right_correct": [
+          67,
+          72
+        ],
+        "right_only_parsed": 6
+      },
+      "arc_off_sensitivity": {
+        "both_correct": 65,
+        "both_parsed": 71,
+        "feasible_tables": 6,
+        "gained_from_unparsed": [
+          1,
+          6
+        ],
+        "gained_within": [
+          1,
+          6
+        ],
+        "left_correct": [
+          65,
+          65
+        ],
+        "left_only_parsed": 0,
+        "lost_to_unparsed": [
+          0,
+          0
+        ],
+        "lost_within": [
+          0,
+          0
+        ],
+        "neither_parsed": 2,
+        "net_inside": [
+          1,
+          6
+        ],
+        "net_total": 7,
+        "right_correct": [
+          66,
+          71
+        ],
+        "right_only_parsed": 6
+      },
+      "arc_on_all": {
+        "both_correct": 63,
+        "both_parsed": 65,
+        "feasible_tables": 2,
+        "gained_from_unparsed": [
+          12,
+          13
+        ],
+        "gained_within": [
+          0,
+          1
+        ],
+        "left_correct": [
+          64,
+          64
+        ],
+        "left_only_parsed": 0,
+        "lost_to_unparsed": [
+          0,
+          0
+        ],
+        "lost_within": [
+          1,
+          1
+        ],
+        "neither_parsed": 0,
+        "net_inside": [
+          -1,
+          0
+        ],
+        "net_total": 12,
+        "right_correct": [
+          63,
+          64
+        ],
+        "right_only_parsed": 15
+      },
+      "arc_on_sensitivity": {
+        "both_correct": 62,
+        "both_parsed": 64,
+        "feasible_tables": 2,
+        "gained_from_unparsed": [
+          12,
+          13
+        ],
+        "gained_within": [
+          0,
+          1
+        ],
+        "left_correct": [
+          63,
+          63
+        ],
+        "left_only_parsed": 0,
+        "lost_to_unparsed": [
+          0,
+          0
+        ],
+        "lost_within": [
+          1,
+          1
+        ],
+        "neither_parsed": 0,
+        "net_inside": [
+          -1,
+          0
+        ],
+        "net_total": 12,
+        "right_correct": [
+          62,
+          63
+        ],
+        "right_only_parsed": 15
+      },
+      "gsm8k_off_all": {
+        "both_correct": 30,
+        "both_parsed": 32,
+        "feasible_tables": 1,
+        "gained_from_unparsed": [
+          0,
+          0
+        ],
+        "gained_within": [
+          1,
+          1
+        ],
+        "left_correct": [
+          30,
+          30
+        ],
+        "left_only_parsed": 0,
+        "lost_to_unparsed": [
+          0,
+          0
+        ],
+        "lost_within": [
+          0,
+          0
+        ],
+        "neither_parsed": 0,
+        "net_inside": [
+          1,
+          1
+        ],
+        "net_total": 1,
+        "right_correct": [
+          31,
+          31
+        ],
+        "right_only_parsed": 0
+      },
+      "gsm8k_on_all": {
+        "both_correct": 28,
+        "both_parsed": 29,
+        "feasible_tables": 1,
+        "gained_from_unparsed": [
+          3,
+          3
+        ],
+        "gained_within": [
+          0,
+          0
+        ],
+        "left_correct": [
+          29,
+          29
+        ],
+        "left_only_parsed": 0,
+        "lost_to_unparsed": [
+          0,
+          0
+        ],
+        "lost_within": [
+          1,
+          1
+        ],
+        "neither_parsed": 0,
+        "net_inside": [
+          -1,
+          -1
+        ],
+        "net_total": 2,
+        "right_correct": [
+          28,
+          28
+        ],
+        "right_only_parsed": 3
+      }
+    }
+  },
+  "repeat": {
+    "arc_off": {
+      "both_correct": 79,
+      "both_parsed": 88,
+      "feasible_tables": 9,
+      "gained_from_unparsed": [
+        0,
+        8
+      ],
+      "gained_within": [
+        0,
+        8
+      ],
+      "left_correct": [
+        80,
+        80
+      ],
+      "left_only_parsed": 0,
+      "lost_to_unparsed": [
+        0,
+        0
+      ],
+      "lost_within": [
+        1,
+        1
+      ],
+      "neither_parsed": 0,
+      "net_inside": [
+        -1,
+        7
+      ],
+      "net_total": 7,
+      "right_correct": [
+        79,
+        87
+      ],
+      "right_only_parsed": 8
+    },
+    "arc_on": {
+      "both_correct": 61,
+      "both_parsed": 68,
+      "feasible_tables": 3,
+      "gained_from_unparsed": [
+        26,
+        28
+      ],
+      "gained_within": [
+        1,
+        3
+      ],
+      "left_correct": [
+        65,
+        65
+      ],
+      "left_only_parsed": 0,
+      "lost_to_unparsed": [
+        0,
+        0
+      ],
+      "lost_within": [
+        4,
+        4
+      ],
+      "neither_parsed": 0,
+      "net_inside": [
+        -3,
+        -1
+      ],
+      "net_total": 25,
+      "right_correct": [
+        62,
+        64
+      ],
+      "right_only_parsed": 28
+    },
+    "gsm8k": {
+      "both_correct": 87,
+      "both_parsed": 96,
+      "feasible_tables": 1,
+      "gained_from_unparsed": [
+        0,
+        0
+      ],
+      "gained_within": [
+        4,
+        4
+      ],
+      "left_correct": [
+        89,
+        89
+      ],
+      "left_only_parsed": 0,
+      "lost_to_unparsed": [
+        0,
+        0
+      ],
+      "lost_within": [
+        2,
+        2
+      ],
+      "neither_parsed": 0,
+      "net_inside": [
+        2,
+        2
+      ],
+      "net_total": 2,
+      "right_correct": [
+        91,
+        91
+      ],
+      "right_only_parsed": 0
+    },
+    "mmlu": {
+      "both_correct": 56,
+      "both_parsed": 74,
+      "feasible_tables": 17,
+      "gained_from_unparsed": [
+        15,
+        31
+      ],
+      "gained_within": [
+        0,
+        16
+      ],
+      "left_correct": [
+        58,
+        58
+      ],
+      "left_only_parsed": 0,
+      "lost_to_unparsed": [
+        0,
+        0
+      ],
+      "lost_within": [
+        2,
+        2
+      ],
+      "neither_parsed": 13,
+      "net_inside": [
+        -2,
+        14
+      ],
+      "net_total": 29,
+      "right_correct": [
+        56,
+        72
+      ],
+      "right_only_parsed": 41
+    }
+  }
+}

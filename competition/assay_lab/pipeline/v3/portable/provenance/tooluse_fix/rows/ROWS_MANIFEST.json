@@ -1,0 +1,34 @@
+{
+ "tool": "assay_lab/v3/tooluse_fix/build_rows.py",
+ "tool_sha256": "5fcfe5811b34beb0afef6623e08553f6ee01a83d269f5fcf02bfcb45083ab5f8",
+ "date": "Sat Dec  5 13:35:42 PST 2026",
+ "transformers_local": "4.57.3",
+ "tokenizer_sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+ "chat_jinja_sha256": "ff1dfe032d83b7d60d8cd1c57845c29146134e79ec76cda22b502b04593bd553",
+ "kept": "assay_lab/v3/tooluse_fix/rows/kept_items.jsonl",
+ "kept_sha256": "efc461cf0b4de6a22a784e41b63077bf6760c7e2cbcd0a9b02664f0b9e380d6a",
+ "rows": 1993,
+ "by_category": {
+  "simple": 199,
+  "parallel": 299,
+  "irrelevance": 598,
+  "parallel_multiple": 598,
+  "multiple": 299
+ },
+ "roundtrip_proved_rows": 1993,
+ "row_tokens": {
+  "total": 1247053,
+  "mean": 625.7,
+  "max": 1555,
+  "min": 249
+ },
+ "trained_tokens": {
+  "total": 241439,
+  "mean": 121.1,
+  "max": 513
+ },
+ "rows_over_3072": 0,
+ "output": "assay_lab/v3/tooluse_fix/rows/tooluse_rehearsal.jsonl",
+ "output_sha256": "0ccde9cbacaa0592cf0c00bfb7b3bc3cf247aad537804ec4707e8f4eb7556f6e",
+ "meta_sha256": "d34bb9cc00b2de16e262716a87589179da171f2c92d1ee3f8d48ac79b44bd348"
+}

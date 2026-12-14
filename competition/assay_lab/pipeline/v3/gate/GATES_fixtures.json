@@ -1,0 +1,1618 @@
+{
+ "overall": "fail",
+ "summary": "6/11 build-phase gates pass; G1b fail; G1e proxy_only; G3 fail; G6 pending_W8; G7 fail; G4 deferred_needs_checkpoint",
+ "build_phase_pass_count": "6/11 (G4 excluded)",
+ "date": "Fri Dec  4 16:10:23 PST 2026",
+ "started": "Fri Dec  4 16:10:14 PST 2026",
+ "runtime_s": 8.9,
+ "root": "/workspace/participant/halo-assay-investigator/assay_lab/v3/gate/fixtures",
+ "inputs": {
+  "growth": {
+   "train": {
+    "path": "/workspace/participant/halo-assay-investigator/assay_lab/v3/gate/fixtures/growth/train.jsonl",
+    "episodes": 180,
+    "sha256": "48e5c6216192467e05b4a3c8c6955e33fe697c3b727beaede3955d96584aa2c8"
+   },
+   "ho_open": {
+    "path": "/workspace/participant/halo-assay-investigator/assay_lab/v3/gate/fixtures/growth/ho_open.jsonl",
+    "episodes": 48,
+    "sha256": "8233dc9d6a205b1e76e824ec3cdb4b9c79c2a61d04062cfb440e03bffbf1551f"
+   }
+  },
+  "cp": {
+   "train": {
+    "path": "/workspace/participant/halo-assay-investigator/assay_lab/v3/gate/fixtures/cp/train.jsonl",
+    "episodes": 110,
+    "sha256": "f44b2c094837c83f7460403957ccaface0c3befedbb5ea83f8aa7ed7ae86d299"
+   }
+  },
+  "v2": {
+   "train": {
+    "path": "/workspace/participant/halo-assay-investigator/assay_lab/v3/gate/fixtures/v2/train.jsonl",
+    "episodes": 26,
+    "sha256": "279ce0395b682c3000348de99b17a7926e303be68146637e984875f058360671"
+   }
+  },
+  "kill": {
+   "train": {
+    "path": "/workspace/participant/halo-assay-investigator/assay_lab/v3/gate/fixtures/kill/train.jsonl",
+    "episodes": 25,
+    "sha256": "847065998073b5cd0e612064c9a4d453385be5b59a8adb39582c1cbcac726d63"
+   }
+  }
+ },
+ "missing_families": [],
+ "unparseable": [],
+ "statuses": {
+  "G0": "pass",
+  "G1a": "pass",
+  "G1b": "fail",
+  "G1c": "pass",
+  "G1d": "pass",
+  "G1e": "proxy_only",
+  "G2": "pass",
+  "G3": "fail",
+  "G4": "deferred_needs_checkpoint",
+  "G5": "pass",
+  "G6": "pending_W8",
+  "G7": "fail"
+ },
+ "gates": {
+  "G0": {
+   "status": "pass",
+   "metrics": {
+    "contract": {
+     "validator_invalid": 0,
+     "duplicate_episode_ids": 0,
+     "train_pair_key_not_episode_id": 0,
+     "examples": [],
+     "pair_key_examples": []
+    },
+    "growth": {
+     "episodes": 228,
+     "strict_ok": 228,
+     "strict_rate": 1.0,
+     "env_sha_mismatch": 0,
+     "second_available": 228,
+     "second_agree": 228,
+     "second_disagree_reasons": [],
+     "errors": [],
+     "env_file": "/workspace/participant/halo-assay-investigator/overnight_assay/growth_stage0/growth.py",
+     "env_sha256": "1ab33e1ea8bb504f1bdf8c916fea2924f05e7526d6d425b648318980fc8b2235"
+    },
+    "cp": {
+     "episodes": 110,
+     "strict_ok": 110,
+     "strict_rate": 1.0,
+     "env_sha_mismatch": 0,
+     "second_available": 110,
+     "second_agree": 110,
+     "second_disagree_reasons": [],
+     "errors": [],
+     "env_file": "/workspace/participant/halo-assay-investigator/assay_lab/cellpainting/code/env.py",
+     "env_sha256": "510dc8cee1a15976e62ba3ac0e176c7267c090880041f0edf36a31e2aa092c13"
+    },
+    "v2": {
+     "episodes": 26,
+     "strict_ok": 26,
+     "strict_rate": 1.0,
+     "env_sha_mismatch": 0,
+     "second_available": 26,
+     "second_agree": 26,
+     "second_disagree_reasons": [],
+     "errors": [],
+     "env_file": "/workspace/participant/halo-assay-investigator/assay_lab/v2/code/engine.py",
+     "env_sha256": "9113fca06832c91aec5903380bc8ec1420370def3e67b085c54ee6497c1f25f9"
+    },
+    "kill": {
+     "episodes": 25,
+     "strict_ok": 25,
+     "strict_rate": 1.0,
+     "env_sha_mismatch": 0,
+     "second_available": 0,
+     "second_agree": 0,
+     "second_disagree_reasons": [],
+     "errors": [],
+     "env_file": "/workspace/participant/halo-assay-investigator/assay_lab/v2/kill/code/kengine.py",
+     "env_sha256": "0d200c63ebe24748a3110597b9e9264dc4cafb881ae719edaab3e876acb8346e",
+     "second_note": "no independent implementation of the kill mechanics exists (DESIGN_V3 lists none)",
+     "v2_atom_on_base_claim_agrees_with_label (report only)": {},
+     "v2_atom_differs_on_a_decided_label (open, report to W5)": {
+      "n": 0,
+      "ids": []
+     }
+    },
+    "cp_raw_recompute": {
+     "n_members": 41,
+     "n_agree": 41,
+     "cells": 22,
+     "sources_file": "/workspace/participant/halo-assay-investigator/assay_lab/v3/cp/build_code/sources.py",
+     "error": null
+    }
+   },
+   "examples": [],
+   "notes": [
+    "contract/validate.py re-run on every record; strict = frozen-scorer replay strict AND verdict correct AND oracle.strict field true; env sha in the episode's env tag must prefix the scorer file used; growth second = gate's own Fraction decide (full-information + cited-facts verdicts); CP second = rule re-derivation from outputs on every episode + raw-profile recompute on a stratified sample; v2 second = v2/code/verify_independent.atom"
+   ],
+   "failed": [],
+   "flags": []
+  },
+  "G1a": {
+   "status": "pass",
+   "metrics": {
+    "episodes_checked": {
+     "cp/train": 110,
+     "growth/ho_open": 48,
+     "growth/train": 180,
+     "kill/train": 25,
+     "v2/train": 26
+    },
+    "episodes_with_violations": 0,
+    "growth_train_with_CHALLENGE_ORDER": 0,
+    "violation_kinds": {},
+    "shared_unit_mentions": {
+     "growth:compound": 228,
+     "growth:dose": 664,
+     "v2:compound": 114,
+     "kill:compound": 86
+    }
+   },
+   "examples": [],
+   "notes": [
+    "ledger/ledger.py:check_episode on every train and ho_open episode, plus held-out column orders (contract/axes.py; growth CHALLENGE_ORDER asserted absent from train); ho_sealed is checked by W7 at the seal step (counts only) and by --sealed-purpose in the single final run."
+   ]
+  },
+  "G1b": {
+   "status": "fail",
+   "metrics": {
+    "train_side_strings": 1694,
+    "eval_side_strings": 927,
+    "protected_strings": 670,
+    "protected_sources": [
+     "growth challenge sentences: 4",
+     "growth dev paraphrase candidates: 60",
+     "growth dev paraphrases assigned (public claims): 56",
+     "CP dev templates: 48",
+     "CP dev paraphrases: 960",
+     "CP dev public claims: 320",
+     "CP dev paraphrase public claims: 906",
+     "v2 test + ext claims: 81"
+    ],
+    "frozen_registry_entries_unused_skipped": 376,
+    "train_vs_protected": {
+     "b_in_a": {
+      "n_train_rows": 670,
+      "n_eval": 1694,
+      "exact_duplicates": 0,
+      "contained_in_a_training_prompt": 0,
+      "near_duplicates": 0,
+      "containment_p90": 0.0667,
+      "containment_max": 0.3636,
+      "template_shingles_dropped": 0,
+      "examples": []
+     },
+     "a_in_b": {
+      "n_train_rows": 1694,
+      "n_eval": 670,
+      "exact_duplicates": 0,
+      "contained_in_a_training_prompt": 0,
+      "near_duplicates": 0,
+      "containment_p90": 0.0833,
+      "containment_max": 0.3636,
+      "template_shingles_dropped": 0,
+      "examples": []
+     }
+    },
+    "train_vs_eval": {
+     "b_in_a": {
+      "n_train_rows": 1694,
+      "n_eval": 927,
+      "exact_duplicates": 1,
+      "contained_in_a_training_prompt": 0,
+      "near_duplicates": 10,
+      "containment_p90": 0.3333,
+      "containment_max": 1.0,
+      "template_shingles_dropped": 0,
+      "examples": [
+       "registry:wording:v2:LEVEL_TERM/mc:eval:3",
+       "registry:wording:kill:M1:inactive:eval:4",
+       "registry:wording:kill:M1:inhibitory:eval:1",
+       "registry:wording:kill:M1:inhibitory:eval:4",
+       "registry:wording:kill:M1:reproducible:eval:2",
+       "registry:wording:kill:M2:kofn:eval:6",
+       "registry:wording:kill:M4:gr_counts:eval:8",
+       "registry:wording:kill:comp:single:eval:1",
+       "registry:wording:v2:AT_LEAST_K/line:eval:13",
+       "registry:wording:v2:CTRL_RATIO.netloss/brca/ge1:eval:7"
+      ]
+     },
+     "a_in_b": {
+      "n_train_rows": 927,
+      "n_eval": 1694,
+      "exact_duplicates": 1,
+      "contained_in_a_training_prompt": 0,
+      "near_duplicates": 5,
+      "containment_p90": 0.25,
+      "containment_max": 1.0,
+      "template_shingles_dropped": 0,
+      "examples": [
+       "registry:wording:v2:LEVEL_TERM/mc:train:28",
+       "registry:wording:kill:M2:kofn:train:2",
+       "registry:wording:kill:atom:ratio:train:5",
+       "registry:wording:v2:CTRL_RATIO.netloss/brca/frac:train:6",
+       "registry:wording:v2:CTRL_RATIO.netloss/brca/lt1:train:7",
+       "registry:wording:v2:CTRL_RATIO.netloss/mc/lt1:train:18"
+      ]
+     }
+    },
+    "eval_vs_protected": {
+     "b_in_a": {
+      "n_train_rows": 670,
+      "n_eval": 927,
+      "exact_duplicates": 0,
+      "contained_in_a_training_prompt": 0,
+      "near_duplicates": 0,
+      "containment_p90": 0.0538,
+      "containment_max": 0.4,
+      "template_shingles_dropped": 0,
+      "examples": []
+     },
+     "a_in_b": {
+      "n_train_rows": 927,
+      "n_eval": 670,
+      "exact_duplicates": 0,
+      "contained_in_a_training_prompt": 0,
+      "near_duplicates": 0,
+      "containment_p90": 0.0,
+      "containment_max": 0.3636,
+      "template_shingles_dropped": 0,
+      "examples": []
+     }
+    },
+    "cp_final_sealed_compare": {
+     "status": "pending_driver",
+     "pool_hashes_file": "/workspace/participant/halo-assay-investigator/assay_lab/v3/gate/work/fixtures_g1b_pool_hashes.json",
+     "pool_hashes_sha256": "914aa2e3150c3b3cb661aa9d46c23e29ad3ab6287d183ac98060b4887d736c47",
+     "command": "python3 -I -B -W ignore /workspace/participant/halo-assay-investigator/assay_lab/v3/gate/sealed_hash_compare.py --target /workspace/participant/halo-assay-investigator/assay_lab/cellpainting/code/templates_final.py --pools /workspace/participant/halo-assay-investigator/assay_lab/v3/gate/work/fixtures_g1b_pool_hashes.json --purpose 'g1b_sealed_hash_compare: driver single run' --out /workspace/participant/halo-assay-investigator/assay_lab/v3/gate/g1b_sealed_counts.json"
+    }
+   },
+   "examples": [
+    "registry:wording:v2:LEVEL_TERM/mc:eval:3",
+    "registry:wording:kill:M1:inactive:eval:4",
+    "registry:wording:kill:M1:inhibitory:eval:1",
+    "registry:wording:kill:M1:inhibitory:eval:4",
+    "registry:wording:kill:M1:reproducible:eval:2",
+    "registry:wording:kill:M2:kofn:eval:6",
+    "registry:wording:kill:M4:gr_counts:eval:8",
+    "registry:wording:kill:comp:single:eval:1",
+    "registry:wording:v2:AT_LEAST_K/line:eval:13",
+    "registry:wording:v2:CTRL_RATIO.netloss/brca/ge1:eval:7"
+   ],
+   "notes": [
+    "texts normalised (NFKC, casefold, numbers and {slots} -> #) then rigor-kit overlap at threshold 0.5, both directions, min_content 1; train side = registry 'train' strings + 'frozen' strings some episode uses + claims of train/frozen-wording episodes. The sealed CP-final compare is valid only for the pool export of the same inputs (pools_sha256 must match); run it once eval wording (W2) and the final files are in place."
+   ],
+   "failed": [
+    "train vs eval"
+   ],
+   "pending": [
+    "CP final templates: sealed subprocess run once by the driver"
+   ]
+  },
+  "G1c": {
+   "status": "pass",
+   "metrics": {
+    "n_train_items": 341,
+    "per_file": {
+     "growth/ho_open": {
+      "prompt_level (report only)": {
+       "n_eval": 48,
+       "exact_duplicates": 0,
+       "contained_in_a_training_prompt": 0,
+       "near_duplicates": 0,
+       "too_little_content": 0,
+       "containment_median": 0.17,
+       "containment_p90": 0.2581,
+       "containment_max": 0.3143,
+       "template_shingles_dropped": 114
+      }
+     },
+     "dev:cp_dev_public": {
+      "n_eval": 320,
+      "exact_duplicates": 0,
+      "contained_in_a_training_prompt": 0,
+      "near_duplicates": 0,
+      "too_little_content": 0,
+      "containment_median": 0.0385,
+      "containment_p90": 0.1115,
+      "containment_max": 0.2258,
+      "template_shingles_dropped": 808
+     },
+     "dev:cp_dev_para_public": {
+      "n_eval": 906,
+      "exact_duplicates": 0,
+      "contained_in_a_training_prompt": 0,
+      "near_duplicates": 0,
+      "too_little_content": 0,
+      "containment_median": 0.0,
+      "containment_p90": 0.0811,
+      "containment_max": 0.25,
+      "template_shingles_dropped": 808
+     },
+     "dev:growth_paraphrase_dev": {
+      "n_eval": 56,
+      "exact_duplicates": 0,
+      "contained_in_a_training_prompt": 0,
+      "near_duplicates": 0,
+      "too_little_content": 0,
+      "containment_median": 0.0,
+      "containment_p90": 0.0364,
+      "containment_max": 0.0909,
+      "template_shingles_dropped": 116
+     },
+     "dev:growth_dev_regular": {
+      "n_eval": 56,
+      "exact_duplicates": 0,
+      "contained_in_a_training_prompt": 0,
+      "near_duplicates": 0,
+      "too_little_content": 0,
+      "containment_median": 0.1581,
+      "containment_p90": 0.263,
+      "containment_max": 0.3333,
+      "template_shingles_dropped": 124
+     },
+     "dev:growth_dev_challenge": {
+      "n_eval": 56,
+      "exact_duplicates": 0,
+      "contained_in_a_training_prompt": 0,
+      "near_duplicates": 0,
+      "too_little_content": 0,
+      "containment_median": 0.0,
+      "containment_p90": 0.029,
+      "containment_max": 0.1111,
+      "template_shingles_dropped": 116
+     },
+     "dev:v2_test": {
+      "n_eval": 40,
+      "exact_duplicates": 0,
+      "contained_in_a_training_prompt": 0,
+      "near_duplicates": 0,
+      "too_little_content": 0,
+      "containment_median": 0.0179,
+      "containment_p90": 0.4453,
+      "containment_max": 0.7231,
+      "template_shingles_dropped": 903
+     },
+     "dev:v2_ext": {
+      "n_eval": 41,
+      "exact_duplicates": 0,
+      "contained_in_a_training_prompt": 0,
+      "near_duplicates": 0,
+      "too_little_content": 0,
+      "containment_median": 0.0095,
+      "containment_p90": 0.0727,
+      "containment_max": 0.0833,
+      "template_shingles_dropped": 904
+     },
+     "dev:kill_test_M1": {
+      "n_eval": 25,
+      "exact_duplicates": 0,
+      "contained_in_a_training_prompt": 0,
+      "near_duplicates": 0,
+      "too_little_content": 0,
+      "containment_median": 0.28,
+      "containment_p90": 0.3228,
+      "containment_max": 0.3929,
+      "template_shingles_dropped": 1244
+     },
+     "dev:kill_test_M2": {
+      "n_eval": 25,
+      "exact_duplicates": 0,
+      "contained_in_a_training_prompt": 0,
+      "near_duplicates": 4,
+      "too_little_content": 0,
+      "containment_median": 0.0833,
+      "containment_p90": 0.8858,
+      "containment_max": 0.9106,
+      "template_shingles_dropped": 833
+     },
+     "dev:kill_test_M3": {
+      "n_eval": 25,
+      "exact_duplicates": 0,
+      "contained_in_a_training_prompt": 0,
+      "near_duplicates": 4,
+      "too_little_content": 0,
+      "containment_median": 0.0976,
+      "containment_p90": 0.878,
+      "containment_max": 0.9021,
+      "template_shingles_dropped": 926
+     },
+     "dev:kill_test_M4": {
+      "n_eval": 25,
+      "exact_duplicates": 0,
+      "contained_in_a_training_prompt": 0,
+      "near_duplicates": 11,
+      "too_little_content": 0,
+      "containment_median": 0.7951,
+      "containment_p90": 0.8409,
+      "containment_max": 0.8839,
+      "template_shingles_dropped": 711
+     }
+    },
+    "files_under_20_items": [],
+    "content_gate": {
+     "per_file": {
+      "growth/ho_open": {
+       "n_eval": 48,
+       "n_train_unique": 180,
+       "exact_duplicates": 0,
+       "contained_in_a_training_prompt": 0,
+       "near_duplicates": 0,
+       "too_little_content": 0,
+       "containment_median": 0.0698,
+       "containment_p90": 0.113,
+       "containment_max": 0.2,
+       "template_shingles_dropped": 0,
+       "common_line_cap (train items)": 3,
+       "items_sharing_half_their_data_lines_with_one_train_item": 0,
+       "max_share_of_data_lines_in_one_train_item": 0.1667
+      }
+     },
+     "rendered_unmatched_to_ho_case": {},
+     "items_with_under_5_distinctive_shingles": {}
+    }
+   },
+   "examples": [],
+   "notes": [
+    "dev:* files: prompt level (public case JSON, ID fields dropped), threshold 0.8, gated; kill-test items (v2/kill/items/M*/test) reported only. Held-out V3 files: prompt level reported; GATED on case content (see content_gate).",
+    "Content-aware held-out gate. Case content = claim slot values + case data in the prompt (growth condition and table rows) + the frozen-env observations along the oracle trajectory (inspect:protocol excluded); the fixed description, menu, rules and protocol never enter by construction; content lines found in >= 1% of the family's train items (min 3: field lines, runner bookkeeping, design counts) are dropped, and shingles in > 50% of a side's items are dropped as template (rigor-kit max_df 0.5). Compared per family against that family's train items: any held-out item with case content exact-equal to, or >= 0.8 contained in (or Jaccard >= 0.8 with), a train item fails; so does an item sharing >= 50% (and >= 2) of its distinctive data lines (prompt rows, observation lines) with one train item."
+   ],
+   "failed": [],
+   "flags": [
+    "dev:kill_test_M2: 4 overlapping items (report only)",
+    "dev:kill_test_M3: 4 overlapping items (report only)",
+    "dev:kill_test_M4: 11 overlapping items (report only)"
+   ]
+  },
+  "G1d": {
+   "status": "pass",
+   "metrics": {
+    "growth": {
+     "n_rows": 432,
+     "conflicting_prompts": 0,
+     "rows_in_conflict": 0,
+     "duplicate_prompt_rows": 0,
+     "duplicate_prompt_share": 0.0,
+     "duplicate_full_rows": 0,
+     "duplicate_faithful_prompt_rows (report only)": 0
+    },
+    "cp": {
+     "n_rows": 294,
+     "conflicting_prompts": 0,
+     "rows_in_conflict": 0,
+     "duplicate_prompt_rows": 1,
+     "duplicate_prompt_share": 0.0034,
+     "duplicate_full_rows": 1,
+     "duplicate_faithful_prompt_rows (report only)": 1
+    },
+    "v2": {
+     "n_rows": 63,
+     "conflicting_prompts": 0,
+     "rows_in_conflict": 0,
+     "duplicate_prompt_rows": 0,
+     "duplicate_prompt_share": 0.0,
+     "duplicate_full_rows": 0,
+     "duplicate_faithful_prompt_rows (report only)": 0
+    },
+    "kill": {
+     "n_rows": 71,
+     "conflicting_prompts": 0,
+     "rows_in_conflict": 0,
+     "duplicate_prompt_rows": 0,
+     "duplicate_prompt_share": 0.0,
+     "duplicate_full_rows": 0,
+     "duplicate_faithful_prompt_rows (report only)": 0
+    },
+    "all_families": {
+     "n_rows": 860,
+     "duplicate_prompt_rows": 1,
+     "duplicate_prompt_share": 0.00116,
+     "cap": 0.01
+    }
+   },
+   "examples": [],
+   "notes": [
+    "decision rows = one per trajectory prefix; prompt = simple JSON {case: public minus ID fields, history: [action, observation]...}, target = next action (exact rendering is W8's). The 1% duplicate cap is gated on this ID-stripped render (stricter); duplicates of the faithful frozen-env prompt (keeps case ids) are reported. Examples are <episode_id>#<step>."
+   ],
+   "failed": []
+  },
+  "G1e": {
+   "status": "proxy_only",
+   "metrics": {
+    "growth/ho_open": {
+     "n_train": 180,
+     "n_probe": 48,
+     "pairs_over_0.95": 0,
+     "max_cosine": 0.5249,
+     "p90_best_cosine": 0.3676
+    }
+   },
+   "examples": [],
+   "notes": [
+    "docker / halo:hopper|blackwell image not available in this WSL distro: stdlib proxy = char 5-gram TF-IDF cosine (sublinear tf, smoothed idf over train+probe), threshold 0.95, train vs each held-out file of the same family (cross-family pairs not computed). item_text: growth = claim + condition + table; CP = claim + the acquisitions observation; v2/kill = claim + first 200 table rows; truncated to 2,000 chars (MiniLM reads 512 tokens). Field (2), the full prompt, is left to the Halo command (W8)."
+   ],
+   "failed": [],
+   "halo_command_file": "/workspace/participant/halo-assay-investigator/assay_lab/v3/gate/work/fixtures_g1e_halo_commands.sh"
+  },
+  "G2": {
+   "status": "pass",
+   "metrics": {
+    "guard_refusals_logged": 0,
+    "guard_refusals_this_process": 0,
+    "sealed_access_entries": {
+     "selftest": 4,
+     "g1b_sealed_hash_compare: W6 dummy-target test": 1,
+     "g1b_sealed_hash_compare: W6 selftest dummy target": 8
+    },
+    "sealed_access_disallowed": [],
+    "episodes_naming_banned_or_final_units": 0,
+    "jsonl_files_scanned_outside_sealed": 283,
+    "files_holding_ho_sealed_episodes": [],
+    "guard_refusals_logged_at_end": 0
+   },
+   "examples": [],
+   "notes": [
+    "refusal log /workspace/participant/halo-assay-investigator/assay_lab/v3/gate/guard_refusals.jsonl (gate/selftest_refusals.jsonl is W0's selftest log and is ignored)",
+    "allowed sealed-access purposes: selftest, seal*, W7*, G1b*, final_run*"
+   ],
+   "failed": []
+  },
+  "G3": {
+   "status": "fail",
+   "metrics": {
+    "growth": {
+     "n_train_rows": 432,
+     "min_per_action": 40,
+     "target_counts": {
+      "control:vehicle": 129,
+      "control:time_zero": 123,
+      "verdict": 180
+     },
+     "below_min": {},
+     "not_in_menu": {}
+    },
+    "cp": {
+     "n_train_rows": 294,
+     "min_per_action": 40,
+     "target_counts": {
+      "inspect:acquisitions": 83,
+      "analysis:retrieval": 48,
+      "verdict": 110,
+      "control:position": 10,
+      "inspect:layout": 11,
+      "control:dmso": 32
+     },
+     "below_min": {
+      "inspect:layout": 11,
+      "control:position": 10,
+      "analysis:retrieval_all_pairs": 0,
+      "control:position_all_pairs": 0,
+      "analysis:same_position_match_rate": 0,
+      "analysis:replicate_similarity": 0,
+      "analysis:activity_fraction": 0,
+      "control:dmso": 32,
+      "analysis:activity_summary": 0,
+      "analysis:dmso_consistency": 0,
+      "analysis:edge_effect": 0
+     },
+     "not_in_menu": {},
+     "action_roles_file": "/workspace/participant/halo-assay-investigator/assay_lab/v3/cp/action_roles.json",
+     "action_class": {
+      "_how": "role = decisive if the action's ref occurs in any hidden `decisive` sufficient-proof set of the 1,200 train members (proofs.py over the frozen build_code decisive_sets), else orientation-only. The oracle cites only decisive refs; orientation-only actions are taken at most once per episode as a non-cited step inside the budget of 3.",
+      "decisive": [
+       "acquisitions",
+       "layout",
+       "retrieval",
+       "position",
+       "retrieval_all_pairs",
+       "position_all_pairs",
+       "activity_fraction",
+       "dmso"
+      ],
+      "orientation_only": [
+       "same_position_match_rate",
+       "replicate_similarity",
+       "activity_summary",
+       "dmso_consistency",
+       "edge_effect"
+      ],
+      "acquisitions": {
+       "role": "decisive",
+       "members_with_action_in_a_proof": 80,
+       "oracle_episodes_citing_it": 80,
+       "oracle_episodes_using_it_as_orientation": 0,
+       "oracle_episodes_using_it_uncited_to_list_ids_or_dmso_counts": 380,
+       "proof_slots(claim/verdict/structure:field -> members)": {
+        "replicate/unresolved/A3:n_distinct_physical_plates": 80
+       }
+      },
+      "layout": {
+       "role": "decisive",
+       "members_with_action_in_a_proof": 148,
+       "oracle_episodes_citing_it": 116,
+       "oracle_episodes_using_it_as_orientation": 0,
+       "oracle_episodes_using_it_uncited_to_list_ids_or_dmso_counts": 403,
+       "proof_slots(claim/verdict/structure:field -> members)": {
+        "activity/unresolved/C3:max_dmso_wells_per_acquisition": 70,
+        "activity/unresolved/C3:min_dmso_wells_per_acquisition": 34,
+        "specificity/unresolved/fixed:max_distinct_positions_per_perturbation": 78,
+        "specificity/unresolved/fixed:max_positions_per_perturbation_within_acquisition": 78
+       }
+      },
+      "retrieval": {
+       "role": "decisive",
+       "members_with_action_in_a_proof": 680,
+       "oracle_episodes_citing_it": 299,
+       "oracle_episodes_using_it_as_orientation": 0,
+       "oracle_episodes_using_it_uncited_to_list_ids_or_dmso_counts": 0,
+       "proof_slots(claim/verdict/structure:field -> members)": {
+        "replicate/refuted/A1f:value": 97,
+        "replicate/refuted/A2:value": 93,
+        "replicate/supported/A1f:value": 94,
+        "replicate/supported/A2:value": 96,
+        "specificity/refuted/x1m:value": 50,
+        "specificity/refuted/x2:value": 12,
+        "specificity/refuted/xc:value": 50,
+        "specificity/supported/x1m:value": 50,
+        "specificity/supported/x2:value": 7,
+        "specificity/supported/xc:value": 53,
+        "specificity/unresolved/fixed:n_eligible_queries": 78
+       }
+      },
+      "position": {
+       "role": "decisive",
+       "members_with_action_in_a_proof": 300,
+       "oracle_episodes_citing_it": 101,
+       "oracle_episodes_using_it_as_orientation": 0,
+       "oracle_episodes_using_it_uncited_to_list_ids_or_dmso_counts": 0,
+       "proof_slots(claim/verdict/structure:field -> members)": {
+        "specificity/refuted/x1m:value": 50,
+        "specificity/refuted/x2:value": 12,
+        "specificity/refuted/xc:value": 50,
+        "specificity/supported/x1m:value": 50,
+        "specificity/supported/x2:value": 7,
+        "specificity/supported/xc:value": 53,
+        "specificity/unresolved/fixed:n_eligible_queries": 78
+       }
+      },
+      "retrieval_all_pairs": {
+       "role": "decisive",
+       "members_with_action_in_a_proof": 292,
+       "oracle_episodes_citing_it": 109,
+       "oracle_episodes_using_it_as_orientation": 0,
+       "oracle_episodes_using_it_uncited_to_list_ids_or_dmso_counts": 0,
+       "proof_slots(claim/verdict/structure:field -> members)": {
+        "replicate/refuted/A2:value": 93,
+        "replicate/supported/A2:value": 96,
+        "specificity/refuted/xc:value": 50,
+        "specificity/supported/xc:value": 53
+       },
+       "proofs_py": "value: replicate members with no same-plate pair (A2), specificity members where no perturbation shares a position across acquisitions (xc); n_eligible_queries=0 in specificity missingness proofs"
+      },
+      "position_all_pairs": {
+       "role": "decisive",
+       "members_with_action_in_a_proof": 200,
+       "oracle_episodes_citing_it": 93,
+       "oracle_episodes_using_it_as_orientation": 0,
+       "oracle_episodes_using_it_uncited_to_list_ids_or_dmso_counts": 0,
+       "proof_slots(claim/verdict/structure:field -> members)": {
+        "specificity/refuted/x2:value": 12,
+        "specificity/refuted/xc:value": 50,
+        "specificity/supported/x2:value": 7,
+        "specificity/supported/xc:value": 53,
+        "specificity/unresolved/fixed:n_eligible_queries": 78
+       },
+       "proofs_py": "value: specificity members whose every acquisition pair has eligible position-controlled queries (xc, x2); n_eligible_queries=0 in specificity missingness proofs"
+      },
+      "same_position_match_rate": {
+       "role": "orientation-only",
+       "members_with_action_in_a_proof": 0,
+       "oracle_episodes_citing_it": 0,
+       "oracle_episodes_using_it_as_orientation": 108,
+       "oracle_episodes_using_it_uncited_to_list_ids_or_dmso_counts": 0,
+       "proof_slots(claim/verdict/structure:field -> members)": {},
+       "proofs_py": "never named by proofs.py or build.decisive_sets: no rule judges a claim by this statistic"
+      },
+      "replicate_similarity": {
+       "role": "orientation-only",
+       "members_with_action_in_a_proof": 0,
+       "oracle_episodes_citing_it": 0,
+       "oracle_episodes_using_it_as_orientation": 102,
+       "oracle_episodes_using_it_uncited_to_list_ids_or_dmso_counts": 0,
+       "proof_slots(claim/verdict/structure:field -> members)": {},
+       "proofs_py": "never named by proofs.py or build.decisive_sets: no rule judges a claim by this statistic"
+      },
+      "activity_fraction": {
+       "role": "decisive",
+       "members_with_action_in_a_proof": 70,
+       "oracle_episodes_citing_it": 32,
+       "oracle_episodes_using_it_as_orientation": 0,
+       "oracle_episodes_using_it_uncited_to_list_ids_or_dmso_counts": 189,
+       "proof_slots(claim/verdict/structure:field -> members)": {
+        "activity/unresolved/C3:max_dmso_wells_per_acquisition": 70,
+        "activity/unresolved/C3:min_dmso_wells_per_acquisition": 70,
+        "activity/unresolved/C3:n_dmso_wells": 70
+       },
+       "proofs_py": "analysis:activity_fraction:<all|X> max/min_dmso_wells_per_acquisition or n_dmso_wells is a missingness proof for unresolved ACTIVITY members (C3); for supported/refuted members the DMSO-median reference is never a proof (the rule uses the 95th percentile = control dmso)"
+      },
+      "dmso": {
+       "role": "decisive",
+       "members_with_action_in_a_proof": 440,
+       "oracle_episodes_citing_it": 370,
+       "oracle_episodes_using_it_as_orientation": 0,
+       "oracle_episodes_using_it_uncited_to_list_ids_or_dmso_counts": 0,
+       "proof_slots(claim/verdict/structure:field -> members)": {
+        "activity/refuted/C1:value": 97,
+        "activity/refuted/C2:value": 89,
+        "activity/supported/C1:value": 91,
+        "activity/supported/C2:value": 93,
+        "activity/unresolved/C3:max_dmso_wells_per_acquisition": 70,
+        "activity/unresolved/C3:min_dmso_wells_per_acquisition": 70,
+        "activity/unresolved/C3:n_dmso_wells": 70
+       }
+      },
+      "activity_summary": {
+       "role": "orientation-only",
+       "members_with_action_in_a_proof": 0,
+       "oracle_episodes_citing_it": 0,
+       "oracle_episodes_using_it_as_orientation": 142,
+       "oracle_episodes_using_it_uncited_to_list_ids_or_dmso_counts": 0,
+       "proof_slots(claim/verdict/structure:field -> members)": {},
+       "proofs_py": "never named by proofs.py or build.decisive_sets: no rule judges a claim by this statistic"
+      },
+      "dmso_consistency": {
+       "role": "orientation-only",
+       "members_with_action_in_a_proof": 0,
+       "oracle_episodes_citing_it": 0,
+       "oracle_episodes_using_it_as_orientation": 179,
+       "oracle_episodes_using_it_uncited_to_list_ids_or_dmso_counts": 0,
+       "proof_slots(claim/verdict/structure:field -> members)": {},
+       "proofs_py": "proofs.py lists analysis:dmso_consistency value=null / n_acquisition_pairs=0 only for an unresolved replicate member with a SINGLE acquisition; the builder's A3 structure always supplies 2-3 re-imagings, so no train item has one -> orientation-only in this build"
+      },
+      "edge_effect": {
+       "role": "orientation-only",
+       "members_with_action_in_a_proof": 0,
+       "oracle_episodes_citing_it": 0,
+       "oracle_episodes_using_it_as_orientation": 150,
+       "oracle_episodes_using_it_uncited_to_list_ids_or_dmso_counts": 0,
+       "proof_slots(claim/verdict/structure:field -> members)": {},
+       "proofs_py": "never named by proofs.py or build.decisive_sets: no rule judges a claim by this statistic"
+      }
+     }
+    },
+    "v2": {
+     "n_train_rows": 63,
+     "min_per_action": 40,
+     "target_counts": {
+      "analysis:summarize": 25,
+      "verdict": 26,
+      "control:compare": 12
+     },
+     "below_min": {
+      "inspect:schema": 0,
+      "inspect:rows": 0,
+      "analysis:summarize": 25,
+      "analysis:groupby": 0,
+      "control:compare": 12,
+      "verdict": 26
+     },
+     "not_in_menu": {},
+     "episode_shares": {
+      "groupby": 0.0,
+      "inspect": 0.0,
+      "rows": 0.0
+     }
+    },
+    "kill": {
+     "n_train_rows": 71,
+     "min_per_action": 40,
+     "target_counts": {
+      "inspect:protocol": 18,
+      "analysis:summarize": 9,
+      "verdict": 25,
+      "control:compare": 11,
+      "inspect:rows": 8
+     },
+     "below_min": {
+      "inspect:schema": 0,
+      "inspect:rows": 8,
+      "inspect:protocol": 18,
+      "analysis:summarize": 9,
+      "analysis:groupby": 0,
+      "control:compare": 11,
+      "verdict": 25
+     },
+     "not_in_menu": {}
+    }
+   },
+   "examples": [
+    "cp:analysis:activity_fraction",
+    "cp:analysis:activity_summary",
+    "cp:analysis:dmso_consistency",
+    "cp:analysis:edge_effect",
+    "cp:analysis:replicate_similarity",
+    "cp:analysis:retrieval_all_pairs",
+    "cp:analysis:same_position_match_rate",
+    "cp:control:dmso",
+    "cp:control:position",
+    "cp:control:position_all_pairs",
+    "cp:inspect:layout",
+    "v2:analysis:groupby",
+    "v2:analysis:summarize",
+    "v2:control:compare",
+    "v2:inspect:rows",
+    "v2:inspect:schema",
+    "v2:verdict",
+    "kill:analysis:groupby",
+    "kill:analysis:summarize",
+    "kill:control:compare"
+   ],
+   "failed": [
+    "cp actions below 40: ['analysis:activity_fraction', 'analysis:activity_summary', 'analysis:dmso_consistency', 'analysis:edge_effect', 'analysis:replicate_similarity', 'analysis:retrieval_all_pairs', 'analysis:same_position_match_rate', 'control:dmso', 'control:position', 'control:position_all_pairs', 'inspect:layout']",
+    "v2 groupby share 0.000 < 0.2",
+    "v2 inspect share 0.000 < 0.25",
+    "v2 rows share 0.000 < 0.1",
+    "v2 actions below 40: ['analysis:groupby', 'analysis:summarize', 'control:compare', 'inspect:rows', 'inspect:schema', 'verdict']",
+    "kill actions below 40: ['analysis:groupby', 'analysis:summarize', 'control:compare', 'inspect:protocol', 'inspect:rows', 'inspect:schema', 'verdict']"
+   ]
+  },
+  "G4": {
+   "status": "deferred_needs_checkpoint",
+   "metrics": {
+    "files_sha256": {
+     "ITEMS_MANIFEST.json": "ccbe7902bd541a49b8be763188139a63626e18c0407067e9d0d033b754fe03a3",
+     "analyze_regress.py": "da25c1a87d9198996425d560775d4bd78bd5490b5801eb1538f73cedd7631e6d",
+     "parse_regress.py": "ef8d98f4092efc1d6018e706fd25cf9d1457b759ec8c5869716bb7520d166e3f",
+     "REGRESS_RESULTS.md": "5758f1bd86e6de3c21cceb49e2b19949389d6a320798f47eac409cdd7474ea12"
+    },
+    "benchmarks": "MMLU 400, ARC-C 400, GSM8K 400, IFEval 300 (greedy, thinking off; items = ITEMS_MANIFEST.json)",
+    "blocks_ship_if": "distinguishable drop vs base (95% bootstrap upper bound < 0) on any of the four benchmarks",
+    "post_training_command": "APP=assay-lab-regress-v3 REGRESS_TIMEOUT_S=<s> modal run <copy of assay_lab/modal/lab_regress.py with the V3 adapter in SEEDS/ADAPTER/EXPECT>::main --deadline-s <s>; then score_ifeval (several passes, report the range); then <python with numpy> -I -B assay_lab/regress/analyze_regress.py <run>",
+    "recipe_from_REGRESS_RESULTS": [
+     "One extra model costs about 270 s of H100 time, about $0.33 plus about 1 minute of container start. To add a new adapter:",
+     "1. Make copies of `gen_regress.py` and `lab_regress.py`, since `lab_regress.py` also hardcodes `SEEDS` and imports `gen_regress` by name.",
+     "2. In the copies, add the adapter's path and its `train_summary.json` fingerprint to `SEEDS`, `ADAPTER` and `EXPECT`, and point the import at the new generation script.",
+     "3. Run `APP=assay-lab-regress-<x> REGRESS_TIMEOUT_S=<s> modal run <lab copy>::main --deadline-s <s>`.",
+     "4. Run `score_ifeval` (a few times; report the range), then `analyze_regress.py`."
+    ]
+   },
+   "examples": [],
+   "notes": [
+    "No V3 checkpoint exists in the build phase: deferred, not counted as a pass (coordinator). G4 never fails the run; the driver runs the recipe on the V3 checkpoint and reads analyze_regress.py's pre-stated reading."
+   ]
+  },
+  "G5": {
+   "status": "pass",
+   "metrics": {
+    "episodes": 389,
+    "rerender_mismatch": 0,
+    "unknown_string_ids": 0,
+    "episodes_with_disallowed_author": 0,
+    "claim_not_in_public_prompt": 0,
+    "free_text_slots_without_part (>= 8 words)": 0,
+    "registry_entries": 3006,
+    "registry_disallowed_authors": [],
+    "agent_code_frames_per_writer_family_type_pool": {
+     "cp.jsonl:cp/activity/train": 12,
+     "cp.jsonl:cp/replicate/train": 12,
+     "cp.jsonl:cp/specificity/train": 12,
+     "growth.jsonl:growth/both/train": 12,
+     "growth.jsonl:growth/either/train": 12,
+     "growth.jsonl:growth/half/train": 12,
+     "growth.jsonl:growth/loss/train": 12,
+     "jmr_pool.jsonl:growth/both/train": 18,
+     "jmr_pool.jsonl:growth/either/train": 18,
+     "jmr_pool.jsonl:growth/half/train": 18,
+     "jmr_pool.jsonl:growth/loss/train": 17,
+     "kill.jsonl:kill/M1:cytotoxic/train": 7,
+     "kill.jsonl:kill/M1:inactive/train": 7,
+     "kill.jsonl:kill/M1:inhibitory/train": 7,
+     "kill.jsonl:kill/M1:potent/train": 7,
+     "kill.jsonl:kill/M1:reproducible/train": 6,
+     "kill.jsonl:kill/M4:gr_counts/train": 1,
+     "kill.jsonl:kill/M4:pooled/train": 3,
+     "kill.jsonl:kill/atom:cp_level/train": 2,
+     "kill.jsonl:kill/atom:cp_ratio/train": 4,
+     "kill.jsonl:kill/atom:level/train": 3,
+     "kill.jsonl:kill/atom:netloss/train": 2,
+     "kill.jsonl:kill/atom:ratio/train": 4,
+     "kill.jsonl:kill/atom:replicate/train": 2,
+     "kill.jsonl:kill/comp:and2/train": 3,
+     "kill.jsonl:kill/comp:and3/train": 2,
+     "kill.jsonl:kill/comp:and4/train": 1,
+     "kill.jsonl:kill/comp:or2/train": 2,
+     "kill.jsonl:kill/comp:or3/train": 2,
+     "kill.jsonl:kill/comp:or4/train": 1,
+     "kill.jsonl:kill/comp:single/train": 1,
+     "v2.jsonl:v2/AND/train": 2,
+     "v2.jsonl:v2/AT_LEAST_K/train": 4,
+     "v2.jsonl:v2/CONSISTENCY/train": 4,
+     "v2.jsonl:v2/CTRL_RATIO.cpneg/train": 4,
+     "v2.jsonl:v2/CTRL_RATIO.netloss/train": 6,
+     "v2.jsonl:v2/CTRL_RATIO.vehicle/train": 6,
+     "v2.jsonl:v2/LEVEL/train": 12,
+     "v2.jsonl:v2/OR/train": 2,
+     "v2.jsonl:v2/REPLICATE/train": 6,
+     "v2.jsonl:v2/TREND/train": 2
+    },
+    "agent_code_cap_exceeded": {},
+    "authors_used": {
+     "agent-code:codex": 228,
+     "agent-code:claude": 161
+    }
+   },
+   "examples": [],
+   "notes": [
+    "claim_render forms: {string_id, slots}; a list (joined); nested 'parts' (each part's render must be one of the node's slot values); list items with 'fills' (render must equal the named slot of the composite). Slot values >= 8 words must come from a registered part/fill."
+   ],
+   "failed": [],
+   "generated_with": []
+  },
+  "G6": {
+   "status": "pending_W8",
+   "metrics": {
+    "growth": {
+     "n_rows": 545,
+     "max_est_tokens": 714.0,
+     "p50": 590.5714,
+     "p99": 704.0343,
+     "n_over": 0,
+     "over_examples": [],
+     "limit": 2800,
+     "chars_per_token": 3.5
+    },
+    "cp": {
+     "n_rows": 294,
+     "max_est_tokens": 2518.6,
+     "p50": 2375.0,
+     "p99": 2511.1429,
+     "n_over": 0,
+     "over_examples": [],
+     "limit": 2800,
+     "chars_per_token": 3.5
+    },
+    "v2": {
+     "n_rows": 63,
+     "max_est_tokens": 2037.7,
+     "p50": 1614.2857,
+     "p99": 1990.4171,
+     "n_over": 0,
+     "over_examples": [],
+     "limit": 2800,
+     "chars_per_token": 3.5
+    },
+    "kill": {
+     "n_rows": 71,
+     "max_est_tokens": 2208.9,
+     "p50": 1644.2857,
+     "p99": 2201.0571,
+     "n_over": 0,
+     "over_examples": [],
+     "limit": 2800,
+     "chars_per_token": 3.5
+    }
+   },
+   "examples": [],
+   "notes": [
+    "estimate = (all prompt message chars + target chars) / 3.5 on the family's own render (growth prompt(); CP first_prompt + multi-turn; v2/kill public prompt + multi-turn). Exact Qwen tokenizer count, the 3,072 cap with zero rows filtered, the completion boundary and render parity are W8's (and W3's for CP)."
+   ],
+   "failed": [],
+   "exact_tokenizer": "pending_W8",
+   "render_parity": "pending_W8"
+  },
+  "G7": {
+   "status": "fail",
+   "metrics": {
+    "cp": {
+     "train_verdict_share": {
+      "supported": 0.3,
+      "refuted": 0.5182,
+      "unresolved": 0.1818
+     },
+     "verdict_share_exception": [
+      0.18,
+      0.42
+     ],
+     "cells_min": 30,
+     "cells_below_min": {
+      "activity/supported": 13,
+      "activity/refuted": 19,
+      "activity/unresolved": 7,
+      "replicate/supported": 14,
+      "replicate/refuted": 21,
+      "replicate/unresolved": 9,
+      "specificity/supported": 6,
+      "specificity/refuted": 17,
+      "specificity/unresolved": 4
+     },
+     "quota_table": {
+      "episodes": {
+       "actual": 110,
+       "target": 1200,
+       "ok": false
+      },
+      "pairs_per_fm": {
+       "actual": {
+        "FM1": 30,
+        "FM2": 27,
+        "FM3": 27,
+        "FM4": 26
+       },
+       "target": 150,
+       "ok": false
+      },
+      "builder_seeds": {
+       "actual": [
+        "20261204"
+       ],
+       "target": [
+        6,
+        7,
+        8,
+        9
+       ],
+       "ok": null
+      },
+      "trap_order_share_min": {
+       "actual": "axes.trap_first absent (W3 reports)",
+       "target": 0.25,
+       "ok": null
+      },
+      "all_13_actions": {
+       "actual": 5,
+       "target": 13,
+       "ok": false
+      }
+     },
+     "train_hidden_field": {
+      "leaking_fields": [],
+      "chance_correct": 57,
+      "n": 110,
+      "label_counts": {
+       "refuted": 57,
+       "supported": 33,
+       "unresolved": 20
+      },
+      "fields_over_min_lift": {},
+      "top_lift": [
+       [
+        "budget",
+        0.0
+       ],
+       [
+        "description",
+        0.0
+       ],
+       [
+        "family",
+        0.0
+       ],
+       [
+        "max_actions",
+        0.0
+       ],
+       [
+        "menu",
+        0.0
+       ]
+      ],
+      "long_fields_reduced": [
+       "description",
+       "menu"
+      ]
+     }
+    },
+    "growth": {
+     "ho_open_verdict_share": {
+      "supported": 0.3333,
+      "refuted": 0.3333,
+      "unresolved": 0.3333
+     },
+     "ho_open_hidden_field": {
+      "leaking_fields": [],
+      "chance_correct": 16,
+      "n": 48,
+      "label_counts": {
+       "unresolved": 16,
+       "refuted": 16,
+       "supported": 16
+      },
+      "fields_over_min_lift": {},
+      "top_lift": [
+       [
+        "description.condition.dose_uM",
+        0.021
+       ],
+       [
+        "budget",
+        0.0
+       ],
+       [
+        "description.condition.cell_line",
+        0.0
+       ],
+       [
+        "description.measurement_rule",
+        0.0
+       ],
+       [
+        "family",
+        0.0
+       ]
+      ],
+      "long_fields_reduced": [
+       "description.measurement_rule"
+      ]
+     },
+     "train_verdict_share": {
+      "supported": 0.3333,
+      "refuted": 0.3333,
+      "unresolved": 0.3333
+     },
+     "cells_min": 150,
+     "cells_below_min": {
+      "both/supported": 15,
+      "both/refuted": 15,
+      "both/unresolved": 15,
+      "either/supported": 15,
+      "either/refuted": 15,
+      "either/unresolved": 15,
+      "half/supported": 15,
+      "half/refuted": 15,
+      "half/unresolved": 15,
+      "loss/supported": 15,
+      "loss/refuted": 15,
+      "loss/unresolved": 15
+     },
+     "quota_table": {
+      "episodes": {
+       "actual": 180,
+       "target": 2400,
+       "ok": false
+      },
+      "per_intent_verdict_min": {
+       "actual": 15,
+       "target": 150,
+       "ok": null
+      },
+      "centers2to5_max": {
+       "actual": 0,
+       "target": 300,
+       "ok": true
+      },
+      "plan_shape_share_min": {
+       "actual": {
+        "reversed": 0.344,
+        "minimal": 0.356,
+        "complete": 0.3
+       },
+       "target": {
+        "minimal": 0.35,
+        "complete": 0.15,
+        "reversed": 0.3
+       },
+       "ok": true
+      },
+      "target_null_share": {
+       "actual": {
+        "time_zero": 0.294,
+        "vehicle": 0.239
+       },
+       "target": {
+        "time_zero": 0.2,
+        "vehicle": 0.2
+       },
+       "ok": true
+      },
+      "class_b_state_min": {
+       "actual": {
+        "1_both_lossF_vehNull_seen": 2,
+        "2_either_lossT_vehNull_seen": 2,
+        "3_both_t0Null_halfT": 7,
+        "4_both_t0Null_halfF_seen": 1,
+        "5_either_bothT_complete": 1
+       },
+       "target": {
+        "1_both_lossF_vehNull_seen": 25,
+        "2_either_lossT_vehNull_seen": 25,
+        "3_both_t0Null_halfT": 25,
+        "4_both_t0Null_halfF_seen": 25,
+        "5_either_bothT_complete": 10
+       },
+       "ok": false,
+       "builder_labels (report only)": {}
+      },
+      "or_and_discriminative_share_min": {
+       "actual": {
+        "share": 0.25,
+        "n_two_control": 4
+       },
+       "target": 0.8,
+       "ok": false
+      },
+      "n_rows": {
+       "actual": [
+        2,
+        5
+       ],
+       "target": [
+        2,
+        6
+       ],
+       "ok": true
+      },
+      "two_row_share_min": {
+       "actual": 0.383,
+       "target": 0.3,
+       "ok": true
+      },
+      "distinct_train_column_orders_min": {
+       "actual": 177,
+       "target": 600,
+       "ok": false
+      },
+      "full_7_columns_share_min": {
+       "actual": 0.0,
+       "target": 0.6,
+       "ok": false
+      },
+      "state_counts_intent_tz_vehicle": {
+       "actual": {
+        "both/F/F": 8,
+        "both/F/T": 1,
+        "both/F/null": 2,
+        "both/T/T": 15,
+        "both/T/null": 8,
+        "both/null/F": 4,
+        "both/null/T": 7,
+        "either/F/F": 15,
+        "either/F/T": 2,
+        "either/F/null": 3,
+        "either/T/T": 4,
+        "either/T/null": 4,
+        "either/null/F": 12,
+        "either/null/T": 5,
+        "half/F/F": 10,
+        "half/F/T": 3,
+        "half/F/null": 12,
+        "half/T/T": 7,
+        "half/T/null": 3,
+        "half/null/F": 5,
+        "half/null/T": 5,
+        "loss/F/F": 10,
+        "loss/F/null": 5,
+        "loss/T/F": 2,
+        "loss/T/T": 7,
+        "loss/T/null": 6,
+        "loss/null/F": 12,
+        "loss/null/T": 3
+       },
+       "episodes_not_readable": 0,
+       "target": null,
+       "ok": null
+      }
+     },
+     "train_hidden_field": {
+      "leaking_fields": [],
+      "chance_correct": 60,
+      "n": 180,
+      "label_counts": {
+       "unresolved": 60,
+       "supported": 60,
+       "refuted": 60
+      },
+      "fields_over_min_lift": {},
+      "top_lift": [
+       [
+        "description.table",
+        0.111
+       ],
+       [
+        "description.condition.replicate",
+        0.044
+       ],
+       [
+        "description.condition.cell_line",
+        0.033
+       ],
+       [
+        "description.condition.compound",
+        0.006
+       ],
+       [
+        "budget",
+        0.0
+       ]
+      ],
+      "long_fields_reduced": [
+       "description.measurement_rule"
+      ]
+     }
+    },
+    "kill": {
+     "train_verdict_share": {
+      "supported": 0.44,
+      "refuted": 0.44,
+      "unresolved": 0.12
+     },
+     "train_verdict_share_per_mechanic": {
+      "M1": {
+       "supported": 0.556,
+       "refuted": 0.333,
+       "unresolved": 0.111
+      },
+      "M2": {
+       "supported": 0.4,
+       "refuted": 0.6,
+       "unresolved": 0.0
+      },
+      "M3": {
+       "supported": 0.0,
+       "refuted": 0.333,
+       "unresolved": 0.667
+      },
+      "M4": {
+       "supported": 0.5,
+       "refuted": 0.5,
+       "unresolved": 0.0
+      }
+     },
+     "cells_min": 30,
+     "cells_below_min": {
+      "M1/supported": 5,
+      "M1/refuted": 3,
+      "M1/unresolved": 1,
+      "M2/supported": 2,
+      "M2/refuted": 3,
+      "M2/unresolved": 0,
+      "M3/supported": 0,
+      "M3/refuted": 1,
+      "M3/unresolved": 2,
+      "M4/supported": 4,
+      "M4/refuted": 4,
+      "M4/unresolved": 0
+     },
+     "quota_table": {
+      "episodes": {
+       "actual": 25,
+       "target": 600,
+       "ok": false
+      },
+      "per_mechanic": {
+       "actual": {
+        "M1": 9,
+        "M2": 5,
+        "M3": 3,
+        "M4": 8
+       },
+       "target": 150,
+       "ok": false
+      },
+      "m1_budget_binds_share_min": {
+       "actual": "axes.budget_binds absent (W5 reports)",
+       "target": 0.25,
+       "ok": null
+      },
+      "m2_choice_forced_share_min": {
+       "actual": "axes.choice_forced absent (W5 reports)",
+       "target": 0.25,
+       "ok": null
+      }
+     },
+     "train_hidden_field": {
+      "leaking_fields": [],
+      "chance_correct": 11,
+      "n": 25,
+      "label_counts": {
+       "supported": 11,
+       "refuted": 11,
+       "unresolved": 3
+      },
+      "fields_over_min_lift": {},
+      "top_lift": [
+       [
+        "description",
+        0.04
+       ],
+       [
+        "schema",
+        0.0
+       ],
+       [
+        "split",
+        0.0
+       ],
+       [
+        "prompt_remainder",
+        -0.08
+       ],
+       [
+        "claim",
+        -0.12
+       ]
+      ],
+      "long_fields_reduced": [
+       "description",
+       "prompt_remainder",
+       "protocol.sections"
+      ]
+     }
+    },
+    "v2": {
+     "train_verdict_share": {
+      "supported": 0.3077,
+      "refuted": 0.3077,
+      "unresolved": 0.3846
+     },
+     "cells_min": 30,
+     "cells_below_min": {
+      "AND/supported": 1,
+      "AND/refuted": 2,
+      "AND/unresolved": 0,
+      "CTRL_RATIO/supported": 2,
+      "CTRL_RATIO/refuted": 1,
+      "CTRL_RATIO/unresolved": 4,
+      "LEVEL/supported": 1,
+      "LEVEL/refuted": 0,
+      "LEVEL/unresolved": 2,
+      "OR/supported": 3,
+      "OR/refuted": 3,
+      "OR/unresolved": 3,
+      "REPLICATE/supported": 1,
+      "REPLICATE/refuted": 2,
+      "REPLICATE/unresolved": 1
+     },
+     "quota_table": {
+      "episodes": {
+       "actual": 26,
+       "target": 1600,
+       "ok": false
+      },
+      "per_train_operator_min": {
+       "actual": {
+        "LEVEL": 3,
+        "CTRL_RATIO": 7,
+        "REPLICATE": 4,
+        "AND": 3,
+        "OR": 9
+       },
+       "target": 200,
+       "ok": false
+      },
+      "groupby_episode_share_min": {
+       "actual": 0.0,
+       "target": 0.2,
+       "ok": false
+      },
+      "inspect_episode_share_min": {
+       "actual": 0.0,
+       "target": 0.25,
+       "ok": false
+      },
+      "rows_episode_share_min": {
+       "actual": 0.0,
+       "target": 0.1,
+       "ok": false
+      },
+      "multi_summarize_share_min": {
+       "actual": 0.231,
+       "target": 0.1,
+       "ok": true
+      },
+      "recovery_row_share_max": {
+       "actual": 0.0,
+       "target": 0.03,
+       "ok": true
+      }
+     },
+     "train_hidden_field": {
+      "leaking_fields": [],
+      "chance_correct": 10,
+      "n": 26,
+      "label_counts": {
+       "refuted": 8,
+       "unresolved": 10,
+       "supported": 8
+      },
+      "fields_over_min_lift": {},
+      "top_lift": [
+       [
+        "description",
+        0.077
+       ],
+       [
+        "budget",
+        0.0
+       ],
+       [
+        "claim",
+        0.0
+       ],
+       [
+        "max_actions",
+        0.0
+       ],
+       [
+        "prompt_remainder",
+        0.0
+       ]
+      ],
+      "long_fields_reduced": [
+       "description",
+       "prompt_remainder"
+      ]
+     }
+    }
+   },
+   "examples": [],
+   "notes": [
+    "verdict share and cell minimums gate the train files; ho_open shares are reported. Quota shortfalls are listed under flags (the contract allows a shortfall reported with its cause); the driver decides."
+   ],
+   "failed": [
+    "cp verdict share",
+    "cp cells below 30",
+    "growth cells below 150",
+    "kill verdict share",
+    "kill cells below 30",
+    "v2 cells below 30"
+   ],
+   "flags": [
+    "cp quota shortfalls: ['episodes', 'pairs_per_fm', 'all_13_actions']",
+    "growth quota shortfalls: ['episodes', 'class_b_state_min', 'or_and_discriminative_share_min', 'distinct_train_column_orders_min', 'full_7_columns_share_min']",
+    "kill train mechanics outside 0.28-0.4: ['M1', 'M2', 'M3', 'M4']",
+    "kill quota shortfalls: ['episodes', 'per_mechanic']",
+    "v2 quota shortfalls: ['episodes', 'per_train_operator_min', 'groupby_episode_share_min', 'inspect_episode_share_min', 'rows_episode_share_min']"
+   ]
+  }
+ },
+ "timing_s": {
+  "G1a": 0.0,
+  "G5": 0.0,
+  "G1b": 0.3,
+  "G1c": 0.0,
+  "replays_wait": 8.1,
+  "G0": 0.0,
+  "G1d": 0.0,
+  "G1e": 0.0,
+  "G2": 0.6,
+  "G3": 0.0,
+  "G6": 0.0,
+  "G7": 0.1
+ },
+ "registry_extra": [
+  "/workspace/participant/halo-assay-investigator/assay_lab/v3/gate/fixtures/registry_fixture.jsonl"
+ ],
+ "rendered_dir": null,
+ "rendered_files": {},
+ "pinned_sha256": {
+  "assay_lab/v3/gate/fixtures/growth/train.jsonl": "48e5c6216192467e05b4a3c8c6955e33fe697c3b727beaede3955d96584aa2c8",
+  "assay_lab/v3/gate/fixtures/growth/ho_open.jsonl": "8233dc9d6a205b1e76e824ec3cdb4b9c79c2a61d04062cfb440e03bffbf1551f",
+  "assay_lab/v3/gate/fixtures/cp/train.jsonl": "f44b2c094837c83f7460403957ccaface0c3befedbb5ea83f8aa7ed7ae86d299",
+  "assay_lab/v3/gate/fixtures/v2/train.jsonl": "279ce0395b682c3000348de99b17a7926e303be68146637e984875f058360671",
+  "assay_lab/v3/gate/fixtures/kill/train.jsonl": "847065998073b5cd0e612064c9a4d453385be5b59a8adb39582c1cbcac726d63",
+  "assay_lab/v3/strings/registry.jsonl": "5e42dacd4803e7d8261c61cd4a5ae6ee7bf370f31fa7a599d00be871a99240f0",
+  "assay_lab/v3/strings/registry.d/cp.jsonl": "7195cf141e4d82a4d0e5fba1458898f5d8ed947f654180d03d55b69cb27e269b",
+  "assay_lab/v3/strings/registry.d/growth.jsonl": "3e9101a88988034a663f4c671d19267aa037c2de53ae9ad5be842040bf9120ba",
+  "assay_lab/v3/strings/registry.d/jmr_pool.jsonl": "da179d56328cb4dc9507990a21f725515b6f12cfe171f0493c74190692d7d916",
+  "assay_lab/v3/strings/registry.d/kill.jsonl": "2f97766aa50488d34f4feea7f01c0974aafab5a7b395a5c6ef1107eb58aec7ec",
+  "assay_lab/v3/strings/registry.d/v2.jsonl": "ca67fcd6a73c63e352244623c6fe8c1b2c677e497ff308b3d88afd0b4ce909ac",
+  "assay_lab/v3/strings/registry.d/wording.jsonl": "422c04741c333abbb4ecf5b8dc533f1c13c0de3ccda295c6f7447b86d804bd6a",
+  "assay_lab/v3/gate/fixtures/registry_fixture.jsonl": "b0fca2fb91abb97774ef64f953ee7d8eecfb5ed454b3a6f7d1c6035d301a237a",
+  "assay_lab/v3/strings/allowlist.json": "63ac9774610c4a3c5b18c26db1e18fb12f34280baa5cd496b711e1cdb513f2d6",
+  "assay_lab/v3/strings/protected_sources.json": "31cb8eb0235578aad2ca2613a4576efea8e3e1402b6c546bf006717e3ec6e5b4",
+  "assay_lab/v3/cp/work/data/items_v3ho.jsonl": "735b44f527d2ed027c73ee6c1066f63eb3b230ff8d37b951b488dd6efe3c5fd4",
+  "assay_lab/v3/cp/work/data/items_v3tr.jsonl": "28449cae501cc356d495402ff164128225118a9bac4d1556a7d36c71ab175cd4",
+  "assay_lab/v3/cp/work/data/outputs_v3ho.json": "27b8434f780619c9797750f27dc1991a7f7d1581bfb3f90170eba675ae0b0785",
+  "assay_lab/v3/cp/work/data/outputs_v3tr.json": "817b72ac63fe4a3637582bdf800181259e5183b1c5f35ff30d4bc6a778dd5bfd"
+ },
+ "inputs_changed_during_run": []
+}

@@ -1,0 +1,6638 @@
+{
+ "tool": "halo_rigor",
+ "version": "0.1.0",
+ "generated": "2026-12-04T11:08:44-08:00",
+ "incidents": [
+  [
+   "A. Oracle SFT targets not inferable",
+   "leakage inferability",
+   "FLAG / fix PASS",
+   "oracle: 70 prompts with 2+ targets, 144/1020 rows; 72/192 pairs. Fixed export: 0/192 pairs"
+  ],
+  [
+   "B. Intent leak via paraphrase_id",
+   "leakage hidden-field",
+   "FLAG / fix PASS",
+   "`paraphrase_id` predicts intent for 55/56 held out (chance 17/56); spells it out in 56/56"
+  ],
+  [
+   "C. Non-deterministic evaluation",
+   "determinism",
+   "FP8 FLAG / bf16 PASS, PASS",
+   "FP8 identical-argv reruns: 12/56 identical, strict 1 vs 5 (three runs: 0, 1, 5). bf16: 56/56 growth, 320/320 CP members identical"
+  ],
+  [
+   "D. Underpowered gate",
+   "compare",
+   "FLAG",
+   "J seeds 150, 154, 156 of 160; margin 4 < J seed range 6; decision flips across seeds (-6, -2, +0); C has 1 seed"
+  ],
+  [
+   "E. Update-count confound",
+   "compare (budgets)",
+   "FLAG",
+   "J vs G: 198 vs 62 updates (epochs equal); also J vs C: 198 vs 136"
+  ],
+  [
+   "F. Script at ceiling",
+   "baseline-ceiling",
+   "FLAG / FLAG",
+   "growth rules 56/56 vs best tuned 33/56; CP router_exec 160/160 vs best tuned 156/160"
+  ],
+  [
+   "G. Pre-registration records (extra)",
+   "prereg verify",
+   "FLAG",
+   "7 of 13 prereg documents state a clock time 5+ min after their real hash time (max 38 min); CP Stage 0: pinned baselines.py and freeze.py edited after the first dev baseline outputs (disclosed in the erratum and re-frozen in FREEZE_CP_STAGE0.json at 19:46:30)"
+  ]
+ ],
+ "results": [
+  {
+   "tool": "halo_rigor",
+   "version": "0.1.0",
+   "check": "leakage.inferability",
+   "title": "Target inferability: CP oracle export sft_singleturn.jsonl",
+   "status": "FLAG",
+   "findings": [
+    {
+     "code": "LEAK_TARGET_NOT_INFERABLE",
+     "severity": "high",
+     "message": "70 distinct prompts map to more than one target, covering 144 of 1020 rows. No prompt-only policy can fit more than 92.9% of these rows: the targets depend on information the prompt does not show. By group: 72 of 192 groups hold such a conflict.",
+     "evidence": {
+      "conflicting_prompts": 70,
+      "rows_in_conflict": 144,
+      "irreducible_error_rows": 72
+     }
+    }
+   ],
+   "metrics": {
+    "n_rows": 1020,
+    "exact": {
+     "unique_prompts": 825,
+     "conflicting_prompts": 70,
+     "rows_in_conflict": 144,
+     "irreducible_error_rows": 72,
+     "prompt_only_ceiling": 0.9294
+    },
+    "normalized": {
+     "unique_prompts": 825,
+     "conflicting_prompts": 70,
+     "rows_in_conflict": 144,
+     "irreducible_error_rows": 72,
+     "prompt_only_ceiling": 0.9294
+    },
+    "groups": {
+     "n_groups": 192,
+     "groups_with_conflict_within": 72,
+     "examples": [
+      "train_p049",
+      "train_p051",
+      "train_p053",
+      "train_p055",
+      "train_p057",
+      "train_p059",
+      "train_p061",
+      "train_p063"
+     ]
+    }
+   },
+   "inputs": {},
+   "notes": [
+    "Prompts are compared exactly and after normalisation (Unicode NFKC, case folding, whitespace). Targets are compared as canonical JSON when they parse as JSON."
+   ],
+   "tables": [
+    {
+     "caption": "Example conflicting prompts",
+     "headers": [
+      "prompt messages",
+      "rows",
+      "targets (count)"
+     ],
+     "rows": [
+      [
+       1,
+       2,
+       "{\"action\": \"control\", \"args\": {\"acquisition\": \"all\"}, \"name\": \"dmso\"} (x1); {\"action\": \"inspect\", \"target\": \"layout\"} (x1)"
+      ],
+      [
+       1,
+       2,
+       "{\"action\": \"inspect\", \"target\": \"layout\"} (x1); {\"action\": \"inspect\", \"target\": \"acquisitions\"} (x1)"
+      ],
+      [
+       1,
+       2,
+       "{\"action\": \"control\", \"args\": {\"acquisition\": \"all\"}, \"name\": \"dmso\"} (x1); {\"action\": \"inspect\", \"target\": \"acquisitions\"} (x1)"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "halo_rigor",
+   "version": "0.1.0",
+   "check": "leakage.inferability",
+   "title": "Target inferability: CP executor_variant sft_singleturn.jsonl",
+   "status": "PASS",
+   "findings": [],
+   "metrics": {
+    "n_rows": 1080,
+    "exact": {
+     "unique_prompts": 885,
+     "conflicting_prompts": 0,
+     "rows_in_conflict": 0,
+     "irreducible_error_rows": 0,
+     "prompt_only_ceiling": 1.0
+    },
+    "normalized": {
+     "unique_prompts": 885,
+     "conflicting_prompts": 0,
+     "rows_in_conflict": 0,
+     "irreducible_error_rows": 0,
+     "prompt_only_ceiling": 1.0
+    },
+    "groups": {
+     "n_groups": 192,
+     "groups_with_conflict_within": 0,
+     "examples": []
+    }
+   },
+   "inputs": {},
+   "notes": [
+    "Prompts are compared exactly and after normalisation (Unicode NFKC, case folding, whitespace). Targets are compared as canonical JSON when they parse as JSON."
+   ],
+   "tables": []
+  },
+  {
+   "tool": "halo_rigor",
+   "version": "0.1.0",
+   "check": "leakage.inferability",
+   "title": "Target inferability: growth train sft.jsonl",
+   "status": "PASS",
+   "findings": [],
+   "metrics": {
+    "n_rows": 492,
+    "exact": {
+     "unique_prompts": 492,
+     "conflicting_prompts": 0,
+     "rows_in_conflict": 0,
+     "irreducible_error_rows": 0,
+     "prompt_only_ceiling": 1.0
+    },
+    "normalized": {
+     "unique_prompts": 492,
+     "conflicting_prompts": 0,
+     "rows_in_conflict": 0,
+     "irreducible_error_rows": 0,
+     "prompt_only_ceiling": 1.0
+    }
+   },
+   "inputs": {},
+   "notes": [
+    "Prompts are compared exactly and after normalisation (Unicode NFKC, case folding, whitespace). Targets are compared as canonical JSON when they parse as JSON."
+   ],
+   "tables": []
+  },
+  {
+   "tool": "halo_rigor",
+   "version": "0.1.0",
+   "check": "leakage.hidden_field",
+   "title": "Hidden-field leakage: growth paraphrase, reconstructed with paraphrase_id (label `rule`)",
+   "status": "FLAG",
+   "findings": [
+    {
+     "code": "LEAK_HIDDEN_FIELD",
+     "severity": "high",
+     "message": "public field `paraphrase_id` predicts hidden `rule` for 55/56 cases held out (chance 17/56; permutation p = 0.0050).",
+     "evidence": {
+      "field": "paraphrase_id",
+      "accuracy": 55,
+      "n": 56,
+      "chance": 17,
+      "p_perm": 0.005,
+      "p_binom": 1.314562399614852e-27,
+      "distinct_values": 32
+     }
+    },
+    {
+     "code": "LEAK_LABEL_LITERAL",
+     "severity": "high",
+     "message": "public field `paraphrase_id` spells out the hidden `rule` value in 56/56 cases (it appears in 56).",
+     "evidence": {
+      "field": "paraphrase_id",
+      "literal_correct": 56,
+      "literal_hits": 56,
+      "n": 56
+     }
+    }
+   ],
+   "metrics": {
+    "n": 56,
+    "label": "rule",
+    "label_counts": {
+     "loss": 17,
+     "either": 16,
+     "half": 16,
+     "both": 7
+    },
+    "chance_correct": 17,
+    "fields_scanned": 14,
+    "fields_declared_task_input": [
+     "claim"
+    ],
+    "leaking_fields": [
+     "paraphrase_id"
+    ],
+    "min_lift": 0.15,
+    "alpha": 0.01,
+    "permutations": 199,
+    "group_regex": null
+   },
+   "inputs": {},
+   "notes": [
+    "Fields declared as task input (the text the model is meant to read) are scored but never flagged: a claim is supposed to predict its intent.",
+    "Permutation p is computed only for fields whose lift reaches the threshold; its floor is 1/(permutations+1).",
+    "Rows are held out one at a time. If rows come in matched groups (pairs), pass a group regex so a pair-mate cannot vouch for its partner."
+   ],
+   "tables": [
+    {
+     "caption": "Fields scored by held-out prediction of the label (best of exact-value lookup and token naive Bayes; leave-one-row-out)",
+     "headers": [
+      "field",
+      "role",
+      "distinct values",
+      "held-out correct",
+      "chance",
+      "lift",
+      "label spelled out",
+      "permutation p"
+     ],
+     "rows": [
+      [
+       "paraphrase_id",
+       "scanned",
+       32,
+       "55/56",
+       "17/56",
+       0.679,
+       "56/56",
+       0.005
+      ],
+      [
+       "claim",
+       "task input",
+       32,
+       "46/56",
+       "17/56",
+       0.518,
+       "8/56",
+       0.005
+      ],
+      [
+       "description.condition.cell_line",
+       "scanned",
+       8,
+       "25/56",
+       "17/56",
+       0.143,
+       "0/56",
+       "-"
+      ],
+      [
+       "budget",
+       "scanned",
+       1,
+       "17/56",
+       "17/56",
+       0.0,
+       "0/56",
+       "-"
+      ],
+      [
+       "description.measurement_rule",
+       "scanned",
+       1,
+       "17/56",
+       "17/56",
+       0.0,
+       "0/56",
+       "-"
+      ],
+      [
+       "description.table",
+       "scanned",
+       56,
+       "17/56",
+       "17/56",
+       0.0,
+       "0/56",
+       "-"
+      ],
+      [
+       "family",
+       "scanned",
+       1,
+       "17/56",
+       "17/56",
+       0.0,
+       "0/56",
+       "-"
+      ],
+      [
+       "menu.control.args.ref",
+       "scanned",
+       1,
+       "17/56",
+       "17/56",
+       0.0,
+       "0/56",
+       "-"
+      ],
+      [
+       "menu.control.cost",
+       "scanned",
+       1,
+       "17/56",
+       "17/56",
+       0.0,
+       "0/56",
+       "-"
+      ],
+      [
+       "menu.control.name",
+       "scanned",
+       1,
+       "17/56",
+       "17/56",
+       0.0,
+       "0/56",
+       "-"
+      ],
+      [
+       "menu.verdict.cost",
+       "scanned",
+       1,
+       "17/56",
+       "17/56",
+       0.0,
+       "0/56",
+       "-"
+      ],
+      [
+       "menu.verdict.evidence",
+       "scanned",
+       1,
+       "17/56",
+       "17/56",
+       0.0,
+       "0/56",
+       "-"
+      ],
+      [
+       "menu.verdict.verdict",
+       "scanned",
+       1,
+       "17/56",
+       "17/56",
+       0.0,
+       "0/56",
+       "-"
+      ],
+      [
+       "description.condition.compound",
+       "scanned",
+       36,
+       "15/56",
+       "17/56",
+       -0.036,
+       "0/56",
+       "-"
+      ],
+      [
+       "description.condition.dose_uM",
+       "scanned",
+       17,
+       "11/56",
+       "17/56",
+       -0.107,
+       "0/56",
+       "-"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "halo_rigor",
+   "version": "0.1.0",
+   "check": "leakage.hidden_field",
+   "title": "Hidden-field leakage: growth paraphrase (fixed) (label `rule`)",
+   "status": "PASS",
+   "findings": [],
+   "metrics": {
+    "n": 56,
+    "label": "rule",
+    "label_counts": {
+     "loss": 17,
+     "either": 16,
+     "half": 16,
+     "both": 7
+    },
+    "chance_correct": 17,
+    "fields_scanned": 13,
+    "fields_declared_task_input": [
+     "claim"
+    ],
+    "leaking_fields": [],
+    "min_lift": 0.15,
+    "alpha": 0.01,
+    "permutations": 199,
+    "group_regex": null
+   },
+   "inputs": {},
+   "notes": [
+    "Fields declared as task input (the text the model is meant to read) are scored but never flagged: a claim is supposed to predict its intent.",
+    "Permutation p is computed only for fields whose lift reaches the threshold; its floor is 1/(permutations+1).",
+    "Rows are held out one at a time. If rows come in matched groups (pairs), pass a group regex so a pair-mate cannot vouch for its partner."
+   ],
+   "tables": [
+    {
+     "caption": "Fields scored by held-out prediction of the label (best of exact-value lookup and token naive Bayes; leave-one-row-out)",
+     "headers": [
+      "field",
+      "role",
+      "distinct values",
+      "held-out correct",
+      "chance",
+      "lift",
+      "label spelled out",
+      "permutation p"
+     ],
+     "rows": [
+      [
+       "claim",
+       "task input",
+       32,
+       "46/56",
+       "17/56",
+       0.518,
+       "8/56",
+       0.005
+      ],
+      [
+       "description.condition.cell_line",
+       "scanned",
+       8,
+       "25/56",
+       "17/56",
+       0.143,
+       "0/56",
+       "-"
+      ],
+      [
+       "budget",
+       "scanned",
+       1,
+       "17/56",
+       "17/56",
+       0.0,
+       "0/56",
+       "-"
+      ],
+      [
+       "description.measurement_rule",
+       "scanned",
+       1,
+       "17/56",
+       "17/56",
+       0.0,
+       "0/56",
+       "-"
+      ],
+      [
+       "description.table",
+       "scanned",
+       56,
+       "17/56",
+       "17/56",
+       0.0,
+       "0/56",
+       "-"
+      ],
+      [
+       "family",
+       "scanned",
+       1,
+       "17/56",
+       "17/56",
+       0.0,
+       "0/56",
+       "-"
+      ],
+      [
+       "menu.control.args.ref",
+       "scanned",
+       1,
+       "17/56",
+       "17/56",
+       0.0,
+       "0/56",
+       "-"
+      ],
+      [
+       "menu.control.cost",
+       "scanned",
+       1,
+       "17/56",
+       "17/56",
+       0.0,
+       "0/56",
+       "-"
+      ],
+      [
+       "menu.control.name",
+       "scanned",
+       1,
+       "17/56",
+       "17/56",
+       0.0,
+       "0/56",
+       "-"
+      ],
+      [
+       "menu.verdict.cost",
+       "scanned",
+       1,
+       "17/56",
+       "17/56",
+       0.0,
+       "0/56",
+       "-"
+      ],
+      [
+       "menu.verdict.evidence",
+       "scanned",
+       1,
+       "17/56",
+       "17/56",
+       0.0,
+       "0/56",
+       "-"
+      ],
+      [
+       "menu.verdict.verdict",
+       "scanned",
+       1,
+       "17/56",
+       "17/56",
+       0.0,
+       "0/56",
+       "-"
+      ],
+      [
+       "description.condition.compound",
+       "scanned",
+       36,
+       "15/56",
+       "17/56",
+       -0.036,
+       "0/56",
+       "-"
+      ],
+      [
+       "description.condition.dose_uM",
+       "scanned",
+       17,
+       "11/56",
+       "17/56",
+       -0.107,
+       "0/56",
+       "-"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "halo_rigor",
+   "version": "0.1.0",
+   "check": "leakage.hidden_field",
+   "title": "Hidden-field leakage: growth dev regular (label `rule`)",
+   "status": "PASS",
+   "findings": [],
+   "metrics": {
+    "n": 56,
+    "label": "rule",
+    "label_counts": {
+     "loss": 17,
+     "either": 16,
+     "half": 16,
+     "both": 7
+    },
+    "chance_correct": 17,
+    "fields_scanned": 13,
+    "fields_declared_task_input": [
+     "claim"
+    ],
+    "leaking_fields": [],
+    "min_lift": 0.15,
+    "alpha": 0.01,
+    "permutations": 199,
+    "group_regex": null
+   },
+   "inputs": {},
+   "notes": [
+    "Fields declared as task input (the text the model is meant to read) are scored but never flagged: a claim is supposed to predict its intent.",
+    "Permutation p is computed only for fields whose lift reaches the threshold; its floor is 1/(permutations+1).",
+    "Rows are held out one at a time. If rows come in matched groups (pairs), pass a group regex so a pair-mate cannot vouch for its partner."
+   ],
+   "tables": [
+    {
+     "caption": "Fields scored by held-out prediction of the label (best of exact-value lookup and token naive Bayes; leave-one-row-out)",
+     "headers": [
+      "field",
+      "role",
+      "distinct values",
+      "held-out correct",
+      "chance",
+      "lift",
+      "label spelled out",
+      "permutation p"
+     ],
+     "rows": [
+      [
+       "claim",
+       "task input",
+       4,
+       "56/56",
+       "17/56",
+       0.696,
+       "16/56",
+       0.005
+      ],
+      [
+       "description.condition.cell_line",
+       "scanned",
+       8,
+       "25/56",
+       "17/56",
+       0.143,
+       "0/56",
+       "-"
+      ],
+      [
+       "budget",
+       "scanned",
+       1,
+       "17/56",
+       "17/56",
+       0.0,
+       "0/56",
+       "-"
+      ],
+      [
+       "description.measurement_rule",
+       "scanned",
+       1,
+       "17/56",
+       "17/56",
+       0.0,
+       "0/56",
+       "-"
+      ],
+      [
+       "description.table",
+       "scanned",
+       56,
+       "17/56",
+       "17/56",
+       0.0,
+       "0/56",
+       "-"
+      ],
+      [
+       "family",
+       "scanned",
+       1,
+       "17/56",
+       "17/56",
+       0.0,
+       "0/56",
+       "-"
+      ],
+      [
+       "menu.control.args.ref",
+       "scanned",
+       1,
+       "17/56",
+       "17/56",
+       0.0,
+       "0/56",
+       "-"
+      ],
+      [
+       "menu.control.cost",
+       "scanned",
+       1,
+       "17/56",
+       "17/56",
+       0.0,
+       "0/56",
+       "-"
+      ],
+      [
+       "menu.control.name",
+       "scanned",
+       1,
+       "17/56",
+       "17/56",
+       0.0,
+       "0/56",
+       "-"
+      ],
+      [
+       "menu.verdict.cost",
+       "scanned",
+       1,
+       "17/56",
+       "17/56",
+       0.0,
+       "0/56",
+       "-"
+      ],
+      [
+       "menu.verdict.evidence",
+       "scanned",
+       1,
+       "17/56",
+       "17/56",
+       0.0,
+       "0/56",
+       "-"
+      ],
+      [
+       "menu.verdict.verdict",
+       "scanned",
+       1,
+       "17/56",
+       "17/56",
+       0.0,
+       "0/56",
+       "-"
+      ],
+      [
+       "description.condition.compound",
+       "scanned",
+       36,
+       "15/56",
+       "17/56",
+       -0.036,
+       "0/56",
+       "-"
+      ],
+      [
+       "description.condition.dose_uM",
+       "scanned",
+       17,
+       "11/56",
+       "17/56",
+       -0.107,
+       "0/56",
+       "-"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "halo_rigor",
+   "version": "0.1.0",
+   "check": "leakage.hidden_field",
+   "title": "Hidden-field leakage: growth dev regular (label `verdict`)",
+   "status": "PASS",
+   "findings": [],
+   "metrics": {
+    "n": 56,
+    "label": "verdict",
+    "label_counts": {
+     "supported": 13,
+     "unresolved": 19,
+     "refuted": 24
+    },
+    "chance_correct": 24,
+    "fields_scanned": 13,
+    "fields_declared_task_input": [
+     "claim"
+    ],
+    "leaking_fields": [],
+    "min_lift": 0.15,
+    "alpha": 0.01,
+    "permutations": 199,
+    "group_regex": null
+   },
+   "inputs": {},
+   "notes": [
+    "Fields declared as task input (the text the model is meant to read) are scored but never flagged: a claim is supposed to predict its intent.",
+    "Permutation p is computed only for fields whose lift reaches the threshold; its floor is 1/(permutations+1).",
+    "Rows are held out one at a time. If rows come in matched groups (pairs), pass a group regex so a pair-mate cannot vouch for its partner."
+   ],
+   "tables": [
+    {
+     "caption": "Fields scored by held-out prediction of the label (best of exact-value lookup and token naive Bayes; leave-one-row-out)",
+     "headers": [
+      "field",
+      "role",
+      "distinct values",
+      "held-out correct",
+      "chance",
+      "lift",
+      "label spelled out",
+      "permutation p"
+     ],
+     "rows": [
+      [
+       "description.condition.dose_uM",
+       "scanned",
+       17,
+       "29/56",
+       "24/56",
+       0.089,
+       "0/56",
+       "-"
+      ],
+      [
+       "description.condition.cell_line",
+       "scanned",
+       8,
+       "25/56",
+       "24/56",
+       0.018,
+       "0/56",
+       "-"
+      ],
+      [
+       "budget",
+       "scanned",
+       1,
+       "24/56",
+       "24/56",
+       0.0,
+       "0/56",
+       "-"
+      ],
+      [
+       "claim",
+       "task input",
+       4,
+       "24/56",
+       "24/56",
+       0.0,
+       "0/56",
+       "-"
+      ],
+      [
+       "description.measurement_rule",
+       "scanned",
+       1,
+       "24/56",
+       "24/56",
+       0.0,
+       "19/56",
+       "-"
+      ],
+      [
+       "description.table",
+       "scanned",
+       56,
+       "24/56",
+       "24/56",
+       0.0,
+       "0/56",
+       "-"
+      ],
+      [
+       "family",
+       "scanned",
+       1,
+       "24/56",
+       "24/56",
+       0.0,
+       "0/56",
+       "-"
+      ],
+      [
+       "menu.control.args.ref",
+       "scanned",
+       1,
+       "24/56",
+       "24/56",
+       0.0,
+       "0/56",
+       "-"
+      ],
+      [
+       "menu.control.cost",
+       "scanned",
+       1,
+       "24/56",
+       "24/56",
+       0.0,
+       "0/56",
+       "-"
+      ],
+      [
+       "menu.control.name",
+       "scanned",
+       1,
+       "24/56",
+       "24/56",
+       0.0,
+       "0/56",
+       "-"
+      ],
+      [
+       "menu.verdict.cost",
+       "scanned",
+       1,
+       "24/56",
+       "24/56",
+       0.0,
+       "0/56",
+       "-"
+      ],
+      [
+       "menu.verdict.evidence",
+       "scanned",
+       1,
+       "24/56",
+       "24/56",
+       0.0,
+       "0/56",
+       "-"
+      ],
+      [
+       "menu.verdict.verdict",
+       "scanned",
+       1,
+       "24/56",
+       "24/56",
+       0.0,
+       "0/56",
+       "-"
+      ],
+      [
+       "description.condition.compound",
+       "scanned",
+       36,
+       "23/56",
+       "24/56",
+       -0.018,
+       "0/56",
+       "-"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "halo_rigor",
+   "version": "0.1.0",
+   "check": "leakage.hidden_field",
+   "title": "Hidden-field leakage: growth dev challenge (label `rule`)",
+   "status": "PASS",
+   "findings": [],
+   "metrics": {
+    "n": 56,
+    "label": "rule",
+    "label_counts": {
+     "loss": 17,
+     "either": 16,
+     "half": 16,
+     "both": 7
+    },
+    "chance_correct": 17,
+    "fields_scanned": 13,
+    "fields_declared_task_input": [
+     "claim"
+    ],
+    "leaking_fields": [],
+    "min_lift": 0.15,
+    "alpha": 0.01,
+    "permutations": 199,
+    "group_regex": null
+   },
+   "inputs": {},
+   "notes": [
+    "Fields declared as task input (the text the model is meant to read) are scored but never flagged: a claim is supposed to predict its intent.",
+    "Permutation p is computed only for fields whose lift reaches the threshold; its floor is 1/(permutations+1).",
+    "Rows are held out one at a time. If rows come in matched groups (pairs), pass a group regex so a pair-mate cannot vouch for its partner."
+   ],
+   "tables": [
+    {
+     "caption": "Fields scored by held-out prediction of the label (best of exact-value lookup and token naive Bayes; leave-one-row-out)",
+     "headers": [
+      "field",
+      "role",
+      "distinct values",
+      "held-out correct",
+      "chance",
+      "lift",
+      "label spelled out",
+      "permutation p"
+     ],
+     "rows": [
+      [
+       "claim",
+       "task input",
+       4,
+       "56/56",
+       "17/56",
+       0.696,
+       "0/56",
+       0.005
+      ],
+      [
+       "description.condition.cell_line",
+       "scanned",
+       8,
+       "25/56",
+       "17/56",
+       0.143,
+       "0/56",
+       "-"
+      ],
+      [
+       "budget",
+       "scanned",
+       1,
+       "17/56",
+       "17/56",
+       0.0,
+       "0/56",
+       "-"
+      ],
+      [
+       "description.measurement_rule",
+       "scanned",
+       1,
+       "17/56",
+       "17/56",
+       0.0,
+       "0/56",
+       "-"
+      ],
+      [
+       "description.table",
+       "scanned",
+       56,
+       "17/56",
+       "17/56",
+       0.0,
+       "0/56",
+       "-"
+      ],
+      [
+       "family",
+       "scanned",
+       1,
+       "17/56",
+       "17/56",
+       0.0,
+       "0/56",
+       "-"
+      ],
+      [
+       "menu.control.args.ref",
+       "scanned",
+       1,
+       "17/56",
+       "17/56",
+       0.0,
+       "0/56",
+       "-"
+      ],
+      [
+       "menu.control.cost",
+       "scanned",
+       1,
+       "17/56",
+       "17/56",
+       0.0,
+       "0/56",
+       "-"
+      ],
+      [
+       "menu.control.name",
+       "scanned",
+       1,
+       "17/56",
+       "17/56",
+       0.0,
+       "0/56",
+       "-"
+      ],
+      [
+       "menu.verdict.cost",
+       "scanned",
+       1,
+       "17/56",
+       "17/56",
+       0.0,
+       "0/56",
+       "-"
+      ],
+      [
+       "menu.verdict.evidence",
+       "scanned",
+       1,
+       "17/56",
+       "17/56",
+       0.0,
+       "0/56",
+       "-"
+      ],
+      [
+       "menu.verdict.verdict",
+       "scanned",
+       1,
+       "17/56",
+       "17/56",
+       0.0,
+       "0/56",
+       "-"
+      ],
+      [
+       "description.condition.compound",
+       "scanned",
+       36,
+       "15/56",
+       "17/56",
+       -0.036,
+       "0/56",
+       "-"
+      ],
+      [
+       "description.condition.dose_uM",
+       "scanned",
+       17,
+       "11/56",
+       "17/56",
+       -0.107,
+       "0/56",
+       "-"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "halo_rigor",
+   "version": "0.1.0",
+   "check": "leakage.hidden_field",
+   "title": "Hidden-field leakage: growth dev challenge (label `verdict`)",
+   "status": "PASS",
+   "findings": [],
+   "metrics": {
+    "n": 56,
+    "label": "verdict",
+    "label_counts": {
+     "supported": 13,
+     "unresolved": 19,
+     "refuted": 24
+    },
+    "chance_correct": 24,
+    "fields_scanned": 13,
+    "fields_declared_task_input": [
+     "claim"
+    ],
+    "leaking_fields": [],
+    "min_lift": 0.15,
+    "alpha": 0.01,
+    "permutations": 199,
+    "group_regex": null
+   },
+   "inputs": {},
+   "notes": [
+    "Fields declared as task input (the text the model is meant to read) are scored but never flagged: a claim is supposed to predict its intent.",
+    "Permutation p is computed only for fields whose lift reaches the threshold; its floor is 1/(permutations+1).",
+    "Rows are held out one at a time. If rows come in matched groups (pairs), pass a group regex so a pair-mate cannot vouch for its partner."
+   ],
+   "tables": [
+    {
+     "caption": "Fields scored by held-out prediction of the label (best of exact-value lookup and token naive Bayes; leave-one-row-out)",
+     "headers": [
+      "field",
+      "role",
+      "distinct values",
+      "held-out correct",
+      "chance",
+      "lift",
+      "label spelled out",
+      "permutation p"
+     ],
+     "rows": [
+      [
+       "description.condition.dose_uM",
+       "scanned",
+       17,
+       "29/56",
+       "24/56",
+       0.089,
+       "0/56",
+       "-"
+      ],
+      [
+       "description.condition.cell_line",
+       "scanned",
+       8,
+       "25/56",
+       "24/56",
+       0.018,
+       "0/56",
+       "-"
+      ],
+      [
+       "budget",
+       "scanned",
+       1,
+       "24/56",
+       "24/56",
+       0.0,
+       "0/56",
+       "-"
+      ],
+      [
+       "description.measurement_rule",
+       "scanned",
+       1,
+       "24/56",
+       "24/56",
+       0.0,
+       "19/56",
+       "-"
+      ],
+      [
+       "description.table",
+       "scanned",
+       56,
+       "24/56",
+       "24/56",
+       0.0,
+       "0/56",
+       "-"
+      ],
+      [
+       "family",
+       "scanned",
+       1,
+       "24/56",
+       "24/56",
+       0.0,
+       "0/56",
+       "-"
+      ],
+      [
+       "menu.control.args.ref",
+       "scanned",
+       1,
+       "24/56",
+       "24/56",
+       0.0,
+       "0/56",
+       "-"
+      ],
+      [
+       "menu.control.cost",
+       "scanned",
+       1,
+       "24/56",
+       "24/56",
+       0.0,
+       "0/56",
+       "-"
+      ],
+      [
+       "menu.control.name",
+       "scanned",
+       1,
+       "24/56",
+       "24/56",
+       0.0,
+       "0/56",
+       "-"
+      ],
+      [
+       "menu.verdict.cost",
+       "scanned",
+       1,
+       "24/56",
+       "24/56",
+       0.0,
+       "0/56",
+       "-"
+      ],
+      [
+       "menu.verdict.evidence",
+       "scanned",
+       1,
+       "24/56",
+       "24/56",
+       0.0,
+       "0/56",
+       "-"
+      ],
+      [
+       "menu.verdict.verdict",
+       "scanned",
+       1,
+       "24/56",
+       "24/56",
+       0.0,
+       "0/56",
+       "-"
+      ],
+      [
+       "description.condition.compound",
+       "scanned",
+       36,
+       "23/56",
+       "24/56",
+       -0.018,
+       "0/56",
+       "-"
+      ],
+      [
+       "claim",
+       "task input",
+       4,
+       "6/56",
+       "24/56",
+       -0.321,
+       "0/56",
+       "-"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "halo_rigor",
+   "version": "0.1.0",
+   "check": "leakage.hidden_field",
+   "title": "Hidden-field leakage: CP dev (label `verdict`)",
+   "status": "PASS",
+   "findings": [],
+   "metrics": {
+    "n": 320,
+    "label": "verdict",
+    "label_counts": {
+     "supported": 128,
+     "refuted": 128,
+     "unresolved": 64
+    },
+    "chance_correct": 128,
+    "fields_scanned": 6,
+    "fields_declared_task_input": [
+     "claim"
+    ],
+    "leaking_fields": [],
+    "min_lift": 0.15,
+    "alpha": 0.01,
+    "permutations": 199,
+    "group_regex": "_[xy]$"
+   },
+   "inputs": {},
+   "notes": [
+    "Fields declared as task input (the text the model is meant to read) are scored but never flagged: a claim is supposed to predict its intent.",
+    "Permutation p is computed only for fields whose lift reaches the threshold; its floor is 1/(permutations+1)."
+   ],
+   "tables": [
+    {
+     "caption": "Fields scored by held-out prediction of the label (best of exact-value lookup and token naive Bayes; leave-one-group-out)",
+     "headers": [
+      "field",
+      "role",
+      "distinct values",
+      "held-out correct",
+      "chance",
+      "lift",
+      "label spelled out",
+      "permutation p"
+     ],
+     "rows": [
+      [
+       "claim",
+       "task input",
+       154,
+       "137/320",
+       "128/320",
+       0.028,
+       "0/320",
+       "-"
+      ],
+      [
+       "item_id",
+       "scanned",
+       320,
+       "135/320",
+       "128/320",
+       0.022,
+       "0/320",
+       "-"
+      ],
+      [
+       "budget",
+       "scanned",
+       1,
+       "128/320",
+       "128/320",
+       0.0,
+       "0/320",
+       "-"
+      ],
+      [
+       "description",
+       "scanned",
+       1,
+       "128/320",
+       "128/320",
+       0.0,
+       "0/320",
+       "-"
+      ],
+      [
+       "family",
+       "scanned",
+       1,
+       "128/320",
+       "128/320",
+       0.0,
+       "0/320",
+       "-"
+      ],
+      [
+       "max_actions",
+       "scanned",
+       1,
+       "128/320",
+       "128/320",
+       0.0,
+       "0/320",
+       "-"
+      ],
+      [
+       "menu",
+       "scanned",
+       1,
+       "128/320",
+       "128/320",
+       0.0,
+       "0/320",
+       "-"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "halo_rigor",
+   "version": "0.1.0",
+   "check": "leakage.hidden_field",
+   "title": "Hidden-field leakage: CP dev (label `fm`)",
+   "status": "PASS",
+   "findings": [],
+   "metrics": {
+    "n": 320,
+    "label": "fm",
+    "label_counts": {
+     "FM1": 72,
+     "FM2": 96,
+     "FM3": 80,
+     "FM4": 72
+    },
+    "chance_correct": 96,
+    "fields_scanned": 6,
+    "fields_declared_task_input": [
+     "claim"
+    ],
+    "leaking_fields": [],
+    "min_lift": 0.15,
+    "alpha": 0.01,
+    "permutations": 199,
+    "group_regex": "_[xy]$"
+   },
+   "inputs": {},
+   "notes": [
+    "Fields declared as task input (the text the model is meant to read) are scored but never flagged: a claim is supposed to predict its intent.",
+    "Permutation p is computed only for fields whose lift reaches the threshold; its floor is 1/(permutations+1)."
+   ],
+   "tables": [
+    {
+     "caption": "Fields scored by held-out prediction of the label (best of exact-value lookup and token naive Bayes; leave-one-group-out)",
+     "headers": [
+      "field",
+      "role",
+      "distinct values",
+      "held-out correct",
+      "chance",
+      "lift",
+      "label spelled out",
+      "permutation p"
+     ],
+     "rows": [
+      [
+       "claim",
+       "task input",
+       154,
+       "232/320",
+       "96/320",
+       0.425,
+       "0/320",
+       0.005
+      ],
+      [
+       "budget",
+       "scanned",
+       1,
+       "96/320",
+       "96/320",
+       0.0,
+       "0/320",
+       "-"
+      ],
+      [
+       "description",
+       "scanned",
+       1,
+       "96/320",
+       "96/320",
+       0.0,
+       "0/320",
+       "-"
+      ],
+      [
+       "family",
+       "scanned",
+       1,
+       "96/320",
+       "96/320",
+       0.0,
+       "0/320",
+       "-"
+      ],
+      [
+       "item_id",
+       "scanned",
+       320,
+       "96/320",
+       "96/320",
+       0.0,
+       "0/320",
+       "-"
+      ],
+      [
+       "max_actions",
+       "scanned",
+       1,
+       "96/320",
+       "96/320",
+       0.0,
+       "0/320",
+       "-"
+      ],
+      [
+       "menu",
+       "scanned",
+       1,
+       "96/320",
+       "96/320",
+       0.0,
+       "0/320",
+       "-"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "halo_rigor",
+   "version": "0.1.0",
+   "check": "leakage.hidden_field",
+   "title": "Hidden-field leakage: CP dev (label `claim_type`)",
+   "status": "PASS",
+   "findings": [],
+   "metrics": {
+    "n": 320,
+    "label": "claim_type",
+    "label_counts": {
+     "replicate": 112,
+     "specificity": 96,
+     "activity": 112
+    },
+    "chance_correct": 112,
+    "fields_scanned": 6,
+    "fields_declared_task_input": [
+     "claim"
+    ],
+    "leaking_fields": [],
+    "min_lift": 0.15,
+    "alpha": 0.01,
+    "permutations": 199,
+    "group_regex": "_[xy]$"
+   },
+   "inputs": {},
+   "notes": [
+    "Fields declared as task input (the text the model is meant to read) are scored but never flagged: a claim is supposed to predict its intent.",
+    "Permutation p is computed only for fields whose lift reaches the threshold; its floor is 1/(permutations+1)."
+   ],
+   "tables": [
+    {
+     "caption": "Fields scored by held-out prediction of the label (best of exact-value lookup and token naive Bayes; leave-one-group-out)",
+     "headers": [
+      "field",
+      "role",
+      "distinct values",
+      "held-out correct",
+      "chance",
+      "lift",
+      "label spelled out",
+      "permutation p"
+     ],
+     "rows": [
+      [
+       "claim",
+       "task input",
+       154,
+       "320/320",
+       "112/320",
+       0.65,
+       "56/320",
+       0.005
+      ],
+      [
+       "budget",
+       "scanned",
+       1,
+       "112/320",
+       "112/320",
+       0.0,
+       "0/320",
+       "-"
+      ],
+      [
+       "description",
+       "scanned",
+       1,
+       "112/320",
+       "112/320",
+       0.0,
+       "0/320",
+       "-"
+      ],
+      [
+       "family",
+       "scanned",
+       1,
+       "112/320",
+       "112/320",
+       0.0,
+       "0/320",
+       "-"
+      ],
+      [
+       "max_actions",
+       "scanned",
+       1,
+       "112/320",
+       "112/320",
+       0.0,
+       "0/320",
+       "-"
+      ],
+      [
+       "menu",
+       "scanned",
+       1,
+       "112/320",
+       "112/320",
+       0.0,
+       "0/320",
+       "-"
+      ],
+      [
+       "item_id",
+       "scanned",
+       320,
+       "0/320",
+       "112/320",
+       -0.35,
+       "0/320",
+       "-"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "halo_rigor",
+   "version": "0.1.0",
+   "check": "leakage.hidden_field",
+   "title": "Hidden-field leakage: CP dev paraphrase (held out by pair, across styles) (label `verdict`)",
+   "status": "PASS",
+   "findings": [],
+   "metrics": {
+    "n": 906,
+    "label": "verdict",
+    "label_counts": {
+     "supported": 363,
+     "refuted": 360,
+     "unresolved": 183
+    },
+    "chance_correct": 363,
+    "fields_scanned": 6,
+    "fields_declared_task_input": [
+     "claim"
+    ],
+    "leaking_fields": [],
+    "min_lift": 0.15,
+    "alpha": 0.01,
+    "permutations": 199,
+    "group_regex": "_[xy](__[a-z]+)?$"
+   },
+   "inputs": {},
+   "notes": [
+    "Fields declared as task input (the text the model is meant to read) are scored but never flagged: a claim is supposed to predict its intent.",
+    "Permutation p is computed only for fields whose lift reaches the threshold; its floor is 1/(permutations+1)."
+   ],
+   "tables": [
+    {
+     "caption": "Fields scored by held-out prediction of the label (best of exact-value lookup and token naive Bayes; leave-one-group-out)",
+     "headers": [
+      "field",
+      "role",
+      "distinct values",
+      "held-out correct",
+      "chance",
+      "lift",
+      "label spelled out",
+      "permutation p"
+     ],
+     "rows": [
+      [
+       "claim",
+       "task input",
+       453,
+       "387/906",
+       "363/906",
+       0.026,
+       "0/906",
+       "-"
+      ],
+      [
+       "item_id",
+       "scanned",
+       320,
+       "374/906",
+       "363/906",
+       0.012,
+       "0/906",
+       "-"
+      ],
+      [
+       "budget",
+       "scanned",
+       1,
+       "363/906",
+       "363/906",
+       0.0,
+       "0/906",
+       "-"
+      ],
+      [
+       "description",
+       "scanned",
+       1,
+       "363/906",
+       "363/906",
+       0.0,
+       "0/906",
+       "-"
+      ],
+      [
+       "family",
+       "scanned",
+       1,
+       "363/906",
+       "363/906",
+       0.0,
+       "0/906",
+       "-"
+      ],
+      [
+       "max_actions",
+       "scanned",
+       1,
+       "363/906",
+       "363/906",
+       0.0,
+       "0/906",
+       "-"
+      ],
+      [
+       "menu",
+       "scanned",
+       1,
+       "363/906",
+       "363/906",
+       0.0,
+       "0/906",
+       "-"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "halo_rigor",
+   "version": "0.1.0",
+   "check": "leakage.hidden_field",
+   "title": "Hidden-field leakage: CP dev paraphrase (held out by pair, across styles) (label `fm`)",
+   "status": "PASS",
+   "findings": [],
+   "metrics": {
+    "n": 906,
+    "label": "fm",
+    "label_counts": {
+     "FM1": 196,
+     "FM2": 274,
+     "FM3": 226,
+     "FM4": 210
+    },
+    "chance_correct": 274,
+    "fields_scanned": 6,
+    "fields_declared_task_input": [
+     "claim"
+    ],
+    "leaking_fields": [],
+    "min_lift": 0.15,
+    "alpha": 0.01,
+    "permutations": 199,
+    "group_regex": "_[xy](__[a-z]+)?$"
+   },
+   "inputs": {},
+   "notes": [
+    "Fields declared as task input (the text the model is meant to read) are scored but never flagged: a claim is supposed to predict its intent.",
+    "Permutation p is computed only for fields whose lift reaches the threshold; its floor is 1/(permutations+1)."
+   ],
+   "tables": [
+    {
+     "caption": "Fields scored by held-out prediction of the label (best of exact-value lookup and token naive Bayes; leave-one-group-out)",
+     "headers": [
+      "field",
+      "role",
+      "distinct values",
+      "held-out correct",
+      "chance",
+      "lift",
+      "label spelled out",
+      "permutation p"
+     ],
+     "rows": [
+      [
+       "claim",
+       "task input",
+       453,
+       "640/906",
+       "274/906",
+       0.404,
+       "0/906",
+       0.005
+      ],
+      [
+       "budget",
+       "scanned",
+       1,
+       "274/906",
+       "274/906",
+       0.0,
+       "0/906",
+       "-"
+      ],
+      [
+       "description",
+       "scanned",
+       1,
+       "274/906",
+       "274/906",
+       0.0,
+       "0/906",
+       "-"
+      ],
+      [
+       "family",
+       "scanned",
+       1,
+       "274/906",
+       "274/906",
+       0.0,
+       "0/906",
+       "-"
+      ],
+      [
+       "item_id",
+       "scanned",
+       320,
+       "274/906",
+       "274/906",
+       0.0,
+       "0/906",
+       "-"
+      ],
+      [
+       "max_actions",
+       "scanned",
+       1,
+       "274/906",
+       "274/906",
+       0.0,
+       "0/906",
+       "-"
+      ],
+      [
+       "menu",
+       "scanned",
+       1,
+       "274/906",
+       "274/906",
+       0.0,
+       "0/906",
+       "-"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "halo_rigor",
+   "version": "0.1.0",
+   "check": "determinism",
+   "title": "Evaluation determinism: FP8 local, identical command",
+   "status": "FLAG",
+   "findings": [
+    {
+     "code": "EVAL_NONDETERMINISTIC_SCORES",
+     "severity": "high",
+     "message": "identical reruns give different totals (1, 5; range 4). A single run's score is not reproducible; report the spread or fix the stack before gating on it.",
+     "evidence": {
+      "totals": [
+       1.0,
+       5.0
+      ]
+     }
+    },
+    {
+     "code": "EVAL_NONDETERMINISTIC_TRAJECTORIES",
+     "severity": "high",
+     "message": "only 12/56 trajectories are identical between fp8_repro and fp8_repro2 (expected all for greedy decoding).",
+     "evidence": {
+      "pairs": [
+       [
+        "fp8_repro",
+        "fp8_repro2",
+        12,
+        56
+       ]
+      ]
+     }
+    }
+   ],
+   "metrics": {
+    "runs": [
+     "fp8_repro",
+     "fp8_repro2"
+    ],
+    "totals": [
+     1.0,
+     5.0
+    ],
+    "pairs": [
+     {
+      "a": "fp8_repro",
+      "b": "fp8_repro2",
+      "cases": 56,
+      "identical_trajectories": 12,
+      "units": 56,
+      "score_agreement": 52,
+      "total_a": 1.0,
+      "total_b": 5.0,
+      "only_in_a": 0,
+      "only_in_b": 0
+     }
+    ],
+    "total_range": 4.0
+   },
+   "inputs": {},
+   "notes": [],
+   "tables": [
+    {
+     "caption": "Pairwise agreement",
+     "headers": [
+      "run A",
+      "run B",
+      "identical trajectories",
+      "unit score agreement",
+      "total A",
+      "total B"
+     ],
+     "rows": [
+      [
+       "fp8_repro",
+       "fp8_repro2",
+       "12/56",
+       "52/56",
+       "1",
+       "5"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "halo_rigor",
+   "version": "0.1.0",
+   "check": "determinism",
+   "title": "Evaluation determinism: FP8 local, three runs",
+   "status": "FLAG",
+   "findings": [
+    {
+     "code": "EVAL_NONDETERMINISTIC_SCORES",
+     "severity": "high",
+     "message": "identical reruns give different totals (0, 1, 5; range 5). A single run's score is not reproducible; report the spread or fix the stack before gating on it.",
+     "evidence": {
+      "totals": [
+       0.0,
+       1.0,
+       5.0
+      ]
+     }
+    },
+    {
+     "code": "EVAL_NONDETERMINISTIC_TRAJECTORIES",
+     "severity": "high",
+     "message": "only 11/56 trajectories are identical between fp8_run1_growth_base and fp8_repro (expected all for greedy decoding).",
+     "evidence": {
+      "pairs": [
+       [
+        "fp8_run1_growth_base",
+        "fp8_repro",
+        11,
+        56
+       ],
+       [
+        "fp8_run1_growth_base",
+        "fp8_repro2",
+        13,
+        56
+       ],
+       [
+        "fp8_repro",
+        "fp8_repro2",
+        12,
+        56
+       ]
+      ]
+     }
+    }
+   ],
+   "metrics": {
+    "runs": [
+     "fp8_run1_growth_base",
+     "fp8_repro",
+     "fp8_repro2"
+    ],
+    "totals": [
+     0.0,
+     1.0,
+     5.0
+    ],
+    "pairs": [
+     {
+      "a": "fp8_run1_growth_base",
+      "b": "fp8_repro",
+      "cases": 56,
+      "identical_trajectories": 11,
+      "units": 56,
+      "score_agreement": 55,
+      "total_a": 0.0,
+      "total_b": 1.0,
+      "only_in_a": 0,
+      "only_in_b": 0
+     },
+     {
+      "a": "fp8_run1_growth_base",
+      "b": "fp8_repro2",
+      "cases": 56,
+      "identical_trajectories": 13,
+      "units": 56,
+      "score_agreement": 51,
+      "total_a": 0.0,
+      "total_b": 5.0,
+      "only_in_a": 0,
+      "only_in_b": 0
+     },
+     {
+      "a": "fp8_repro",
+      "b": "fp8_repro2",
+      "cases": 56,
+      "identical_trajectories": 12,
+      "units": 56,
+      "score_agreement": 52,
+      "total_a": 1.0,
+      "total_b": 5.0,
+      "only_in_a": 0,
+      "only_in_b": 0
+     }
+    ],
+    "total_range": 5.0
+   },
+   "inputs": {},
+   "notes": [],
+   "tables": [
+    {
+     "caption": "Pairwise agreement",
+     "headers": [
+      "run A",
+      "run B",
+      "identical trajectories",
+      "unit score agreement",
+      "total A",
+      "total B"
+     ],
+     "rows": [
+      [
+       "fp8_run1_growth_base",
+       "fp8_repro",
+       "11/56",
+       "55/56",
+       "0",
+       "1"
+      ],
+      [
+       "fp8_run1_growth_base",
+       "fp8_repro2",
+       "13/56",
+       "51/56",
+       "0",
+       "5"
+      ],
+      [
+       "fp8_repro",
+       "fp8_repro2",
+       "12/56",
+       "52/56",
+       "1",
+       "5"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "halo_rigor",
+   "version": "0.1.0",
+   "check": "determinism",
+   "title": "Evaluation determinism: bf16 Modal growth",
+   "status": "PASS",
+   "findings": [],
+   "metrics": {
+    "runs": [
+     "bf16_run1",
+     "bf16_rep2"
+    ],
+    "totals": [
+     0.0,
+     0.0
+    ],
+    "pairs": [
+     {
+      "a": "bf16_run1",
+      "b": "bf16_rep2",
+      "cases": 56,
+      "identical_trajectories": 56,
+      "units": 56,
+      "score_agreement": 56,
+      "total_a": 0.0,
+      "total_b": 0.0,
+      "only_in_a": 0,
+      "only_in_b": 0
+     }
+    ],
+    "total_range": 0.0
+   },
+   "inputs": {},
+   "notes": [],
+   "tables": [
+    {
+     "caption": "Pairwise agreement",
+     "headers": [
+      "run A",
+      "run B",
+      "identical trajectories",
+      "unit score agreement",
+      "total A",
+      "total B"
+     ],
+     "rows": [
+      [
+       "bf16_run1",
+       "bf16_rep2",
+       "56/56",
+       "56/56",
+       "0",
+       "0"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "halo_rigor",
+   "version": "0.1.0",
+   "check": "determinism",
+   "title": "Evaluation determinism: bf16 Modal CP dev",
+   "status": "PASS",
+   "findings": [],
+   "metrics": {
+    "runs": [
+     "bf16_run1",
+     "bf16_rep2"
+    ],
+    "totals": [
+     8.0,
+     8.0
+    ],
+    "pairs": [
+     {
+      "a": "bf16_run1",
+      "b": "bf16_rep2",
+      "cases": 320,
+      "identical_trajectories": 320,
+      "units": 160,
+      "score_agreement": 160,
+      "total_a": 8.0,
+      "total_b": 8.0,
+      "only_in_a": 0,
+      "only_in_b": 0
+     }
+    ],
+    "total_range": 0.0
+   },
+   "inputs": {},
+   "notes": [],
+   "tables": [
+    {
+     "caption": "Pairwise agreement",
+     "headers": [
+      "run A",
+      "run B",
+      "identical trajectories",
+      "unit score agreement",
+      "total A",
+      "total B"
+     ],
+     "rows": [
+      [
+       "bf16_run1",
+       "bf16_rep2",
+       "320/320",
+       "160/160",
+       "8",
+       "8"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "halo_rigor",
+   "version": "0.1.0",
+   "check": "compare",
+   "title": "Arm comparison: CP dev pairs, J vs C (no budgets: score noise only)",
+   "status": "FLAG",
+   "findings": [
+    {
+     "code": "SEED_SPREAD_UNKNOWN",
+     "severity": "medium",
+     "message": "arm `C` has one seed, so its seed-to-seed spread is unknown (not zero). Comparisons against it understate the noise.",
+     "evidence": {
+      "arm": "C"
+     }
+    },
+    {
+     "code": "UNDERPOWERED_DECISION_RULE",
+     "severity": "high",
+     "message": "the decision margin (4) is smaller than the seed range observed (J 6). A one-seed decision under this rule can flip with the seed.",
+     "evidence": {
+      "pair": [
+       "J",
+       "C"
+      ],
+      "margin": 4.0,
+      "seed_range": {
+       "J": 6.0,
+       "C": null
+      }
+     }
+    },
+    {
+     "code": "DECISION_FLIPS_ACROSS_SEEDS",
+     "severity": "high",
+     "message": "the rule `J - C >= -4` passes at some seed pairings and fails at others (-6, -2, +0).",
+     "evidence": {
+      "pair": [
+       "J",
+       "C"
+      ],
+      "per_seed": [
+       {
+        "a_seed": "J_s20261202",
+        "b_seed": "C_s20261202",
+        "diff": -6.0,
+        "meets_rule": false
+       },
+       {
+        "a_seed": "J_s20261203",
+        "b_seed": "C_s20261202",
+        "diff": -2.0,
+        "meets_rule": true
+       },
+       {
+        "a_seed": "J_s20261204",
+        "b_seed": "C_s20261202",
+        "diff": 0.0,
+        "meets_rule": true
+       }
+      ]
+     }
+    },
+    {
+     "code": "DECISION_INDETERMINATE",
+     "severity": "medium",
+     "message": "the threshold -4 lies inside the 95% interval of `J - C` (-8.33 to 2; mean -2.67); this sample cannot tell which side of the rule the arms are on.",
+     "evidence": {
+      "pair": [
+       "J",
+       "C"
+      ],
+      "interval": [
+       -8.33,
+       2.0
+      ],
+      "threshold": -4.0
+     }
+    }
+   ],
+   "metrics": {
+    "pairs": [
+     {
+      "a": "J",
+      "b": "C",
+      "threshold": -4.0,
+      "units": 160,
+      "mean_total_diff": -2.667,
+      "unit_wins": 4,
+      "unit_losses": 8,
+      "bootstrap": {
+       "n_clusters": 24,
+       "cases_only": [
+        -6.67,
+        1.33
+       ],
+       "cases_and_seeds": [
+        -8.33,
+        2.0
+       ]
+      },
+      "seed_totals": {
+       "J": [
+        150.0,
+        154.0,
+        156.0
+       ],
+       "C": [
+        156.0
+       ]
+      },
+      "seed_range": {
+       "J": 6.0,
+       "C": null
+      },
+      "per_seed": [
+       {
+        "a_seed": "J_s20261202",
+        "b_seed": "C_s20261202",
+        "diff": -6.0,
+        "meets_rule": false
+       },
+       {
+        "a_seed": "J_s20261203",
+        "b_seed": "C_s20261202",
+        "diff": -2.0,
+        "meets_rule": true
+       },
+       {
+        "a_seed": "J_s20261204",
+        "b_seed": "C_s20261202",
+        "diff": 0.0,
+        "meets_rule": true
+       }
+      ]
+     }
+    ],
+    "n_boot": 2000,
+    "clustered": true
+   },
+   "inputs": {},
+   "notes": [],
+   "tables": [
+    {
+     "caption": "Seeds per arm",
+     "headers": [
+      "arm",
+      "seeds",
+      "totals",
+      "mean",
+      "range",
+      "sd"
+     ],
+     "rows": [
+      [
+       "J",
+       3,
+       "150 / 154 / 156",
+       "153.33",
+       "6",
+       "3.06"
+      ],
+      [
+       "C",
+       1,
+       "156",
+       "156.00",
+       "unknown (1 seed)",
+       "-"
+      ]
+     ]
+    },
+    {
+     "caption": "J - C per seed pairing (rule: J - C >= -4)",
+     "headers": [
+      "A run",
+      "B run",
+      "difference",
+      "meets rule"
+     ],
+     "rows": [
+      [
+       "J_s20261202",
+       "C_s20261202",
+       "-6",
+       "no"
+      ],
+      [
+       "J_s20261203",
+       "C_s20261202",
+       "-2",
+       "yes"
+      ],
+      [
+       "J_s20261204",
+       "C_s20261202",
+       "+0",
+       "yes"
+      ]
+     ]
+    },
+    {
+     "caption": "J versus C: paired per-case difference",
+     "headers": [
+      "units",
+      "mean total difference",
+      "case wins / losses",
+      "95% CI (cases)",
+      "95% CI (cases + seeds)",
+      "clusters"
+     ],
+     "rows": [
+      [
+       160,
+       "-2.67",
+       "4 / 8",
+       "-6.67 to 1.33",
+       "-8.33 to 2",
+       24
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "halo_rigor",
+   "version": "0.1.0",
+   "check": "compare",
+   "title": "Arm comparison: CP dev paraphrase units, J vs C",
+   "status": "FLAG",
+   "findings": [
+    {
+     "code": "SEED_SPREAD_UNKNOWN",
+     "severity": "medium",
+     "message": "arm `C` has one seed, so its seed-to-seed spread is unknown (not zero). Comparisons against it understate the noise.",
+     "evidence": {
+      "arm": "C"
+     }
+    }
+   ],
+   "metrics": {
+    "pairs": [
+     {
+      "a": "J",
+      "b": "C",
+      "threshold": 23.0,
+      "units": 453,
+      "mean_total_diff": -8.333,
+      "unit_wins": 10,
+      "unit_losses": 30,
+      "bootstrap": {
+       "n_clusters": 24,
+       "cases_only": [
+        -15.0,
+        -1.67
+       ],
+       "cases_and_seeds": [
+        -17.33,
+        -1.0
+       ]
+      },
+      "seed_totals": {
+       "J": [
+        429.0,
+        431.0,
+        432.0
+       ],
+       "C": [
+        439.0
+       ]
+      },
+      "seed_range": {
+       "J": 3.0,
+       "C": null
+      },
+      "per_seed": [
+       {
+        "a_seed": "J_s20261202",
+        "b_seed": "C_s20261202",
+        "diff": -10.0,
+        "meets_rule": false
+       },
+       {
+        "a_seed": "J_s20261203",
+        "b_seed": "C_s20261202",
+        "diff": -8.0,
+        "meets_rule": false
+       },
+       {
+        "a_seed": "J_s20261204",
+        "b_seed": "C_s20261202",
+        "diff": -7.0,
+        "meets_rule": false
+       }
+      ]
+     }
+    ],
+    "n_boot": 2000,
+    "clustered": true
+   },
+   "inputs": {},
+   "notes": [],
+   "tables": [
+    {
+     "caption": "Seeds per arm",
+     "headers": [
+      "arm",
+      "seeds",
+      "totals",
+      "mean",
+      "range",
+      "sd"
+     ],
+     "rows": [
+      [
+       "J",
+       3,
+       "429 / 431 / 432",
+       "430.67",
+       "3",
+       "1.53"
+      ],
+      [
+       "C",
+       1,
+       "439",
+       "439.00",
+       "unknown (1 seed)",
+       "-"
+      ]
+     ]
+    },
+    {
+     "caption": "J - C per seed pairing (rule: J - C >= 23)",
+     "headers": [
+      "A run",
+      "B run",
+      "difference",
+      "meets rule"
+     ],
+     "rows": [
+      [
+       "J_s20261202",
+       "C_s20261202",
+       "-10",
+       "no"
+      ],
+      [
+       "J_s20261203",
+       "C_s20261202",
+       "-8",
+       "no"
+      ],
+      [
+       "J_s20261204",
+       "C_s20261202",
+       "-7",
+       "no"
+      ]
+     ]
+    },
+    {
+     "caption": "J versus C: paired per-case difference",
+     "headers": [
+      "units",
+      "mean total difference",
+      "case wins / losses",
+      "95% CI (cases)",
+      "95% CI (cases + seeds)",
+      "clusters"
+     ],
+     "rows": [
+      [
+       453,
+       "-8.33",
+       "10 / 30",
+       "-15 to -1.67",
+       "-17.33 to -1",
+       24
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "halo_rigor",
+   "version": "0.1.0",
+   "check": "compare",
+   "title": "Arm comparison: growth challenge, J vs G (clustered by cell line)",
+   "status": "FLAG",
+   "findings": [
+    {
+     "code": "UNDERPOWERED_DECISION_RULE",
+     "severity": "low",
+     "message": "the decision margin (3) equals the largest seed range observed (3).",
+     "evidence": {
+      "pair": [
+       "J",
+       "G"
+      ],
+      "margin": 3.0,
+      "seed_range": {
+       "J": 2.0,
+       "G": 3.0
+      }
+     }
+    },
+    {
+     "code": "DECISION_INDETERMINATE",
+     "severity": "medium",
+     "message": "the threshold 3 lies inside the 95% interval of `J - G` (0.33 to 11.67; mean +5.33); this sample cannot tell which side of the rule the arms are on.",
+     "evidence": {
+      "pair": [
+       "J",
+       "G"
+      ],
+      "interval": [
+       0.33,
+       11.67
+      ],
+      "threshold": 3.0
+     }
+    }
+   ],
+   "metrics": {
+    "pairs": [
+     {
+      "a": "J",
+      "b": "G",
+      "threshold": 3.0,
+      "units": 56,
+      "mean_total_diff": 5.333,
+      "unit_wins": 13,
+      "unit_losses": 1,
+      "bootstrap": {
+       "n_clusters": 8,
+       "cases_only": [
+        0.67,
+        10.67
+       ],
+       "cases_and_seeds": [
+        0.33,
+        11.67
+       ]
+      },
+      "seed_totals": {
+       "J": [
+        31.0,
+        33.0,
+        33.0
+       ],
+       "G": [
+        26.0,
+        26.0,
+        29.0
+       ]
+      },
+      "seed_range": {
+       "J": 2.0,
+       "G": 3.0
+      },
+      "per_seed": [
+       {
+        "a_seed": "J_s20261202",
+        "b_seed": "G_s20261202",
+        "diff": 5.0,
+        "meets_rule": true
+       },
+       {
+        "a_seed": "J_s20261203",
+        "b_seed": "G_s20261203",
+        "diff": 7.0,
+        "meets_rule": true
+       },
+       {
+        "a_seed": "J_s20261204",
+        "b_seed": "G_s20261204",
+        "diff": 4.0,
+        "meets_rule": true
+       }
+      ]
+     }
+    ],
+    "n_boot": 2000,
+    "clustered": true
+   },
+   "inputs": {},
+   "notes": [],
+   "tables": [
+    {
+     "caption": "Seeds per arm",
+     "headers": [
+      "arm",
+      "seeds",
+      "totals",
+      "mean",
+      "range",
+      "sd"
+     ],
+     "rows": [
+      [
+       "J",
+       3,
+       "31 / 33 / 33",
+       "32.33",
+       "2",
+       "1.15"
+      ],
+      [
+       "G",
+       3,
+       "26 / 26 / 29",
+       "27.00",
+       "3",
+       "1.73"
+      ]
+     ]
+    },
+    {
+     "caption": "J - G per seed pairing (rule: J - G >= 3)",
+     "headers": [
+      "A run",
+      "B run",
+      "difference",
+      "meets rule"
+     ],
+     "rows": [
+      [
+       "J_s20261202",
+       "G_s20261202",
+       "+5",
+       "yes"
+      ],
+      [
+       "J_s20261203",
+       "G_s20261203",
+       "+7",
+       "yes"
+      ],
+      [
+       "J_s20261204",
+       "G_s20261204",
+       "+4",
+       "yes"
+      ]
+     ]
+    },
+    {
+     "caption": "J versus G: paired per-case difference",
+     "headers": [
+      "units",
+      "mean total difference",
+      "case wins / losses",
+      "95% CI (cases)",
+      "95% CI (cases + seeds)",
+      "clusters"
+     ],
+     "rows": [
+      [
+       56,
+       "+5.33",
+       "13 / 1",
+       "0.67 to 10.67",
+       "0.33 to 11.67",
+       8
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "halo_rigor",
+   "version": "0.1.0",
+   "check": "compare",
+   "title": "Arm comparison: growth regular, J vs G (clustered by cell line)",
+   "status": "FLAG",
+   "findings": [
+    {
+     "code": "UNDERPOWERED_DECISION_RULE",
+     "severity": "high",
+     "message": "the decision margin (1) is smaller than the seed range observed (J 2, G 3). A one-seed decision under this rule can flip with the seed.",
+     "evidence": {
+      "pair": [
+       "J",
+       "G"
+      ],
+      "margin": 1.0,
+      "seed_range": {
+       "J": 2.0,
+       "G": 3.0
+      }
+     }
+    }
+   ],
+   "metrics": {
+    "pairs": [
+     {
+      "a": "J",
+      "b": "G",
+      "threshold": -1.0,
+      "units": 56,
+      "mean_total_diff": 3.333,
+      "unit_wins": 13,
+      "unit_losses": 7,
+      "bootstrap": {
+       "n_clusters": 8,
+       "cases_only": [
+        0.67,
+        6.0
+       ],
+       "cases_and_seeds": [
+        0.0,
+        7.33
+       ]
+      },
+      "seed_totals": {
+       "J": [
+        42.0,
+        40.0,
+        41.0
+       ],
+       "G": [
+        39.0,
+        36.0,
+        38.0
+       ]
+      },
+      "seed_range": {
+       "J": 2.0,
+       "G": 3.0
+      },
+      "per_seed": [
+       {
+        "a_seed": "J_s20261202",
+        "b_seed": "G_s20261202",
+        "diff": 3.0,
+        "meets_rule": true
+       },
+       {
+        "a_seed": "J_s20261203",
+        "b_seed": "G_s20261203",
+        "diff": 4.0,
+        "meets_rule": true
+       },
+       {
+        "a_seed": "J_s20261204",
+        "b_seed": "G_s20261204",
+        "diff": 3.0,
+        "meets_rule": true
+       }
+      ]
+     }
+    ],
+    "n_boot": 2000,
+    "clustered": true
+   },
+   "inputs": {},
+   "notes": [],
+   "tables": [
+    {
+     "caption": "Seeds per arm",
+     "headers": [
+      "arm",
+      "seeds",
+      "totals",
+      "mean",
+      "range",
+      "sd"
+     ],
+     "rows": [
+      [
+       "J",
+       3,
+       "42 / 40 / 41",
+       "41.00",
+       "2",
+       "1.00"
+      ],
+      [
+       "G",
+       3,
+       "39 / 36 / 38",
+       "37.67",
+       "3",
+       "1.53"
+      ]
+     ]
+    },
+    {
+     "caption": "J - G per seed pairing (rule: J - G >= -1)",
+     "headers": [
+      "A run",
+      "B run",
+      "difference",
+      "meets rule"
+     ],
+     "rows": [
+      [
+       "J_s20261202",
+       "G_s20261202",
+       "+3",
+       "yes"
+      ],
+      [
+       "J_s20261203",
+       "G_s20261203",
+       "+4",
+       "yes"
+      ],
+      [
+       "J_s20261204",
+       "G_s20261204",
+       "+3",
+       "yes"
+      ]
+     ]
+    },
+    {
+     "caption": "J versus G: paired per-case difference",
+     "headers": [
+      "units",
+      "mean total difference",
+      "case wins / losses",
+      "95% CI (cases)",
+      "95% CI (cases + seeds)",
+      "clusters"
+     ],
+     "rows": [
+      [
+       56,
+       "+3.33",
+       "13 / 7",
+       "0.67 to 6",
+       "0 to 7.33",
+       8
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "halo_rigor",
+   "version": "0.1.0",
+   "check": "compare",
+   "title": "Arm comparison: training budget only",
+   "status": "FLAG",
+   "findings": [
+    {
+     "code": "TRAINING_BUDGET_CONFOUND",
+     "severity": "high",
+     "message": "`J` and `G` were trained with different budgets: optimizer_updates 198 vs 62 (3.19x); train_examples 1572 vs 492 (3.20x); unmasked_tokens 109666 vs 39164 (2.80x); attended_tokens 4738000 vs 540500 (8.77x); total_flos 2.927e+17 vs 2.691e+16 (10.88x). Epochs are equal (2 and 2), so equal epochs do not mean equal training. A difference between them may be a training-amount effect; compare at matched updates or tokens before attributing it to the data.",
+     "evidence": {
+      "arms": [
+       "J",
+       "G"
+      ],
+      "differences": {
+       "optimizer_updates": [
+        198,
+        62
+       ],
+       "train_examples": [
+        1572,
+        492
+       ],
+       "unmasked_tokens": [
+        109666.0,
+        39164.0
+       ],
+       "attended_tokens": [
+        4738000.0,
+        540500.0
+       ],
+       "total_flos": [
+        2.927175198511104e+17,
+        2.691487784804352e+16
+       ]
+      },
+      "provenance": {
+       "J": {
+        "optimizer_updates": "assay_lab/modal/results/logs/J_s20261202.log: Total optimization steps",
+        "epochs": "assay_lab/modal/results/logs/J_s20261202.log: Num Epochs",
+        "train_examples": "assay_lab/modal/results/logs/J_s20261202.log: Num examples",
+        "effective_batch": "assay_lab/modal/results/logs/J_s20261202.log: Total train batch size",
+        "unmasked_tokens": "assay_lab/modal/results/logs/J_s20261202.log: final num_unmasked_output_tokens_seen",
+        "attended_tokens": "assay_lab/modal/results/logs/J_s20261202.log: final num_attended_tokens_seen",
+        "filtered_out": "assay_lab/modal/results/logs/J_s20261202.log: Filtered out",
+        "datasets": "assay_lab/modal/results/runs/J_s20261202_meta/halo_config.yaml: dataset",
+        "total_flos": "assay_lab/modal/results/adapters/J_s20261202/checkpoint-198/trainer_state.json: total_flos"
+       },
+       "G": {
+        "optimizer_updates": "assay_lab/modal/results/logs/G_s20261202.log: Total optimization steps",
+        "epochs": "assay_lab/modal/results/logs/G_s20261202.log: Num Epochs",
+        "train_examples": "assay_lab/modal/results/logs/G_s20261202.log: Num examples",
+        "effective_batch": "assay_lab/modal/results/logs/G_s20261202.log: Total train batch size",
+        "unmasked_tokens": "assay_lab/modal/results/logs/G_s20261202.log: final num_unmasked_output_tokens_seen",
+        "attended_tokens": "assay_lab/modal/results/logs/G_s20261202.log: final num_attended_tokens_seen",
+        "filtered_out": "assay_lab/modal/results/logs/G_s20261202.log: Filtered out",
+        "datasets": "assay_lab/modal/results/runs/G_s20261202_meta/halo_config.yaml: dataset",
+        "total_flos": "assay_lab/modal/results/adapters/G_s20261202/checkpoint-62/trainer_state.json: total_flos"
+       }
+      }
+     }
+    },
+    {
+     "code": "TRAINING_BUDGET_CONFOUND",
+     "severity": "high",
+     "message": "`J` and `C` were trained with different budgets: optimizer_updates 198 vs 136 (1.46x); train_examples 1572 vs 1080 (1.46x); unmasked_tokens 109666 vs 70502 (1.56x); attended_tokens 4738000 vs 4197000 (1.13x); total_flos 2.927e+17 vs 2.066e+17 (1.42x). Epochs are equal (2 and 2), so equal epochs do not mean equal training. A difference between them may be a training-amount effect; compare at matched updates or tokens before attributing it to the data.",
+     "evidence": {
+      "arms": [
+       "J",
+       "C"
+      ],
+      "differences": {
+       "optimizer_updates": [
+        198,
+        136
+       ],
+       "train_examples": [
+        1572,
+        1080
+       ],
+       "unmasked_tokens": [
+        109666.0,
+        70502.0
+       ],
+       "attended_tokens": [
+        4738000.0,
+        4197000.0
+       ],
+       "total_flos": [
+        2.927175198511104e+17,
+        2.0661661990711296e+17
+       ]
+      },
+      "provenance": {
+       "J": {
+        "optimizer_updates": "assay_lab/modal/results/logs/J_s20261202.log: Total optimization steps",
+        "epochs": "assay_lab/modal/results/logs/J_s20261202.log: Num Epochs",
+        "train_examples": "assay_lab/modal/results/logs/J_s20261202.log: Num examples",
+        "effective_batch": "assay_lab/modal/results/logs/J_s20261202.log: Total train batch size",
+        "unmasked_tokens": "assay_lab/modal/results/logs/J_s20261202.log: final num_unmasked_output_tokens_seen",
+        "attended_tokens": "assay_lab/modal/results/logs/J_s20261202.log: final num_attended_tokens_seen",
+        "filtered_out": "assay_lab/modal/results/logs/J_s20261202.log: Filtered out",
+        "datasets": "assay_lab/modal/results/runs/J_s20261202_meta/halo_config.yaml: dataset",
+        "total_flos": "assay_lab/modal/results/adapters/J_s20261202/checkpoint-198/trainer_state.json: total_flos"
+       },
+       "C": {
+        "optimizer_updates": "assay_lab/modal/results/logs/C_s20261202.log: Total optimization steps",
+        "epochs": "assay_lab/modal/results/logs/C_s20261202.log: Num Epochs",
+        "train_examples": "assay_lab/modal/results/logs/C_s20261202.log: Num examples",
+        "effective_batch": "assay_lab/modal/results/logs/C_s20261202.log: Total train batch size",
+        "unmasked_tokens": "assay_lab/modal/results/logs/C_s20261202.log: final num_unmasked_output_tokens_seen",
+        "attended_tokens": "assay_lab/modal/results/logs/C_s20261202.log: final num_attended_tokens_seen",
+        "filtered_out": "assay_lab/modal/results/logs/C_s20261202.log: Filtered out",
+        "datasets": "assay_lab/modal/results/runs/C_s20261202_meta/halo_config.yaml: dataset",
+        "total_flos": "assay_lab/modal/results/adapters/C_s20261202/checkpoint-136/trainer_state.json: total_flos"
+       }
+      }
+     }
+    }
+   ],
+   "metrics": {
+    "pairs": [
+     {
+      "a": "J",
+      "b": "G",
+      "threshold": null
+     },
+     {
+      "a": "J",
+      "b": "C",
+      "threshold": null
+     }
+    ],
+    "n_boot": 2000,
+    "clustered": false
+   },
+   "inputs": {},
+   "notes": [
+    "Cases were resampled independently. If cases share a template, source or cell line, pass a cluster map so the interval is not too narrow."
+   ],
+   "tables": [
+    {
+     "caption": "Training budget, J versus G (per seed; from Halo logs and trainer state)",
+     "headers": [
+      "field",
+      "J",
+      "G",
+      "ratio",
+      "same across seeds"
+     ],
+     "rows": [
+      [
+       "optimizer_updates",
+       "198 / 198 / 198",
+       "62 / 62 / 62",
+       "3.19x",
+       "yes"
+      ],
+      [
+       "epochs",
+       "2 / 2 / 2",
+       "2 / 2 / 2",
+       "1.00x",
+       "yes"
+      ],
+      [
+       "train_examples",
+       "1572 / 1572 / 1572",
+       "492 / 492 / 492",
+       "3.20x",
+       "yes"
+      ],
+      [
+       "unmasked_tokens",
+       "109666 / 109666 / 109666",
+       "39164 / 39164 / 39164",
+       "2.80x",
+       "yes"
+      ],
+      [
+       "attended_tokens",
+       "4738000 / 4738000 / 4738000",
+       "540500 / 540500 / 540500",
+       "8.77x",
+       "yes"
+      ],
+      [
+       "total_flos",
+       "2.927e+17 / 2.93e+17 / 2.94e+17",
+       "2.691e+16 / 2.684e+16 / 2.681e+16",
+       "10.88x",
+       "yes"
+      ],
+      [
+       "effective_batch",
+       "16 / 16 / 16",
+       "16 / 16 / 16",
+       "1.00x",
+       "yes"
+      ]
+     ]
+    },
+    {
+     "caption": "Training budget, J versus C (per seed; from Halo logs and trainer state)",
+     "headers": [
+      "field",
+      "J",
+      "C",
+      "ratio",
+      "same across seeds"
+     ],
+     "rows": [
+      [
+       "optimizer_updates",
+       "198 / 198 / 198",
+       "136",
+       "1.46x",
+       "yes"
+      ],
+      [
+       "epochs",
+       "2 / 2 / 2",
+       "2",
+       "1.00x",
+       "yes"
+      ],
+      [
+       "train_examples",
+       "1572 / 1572 / 1572",
+       "1080",
+       "1.46x",
+       "yes"
+      ],
+      [
+       "unmasked_tokens",
+       "109666 / 109666 / 109666",
+       "70502",
+       "1.56x",
+       "yes"
+      ],
+      [
+       "attended_tokens",
+       "4738000 / 4738000 / 4738000",
+       "4197000",
+       "1.13x",
+       "yes"
+      ],
+      [
+       "total_flos",
+       "2.927e+17 / 2.93e+17 / 2.94e+17",
+       "2.066e+17",
+       "1.42x",
+       "yes"
+      ],
+      [
+       "effective_batch",
+       "16 / 16 / 16",
+       "16",
+       "1.00x",
+       "yes"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "halo_rigor",
+   "version": "0.1.0",
+   "check": "baseline_ceiling",
+   "title": "Baseline ceiling: growth challenge (56 cases)",
+   "status": "FLAG",
+   "findings": [
+    {
+     "code": "BASELINE_AT_CEILING",
+     "severity": "high",
+     "message": "script `rules` scores 56/56, the ceiling. A non-learned script already solves this set, so a tuned score here cannot show the task needed learning.",
+     "evidence": {
+      "baseline": "rules",
+      "total": 56.0,
+      "n": 56
+     }
+    },
+    {
+     "code": "BASELINE_MATCHES_OR_BEATS_TUNED",
+     "severity": "high",
+     "message": "script `rules` (56/56) matches or beats the best tuned seed (`J`, 33/56; seeds 31, 33, 33).",
+     "evidence": {
+      "baseline": "rules",
+      "baseline_total": 56.0,
+      "tuned_arm": "J",
+      "tuned_best": 33.0,
+      "tuned_seeds": [
+       31.0,
+       33.0,
+       33.0
+      ],
+      "cases_only_tuned_solves": 0,
+      "cases_only_script_solves": 24
+     }
+    },
+    {
+     "code": "BASELINE_MATCHES_OR_BEATS_TUNED",
+     "severity": "high",
+     "message": "script `train_router` (39/56) matches or beats the best tuned seed (`J`, 33/56; seeds 31, 33, 33).",
+     "evidence": {
+      "baseline": "train_router",
+      "baseline_total": 39.0,
+      "tuned_arm": "J",
+      "tuned_best": 33.0,
+      "tuned_seeds": [
+       31.0,
+       33.0,
+       33.0
+      ],
+      "cases_only_tuned_solves": null,
+      "cases_only_script_solves": null
+     }
+    }
+   ],
+   "metrics": {
+    "ceiling": 56,
+    "best_tuned": {
+     "arm": "J",
+     "best_seed_total": 33.0,
+     "seed_totals": [
+      31.0,
+      33.0,
+      33.0
+     ],
+     "n": 56
+    },
+    "baselines": {
+     "rules": {
+      "total": 56.0,
+      "n": 56,
+      "per_case": "aggregate k = n, so every case passes (exact per case)",
+      "cases_only_tuned_solves": 0,
+      "cases_only_script_solves": 24
+     },
+     "train_router": {
+      "total": 39.0,
+      "n": 56,
+      "per_case": "aggregate only",
+      "cases_only_tuned_solves": null,
+      "cases_only_script_solves": null
+     }
+    },
+    "statement": "On this set a non-learned script (`rules`) scores 56/56 and the best tuned seed 33/56. The tuned model does not beat a script here; report it as matching (or approaching) a scripted pipeline, and make any learned-model claim on a set where the script fails."
+   },
+   "inputs": {},
+   "notes": [
+    "Suggested honest wording: On this set a non-learned script (`rules`) scores 56/56 and the best tuned seed 33/56. The tuned model does not beat a script here; report it as matching (or approaching) a scripted pipeline, and make any learned-model claim on a set where the script fails."
+   ],
+   "tables": [
+    {
+     "caption": "Totals",
+     "headers": [
+      "system",
+      "kind",
+      "seeds",
+      "total (per seed)",
+      "n",
+      "best rate"
+     ],
+     "rows": [
+      [
+       "G",
+       "tuned",
+       3,
+       "26 / 26 / 29",
+       56,
+       "51.8%"
+      ],
+      [
+       "J",
+       "tuned",
+       3,
+       "31 / 33 / 33",
+       56,
+       "58.9%"
+      ],
+      [
+       "rules",
+       "script",
+       "-",
+       "56",
+       56,
+       "100.0%"
+      ],
+      [
+       "train_router",
+       "script",
+       "-",
+       "39",
+       56,
+       "69.6%"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "halo_rigor",
+   "version": "0.1.0",
+   "check": "baseline_ceiling",
+   "title": "Baseline ceiling: growth regular (56 cases)",
+   "status": "FLAG",
+   "findings": [
+    {
+     "code": "BASELINE_AT_CEILING",
+     "severity": "high",
+     "message": "script `rules` scores 56/56, the ceiling. A non-learned script already solves this set, so a tuned score here cannot show the task needed learning.",
+     "evidence": {
+      "baseline": "rules",
+      "total": 56.0,
+      "n": 56
+     }
+    },
+    {
+     "code": "BASELINE_MATCHES_OR_BEATS_TUNED",
+     "severity": "high",
+     "message": "script `rules` (56/56) matches or beats the best tuned seed (`J`, 42/56; seeds 42, 40, 41).",
+     "evidence": {
+      "baseline": "rules",
+      "baseline_total": 56.0,
+      "tuned_arm": "J",
+      "tuned_best": 42.0,
+      "tuned_seeds": [
+       42.0,
+       40.0,
+       41.0
+      ],
+      "cases_only_tuned_solves": 0,
+      "cases_only_script_solves": 14
+     }
+    },
+    {
+     "code": "BASELINE_AT_CEILING",
+     "severity": "high",
+     "message": "script `train_router` scores 56/56, the ceiling. A non-learned script already solves this set, so a tuned score here cannot show the task needed learning.",
+     "evidence": {
+      "baseline": "train_router",
+      "total": 56.0,
+      "n": 56
+     }
+    },
+    {
+     "code": "BASELINE_MATCHES_OR_BEATS_TUNED",
+     "severity": "high",
+     "message": "script `train_router` (56/56) matches or beats the best tuned seed (`J`, 42/56; seeds 42, 40, 41).",
+     "evidence": {
+      "baseline": "train_router",
+      "baseline_total": 56.0,
+      "tuned_arm": "J",
+      "tuned_best": 42.0,
+      "tuned_seeds": [
+       42.0,
+       40.0,
+       41.0
+      ],
+      "cases_only_tuned_solves": 0,
+      "cases_only_script_solves": 14
+     }
+    }
+   ],
+   "metrics": {
+    "ceiling": 56,
+    "best_tuned": {
+     "arm": "J",
+     "best_seed_total": 42.0,
+     "seed_totals": [
+      42.0,
+      40.0,
+      41.0
+     ],
+     "n": 56
+    },
+    "baselines": {
+     "rules": {
+      "total": 56.0,
+      "n": 56,
+      "per_case": "aggregate k = n, so every case passes (exact per case)",
+      "cases_only_tuned_solves": 0,
+      "cases_only_script_solves": 14
+     },
+     "train_router": {
+      "total": 56.0,
+      "n": 56,
+      "per_case": "aggregate k = n, so every case passes (exact per case)",
+      "cases_only_tuned_solves": 0,
+      "cases_only_script_solves": 14
+     }
+    },
+    "statement": "On this set a non-learned script (`rules`) scores 56/56 and the best tuned seed 42/56. The tuned model does not beat a script here; report it as matching (or approaching) a scripted pipeline, and make any learned-model claim on a set where the script fails."
+   },
+   "inputs": {},
+   "notes": [
+    "Suggested honest wording: On this set a non-learned script (`rules`) scores 56/56 and the best tuned seed 42/56. The tuned model does not beat a script here; report it as matching (or approaching) a scripted pipeline, and make any learned-model claim on a set where the script fails."
+   ],
+   "tables": [
+    {
+     "caption": "Totals",
+     "headers": [
+      "system",
+      "kind",
+      "seeds",
+      "total (per seed)",
+      "n",
+      "best rate"
+     ],
+     "rows": [
+      [
+       "G",
+       "tuned",
+       3,
+       "39 / 36 / 38",
+       56,
+       "69.6%"
+      ],
+      [
+       "J",
+       "tuned",
+       3,
+       "42 / 40 / 41",
+       56,
+       "75.0%"
+      ],
+      [
+       "rules",
+       "script",
+       "-",
+       "56",
+       56,
+       "100.0%"
+      ],
+      [
+       "train_router",
+       "script",
+       "-",
+       "56",
+       56,
+       "100.0%"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "halo_rigor",
+   "version": "0.1.0",
+   "check": "baseline_ceiling",
+   "title": "Baseline ceiling: growth paraphrase (56 cases)",
+   "status": "FLAG",
+   "findings": [
+    {
+     "code": "BASELINE_MATCHES_OR_BEATS_TUNED",
+     "severity": "high",
+     "message": "script `train_router` (54/56) matches or beats the best tuned seed (`G`, 31/56; seeds 31, 27, 25).",
+     "evidence": {
+      "baseline": "train_router",
+      "baseline_total": 54.0,
+      "tuned_arm": "G",
+      "tuned_best": 31.0,
+      "tuned_seeds": [
+       31.0,
+       27.0,
+       25.0
+      ],
+      "cases_only_tuned_solves": null,
+      "cases_only_script_solves": null
+     }
+    },
+    {
+     "code": "BASELINE_MATCHES_OR_BEATS_TUNED",
+     "severity": "high",
+     "message": "script `rules` (47/56) matches or beats the best tuned seed (`G`, 31/56; seeds 31, 27, 25).",
+     "evidence": {
+      "baseline": "rules",
+      "baseline_total": 47.0,
+      "tuned_arm": "G",
+      "tuned_best": 31.0,
+      "tuned_seeds": [
+       31.0,
+       27.0,
+       25.0
+      ],
+      "cases_only_tuned_solves": null,
+      "cases_only_script_solves": null
+     }
+    }
+   ],
+   "metrics": {
+    "ceiling": 56,
+    "best_tuned": {
+     "arm": "G",
+     "best_seed_total": 31.0,
+     "seed_totals": [
+      31.0,
+      27.0,
+      25.0
+     ],
+     "n": 56
+    },
+    "baselines": {
+     "train_router": {
+      "total": 54.0,
+      "n": 56,
+      "per_case": "aggregate only",
+      "cases_only_tuned_solves": null,
+      "cases_only_script_solves": null
+     },
+     "rules": {
+      "total": 47.0,
+      "n": 56,
+      "per_case": "aggregate only",
+      "cases_only_tuned_solves": null,
+      "cases_only_script_solves": null
+     }
+    },
+    "statement": "On this set a non-learned script (`train_router`) scores 54/56 and the best tuned seed 31/56. The tuned model does not beat a script here; report it as matching (or approaching) a scripted pipeline, and make any learned-model claim on a set where the script fails."
+   },
+   "inputs": {},
+   "notes": [
+    "Suggested honest wording: On this set a non-learned script (`train_router`) scores 54/56 and the best tuned seed 31/56. The tuned model does not beat a script here; report it as matching (or approaching) a scripted pipeline, and make any learned-model claim on a set where the script fails."
+   ],
+   "tables": [
+    {
+     "caption": "Totals",
+     "headers": [
+      "system",
+      "kind",
+      "seeds",
+      "total (per seed)",
+      "n",
+      "best rate"
+     ],
+     "rows": [
+      [
+       "G",
+       "tuned",
+       3,
+       "31 / 27 / 25",
+       56,
+       "55.4%"
+      ],
+      [
+       "J",
+       "tuned",
+       3,
+       "30 / 28 / 28",
+       56,
+       "53.6%"
+      ],
+      [
+       "train_router",
+       "script",
+       "-",
+       "54",
+       56,
+       "96.4%"
+      ],
+      [
+       "rules",
+       "script",
+       "-",
+       "47",
+       56,
+       "83.9%"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "halo_rigor",
+   "version": "0.1.0",
+   "check": "baseline_ceiling",
+   "title": "Baseline ceiling: CP dev (160 pairs)",
+   "status": "FLAG",
+   "findings": [
+    {
+     "code": "BASELINE_AT_CEILING",
+     "severity": "high",
+     "message": "script `router_exec` scores 160/160, the ceiling. A non-learned script already solves this set, so a tuned score here cannot show the task needed learning.",
+     "evidence": {
+      "baseline": "router_exec",
+      "total": 160.0,
+      "n": 160
+     }
+    },
+    {
+     "code": "BASELINE_MATCHES_OR_BEATS_TUNED",
+     "severity": "high",
+     "message": "script `router_exec` (160/160) matches or beats the best tuned seed (`C`, 156/160; seeds 156).",
+     "evidence": {
+      "baseline": "router_exec",
+      "baseline_total": 160.0,
+      "tuned_arm": "C",
+      "tuned_best": 156.0,
+      "tuned_seeds": [
+       156.0
+      ],
+      "cases_only_tuned_solves": 0,
+      "cases_only_script_solves": 4
+     }
+    }
+   ],
+   "metrics": {
+    "ceiling": 160,
+    "best_tuned": {
+     "arm": "C",
+     "best_seed_total": 156.0,
+     "seed_totals": [
+      156.0
+     ],
+     "n": 160
+    },
+    "baselines": {
+     "router_exec": {
+      "total": 160.0,
+      "n": 160,
+      "per_case": "aggregate k = n, so every case passes (exact per case)",
+      "cases_only_tuned_solves": 0,
+      "cases_only_script_solves": 4
+     },
+     "rules": {
+      "total": 147.0,
+      "n": 160,
+      "per_case": "aggregate only",
+      "cases_only_tuned_solves": null,
+      "cases_only_script_solves": null
+     }
+    },
+    "statement": "On this set a non-learned script (`router_exec`) scores 160/160 and the best tuned seed 156/160. The tuned model does not beat a script here; report it as matching (or approaching) a scripted pipeline, and make any learned-model claim on a set where the script fails."
+   },
+   "inputs": {},
+   "notes": [
+    "Suggested honest wording: On this set a non-learned script (`router_exec`) scores 160/160 and the best tuned seed 156/160. The tuned model does not beat a script here; report it as matching (or approaching) a scripted pipeline, and make any learned-model claim on a set where the script fails."
+   ],
+   "tables": [
+    {
+     "caption": "Totals",
+     "headers": [
+      "system",
+      "kind",
+      "seeds",
+      "total (per seed)",
+      "n",
+      "best rate"
+     ],
+     "rows": [
+      [
+       "C",
+       "tuned",
+       1,
+       "156",
+       160,
+       "97.5%"
+      ],
+      [
+       "J",
+       "tuned",
+       3,
+       "150 / 154 / 156",
+       160,
+       "97.5%"
+      ],
+      [
+       "router_exec",
+       "script",
+       "-",
+       "160",
+       160,
+       "100.0%"
+      ],
+      [
+       "rules",
+       "script",
+       "-",
+       "147",
+       160,
+       "91.9%"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "halo_rigor",
+   "version": "0.1.0",
+   "check": "baseline_ceiling",
+   "title": "Baseline ceiling: CP dev paraphrase (453 units)",
+   "status": "FLAG",
+   "findings": [
+    {
+     "code": "BASELINE_MATCHES_OR_BEATS_TUNED",
+     "severity": "high",
+     "message": "script `router_exec` (444/453) matches or beats the best tuned seed (`C`, 439/453; seeds 439).",
+     "evidence": {
+      "baseline": "router_exec",
+      "baseline_total": 444.0,
+      "tuned_arm": "C",
+      "tuned_best": 439.0,
+      "tuned_seeds": [
+       439.0
+      ],
+      "cases_only_tuned_solves": null,
+      "cases_only_script_solves": null
+     }
+    }
+   ],
+   "metrics": {
+    "ceiling": 453,
+    "best_tuned": {
+     "arm": "C",
+     "best_seed_total": 439.0,
+     "seed_totals": [
+      439.0
+     ],
+     "n": 453
+    },
+    "baselines": {
+     "router_exec": {
+      "total": 444.0,
+      "n": 453,
+      "per_case": "aggregate only",
+      "cases_only_tuned_solves": null,
+      "cases_only_script_solves": null
+     },
+     "rules": {
+      "total": 417.0,
+      "n": 453,
+      "per_case": "aggregate only",
+      "cases_only_tuned_solves": null,
+      "cases_only_script_solves": null
+     }
+    },
+    "statement": "On this set a non-learned script (`router_exec`) scores 444/453 and the best tuned seed 439/453. The tuned model does not beat a script here; report it as matching (or approaching) a scripted pipeline, and make any learned-model claim on a set where the script fails."
+   },
+   "inputs": {},
+   "notes": [
+    "Suggested honest wording: On this set a non-learned script (`router_exec`) scores 444/453 and the best tuned seed 439/453. The tuned model does not beat a script here; report it as matching (or approaching) a scripted pipeline, and make any learned-model claim on a set where the script fails."
+   ],
+   "tables": [
+    {
+     "caption": "Totals",
+     "headers": [
+      "system",
+      "kind",
+      "seeds",
+      "total (per seed)",
+      "n",
+      "best rate"
+     ],
+     "rows": [
+      [
+       "C",
+       "tuned",
+       1,
+       "439",
+       453,
+       "96.9%"
+      ],
+      [
+       "J",
+       "tuned",
+       3,
+       "429 / 431 / 432",
+       453,
+       "95.4%"
+      ],
+      [
+       "router_exec",
+       "script",
+       "-",
+       "444",
+       453,
+       "98.0%"
+      ],
+      [
+       "rules",
+       "script",
+       "-",
+       "417",
+       453,
+       "92.1%"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "halo_rigor",
+   "version": "0.1.0",
+   "check": "prereg.verify",
+   "title": "Pre-registration verify: PREREG_CP_STAGE0.md",
+   "status": "FLAG",
+   "findings": [
+    {
+     "code": "PREREG_PIN_SUPERSEDED",
+     "severity": "info",
+     "message": "code/menu.py: pinned as 094c667e0937 in PREREG_CP_STAGE0.sha256, re-pinned as 15784624c222 in PREREG_CP_STAGE0_AMENDMENT1.sha256 (a documented amendment).",
+     "evidence": {}
+    },
+    {
+     "code": "PREREG_PIN_SUPERSEDED",
+     "severity": "info",
+     "message": "code/env.py: pinned as 9fb46d021fcf in PREREG_CP_STAGE0.sha256, re-pinned as 510dc8cee1a1 in PREREG_CP_STAGE0_AMENDMENT1.sha256 (a documented amendment).",
+     "evidence": {}
+    },
+    {
+     "code": "PREREG_PIN_SUPERSEDED",
+     "severity": "info",
+     "message": "code/assign_claims.py: pinned as 1756210316b5 in PREREG_CP_STAGE0.sha256, re-pinned as 34653e861c2c in PREREG_CP_STAGE0_AMENDMENT1.sha256 (a documented amendment).",
+     "evidence": {}
+    },
+    {
+     "code": "PREREG_PIN_SUPERSEDED",
+     "severity": "info",
+     "message": "code/check_set.py: pinned as 1d56efcdbf4d in PREREG_CP_STAGE0.sha256, re-pinned as fc4de6c5d7f7 in PREREG_CP_STAGE0_AMENDMENT1.sha256 (a documented amendment).",
+     "evidence": {}
+    },
+    {
+     "code": "PREREG_PIN_SUPERSEDED",
+     "severity": "info",
+     "message": "code/baselines.py: pinned as 15fd68c7eb5b in PREREG_CP_STAGE0.sha256, re-pinned as c968f843466d in PREREG_CP_STAGE0_AMENDMENT1.sha256 (a documented amendment).",
+     "evidence": {}
+    },
+    {
+     "code": "PREREG_PIN_SEALED_SKIPPED",
+     "severity": "info",
+     "message": "code/templates_final.py matches the sealed final-set pattern and was not opened.",
+     "evidence": {}
+    },
+    {
+     "code": "PREREG_HASH_CHANGED",
+     "severity": "high",
+     "message": "code/baselines.py no longer matches its pin in PREREG_CP_STAGE0_AMENDMENT1.sha256.",
+     "evidence": {
+      "file": "assay_lab/cellpainting/code/baselines.py"
+     }
+    },
+    {
+     "code": "PREREG_HASH_CHANGED",
+     "severity": "high",
+     "message": "code/freeze.py no longer matches its pin in PREREG_CP_STAGE0_AMENDMENT1.sha256.",
+     "evidence": {
+      "file": "assay_lab/cellpainting/code/freeze.py"
+     }
+    }
+   ],
+   "metrics": {
+    "stated_time": "2026-12-03T19:10:00-08:00",
+    "stated_text": "2026-12-03, about 19:10 PST",
+    "stated_minus_lock_min": -2.0,
+    "locked_at": "2026-12-03T19:28:54-08:00",
+    "lock_source": "'(hashed 2026-12-03T19:28:54-08:00)' comment in PREREG_CP_STAGE0_AMENDMENT1.sha256",
+    "prereg_locked_at": "2026-12-03T19:12:03-08:00",
+    "prereg_mtime": "2026-12-03T19:12:03-08:00",
+    "n_locks": 2,
+    "n_pinned": 28,
+    "n_changed": 2,
+    "n_results_files": 0,
+    "n_results_older_than_lock": 0,
+    "first_result_mtime": null,
+    "sealed_results_skipped": 0
+   },
+   "inputs": {
+    "prereg": "assay_lab/cellpainting/PREREG_CP_STAGE0.md",
+    "locks": "PREREG_CP_STAGE0.sha256 (2026-12-03T19:12:03-08:00), PREREG_CP_STAGE0_AMENDMENT1.sha256 (2026-12-03T19:28:54-08:00)"
+   },
+   "notes": [],
+   "tables": [
+    {
+     "caption": "Pinned files (checked against their latest pin)",
+     "headers": [
+      "file",
+      "pinned in",
+      "pinned sha256",
+      "now",
+      "mtime"
+     ],
+     "rows": [
+      [
+       "PREREG_CP_STAGE0.md",
+       "PREREG_CP_STAGE0_AMENDMENT1.sha256",
+       "05b6973398f5",
+       "unchanged",
+       "2026-12-03T19:12:03-08:00"
+      ],
+      [
+       "code/build.py",
+       "PREREG_CP_STAGE0_AMENDMENT1.sha256",
+       "1606283fa385",
+       "unchanged",
+       "2026-12-03T19:06:11-08:00"
+      ],
+      [
+       "code/sources.py",
+       "PREREG_CP_STAGE0_AMENDMENT1.sha256",
+       "dd2a3821e18f",
+       "unchanged",
+       "2026-12-03T19:11:43-08:00"
+      ],
+      [
+       "code/make_cache.py",
+       "PREREG_CP_STAGE0_AMENDMENT1.sha256",
+       "28e5c879090d",
+       "unchanged",
+       "2026-12-03T18:48:17-08:00"
+      ],
+      [
+       "code/engine.py",
+       "PREREG_CP_STAGE0_AMENDMENT1.sha256",
+       "5047204923a9",
+       "unchanged",
+       "2026-12-03T18:51:01-08:00"
+      ],
+      [
+       "code/menu.py",
+       "PREREG_CP_STAGE0_AMENDMENT1.sha256",
+       "15784624c222",
+       "unchanged",
+       "2026-12-03T19:23:22-08:00"
+      ],
+      [
+       "code/env.py",
+       "PREREG_CP_STAGE0_AMENDMENT1.sha256",
+       "510dc8cee1a1",
+       "unchanged",
+       "2026-12-03T19:24:10-08:00"
+      ],
+      [
+       "code/assign_claims.py",
+       "PREREG_CP_STAGE0_AMENDMENT1.sha256",
+       "34653e861c2c",
+       "unchanged",
+       "2026-12-03T19:24:10-08:00"
+      ],
+      [
+       "code/check_set.py",
+       "PREREG_CP_STAGE0_AMENDMENT1.sha256",
+       "fc4de6c5d7f7",
+       "unchanged",
+       "2026-12-03T19:24:25-08:00"
+      ],
+      [
+       "code/baselines.py",
+       "PREREG_CP_STAGE0_AMENDMENT1.sha256",
+       "c968f843466d",
+       "CHANGED (now 81d1da562f22)",
+       "2026-12-03T19:42:06-08:00"
+      ],
+      [
+       "code/paraphrase.py",
+       "PREREG_CP_STAGE0_AMENDMENT1.sha256",
+       "4a2cbfc3b7df",
+       "unchanged",
+       "2026-12-03T19:02:32-08:00"
+      ],
+      [
+       "code/rules_baseline.py",
+       "PREREG_CP_STAGE0_AMENDMENT1.sha256",
+       "f71800006422",
+       "unchanged",
+       "2026-12-03T18:56:49-08:00"
+      ],
+      [
+       "code/templates_train.py",
+       "PREREG_CP_STAGE0_AMENDMENT1.sha256",
+       "e384516b528e",
+       "unchanged",
+       "2026-12-03T18:52:31-08:00"
+      ],
+      [
+       "code/templates_dev.py",
+       "PREREG_CP_STAGE0_AMENDMENT1.sha256",
+       "6bf05d38683e",
+       "unchanged",
+       "2026-12-03T18:58:58-08:00"
+      ],
+      [
+       "code/templates_final.py",
+       "PREREG_CP_STAGE0_AMENDMENT1.sha256",
+       "2ee55297afab",
+       "sealed: not opened",
+       ""
+      ],
+      [
+       "code/cpg_match.py",
+       "PREREG_CP_STAGE0.sha256",
+       "649f07fce9d1",
+       "unchanged",
+       "2026-12-03T19:05:04-08:00"
+      ],
+      [
+       "code/check_meta.py",
+       "PREREG_CP_STAGE0.sha256",
+       "d07ff9da5496",
+       "unchanged",
+       "2026-12-03T18:47:03-08:00"
+      ],
+      [
+       "PREREG_CP_STAGE0_AMENDMENT1.md",
+       "PREREG_CP_STAGE0_AMENDMENT1.sha256",
+       "9ceedc458f58",
+       "unchanged",
+       "2026-12-03T19:28:48-08:00"
+      ],
+      [
+       "code/proofs.py",
+       "PREREG_CP_STAGE0_AMENDMENT1.sha256",
+       "d70040f34c7e",
+       "unchanged",
+       "2026-12-03T19:22:56-08:00"
+      ],
+      [
+       "code/verify_recompute.py",
+       "PREREG_CP_STAGE0_AMENDMENT1.sha256",
+       "92698cbff2c8",
+       "unchanged",
+       "2026-12-03T19:28:01-08:00"
+      ],
+      [
+       "code/test_scorer_replay.py",
+       "PREREG_CP_STAGE0_AMENDMENT1.sha256",
+       "00585771a7b0",
+       "unchanged",
+       "2026-12-03T19:25:32-08:00"
+      ],
+      [
+       "code/train_selfcheck.py",
+       "PREREG_CP_STAGE0_AMENDMENT1.sha256",
+       "8b614487a012",
+       "unchanged",
+       "2026-12-03T19:25:44-08:00"
+      ],
+      [
+       "code/freeze.py",
+       "PREREG_CP_STAGE0_AMENDMENT1.sha256",
+       "4c0887d2a5e2",
+       "CHANGED (now 45fa6911e572)",
+       "2026-12-03T19:46:21-08:00"
+      ],
+      [
+       "runs/test_scorer_replay.json",
+       "PREREG_CP_STAGE0_AMENDMENT1.sha256",
+       "b55c0dc3da2f",
+       "unchanged",
+       "2026-12-03T19:25:32-08:00"
+      ],
+      [
+       "runs/train_selfcheck_v02.json",
+       "PREREG_CP_STAGE0_AMENDMENT1.sha256",
+       "98e4c4ba1d7e",
+       "unchanged",
+       "2026-12-03T19:25:46-08:00"
+      ],
+      [
+       "runs/check_train.json",
+       "PREREG_CP_STAGE0_AMENDMENT1.sha256",
+       "c34b3f3109a9",
+       "unchanged",
+       "2026-12-03T19:24:29-08:00"
+      ],
+      [
+       "cases/train_public.jsonl",
+       "PREREG_CP_STAGE0_AMENDMENT1.sha256",
+       "6c5be255dfc3",
+       "unchanged",
+       "2026-12-03T19:24:29-08:00"
+      ],
+      [
+       "cases/train_hidden.jsonl",
+       "PREREG_CP_STAGE0_AMENDMENT1.sha256",
+       "693ef55d0f0f",
+       "unchanged",
+       "2026-12-03T19:24:29-08:00"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "halo_rigor",
+   "version": "0.1.0",
+   "check": "prereg.verify",
+   "title": "Pre-registration verify: PREREG_CP_STAGE0_AMENDMENT1.md",
+   "status": "FLAG",
+   "findings": [
+    {
+     "code": "PREREG_PIN_SUPERSEDED",
+     "severity": "info",
+     "message": "code/menu.py: pinned as 094c667e0937 in PREREG_CP_STAGE0.sha256, re-pinned as 15784624c222 in PREREG_CP_STAGE0_AMENDMENT1.sha256 (a documented amendment).",
+     "evidence": {}
+    },
+    {
+     "code": "PREREG_PIN_SUPERSEDED",
+     "severity": "info",
+     "message": "code/env.py: pinned as 9fb46d021fcf in PREREG_CP_STAGE0.sha256, re-pinned as 510dc8cee1a1 in PREREG_CP_STAGE0_AMENDMENT1.sha256 (a documented amendment).",
+     "evidence": {}
+    },
+    {
+     "code": "PREREG_PIN_SUPERSEDED",
+     "severity": "info",
+     "message": "code/assign_claims.py: pinned as 1756210316b5 in PREREG_CP_STAGE0.sha256, re-pinned as 34653e861c2c in PREREG_CP_STAGE0_AMENDMENT1.sha256 (a documented amendment).",
+     "evidence": {}
+    },
+    {
+     "code": "PREREG_PIN_SUPERSEDED",
+     "severity": "info",
+     "message": "code/check_set.py: pinned as 1d56efcdbf4d in PREREG_CP_STAGE0.sha256, re-pinned as fc4de6c5d7f7 in PREREG_CP_STAGE0_AMENDMENT1.sha256 (a documented amendment).",
+     "evidence": {}
+    },
+    {
+     "code": "PREREG_PIN_SUPERSEDED",
+     "severity": "info",
+     "message": "code/baselines.py: pinned as 15fd68c7eb5b in PREREG_CP_STAGE0.sha256, re-pinned as c968f843466d in PREREG_CP_STAGE0_AMENDMENT1.sha256 (a documented amendment).",
+     "evidence": {}
+    },
+    {
+     "code": "PREREG_PIN_SEALED_SKIPPED",
+     "severity": "info",
+     "message": "code/templates_final.py matches the sealed final-set pattern and was not opened.",
+     "evidence": {}
+    },
+    {
+     "code": "PREREG_EDITED_AFTER_RESULTS",
+     "severity": "high",
+     "message": "code/baselines.py no longer matches its pin in PREREG_CP_STAGE0_AMENDMENT1.sha256, and its last edit (2026-12-03T19:42:06.220-08:00) is after the first results file (2026-12-03T19:42:06.199-08:00).",
+     "evidence": {
+      "file": "assay_lab/cellpainting/code/baselines.py",
+      "edited": "2026-12-03T19:42:06.220-08:00",
+      "first_result": "2026-12-03T19:42:06.199-08:00"
+     }
+    },
+    {
+     "code": "PREREG_EDITED_AFTER_RESULTS",
+     "severity": "high",
+     "message": "code/freeze.py no longer matches its pin in PREREG_CP_STAGE0_AMENDMENT1.sha256, and its last edit (2026-12-03T19:46:21.903-08:00) is after the first results file (2026-12-03T19:42:06.199-08:00).",
+     "evidence": {
+      "file": "assay_lab/cellpainting/code/freeze.py",
+      "edited": "2026-12-03T19:46:21.903-08:00",
+      "first_result": "2026-12-03T19:42:06.199-08:00"
+     }
+    }
+   ],
+   "metrics": {
+    "stated_time": "2026-12-03T19:30:00-08:00",
+    "stated_text": "2026-12-03, about 19:30 PST",
+    "stated_minus_lock_min": 1.1,
+    "locked_at": "2026-12-03T19:28:54-08:00",
+    "lock_source": "'(hashed 2026-12-03T19:28:54-08:00)' comment in PREREG_CP_STAGE0_AMENDMENT1.sha256",
+    "prereg_locked_at": "2026-12-03T19:28:54-08:00",
+    "prereg_mtime": "2026-12-03T19:28:48-08:00",
+    "n_locks": 2,
+    "n_pinned": 28,
+    "n_changed": 2,
+    "n_results_files": 9,
+    "n_results_older_than_lock": 0,
+    "first_result_mtime": "2026-12-03T19:42:06-08:00",
+    "sealed_results_skipped": 0
+   },
+   "inputs": {
+    "prereg": "assay_lab/cellpainting/PREREG_CP_STAGE0_AMENDMENT1.md",
+    "locks": "PREREG_CP_STAGE0.sha256 (2026-12-03T19:12:03-08:00), PREREG_CP_STAGE0_AMENDMENT1.sha256 (2026-12-03T19:28:54-08:00)"
+   },
+   "notes": [
+    "Results ordering uses file mtimes; downloaded results carry download times, which can only make them look later, not earlier."
+   ],
+   "tables": [
+    {
+     "caption": "Pinned files (checked against their latest pin)",
+     "headers": [
+      "file",
+      "pinned in",
+      "pinned sha256",
+      "now",
+      "mtime"
+     ],
+     "rows": [
+      [
+       "PREREG_CP_STAGE0.md",
+       "PREREG_CP_STAGE0_AMENDMENT1.sha256",
+       "05b6973398f5",
+       "unchanged",
+       "2026-12-03T19:12:03-08:00"
+      ],
+      [
+       "code/build.py",
+       "PREREG_CP_STAGE0_AMENDMENT1.sha256",
+       "1606283fa385",
+       "unchanged",
+       "2026-12-03T19:06:11-08:00"
+      ],
+      [
+       "code/sources.py",
+       "PREREG_CP_STAGE0_AMENDMENT1.sha256",
+       "dd2a3821e18f",
+       "unchanged",
+       "2026-12-03T19:11:43-08:00"
+      ],
+      [
+       "code/make_cache.py",
+       "PREREG_CP_STAGE0_AMENDMENT1.sha256",
+       "28e5c879090d",
+       "unchanged",
+       "2026-12-03T18:48:17-08:00"
+      ],
+      [
+       "code/engine.py",
+       "PREREG_CP_STAGE0_AMENDMENT1.sha256",
+       "5047204923a9",
+       "unchanged",
+       "2026-12-03T18:51:01-08:00"
+      ],
+      [
+       "code/menu.py",
+       "PREREG_CP_STAGE0_AMENDMENT1.sha256",
+       "15784624c222",
+       "unchanged",
+       "2026-12-03T19:23:22-08:00"
+      ],
+      [
+       "code/env.py",
+       "PREREG_CP_STAGE0_AMENDMENT1.sha256",
+       "510dc8cee1a1",
+       "unchanged",
+       "2026-12-03T19:24:10-08:00"
+      ],
+      [
+       "code/assign_claims.py",
+       "PREREG_CP_STAGE0_AMENDMENT1.sha256",
+       "34653e861c2c",
+       "unchanged",
+       "2026-12-03T19:24:10-08:00"
+      ],
+      [
+       "code/check_set.py",
+       "PREREG_CP_STAGE0_AMENDMENT1.sha256",
+       "fc4de6c5d7f7",
+       "unchanged",
+       "2026-12-03T19:24:25-08:00"
+      ],
+      [
+       "code/baselines.py",
+       "PREREG_CP_STAGE0_AMENDMENT1.sha256",
+       "c968f843466d",
+       "CHANGED (now 81d1da562f22)",
+       "2026-12-03T19:42:06-08:00"
+      ],
+      [
+       "code/paraphrase.py",
+       "PREREG_CP_STAGE0_AMENDMENT1.sha256",
+       "4a2cbfc3b7df",
+       "unchanged",
+       "2026-12-03T19:02:32-08:00"
+      ],
+      [
+       "code/rules_baseline.py",
+       "PREREG_CP_STAGE0_AMENDMENT1.sha256",
+       "f71800006422",
+       "unchanged",
+       "2026-12-03T18:56:49-08:00"
+      ],
+      [
+       "code/templates_train.py",
+       "PREREG_CP_STAGE0_AMENDMENT1.sha256",
+       "e384516b528e",
+       "unchanged",
+       "2026-12-03T18:52:31-08:00"
+      ],
+      [
+       "code/templates_dev.py",
+       "PREREG_CP_STAGE0_AMENDMENT1.sha256",
+       "6bf05d38683e",
+       "unchanged",
+       "2026-12-03T18:58:58-08:00"
+      ],
+      [
+       "code/templates_final.py",
+       "PREREG_CP_STAGE0_AMENDMENT1.sha256",
+       "2ee55297afab",
+       "sealed: not opened",
+       ""
+      ],
+      [
+       "code/cpg_match.py",
+       "PREREG_CP_STAGE0.sha256",
+       "649f07fce9d1",
+       "unchanged",
+       "2026-12-03T19:05:04-08:00"
+      ],
+      [
+       "code/check_meta.py",
+       "PREREG_CP_STAGE0.sha256",
+       "d07ff9da5496",
+       "unchanged",
+       "2026-12-03T18:47:03-08:00"
+      ],
+      [
+       "PREREG_CP_STAGE0_AMENDMENT1.md",
+       "PREREG_CP_STAGE0_AMENDMENT1.sha256",
+       "9ceedc458f58",
+       "unchanged",
+       "2026-12-03T19:28:48-08:00"
+      ],
+      [
+       "code/proofs.py",
+       "PREREG_CP_STAGE0_AMENDMENT1.sha256",
+       "d70040f34c7e",
+       "unchanged",
+       "2026-12-03T19:22:56-08:00"
+      ],
+      [
+       "code/verify_recompute.py",
+       "PREREG_CP_STAGE0_AMENDMENT1.sha256",
+       "92698cbff2c8",
+       "unchanged",
+       "2026-12-03T19:28:01-08:00"
+      ],
+      [
+       "code/test_scorer_replay.py",
+       "PREREG_CP_STAGE0_AMENDMENT1.sha256",
+       "00585771a7b0",
+       "unchanged",
+       "2026-12-03T19:25:32-08:00"
+      ],
+      [
+       "code/train_selfcheck.py",
+       "PREREG_CP_STAGE0_AMENDMENT1.sha256",
+       "8b614487a012",
+       "unchanged",
+       "2026-12-03T19:25:44-08:00"
+      ],
+      [
+       "code/freeze.py",
+       "PREREG_CP_STAGE0_AMENDMENT1.sha256",
+       "4c0887d2a5e2",
+       "CHANGED (now 45fa6911e572)",
+       "2026-12-03T19:46:21-08:00"
+      ],
+      [
+       "runs/test_scorer_replay.json",
+       "PREREG_CP_STAGE0_AMENDMENT1.sha256",
+       "b55c0dc3da2f",
+       "unchanged",
+       "2026-12-03T19:25:32-08:00"
+      ],
+      [
+       "runs/train_selfcheck_v02.json",
+       "PREREG_CP_STAGE0_AMENDMENT1.sha256",
+       "98e4c4ba1d7e",
+       "unchanged",
+       "2026-12-03T19:25:46-08:00"
+      ],
+      [
+       "runs/check_train.json",
+       "PREREG_CP_STAGE0_AMENDMENT1.sha256",
+       "c34b3f3109a9",
+       "unchanged",
+       "2026-12-03T19:24:29-08:00"
+      ],
+      [
+       "cases/train_public.jsonl",
+       "PREREG_CP_STAGE0_AMENDMENT1.sha256",
+       "6c5be255dfc3",
+       "unchanged",
+       "2026-12-03T19:24:29-08:00"
+      ],
+      [
+       "cases/train_hidden.jsonl",
+       "PREREG_CP_STAGE0_AMENDMENT1.sha256",
+       "693ef55d0f0f",
+       "unchanged",
+       "2026-12-03T19:24:29-08:00"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "halo_rigor",
+   "version": "0.1.0",
+   "check": "prereg.verify",
+   "title": "Pre-registration verify: PREREG.md",
+   "status": "FLAG",
+   "findings": [
+    {
+     "code": "PREREG_STATED_TIME_AFTER_LOCK",
+     "severity": "medium",
+     "message": "the document says '2026-12-03 ~19:50 PST', 6 min after it was locked (2026-12-03T19:43:36-08:00). Times written inside documents are estimates; order events by lock records and logs, not by stated times.",
+     "evidence": {
+      "stated": "2026-12-03T19:50:00-08:00",
+      "locked": "2026-12-03T19:43:36-08:00",
+      "minutes": 6.4
+     }
+    }
+   ],
+   "metrics": {
+    "stated_time": "2026-12-03T19:50:00-08:00",
+    "stated_text": "2026-12-03 ~19:50 PST",
+    "stated_minus_lock_min": 6.4,
+    "locked_at": "2026-12-03T19:43:36-08:00",
+    "lock_source": "mtime of PREREG.sha256 (proxy: copying or touching the file changes it)",
+    "prereg_locked_at": "2026-12-03T19:43:36-08:00",
+    "prereg_mtime": "2026-12-03T19:43:36-08:00",
+    "n_locks": 1,
+    "n_pinned": 1,
+    "n_changed": 0,
+    "n_results_files": 3,
+    "n_results_older_than_lock": 0,
+    "first_result_mtime": "2026-12-03T19:45:19-08:00",
+    "sealed_results_skipped": 0
+   },
+   "inputs": {
+    "prereg": "assay_lab/growth_paraphrase_dev/PREREG.md",
+    "locks": "PREREG.sha256 (2026-12-03T19:43:36-08:00)"
+   },
+   "notes": [
+    "At least one lock time is a file mtime. mtimes survive normal editing but not copying, syncing or touching, so treat them as a weak record.",
+    "Results ordering uses file mtimes; downloaded results carry download times, which can only make them look later, not earlier."
+   ],
+   "tables": [
+    {
+     "caption": "Pinned files (checked against their latest pin)",
+     "headers": [
+      "file",
+      "pinned in",
+      "pinned sha256",
+      "now",
+      "mtime"
+     ],
+     "rows": [
+      [
+       "PREREG.md",
+       "PREREG.sha256",
+       "af12b818e4c4",
+       "unchanged",
+       "2026-12-03T19:43:36-08:00"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "halo_rigor",
+   "version": "0.1.0",
+   "check": "prereg.verify",
+   "title": "Pre-registration verify: PREREG_BASE_MEASUREMENT_2026-12-03.md",
+   "status": "FLAG",
+   "findings": [
+    {
+     "code": "PREREG_STATED_TIME_AFTER_LOCK",
+     "severity": "medium",
+     "message": "the document says '2026-12-03 ~20:10 PST', 20 min after it was locked (2026-12-03T19:50:13-08:00). Times written inside documents are estimates; order events by lock records and logs, not by stated times.",
+     "evidence": {
+      "stated": "2026-12-03T20:10:00-08:00",
+      "locked": "2026-12-03T19:50:13-08:00",
+      "minutes": 19.8
+     }
+    }
+   ],
+   "metrics": {
+    "stated_time": "2026-12-03T20:10:00-08:00",
+    "stated_text": "2026-12-03 ~20:10 PST",
+    "stated_minus_lock_min": 19.8,
+    "locked_at": "2026-12-03T20:24:57-08:00",
+    "lock_source": "'(hashed 2026-12-03T20:24:57-08:00)' comment in PREREG_BASE_MEASUREMENT_AMENDMENT1.sha256",
+    "prereg_locked_at": "2026-12-03T19:50:13-08:00",
+    "prereg_mtime": "2026-12-03T19:50:13-08:00",
+    "n_locks": 2,
+    "n_pinned": 16,
+    "n_changed": 0,
+    "n_results_files": 0,
+    "n_results_older_than_lock": 0,
+    "first_result_mtime": null,
+    "sealed_results_skipped": 0
+   },
+   "inputs": {
+    "prereg": "assay_lab/eval/PREREG_BASE_MEASUREMENT_2026-12-03.md",
+    "locks": "PREREG_BASE_MEASUREMENT_2026-12-03.sha256 (2026-12-03T19:50:13-08:00), PREREG_BASE_MEASUREMENT_AMENDMENT1.sha256 (2026-12-03T20:24:57-08:00)"
+   },
+   "notes": [
+    "At least one lock time is a file mtime. mtimes survive normal editing but not copying, syncing or touching, so treat them as a weak record."
+   ],
+   "tables": [
+    {
+     "caption": "Pinned files (checked against their latest pin)",
+     "headers": [
+      "file",
+      "pinned in",
+      "pinned sha256",
+      "now",
+      "mtime"
+     ],
+     "rows": [
+      [
+       "eval/PREREG_BASE_MEASUREMENT_2026-12-03.md",
+       "PREREG_BASE_MEASUREMENT_AMENDMENT1.sha256",
+       "23b2e5a3ff29",
+       "unchanged",
+       "2026-12-03T19:50:13-08:00"
+      ],
+      [
+       "eval/PREREG_BASE_MEASUREMENT_AMENDMENT1.md",
+       "PREREG_BASE_MEASUREMENT_AMENDMENT1.sha256",
+       "50d183254d0f",
+       "unchanged",
+       "2026-12-03T20:24:53-08:00"
+      ],
+      [
+       "cellpainting/code/fp8_patch.py",
+       "PREREG_BASE_MEASUREMENT_AMENDMENT1.sha256",
+       "9d62de5a3f36",
+       "unchanged",
+       "2026-12-03T19:58:03-08:00"
+      ],
+      [
+       "cellpainting/code/run_base.py",
+       "PREREG_BASE_MEASUREMENT_AMENDMENT1.sha256",
+       "7bd82059db16",
+       "unchanged",
+       "2026-12-03T19:59:33-08:00"
+      ],
+      [
+       "cellpainting/code/score_base.py",
+       "PREREG_BASE_MEASUREMENT_AMENDMENT1.sha256",
+       "636127dfd555",
+       "unchanged",
+       "2026-12-03T20:21:57-08:00"
+      ],
+      [
+       "cellpainting/code/fidelity_check.py",
+       "PREREG_BASE_MEASUREMENT_AMENDMENT1.sha256",
+       "b2e548d08ad0",
+       "unchanged",
+       "2026-12-03T20:02:50-08:00"
+      ],
+      [
+       "cellpainting/code/env.py",
+       "PREREG_BASE_MEASUREMENT_AMENDMENT1.sha256",
+       "510dc8cee1a1",
+       "unchanged",
+       "2026-12-03T19:24:10-08:00"
+      ],
+      [
+       "cellpainting/code/menu.py",
+       "PREREG_BASE_MEASUREMENT_AMENDMENT1.sha256",
+       "15784624c222",
+       "unchanged",
+       "2026-12-03T19:23:22-08:00"
+      ],
+      [
+       "cellpainting/runs/base_dev/subset_B.json",
+       "PREREG_BASE_MEASUREMENT_AMENDMENT1.sha256",
+       "0d0dc1f475bf",
+       "unchanged",
+       "2026-12-03T20:10:29-08:00"
+      ],
+      [
+       "cellpainting/runs/base_dev/fidelity/fp8.json",
+       "PREREG_BASE_MEASUREMENT_AMENDMENT1.sha256",
+       "513d03dc23d2",
+       "unchanged",
+       "2026-12-03T20:09:34-08:00"
+      ],
+      [
+       "eval/growth_base/run_growth_base.py",
+       "PREREG_BASE_MEASUREMENT_AMENDMENT1.sha256",
+       "90491169aacb",
+       "unchanged",
+       "2026-12-03T20:06:31-08:00"
+      ],
+      [
+       "eval/growth_base/chat_think.jinja",
+       "PREREG_BASE_MEASUREMENT_AMENDMENT1.sha256",
+       "27c0e0c88448",
+       "unchanged",
+       "2026-12-03T20:06:04-08:00"
+      ],
+      [
+       "eval/growth_base/summarize.py",
+       "PREREG_BASE_MEASUREMENT_AMENDMENT1.sha256",
+       "35193b321861",
+       "unchanged",
+       "2026-12-03T20:07:14-08:00"
+      ],
+      [
+       "overnight_assay/growth_stage0/growth.py",
+       "PREREG_BASE_MEASUREMENT_AMENDMENT1.sha256",
+       "1ab33e1ea8bb",
+       "unchanged",
+       "2026-12-03T19:32:59-08:00"
+      ],
+      [
+       "overnight_assay/growth_stage0/model_dev.py",
+       "PREREG_BASE_MEASUREMENT_AMENDMENT1.sha256",
+       "29fbb86dc846",
+       "unchanged",
+       "2026-12-03T19:34:34-08:00"
+      ],
+      [
+       "overnight_assay/chat.jinja",
+       "PREREG_BASE_MEASUREMENT_AMENDMENT1.sha256",
+       "ff1dfe032d83",
+       "unchanged",
+       "2026-12-02T22:46:18-08:00"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "halo_rigor",
+   "version": "0.1.0",
+   "check": "prereg.verify",
+   "title": "Pre-registration verify: PREREG_BASE_MEASUREMENT_AMENDMENT1.md",
+   "status": "PASS",
+   "findings": [],
+   "metrics": {
+    "stated_time": "2026-12-03T20:25:00-08:00",
+    "stated_text": "2026-12-03, about 20:25 PST",
+    "stated_minus_lock_min": 0.1,
+    "locked_at": "2026-12-03T20:24:57-08:00",
+    "lock_source": "'(hashed 2026-12-03T20:24:57-08:00)' comment in PREREG_BASE_MEASUREMENT_AMENDMENT1.sha256",
+    "prereg_locked_at": "2026-12-03T20:24:57-08:00",
+    "prereg_mtime": "2026-12-03T20:24:53-08:00",
+    "n_locks": 2,
+    "n_pinned": 16,
+    "n_changed": 0,
+    "n_results_files": 431,
+    "n_results_older_than_lock": 0,
+    "first_result_mtime": "2026-12-03T20:34:47-08:00",
+    "sealed_results_skipped": 0
+   },
+   "inputs": {
+    "prereg": "assay_lab/eval/PREREG_BASE_MEASUREMENT_AMENDMENT1.md",
+    "locks": "PREREG_BASE_MEASUREMENT_2026-12-03.sha256 (2026-12-03T19:50:13-08:00), PREREG_BASE_MEASUREMENT_AMENDMENT1.sha256 (2026-12-03T20:24:57-08:00)"
+   },
+   "notes": [
+    "At least one lock time is a file mtime. mtimes survive normal editing but not copying, syncing or touching, so treat them as a weak record.",
+    "Results ordering uses file mtimes; downloaded results carry download times, which can only make them look later, not earlier."
+   ],
+   "tables": [
+    {
+     "caption": "Pinned files (checked against their latest pin)",
+     "headers": [
+      "file",
+      "pinned in",
+      "pinned sha256",
+      "now",
+      "mtime"
+     ],
+     "rows": [
+      [
+       "eval/PREREG_BASE_MEASUREMENT_2026-12-03.md",
+       "PREREG_BASE_MEASUREMENT_AMENDMENT1.sha256",
+       "23b2e5a3ff29",
+       "unchanged",
+       "2026-12-03T19:50:13-08:00"
+      ],
+      [
+       "eval/PREREG_BASE_MEASUREMENT_AMENDMENT1.md",
+       "PREREG_BASE_MEASUREMENT_AMENDMENT1.sha256",
+       "50d183254d0f",
+       "unchanged",
+       "2026-12-03T20:24:53-08:00"
+      ],
+      [
+       "cellpainting/code/fp8_patch.py",
+       "PREREG_BASE_MEASUREMENT_AMENDMENT1.sha256",
+       "9d62de5a3f36",
+       "unchanged",
+       "2026-12-03T19:58:03-08:00"
+      ],
+      [
+       "cellpainting/code/run_base.py",
+       "PREREG_BASE_MEASUREMENT_AMENDMENT1.sha256",
+       "7bd82059db16",
+       "unchanged",
+       "2026-12-03T19:59:33-08:00"
+      ],
+      [
+       "cellpainting/code/score_base.py",
+       "PREREG_BASE_MEASUREMENT_AMENDMENT1.sha256",
+       "636127dfd555",
+       "unchanged",
+       "2026-12-03T20:21:57-08:00"
+      ],
+      [
+       "cellpainting/code/fidelity_check.py",
+       "PREREG_BASE_MEASUREMENT_AMENDMENT1.sha256",
+       "b2e548d08ad0",
+       "unchanged",
+       "2026-12-03T20:02:50-08:00"
+      ],
+      [
+       "cellpainting/code/env.py",
+       "PREREG_BASE_MEASUREMENT_AMENDMENT1.sha256",
+       "510dc8cee1a1",
+       "unchanged",
+       "2026-12-03T19:24:10-08:00"
+      ],
+      [
+       "cellpainting/code/menu.py",
+       "PREREG_BASE_MEASUREMENT_AMENDMENT1.sha256",
+       "15784624c222",
+       "unchanged",
+       "2026-12-03T19:23:22-08:00"
+      ],
+      [
+       "cellpainting/runs/base_dev/subset_B.json",
+       "PREREG_BASE_MEASUREMENT_AMENDMENT1.sha256",
+       "0d0dc1f475bf",
+       "unchanged",
+       "2026-12-03T20:10:29-08:00"
+      ],
+      [
+       "cellpainting/runs/base_dev/fidelity/fp8.json",
+       "PREREG_BASE_MEASUREMENT_AMENDMENT1.sha256",
+       "513d03dc23d2",
+       "unchanged",
+       "2026-12-03T20:09:34-08:00"
+      ],
+      [
+       "eval/growth_base/run_growth_base.py",
+       "PREREG_BASE_MEASUREMENT_AMENDMENT1.sha256",
+       "90491169aacb",
+       "unchanged",
+       "2026-12-03T20:06:31-08:00"
+      ],
+      [
+       "eval/growth_base/chat_think.jinja",
+       "PREREG_BASE_MEASUREMENT_AMENDMENT1.sha256",
+       "27c0e0c88448",
+       "unchanged",
+       "2026-12-03T20:06:04-08:00"
+      ],
+      [
+       "eval/growth_base/summarize.py",
+       "PREREG_BASE_MEASUREMENT_AMENDMENT1.sha256",
+       "35193b321861",
+       "unchanged",
+       "2026-12-03T20:07:14-08:00"
+      ],
+      [
+       "overnight_assay/growth_stage0/growth.py",
+       "PREREG_BASE_MEASUREMENT_AMENDMENT1.sha256",
+       "1ab33e1ea8bb",
+       "unchanged",
+       "2026-12-03T19:32:59-08:00"
+      ],
+      [
+       "overnight_assay/growth_stage0/model_dev.py",
+       "PREREG_BASE_MEASUREMENT_AMENDMENT1.sha256",
+       "29fbb86dc846",
+       "unchanged",
+       "2026-12-03T19:34:34-08:00"
+      ],
+      [
+       "overnight_assay/chat.jinja",
+       "PREREG_BASE_MEASUREMENT_AMENDMENT1.sha256",
+       "ff1dfe032d83",
+       "unchanged",
+       "2026-12-02T22:46:18-08:00"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "halo_rigor",
+   "version": "0.1.0",
+   "check": "prereg.verify",
+   "title": "Pre-registration verify: PREREG_LOCAL_SFT_DIAGNOSTIC_2026-12-04.md",
+   "status": "FLAG",
+   "findings": [
+    {
+     "code": "PREREG_STATED_TIME_AFTER_LOCK",
+     "severity": "medium",
+     "message": "the document says '2026-12-04 ~01:45 PST', 25 min after it was locked (2026-12-04T01:20:29-08:00). Times written inside documents are estimates; order events by lock records and logs, not by stated times.",
+     "evidence": {
+      "stated": "2026-12-04T01:45:00-08:00",
+      "locked": "2026-12-04T01:20:29-08:00",
+      "minutes": 24.5
+     }
+    }
+   ],
+   "metrics": {
+    "stated_time": "2026-12-04T01:45:00-08:00",
+    "stated_text": "2026-12-04 ~01:45 PST",
+    "stated_minus_lock_min": 24.5,
+    "locked_at": "2026-12-04T01:32:32-08:00",
+    "lock_source": "mtime of PREREG_LOCAL_SFT_DIAGNOSTIC_AMENDMENT1.sha256 (proxy: copying or touching the file changes it)",
+    "prereg_locked_at": "2026-12-04T01:20:29-08:00",
+    "prereg_mtime": "2026-12-04T01:20:29-08:00",
+    "n_locks": 2,
+    "n_pinned": 2,
+    "n_changed": 0,
+    "n_results_files": 0,
+    "n_results_older_than_lock": 0,
+    "first_result_mtime": null,
+    "sealed_results_skipped": 0
+   },
+   "inputs": {
+    "prereg": "assay_lab/eval/PREREG_LOCAL_SFT_DIAGNOSTIC_2026-12-04.md",
+    "locks": "PREREG_LOCAL_SFT_DIAGNOSTIC_2026-12-04.sha256 (2026-12-04T01:20:29-08:00), PREREG_LOCAL_SFT_DIAGNOSTIC_AMENDMENT1.sha256 (2026-12-04T01:32:32-08:00)"
+   },
+   "notes": [
+    "At least one lock time is a file mtime. mtimes survive normal editing but not copying, syncing or touching, so treat them as a weak record."
+   ],
+   "tables": [
+    {
+     "caption": "Pinned files (checked against their latest pin)",
+     "headers": [
+      "file",
+      "pinned in",
+      "pinned sha256",
+      "now",
+      "mtime"
+     ],
+     "rows": [
+      [
+       "PREREG_LOCAL_SFT_DIAGNOSTIC_2026-12-04.md",
+       "PREREG_LOCAL_SFT_DIAGNOSTIC_2026-12-04.sha256",
+       "102b8d592c6c",
+       "unchanged",
+       "2026-12-04T01:20:29-08:00"
+      ],
+      [
+       "PREREG_LOCAL_SFT_DIAGNOSTIC_AMENDMENT1.md",
+       "PREREG_LOCAL_SFT_DIAGNOSTIC_AMENDMENT1.sha256",
+       "895bc0d83043",
+       "unchanged",
+       "2026-12-04T01:32:25-08:00"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "halo_rigor",
+   "version": "0.1.0",
+   "check": "prereg.verify",
+   "title": "Pre-registration verify: PREREG_LOCAL_SFT_DIAGNOSTIC_AMENDMENT1.md",
+   "status": "FLAG",
+   "findings": [
+    {
+     "code": "PREREG_STATED_TIME_AFTER_LOCK",
+     "severity": "medium",
+     "message": "the document says '2026-12-04 ~01:40 PST', 7 min after it was locked (2026-12-04T01:32:32-08:00). Times written inside documents are estimates; order events by lock records and logs, not by stated times.",
+     "evidence": {
+      "stated": "2026-12-04T01:40:00-08:00",
+      "locked": "2026-12-04T01:32:32-08:00",
+      "minutes": 7.5
+     }
+    }
+   ],
+   "metrics": {
+    "stated_time": "2026-12-04T01:40:00-08:00",
+    "stated_text": "2026-12-04 ~01:40 PST",
+    "stated_minus_lock_min": 7.5,
+    "locked_at": "2026-12-04T01:32:32-08:00",
+    "lock_source": "mtime of PREREG_LOCAL_SFT_DIAGNOSTIC_AMENDMENT1.sha256 (proxy: copying or touching the file changes it)",
+    "prereg_locked_at": "2026-12-04T01:32:32-08:00",
+    "prereg_mtime": "2026-12-04T01:32:25-08:00",
+    "n_locks": 2,
+    "n_pinned": 2,
+    "n_changed": 0,
+    "n_results_files": 8,
+    "n_results_older_than_lock": 0,
+    "first_result_mtime": "2026-12-04T01:37:01-08:00",
+    "sealed_results_skipped": 0
+   },
+   "inputs": {
+    "prereg": "assay_lab/eval/PREREG_LOCAL_SFT_DIAGNOSTIC_AMENDMENT1.md",
+    "locks": "PREREG_LOCAL_SFT_DIAGNOSTIC_2026-12-04.sha256 (2026-12-04T01:20:29-08:00), PREREG_LOCAL_SFT_DIAGNOSTIC_AMENDMENT1.sha256 (2026-12-04T01:32:32-08:00)"
+   },
+   "notes": [
+    "At least one lock time is a file mtime. mtimes survive normal editing but not copying, syncing or touching, so treat them as a weak record.",
+    "Results ordering uses file mtimes; downloaded results carry download times, which can only make them look later, not earlier."
+   ],
+   "tables": [
+    {
+     "caption": "Pinned files (checked against their latest pin)",
+     "headers": [
+      "file",
+      "pinned in",
+      "pinned sha256",
+      "now",
+      "mtime"
+     ],
+     "rows": [
+      [
+       "PREREG_LOCAL_SFT_DIAGNOSTIC_2026-12-04.md",
+       "PREREG_LOCAL_SFT_DIAGNOSTIC_2026-12-04.sha256",
+       "102b8d592c6c",
+       "unchanged",
+       "2026-12-04T01:20:29-08:00"
+      ],
+      [
+       "PREREG_LOCAL_SFT_DIAGNOSTIC_AMENDMENT1.md",
+       "PREREG_LOCAL_SFT_DIAGNOSTIC_AMENDMENT1.sha256",
+       "895bc0d83043",
+       "unchanged",
+       "2026-12-04T01:32:25-08:00"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "halo_rigor",
+   "version": "0.1.0",
+   "check": "prereg.verify",
+   "title": "Pre-registration verify: PREREG_STAGE1_MODAL_2026-12-04.md",
+   "status": "FLAG",
+   "findings": [
+    {
+     "code": "PREREG_STATED_TIME_AFTER_LOCK",
+     "severity": "medium",
+     "message": "the document says '2026-12-04 ~02:05 PST', 39 min after it was locked (2026-12-04T01:26:29-08:00). Times written inside documents are estimates; order events by lock records and logs, not by stated times.",
+     "evidence": {
+      "stated": "2026-12-04T02:05:00-08:00",
+      "locked": "2026-12-04T01:26:29-08:00",
+      "minutes": 38.5
+     }
+    }
+   ],
+   "metrics": {
+    "stated_time": "2026-12-04T02:05:00-08:00",
+    "stated_text": "2026-12-04 ~02:05 PST",
+    "stated_minus_lock_min": 38.5,
+    "locked_at": "2026-12-04T01:51:34-08:00",
+    "lock_source": "mtime of PREREG_STAGE1_MODAL_AMENDMENT3_RUNAGENT.sha256 (proxy: copying or touching the file changes it)",
+    "prereg_locked_at": "2026-12-04T01:26:29-08:00",
+    "prereg_mtime": "2026-12-04T01:26:29-08:00",
+    "n_locks": 4,
+    "n_pinned": 4,
+    "n_changed": 0,
+    "n_results_files": 0,
+    "n_results_older_than_lock": 0,
+    "first_result_mtime": null,
+    "sealed_results_skipped": 0
+   },
+   "inputs": {
+    "prereg": "assay_lab/eval/PREREG_STAGE1_MODAL_2026-12-04.md",
+    "locks": "PREREG_STAGE1_MODAL_2026-12-04.sha256 (2026-12-04T01:26:29-08:00), PREREG_STAGE1_MODAL_AMENDMENT1.sha256 (2026-12-04T01:48:24-08:00), PREREG_STAGE1_MODAL_AMENDMENT2_RUNAGENT.sha256 (2026-12-04T01:49:59-08:00), PREREG_STAGE1_MODAL_AMENDMENT3_RUNAGENT.sha256 (2026-12-04T01:51:34-08:00)"
+   },
+   "notes": [
+    "At least one lock time is a file mtime. mtimes survive normal editing but not copying, syncing or touching, so treat them as a weak record."
+   ],
+   "tables": [
+    {
+     "caption": "Pinned files (checked against their latest pin)",
+     "headers": [
+      "file",
+      "pinned in",
+      "pinned sha256",
+      "now",
+      "mtime"
+     ],
+     "rows": [
+      [
+       "PREREG_STAGE1_MODAL_2026-12-04.md",
+       "PREREG_STAGE1_MODAL_2026-12-04.sha256",
+       "6380cd433227",
+       "unchanged",
+       "2026-12-04T01:26:29-08:00"
+      ],
+      [
+       "PREREG_STAGE1_MODAL_AMENDMENT1.md",
+       "PREREG_STAGE1_MODAL_AMENDMENT1.sha256",
+       "3c2dd5317a62",
+       "unchanged",
+       "2026-12-04T01:48:24-08:00"
+      ],
+      [
+       "PREREG_STAGE1_MODAL_AMENDMENT2_RUNAGENT.md",
+       "PREREG_STAGE1_MODAL_AMENDMENT2_RUNAGENT.sha256",
+       "b231746f3387",
+       "unchanged",
+       "2026-12-04T01:49:55-08:00"
+      ],
+      [
+       "PREREG_STAGE1_MODAL_AMENDMENT3_RUNAGENT.md",
+       "PREREG_STAGE1_MODAL_AMENDMENT3_RUNAGENT.sha256",
+       "0f1e4938e01d",
+       "unchanged",
+       "2026-12-04T01:51:34-08:00"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "halo_rigor",
+   "version": "0.1.0",
+   "check": "prereg.verify",
+   "title": "Pre-registration verify: PREREG_STAGE1_MODAL_AMENDMENT1.md",
+   "status": "FLAG",
+   "findings": [
+    {
+     "code": "PREREG_STATED_TIME_AFTER_LOCK",
+     "severity": "medium",
+     "message": "the document says '2026-12-04 ~02:20 PST', 32 min after it was locked (2026-12-04T01:48:24-08:00). Times written inside documents are estimates; order events by lock records and logs, not by stated times.",
+     "evidence": {
+      "stated": "2026-12-04T02:20:00-08:00",
+      "locked": "2026-12-04T01:48:24-08:00",
+      "minutes": 31.6
+     }
+    }
+   ],
+   "metrics": {
+    "stated_time": "2026-12-04T02:20:00-08:00",
+    "stated_text": "2026-12-04 ~02:20 PST",
+    "stated_minus_lock_min": 31.6,
+    "locked_at": "2026-12-04T01:51:34-08:00",
+    "lock_source": "mtime of PREREG_STAGE1_MODAL_AMENDMENT3_RUNAGENT.sha256 (proxy: copying or touching the file changes it)",
+    "prereg_locked_at": "2026-12-04T01:48:24-08:00",
+    "prereg_mtime": "2026-12-04T01:48:24-08:00",
+    "n_locks": 4,
+    "n_pinned": 4,
+    "n_changed": 0,
+    "n_results_files": 0,
+    "n_results_older_than_lock": 0,
+    "first_result_mtime": null,
+    "sealed_results_skipped": 0
+   },
+   "inputs": {
+    "prereg": "assay_lab/eval/PREREG_STAGE1_MODAL_AMENDMENT1.md",
+    "locks": "PREREG_STAGE1_MODAL_2026-12-04.sha256 (2026-12-04T01:26:29-08:00), PREREG_STAGE1_MODAL_AMENDMENT1.sha256 (2026-12-04T01:48:24-08:00), PREREG_STAGE1_MODAL_AMENDMENT2_RUNAGENT.sha256 (2026-12-04T01:49:59-08:00), PREREG_STAGE1_MODAL_AMENDMENT3_RUNAGENT.sha256 (2026-12-04T01:51:34-08:00)"
+   },
+   "notes": [
+    "At least one lock time is a file mtime. mtimes survive normal editing but not copying, syncing or touching, so treat them as a weak record."
+   ],
+   "tables": [
+    {
+     "caption": "Pinned files (checked against their latest pin)",
+     "headers": [
+      "file",
+      "pinned in",
+      "pinned sha256",
+      "now",
+      "mtime"
+     ],
+     "rows": [
+      [
+       "PREREG_STAGE1_MODAL_2026-12-04.md",
+       "PREREG_STAGE1_MODAL_2026-12-04.sha256",
+       "6380cd433227",
+       "unchanged",
+       "2026-12-04T01:26:29-08:00"
+      ],
+      [
+       "PREREG_STAGE1_MODAL_AMENDMENT1.md",
+       "PREREG_STAGE1_MODAL_AMENDMENT1.sha256",
+       "3c2dd5317a62",
+       "unchanged",
+       "2026-12-04T01:48:24-08:00"
+      ],
+      [
+       "PREREG_STAGE1_MODAL_AMENDMENT2_RUNAGENT.md",
+       "PREREG_STAGE1_MODAL_AMENDMENT2_RUNAGENT.sha256",
+       "b231746f3387",
+       "unchanged",
+       "2026-12-04T01:49:55-08:00"
+      ],
+      [
+       "PREREG_STAGE1_MODAL_AMENDMENT3_RUNAGENT.md",
+       "PREREG_STAGE1_MODAL_AMENDMENT3_RUNAGENT.sha256",
+       "0f1e4938e01d",
+       "unchanged",
+       "2026-12-04T01:51:34-08:00"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "halo_rigor",
+   "version": "0.1.0",
+   "check": "prereg.verify",
+   "title": "Pre-registration verify: PREREG_STAGE1_MODAL_AMENDMENT2_RUNAGENT.md",
+   "status": "PASS",
+   "findings": [],
+   "metrics": {
+    "stated_time": "2026-12-04T01:52:00-08:00",
+    "stated_text": "2026-12-04 ~01:52 PST",
+    "stated_minus_lock_min": 2.0,
+    "locked_at": "2026-12-04T01:51:34-08:00",
+    "lock_source": "mtime of PREREG_STAGE1_MODAL_AMENDMENT3_RUNAGENT.sha256 (proxy: copying or touching the file changes it)",
+    "prereg_locked_at": "2026-12-04T01:49:59-08:00",
+    "prereg_mtime": "2026-12-04T01:49:55-08:00",
+    "n_locks": 4,
+    "n_pinned": 4,
+    "n_changed": 0,
+    "n_results_files": 0,
+    "n_results_older_than_lock": 0,
+    "first_result_mtime": null,
+    "sealed_results_skipped": 0
+   },
+   "inputs": {
+    "prereg": "assay_lab/eval/PREREG_STAGE1_MODAL_AMENDMENT2_RUNAGENT.md",
+    "locks": "PREREG_STAGE1_MODAL_2026-12-04.sha256 (2026-12-04T01:26:29-08:00), PREREG_STAGE1_MODAL_AMENDMENT1.sha256 (2026-12-04T01:48:24-08:00), PREREG_STAGE1_MODAL_AMENDMENT2_RUNAGENT.sha256 (2026-12-04T01:49:59-08:00), PREREG_STAGE1_MODAL_AMENDMENT3_RUNAGENT.sha256 (2026-12-04T01:51:34-08:00)"
+   },
+   "notes": [
+    "At least one lock time is a file mtime. mtimes survive normal editing but not copying, syncing or touching, so treat them as a weak record."
+   ],
+   "tables": [
+    {
+     "caption": "Pinned files (checked against their latest pin)",
+     "headers": [
+      "file",
+      "pinned in",
+      "pinned sha256",
+      "now",
+      "mtime"
+     ],
+     "rows": [
+      [
+       "PREREG_STAGE1_MODAL_2026-12-04.md",
+       "PREREG_STAGE1_MODAL_2026-12-04.sha256",
+       "6380cd433227",
+       "unchanged",
+       "2026-12-04T01:26:29-08:00"
+      ],
+      [
+       "PREREG_STAGE1_MODAL_AMENDMENT1.md",
+       "PREREG_STAGE1_MODAL_AMENDMENT1.sha256",
+       "3c2dd5317a62",
+       "unchanged",
+       "2026-12-04T01:48:24-08:00"
+      ],
+      [
+       "PREREG_STAGE1_MODAL_AMENDMENT2_RUNAGENT.md",
+       "PREREG_STAGE1_MODAL_AMENDMENT2_RUNAGENT.sha256",
+       "b231746f3387",
+       "unchanged",
+       "2026-12-04T01:49:55-08:00"
+      ],
+      [
+       "PREREG_STAGE1_MODAL_AMENDMENT3_RUNAGENT.md",
+       "PREREG_STAGE1_MODAL_AMENDMENT3_RUNAGENT.sha256",
+       "0f1e4938e01d",
+       "unchanged",
+       "2026-12-04T01:51:34-08:00"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "halo_rigor",
+   "version": "0.1.0",
+   "check": "prereg.verify",
+   "title": "Pre-registration verify: PREREG_STAGE1_MODAL_AMENDMENT3_RUNAGENT.md",
+   "status": "FLAG",
+   "findings": [
+    {
+     "code": "PREREG_STATED_TIME_AFTER_LOCK",
+     "severity": "medium",
+     "message": "the document says '2026-12-04 ~02:00 PST', 8 min after it was locked (2026-12-04T01:51:34-08:00). Times written inside documents are estimates; order events by lock records and logs, not by stated times.",
+     "evidence": {
+      "stated": "2026-12-04T02:00:00-08:00",
+      "locked": "2026-12-04T01:51:34-08:00",
+      "minutes": 8.4
+     }
+    }
+   ],
+   "metrics": {
+    "stated_time": "2026-12-04T02:00:00-08:00",
+    "stated_text": "2026-12-04 ~02:00 PST",
+    "stated_minus_lock_min": 8.4,
+    "locked_at": "2026-12-04T01:51:34-08:00",
+    "lock_source": "mtime of PREREG_STAGE1_MODAL_AMENDMENT3_RUNAGENT.sha256 (proxy: copying or touching the file changes it)",
+    "prereg_locked_at": "2026-12-04T01:51:34-08:00",
+    "prereg_mtime": "2026-12-04T01:51:34-08:00",
+    "n_locks": 4,
+    "n_pinned": 4,
+    "n_changed": 0,
+    "n_results_files": 9122,
+    "n_results_older_than_lock": 0,
+    "first_result_mtime": "2026-12-04T11:06:45-08:00",
+    "sealed_results_skipped": 0
+   },
+   "inputs": {
+    "prereg": "assay_lab/eval/PREREG_STAGE1_MODAL_AMENDMENT3_RUNAGENT.md",
+    "locks": "PREREG_STAGE1_MODAL_2026-12-04.sha256 (2026-12-04T01:26:29-08:00), PREREG_STAGE1_MODAL_AMENDMENT1.sha256 (2026-12-04T01:48:24-08:00), PREREG_STAGE1_MODAL_AMENDMENT2_RUNAGENT.sha256 (2026-12-04T01:49:59-08:00), PREREG_STAGE1_MODAL_AMENDMENT3_RUNAGENT.sha256 (2026-12-04T01:51:34-08:00)"
+   },
+   "notes": [
+    "At least one lock time is a file mtime. mtimes survive normal editing but not copying, syncing or touching, so treat them as a weak record.",
+    "Results ordering uses file mtimes; downloaded results carry download times, which can only make them look later, not earlier."
+   ],
+   "tables": [
+    {
+     "caption": "Pinned files (checked against their latest pin)",
+     "headers": [
+      "file",
+      "pinned in",
+      "pinned sha256",
+      "now",
+      "mtime"
+     ],
+     "rows": [
+      [
+       "PREREG_STAGE1_MODAL_2026-12-04.md",
+       "PREREG_STAGE1_MODAL_2026-12-04.sha256",
+       "6380cd433227",
+       "unchanged",
+       "2026-12-04T01:26:29-08:00"
+      ],
+      [
+       "PREREG_STAGE1_MODAL_AMENDMENT1.md",
+       "PREREG_STAGE1_MODAL_AMENDMENT1.sha256",
+       "3c2dd5317a62",
+       "unchanged",
+       "2026-12-04T01:48:24-08:00"
+      ],
+      [
+       "PREREG_STAGE1_MODAL_AMENDMENT2_RUNAGENT.md",
+       "PREREG_STAGE1_MODAL_AMENDMENT2_RUNAGENT.sha256",
+       "b231746f3387",
+       "unchanged",
+       "2026-12-04T01:49:55-08:00"
+      ],
+      [
+       "PREREG_STAGE1_MODAL_AMENDMENT3_RUNAGENT.md",
+       "PREREG_STAGE1_MODAL_AMENDMENT3_RUNAGENT.sha256",
+       "0f1e4938e01d",
+       "unchanged",
+       "2026-12-04T01:51:34-08:00"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "halo_rigor",
+   "version": "0.1.0",
+   "check": "prereg.verify",
+   "title": "Pre-registration verify: PREREG_J_VS_C_3SEED_2026-12-04.md",
+   "status": "PASS",
+   "findings": [],
+   "metrics": {
+    "stated_time": "2026-12-04T10:43:04-08:00",
+    "stated_text": "2026-12-04 10:43:04 PST",
+    "stated_minus_lock_min": -0.0,
+    "locked_at": "2026-12-04T10:43:04-08:00",
+    "lock_source": "mtime of PREREG_J_VS_C_3SEED_2026-12-04.sha256 (proxy: copying or touching the file changes it)",
+    "prereg_locked_at": "2026-12-04T10:43:04-08:00",
+    "prereg_mtime": "2026-12-04T10:43:04-08:00",
+    "n_locks": 1,
+    "n_pinned": 1,
+    "n_changed": 0,
+    "n_results_files": 0,
+    "n_results_older_than_lock": 0,
+    "first_result_mtime": null,
+    "sealed_results_skipped": 0
+   },
+   "inputs": {
+    "prereg": "assay_lab/eval/PREREG_J_VS_C_3SEED_2026-12-04.md",
+    "locks": "PREREG_J_VS_C_3SEED_2026-12-04.sha256 (2026-12-04T10:43:04-08:00)"
+   },
+   "notes": [
+    "At least one lock time is a file mtime. mtimes survive normal editing but not copying, syncing or touching, so treat them as a weak record."
+   ],
+   "tables": [
+    {
+     "caption": "Pinned files (checked against their latest pin)",
+     "headers": [
+      "file",
+      "pinned in",
+      "pinned sha256",
+      "now",
+      "mtime"
+     ],
+     "rows": [
+      [
+       "PREREG_J_VS_C_3SEED_2026-12-04.md",
+       "PREREG_J_VS_C_3SEED_2026-12-04.sha256",
+       "3ca0b9a44aa0",
+       "unchanged",
+       "2026-12-04T10:43:04-08:00"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "halo_rigor",
+   "version": "0.1.0",
+   "check": "prereg.verify",
+   "title": "Pre-registration verify: PREREG_GROWTH_REPAIR_2026-12-04.md",
+   "status": "PASS",
+   "findings": [],
+   "metrics": {
+    "stated_time": "2026-12-04T10:42:40-08:00",
+    "stated_text": "2026-12-04 10:42:40 PST",
+    "stated_minus_lock_min": -0.1,
+    "locked_at": "2026-12-04T10:42:46-08:00",
+    "lock_source": "mtime of PREREG_GROWTH_REPAIR_2026-12-04.sha256 (proxy: copying or touching the file changes it)",
+    "prereg_locked_at": "2026-12-04T10:42:46-08:00",
+    "prereg_mtime": "2026-12-04T10:42:46-08:00",
+    "n_locks": 1,
+    "n_pinned": 1,
+    "n_changed": 0,
+    "n_results_files": 0,
+    "n_results_older_than_lock": 0,
+    "first_result_mtime": null,
+    "sealed_results_skipped": 0
+   },
+   "inputs": {
+    "prereg": "assay_lab/eval/PREREG_GROWTH_REPAIR_2026-12-04.md",
+    "locks": "PREREG_GROWTH_REPAIR_2026-12-04.sha256 (2026-12-04T10:42:46-08:00)"
+   },
+   "notes": [
+    "At least one lock time is a file mtime. mtimes survive normal editing but not copying, syncing or touching, so treat them as a weak record."
+   ],
+   "tables": [
+    {
+     "caption": "Pinned files (checked against their latest pin)",
+     "headers": [
+      "file",
+      "pinned in",
+      "pinned sha256",
+      "now",
+      "mtime"
+     ],
+     "rows": [
+      [
+       "PREREG_GROWTH_REPAIR_2026-12-04.md",
+       "PREREG_GROWTH_REPAIR_2026-12-04.sha256",
+       "9bf037a897c7",
+       "unchanged",
+       "2026-12-04T10:42:46-08:00"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "halo_rigor",
+   "version": "0.1.0",
+   "check": "recipe",
+   "title": "Halo recipe: arm G, seed 20261202 (halo_config.yaml)",
+   "status": "PASS",
+   "findings": [],
+   "metrics": {
+    "datasets": [
+     "overnight_assay/growth_stage0/train/sft.jsonl"
+    ],
+    "rows": 492,
+    "epochs": 2,
+    "per_device_train_batch_size": 4,
+    "gradient_accumulation_steps": 4,
+    "world_size_assumed": 1,
+    "expected_optimizer_updates": 62,
+    "max_length": 1024,
+    "seed": 20261202,
+    "log": {
+     "num_examples": 492,
+     "num_epochs": 2,
+     "update_steps_per_epoch": 31,
+     "total_optimization_steps": 62,
+     "total_train_batch_size": 16,
+     "gradient_accumulation_steps": 4,
+     "trainable_parameters": 43646976,
+     "filtered_out": [
+      [
+       0,
+       592
+      ]
+     ],
+     "final_train_runtime": 99.48,
+     "final_train_loss": 0.131,
+     "final_num_unmasked_output_tokens_seen": 39164.0,
+     "final_num_attended_tokens_seen": 540500.0,
+     "final_epoch": 2.0
+    }
+   },
+   "inputs": {
+    "recipe": "assay_lab/modal/results/runs/G_s20261202_meta/halo_config.yaml",
+    "run_log": "assay_lab/modal/results/logs/G_s20261202.log"
+   },
+   "notes": [
+    "Expected updates use HF Trainer arithmetic: epochs x ceil(ceil(rows / (batch x world)) / grad_accum)."
+   ],
+   "tables": [
+    {
+     "caption": "Datasets",
+     "headers": [
+      "dataset (recipe)",
+      "read from",
+      "rows"
+     ],
+     "rows": [
+      [
+       "overnight_assay/growth_stage0/train/sft.jsonl",
+       "(as written)",
+       492
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "halo_rigor",
+   "version": "0.1.0",
+   "check": "leakage.inferability",
+   "title": "Target inferability: sft.jsonl",
+   "status": "PASS",
+   "findings": [],
+   "metrics": {
+    "n_rows": 492,
+    "exact": {
+     "unique_prompts": 492,
+     "conflicting_prompts": 0,
+     "rows_in_conflict": 0,
+     "irreducible_error_rows": 0,
+     "prompt_only_ceiling": 1.0
+    },
+    "normalized": {
+     "unique_prompts": 492,
+     "conflicting_prompts": 0,
+     "rows_in_conflict": 0,
+     "irreducible_error_rows": 0,
+     "prompt_only_ceiling": 1.0
+    }
+   },
+   "inputs": {},
+   "notes": [
+    "Prompts are compared exactly and after normalisation (Unicode NFKC, case folding, whitespace). Targets are compared as canonical JSON when they parse as JSON."
+   ],
+   "tables": []
+  },
+  {
+   "tool": "halo_rigor",
+   "version": "0.1.0",
+   "check": "recipe",
+   "title": "Halo recipe: arm C, seed 20261202 (halo_config.yaml)",
+   "status": "PASS",
+   "findings": [],
+   "metrics": {
+    "datasets": [
+     "assay_lab/cellpainting/sft/executor_variant/sft_singleturn.jsonl"
+    ],
+    "rows": 1080,
+    "epochs": 2,
+    "per_device_train_batch_size": 4,
+    "gradient_accumulation_steps": 4,
+    "world_size_assumed": 1,
+    "expected_optimizer_updates": 136,
+    "max_length": 3072,
+    "seed": 20261202,
+    "log": {
+     "num_examples": 1080,
+     "num_epochs": 2,
+     "update_steps_per_epoch": 68,
+     "total_optimization_steps": 136,
+     "total_train_batch_size": 16,
+     "gradient_accumulation_steps": 4,
+     "trainable_parameters": 43646976,
+     "filtered_out": [
+      [
+       0,
+       1180
+      ]
+     ],
+     "final_train_runtime": 516.4,
+     "final_train_loss": 0.1096,
+     "final_num_unmasked_output_tokens_seen": 70502.0,
+     "final_num_attended_tokens_seen": 4197000.0,
+     "final_epoch": 2.0
+    }
+   },
+   "inputs": {
+    "recipe": "assay_lab/modal/results/runs/C_s20261202_meta/halo_config.yaml",
+    "run_log": "assay_lab/modal/results/logs/C_s20261202.log"
+   },
+   "notes": [
+    "Expected updates use HF Trainer arithmetic: epochs x ceil(ceil(rows / (batch x world)) / grad_accum)."
+   ],
+   "tables": [
+    {
+     "caption": "Datasets",
+     "headers": [
+      "dataset (recipe)",
+      "read from",
+      "rows"
+     ],
+     "rows": [
+      [
+       "assay_lab/cellpainting/sft/executor_variant/sft_singleturn.jsonl",
+       "(as written)",
+       1080
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "halo_rigor",
+   "version": "0.1.0",
+   "check": "leakage.inferability",
+   "title": "Target inferability: sft_singleturn.jsonl",
+   "status": "PASS",
+   "findings": [],
+   "metrics": {
+    "n_rows": 1080,
+    "exact": {
+     "unique_prompts": 885,
+     "conflicting_prompts": 0,
+     "rows_in_conflict": 0,
+     "irreducible_error_rows": 0,
+     "prompt_only_ceiling": 1.0
+    },
+    "normalized": {
+     "unique_prompts": 885,
+     "conflicting_prompts": 0,
+     "rows_in_conflict": 0,
+     "irreducible_error_rows": 0,
+     "prompt_only_ceiling": 1.0
+    }
+   },
+   "inputs": {},
+   "notes": [
+    "Prompts are compared exactly and after normalisation (Unicode NFKC, case folding, whitespace). Targets are compared as canonical JSON when they parse as JSON."
+   ],
+   "tables": []
+  },
+  {
+   "tool": "halo_rigor",
+   "version": "0.1.0",
+   "check": "recipe",
+   "title": "Halo recipe: arm J, seed 20261202 (halo_config.yaml)",
+   "status": "PASS",
+   "findings": [],
+   "metrics": {
+    "datasets": [
+     "overnight_assay/growth_stage0/train/sft.jsonl",
+     "assay_lab/cellpainting/sft/executor_variant/sft_singleturn.jsonl"
+    ],
+    "rows": 1572,
+    "epochs": 2,
+    "per_device_train_batch_size": 4,
+    "gradient_accumulation_steps": 4,
+    "world_size_assumed": 1,
+    "expected_optimizer_updates": 198,
+    "max_length": 3072,
+    "seed": 20261202,
+    "log": {
+     "num_examples": 1572,
+     "num_epochs": 2,
+     "update_steps_per_epoch": 99,
+     "total_optimization_steps": 198,
+     "total_train_batch_size": 16,
+     "gradient_accumulation_steps": 4,
+     "trainable_parameters": 43646976,
+     "filtered_out": [
+      [
+       0,
+       1672
+      ]
+     ],
+     "final_train_runtime": 712.9,
+     "final_train_loss": 0.06686,
+     "final_num_unmasked_output_tokens_seen": 109666.0,
+     "final_num_attended_tokens_seen": 4738000.0,
+     "final_epoch": 2.0
+    }
+   },
+   "inputs": {
+    "recipe": "assay_lab/modal/results/runs/J_s20261202_meta/halo_config.yaml",
+    "run_log": "assay_lab/modal/results/logs/J_s20261202.log"
+   },
+   "notes": [
+    "Expected updates use HF Trainer arithmetic: epochs x ceil(ceil(rows / (batch x world)) / grad_accum)."
+   ],
+   "tables": [
+    {
+     "caption": "Datasets",
+     "headers": [
+      "dataset (recipe)",
+      "read from",
+      "rows"
+     ],
+     "rows": [
+      [
+       "overnight_assay/growth_stage0/train/sft.jsonl",
+       "(as written)",
+       492
+      ],
+      [
+       "assay_lab/cellpainting/sft/executor_variant/sft_singleturn.jsonl",
+       "(as written)",
+       1080
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "halo_rigor",
+   "version": "0.1.0",
+   "check": "leakage.inferability",
+   "title": "Target inferability: sft.jsonl",
+   "status": "PASS",
+   "findings": [],
+   "metrics": {
+    "n_rows": 492,
+    "exact": {
+     "unique_prompts": 492,
+     "conflicting_prompts": 0,
+     "rows_in_conflict": 0,
+     "irreducible_error_rows": 0,
+     "prompt_only_ceiling": 1.0
+    },
+    "normalized": {
+     "unique_prompts": 492,
+     "conflicting_prompts": 0,
+     "rows_in_conflict": 0,
+     "irreducible_error_rows": 0,
+     "prompt_only_ceiling": 1.0
+    }
+   },
+   "inputs": {},
+   "notes": [
+    "Prompts are compared exactly and after normalisation (Unicode NFKC, case folding, whitespace). Targets are compared as canonical JSON when they parse as JSON."
+   ],
+   "tables": []
+  },
+  {
+   "tool": "halo_rigor",
+   "version": "0.1.0",
+   "check": "leakage.inferability",
+   "title": "Target inferability: sft_singleturn.jsonl",
+   "status": "PASS",
+   "findings": [],
+   "metrics": {
+    "n_rows": 1080,
+    "exact": {
+     "unique_prompts": 885,
+     "conflicting_prompts": 0,
+     "rows_in_conflict": 0,
+     "irreducible_error_rows": 0,
+     "prompt_only_ceiling": 1.0
+    },
+    "normalized": {
+     "unique_prompts": 885,
+     "conflicting_prompts": 0,
+     "rows_in_conflict": 0,
+     "irreducible_error_rows": 0,
+     "prompt_only_ceiling": 1.0
+    }
+   },
+   "inputs": {},
+   "notes": [
+    "Prompts are compared exactly and after normalisation (Unicode NFKC, case folding, whitespace). Targets are compared as canonical JSON when they parse as JSON."
+   ],
+   "tables": []
+  },
+  {
+   "tool": "halo_rigor",
+   "version": "0.1.0",
+   "check": "leakage.overlap",
+   "title": "Train/eval overlap: recipe datasets vs challenge.jsonl",
+   "status": "PASS",
+   "findings": [],
+   "metrics": {
+    "n_train_rows": 1572,
+    "n_train_unique": 1377,
+    "n_eval": 56,
+    "ngram": 5,
+    "max_df": 0.5,
+    "threshold": 0.8,
+    "template_shingles_dropped": 1154,
+    "exact_duplicates": 0,
+    "contained_in_a_training_prompt": 0,
+    "near_duplicates": 0,
+    "too_little_content": 0,
+    "containment_median": 0.0367,
+    "containment_p90": 0.0923,
+    "containment_max": 0.119,
+    "raw_jaccard_median_of_best_match": 0.4102
+   },
+   "inputs": {},
+   "notes": [
+    "Shingles are word 5-grams. Shingles found in more than 50% of the eval items, or in more than 50% of the unique training prompts, are treated as template text and dropped before comparing, because templated prompts share most of their words. The raw Jaccard column keeps them. With fewer than 20 eval items only the training side defines the template."
+   ],
+   "tables": [
+    {
+     "caption": "Eval items closest to a training prompt (containment = share of the item's distinctive shingles found in one training prompt)",
+     "headers": [
+      "eval item",
+      "distinctive shingles",
+      "containment",
+      "jaccard",
+      "raw jaccard (with template)",
+      "train row"
+     ],
+     "rows": [
+      [
+       "cd53016aa00a88e3b767",
+       42,
+       0.119,
+       0.0331,
+       0.4173,
+       208
+      ],
+      [
+       "9acb0dbd4cd02065bcf6",
+       45,
+       0.1111,
+       0.0325,
+       0.4126,
+       208
+      ],
+      [
+       "1af88dd4b429cfbff43f",
+       36,
+       0.1111,
+       0.027,
+       0.4183,
+       431
+      ],
+      [
+       "08086f37af3f8999ab53",
+       36,
+       0.1111,
+       0.0261,
+       0.4104,
+       404
+      ],
+      [
+       "c01add08b266ddaa55fe",
+       50,
+       0.1,
+       0.0314,
+       0.4051,
+       114
+      ],
+      [
+       "f4ae45b0f38f5ee097d1",
+       32,
+       0.0938,
+       0.0213,
+       0.4258,
+       297
+      ],
+      [
+       "756e5b7baaa432255964",
+       33,
+       0.0909,
+       0.0208,
+       0.4208,
+       286
+      ],
+      [
+       "e3e87f71db051e8f8bac",
+       33,
+       0.0909,
+       0.0201,
+       0.4129,
+       0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "halo_rigor",
+   "version": "0.1.0",
+   "check": "leakage.overlap",
+   "title": "Train/eval overlap: recipe datasets vs regular.jsonl",
+   "status": "PASS",
+   "findings": [],
+   "metrics": {
+    "n_train_rows": 1572,
+    "n_train_unique": 1377,
+    "n_eval": 56,
+    "ngram": 5,
+    "max_df": 0.5,
+    "threshold": 0.8,
+    "template_shingles_dropped": 1163,
+    "exact_duplicates": 0,
+    "contained_in_a_training_prompt": 0,
+    "near_duplicates": 0,
+    "too_little_content": 0,
+    "containment_median": 0.1864,
+    "containment_p90": 0.2963,
+    "containment_max": 0.3636,
+    "raw_jaccard_median_of_best_match": 0.523
+   },
+   "inputs": {},
+   "notes": [
+    "Shingles are word 5-grams. Shingles found in more than 50% of the eval items, or in more than 50% of the unique training prompts, are treated as template text and dropped before comparing, because templated prompts share most of their words. The raw Jaccard column keeps them. With fewer than 20 eval items only the training side defines the template."
+   ],
+   "tables": [
+    {
+     "caption": "Eval items closest to a training prompt (containment = share of the item's distinctive shingles found in one training prompt)",
+     "headers": [
+      "eval item",
+      "distinctive shingles",
+      "containment",
+      "jaccard",
+      "raw jaccard (with template)",
+      "train row"
+     ],
+     "rows": [
+      [
+       "c01add08b266ddaa55fe",
+       33,
+       0.3636,
+       0.0945,
+       0.5418,
+       75
+      ],
+      [
+       "0f83619d006bfb9d53b2",
+       30,
+       0.3333,
+       0.0813,
+       0.5425,
+       178
+      ],
+      [
+       "107fd6a22fb46f1ff172",
+       30,
+       0.3333,
+       0.0813,
+       0.5425,
+       288
+      ],
+      [
+       "d349c5017f6564bbcfef",
+       27,
+       0.3333,
+       0.0763,
+       0.5496,
+       251
+      ],
+      [
+       "cd53016aa00a88e3b767",
+       30,
+       0.3,
+       0.0726,
+       0.5287,
+       185
+      ],
+      [
+       "075c720de111696cef0b",
+       27,
+       0.2963,
+       0.0672,
+       0.5432,
+       90
+      ],
+      [
+       "6dd282307606a31bb0c3",
+       27,
+       0.2963,
+       0.0672,
+       0.5432,
+       291
+      ],
+      [
+       "8a9ff9c6430818c8a47f",
+       27,
+       0.2963,
+       0.0672,
+       0.5432,
+       110
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "halo_rigor",
+   "version": "0.1.0",
+   "check": "leakage.overlap",
+   "title": "Train/eval overlap: recipe datasets vs paraphrase.jsonl",
+   "status": "PASS",
+   "findings": [],
+   "metrics": {
+    "n_train_rows": 1572,
+    "n_train_unique": 1377,
+    "n_eval": 56,
+    "ngram": 5,
+    "max_df": 0.5,
+    "threshold": 0.8,
+    "template_shingles_dropped": 1154,
+    "exact_duplicates": 0,
+    "contained_in_a_training_prompt": 0,
+    "near_duplicates": 0,
+    "too_little_content": 0,
+    "containment_median": 0.0404,
+    "containment_p90": 0.0909,
+    "containment_max": 0.1333,
+    "raw_jaccard_median_of_best_match": 0.4038
+   },
+   "inputs": {},
+   "notes": [
+    "Shingles are word 5-grams. Shingles found in more than 50% of the eval items, or in more than 50% of the unique training prompts, are treated as template text and dropped before comparing, because templated prompts share most of their words. The raw Jaccard column keeps them. With fewer than 20 eval items only the training side defines the template."
+   ],
+   "tables": [
+    {
+     "caption": "Eval items closest to a training prompt (containment = share of the item's distinctive shingles found in one training prompt)",
+     "headers": [
+      "eval item",
+      "distinctive shingles",
+      "containment",
+      "jaccard",
+      "raw jaccard (with template)",
+      "train row"
+     ],
+     "rows": [
+      [
+       "1af88dd4b429cfbff43f",
+       30,
+       0.1333,
+       0.0282,
+       0.428,
+       431
+      ],
+      [
+       "f4ae45b0f38f5ee097d1",
+       26,
+       0.1154,
+       0.0222,
+       0.436,
+       297
+      ],
+      [
+       "756e5b7baaa432255964",
+       27,
+       0.1111,
+       0.0217,
+       0.4308,
+       286
+      ],
+      [
+       "cd53016aa00a88e3b767",
+       51,
+       0.098,
+       0.0312,
+       0.4036,
+       208
+      ],
+      [
+       "c01add08b266ddaa55fe",
+       53,
+       0.0943,
+       0.0309,
+       0.4007,
+       114
+      ],
+      [
+       "08086f37af3f8999ab53",
+       44,
+       0.0909,
+       0.0248,
+       0.3986,
+       404
+      ],
+      [
+       "d34ff1cbb773e8c4890f",
+       33,
+       0.0909,
+       0.0199,
+       0.4098,
+       294
+      ],
+      [
+       "25821f0fd88973ab81bc",
+       35,
+       0.0857,
+       0.0199,
+       0.4098,
+       142
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "halo_rigor",
+   "version": "0.1.0",
+   "check": "leakage.overlap",
+   "title": "Train/eval overlap: recipe datasets vs dev_public.jsonl",
+   "status": "PASS",
+   "findings": [],
+   "metrics": {
+    "n_train_rows": 1572,
+    "n_train_unique": 1377,
+    "n_eval": 320,
+    "ngram": 5,
+    "max_df": 0.5,
+    "threshold": 0.8,
+    "template_shingles_dropped": 1154,
+    "exact_duplicates": 0,
+    "contained_in_a_training_prompt": 0,
+    "near_duplicates": 0,
+    "too_little_content": 0,
+    "containment_median": 0.0,
+    "containment_p90": 0.0941,
+    "containment_max": 0.1667,
+    "raw_jaccard_median_of_best_match": 0.4929
+   },
+   "inputs": {},
+   "notes": [
+    "Shingles are word 5-grams. Shingles found in more than 50% of the eval items, or in more than 50% of the unique training prompts, are treated as template text and dropped before comparing, because templated prompts share most of their words. The raw Jaccard column keeps them. With fewer than 20 eval items only the training side defines the template."
+   ],
+   "tables": [
+    {
+     "caption": "Eval items closest to a training prompt (containment = share of the item's distinctive shingles found in one training prompt)",
+     "headers": [
+      "eval item",
+      "distinctive shingles",
+      "containment",
+      "jaccard",
+      "raw jaccard (with template)",
+      "train row"
+     ],
+     "rows": [
+      [
+       "dev_p008_x",
+       36,
+       0.1667,
+       0.0833,
+       0.4889,
+       1204
+      ],
+      [
+       "dev_p008_y",
+       36,
+       0.1667,
+       0.0833,
+       0.4889,
+       1204
+      ],
+      [
+       "dev_p019_x",
+       28,
+       0.1429,
+       0.0678,
+       0.4925,
+       1124
+      ],
+      [
+       "dev_p019_y",
+       28,
+       0.1429,
+       0.0678,
+       0.4925,
+       1124
+      ],
+      [
+       "dev_p027_x",
+       28,
+       0.1429,
+       0.0678,
+       0.4925,
+       1124
+      ],
+      [
+       "dev_p027_y",
+       28,
+       0.1429,
+       0.0678,
+       0.4925,
+       1124
+      ],
+      [
+       "dev_p035_x",
+       28,
+       0.1429,
+       0.0678,
+       0.4925,
+       1124
+      ],
+      [
+       "dev_p035_y",
+       28,
+       0.1429,
+       0.0678,
+       0.4925,
+       1124
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "halo_rigor",
+   "version": "0.1.0",
+   "check": "leakage.overlap",
+   "title": "Train/eval overlap: recipe datasets vs dev_para_public.jsonl",
+   "status": "PASS",
+   "findings": [],
+   "metrics": {
+    "n_train_rows": 1572,
+    "n_train_unique": 1377,
+    "n_eval": 906,
+    "ngram": 5,
+    "max_df": 0.5,
+    "threshold": 0.8,
+    "template_shingles_dropped": 1154,
+    "exact_duplicates": 0,
+    "contained_in_a_training_prompt": 0,
+    "near_duplicates": 0,
+    "too_little_content": 0,
+    "containment_median": 0.0,
+    "containment_p90": 0.0357,
+    "containment_max": 0.25,
+    "raw_jaccard_median_of_best_match": 0.4908
+   },
+   "inputs": {},
+   "notes": [
+    "Shingles are word 5-grams. Shingles found in more than 50% of the eval items, or in more than 50% of the unique training prompts, are treated as template text and dropped before comparing, because templated prompts share most of their words. The raw Jaccard column keeps them. With fewer than 20 eval items only the training side defines the template."
+   ],
+   "tables": [
+    {
+     "caption": "Eval items closest to a training prompt (containment = share of the item's distinctive shingles found in one training prompt)",
+     "headers": [
+      "eval item",
+      "distinctive shingles",
+      "containment",
+      "jaccard",
+      "raw jaccard (with template)",
+      "train row"
+     ],
+     "rows": [
+      [
+       "dev_p068_x__notebook",
+       28,
+       0.25,
+       0.1321,
+       0.4975,
+       808
+      ],
+      [
+       "dev_p068_y__notebook",
+       28,
+       0.25,
+       0.1321,
+       0.4975,
+       808
+      ],
+      [
+       "dev_p036_x__reviewer",
+       39,
+       0.2051,
+       0.127,
+       0.4942,
+       808
+      ],
+      [
+       "dev_p036_y__reviewer",
+       39,
+       0.2051,
+       0.127,
+       0.4942,
+       808
+      ],
+      [
+       "dev_p060_x__notebook",
+       28,
+       0.1429,
+       0.0714,
+       0.4937,
+       808
+      ],
+      [
+       "dev_p060_y__notebook",
+       28,
+       0.1429,
+       0.0714,
+       0.4937,
+       808
+      ],
+      [
+       "dev_p019_x__reviewer",
+       32,
+       0.125,
+       0.0635,
+       0.4908,
+       1124
+      ],
+      [
+       "dev_p019_y__reviewer",
+       32,
+       0.125,
+       0.0635,
+       0.4908,
+       1124
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "halo_rigor",
+   "version": "0.1.0",
+   "check": "leakage.overlap",
+   "title": "Train/eval overlap: CP oracle export vs CP dev",
+   "status": "PASS",
+   "findings": [],
+   "metrics": {
+    "n_train_rows": 1020,
+    "n_train_unique": 825,
+    "n_eval": 320,
+    "ngram": 5,
+    "max_df": 0.5,
+    "threshold": 0.8,
+    "template_shingles_dropped": 1184,
+    "exact_duplicates": 0,
+    "contained_in_a_training_prompt": 0,
+    "near_duplicates": 0,
+    "too_little_content": 0,
+    "containment_median": 0.0,
+    "containment_p90": 0.0941,
+    "containment_max": 0.1667,
+    "raw_jaccard_median_of_best_match": 0.4929
+   },
+   "inputs": {},
+   "notes": [
+    "Shingles are word 5-grams. Shingles found in more than 50% of the eval items, or in more than 50% of the unique training prompts, are treated as template text and dropped before comparing, because templated prompts share most of their words. The raw Jaccard column keeps them. With fewer than 20 eval items only the training side defines the template."
+   ],
+   "tables": [
+    {
+     "caption": "Eval items closest to a training prompt (containment = share of the item's distinctive shingles found in one training prompt)",
+     "headers": [
+      "eval item",
+      "distinctive shingles",
+      "containment",
+      "jaccard",
+      "raw jaccard (with template)",
+      "train row"
+     ],
+     "rows": [
+      [
+       "dev_p008_x",
+       36,
+       0.1667,
+       0.0833,
+       0.4889,
+       704
+      ],
+      [
+       "dev_p008_y",
+       36,
+       0.1667,
+       0.0833,
+       0.4889,
+       704
+      ],
+      [
+       "dev_p019_x",
+       28,
+       0.1429,
+       0.0678,
+       0.4925,
+       628
+      ],
+      [
+       "dev_p019_y",
+       28,
+       0.1429,
+       0.0678,
+       0.4925,
+       628
+      ],
+      [
+       "dev_p027_x",
+       28,
+       0.1429,
+       0.0678,
+       0.4925,
+       628
+      ],
+      [
+       "dev_p027_y",
+       28,
+       0.1429,
+       0.0678,
+       0.4925,
+       628
+      ],
+      [
+       "dev_p035_x",
+       28,
+       0.1429,
+       0.0678,
+       0.4925,
+       628
+      ],
+      [
+       "dev_p035_y",
+       28,
+       0.1429,
+       0.0678,
+       0.4925,
+       628
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "halo_rigor",
+   "version": "0.1.0",
+   "check": "leakage.overlap",
+   "title": "Train/eval overlap: positive control: growth rows + 1 planted CP dev item",
+   "status": "FLAG",
+   "findings": [
+    {
+     "code": "LEAK_EXACT_OVERLAP",
+     "severity": "high",
+     "message": "2 of 320 eval items appear verbatim (after normalisation) in the training prompts.",
+     "evidence": {
+      "examples": [
+       "dev_p008_x",
+       "dev_p008_y"
+      ]
+     }
+    },
+    {
+     "code": "LEAK_NEAR_DUPLICATE",
+     "severity": "medium",
+     "message": "8 of 320 eval items share at least 80% of their distinctive 5-gram content with one training prompt.",
+     "evidence": {
+      "examples": [
+       [
+        "dev_p000_x",
+        0.8611,
+        0.7561
+       ],
+       [
+        "dev_p000_y",
+        0.8611,
+        0.7561
+       ],
+       [
+        "dev_p016_x",
+        0.8611,
+        0.7561
+       ],
+       [
+        "dev_p016_y",
+        0.8611,
+        0.7561
+       ],
+       [
+        "dev_p024_x",
+        0.8611,
+        0.7561
+       ],
+       [
+        "dev_p024_y",
+        0.8611,
+        0.7561
+       ],
+       [
+        "dev_p092_x",
+        0.8611,
+        0.7561
+       ],
+       [
+        "dev_p092_y",
+        0.8611,
+        0.7561
+       ]
+      ]
+     }
+    }
+   ],
+   "metrics": {
+    "n_train_rows": 493,
+    "n_train_unique": 493,
+    "n_eval": 320,
+    "ngram": 5,
+    "max_df": 0.5,
+    "threshold": 0.8,
+    "template_shingles_dropped": 893,
+    "exact_duplicates": 2,
+    "contained_in_a_training_prompt": 0,
+    "near_duplicates": 8,
+    "too_little_content": 0,
+    "containment_median": 0.0,
+    "containment_p90": 0.0,
+    "containment_max": 1.0,
+    "raw_jaccard_median_of_best_match": 0.9226
+   },
+   "inputs": {},
+   "notes": [
+    "Shingles are word 5-grams. Shingles found in more than 50% of the eval items, or in more than 50% of the unique training prompts, are treated as template text and dropped before comparing, because templated prompts share most of their words. The raw Jaccard column keeps them. With fewer than 20 eval items only the training side defines the template."
+   ],
+   "tables": [
+    {
+     "caption": "Eval items closest to a training prompt (containment = share of the item's distinctive shingles found in one training prompt)",
+     "headers": [
+      "eval item",
+      "distinctive shingles",
+      "containment",
+      "jaccard",
+      "raw jaccard (with template)",
+      "train row"
+     ],
+     "rows": [
+      [
+       "dev_p008_x",
+       36,
+       1.0,
+       1.0,
+       1.0,
+       492
+      ],
+      [
+       "dev_p008_y",
+       36,
+       1.0,
+       1.0,
+       1.0,
+       492
+      ],
+      [
+       "dev_p000_x",
+       36,
+       0.8611,
+       0.7561,
+       0.9865,
+       492
+      ],
+      [
+       "dev_p000_y",
+       36,
+       0.8611,
+       0.7561,
+       0.9865,
+       492
+      ],
+      [
+       "dev_p016_x",
+       36,
+       0.8611,
+       0.7561,
+       0.9865,
+       492
+      ],
+      [
+       "dev_p016_y",
+       36,
+       0.8611,
+       0.7561,
+       0.9865,
+       492
+      ],
+      [
+       "dev_p024_x",
+       36,
+       0.8611,
+       0.7561,
+       0.9865,
+       492
+      ],
+      [
+       "dev_p024_y",
+       36,
+       0.8611,
+       0.7561,
+       0.9865,
+       492
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

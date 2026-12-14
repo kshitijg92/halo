@@ -1,0 +1,516 @@
+{
+ "inputs": [
+  {
+   "path": "assay_lab/v3/contract/schema.json",
+   "category": "v3 data",
+   "mode": "bundle",
+   "source": "V3 pinned tree assay_lab/v3 (Dec 4 2026)",
+   "licence": "project-authored (Halo assay-lab submission); redistribution decided by the owner",
+   "sha256": "33c0c81238e5851d45fc45d9bc235d6c1c07018135f0d4cc42906815d1dac37c",
+   "bytes": 2421
+  },
+  {
+   "path": "assay_lab/v3/ledger/units.json",
+   "category": "v3 data",
+   "mode": "bundle",
+   "source": "V3 pinned tree assay_lab/v3 (Dec 4 2026) (unit ledger)",
+   "licence": "project-authored (Halo assay-lab submission); redistribution decided by the owner",
+   "sha256": "9b3b6cff707b28a8cb16b9ba4bd0612509791cf1e57d26b1a0f59832cfacb11e",
+   "bytes": 7310
+  },
+  {
+   "path": "assay_lab/v3/ledger/additions/cp_new_plates.json",
+   "category": "v3 data",
+   "mode": "bundle",
+   "source": "V3 pinned tree assay_lab/v3 (Dec 4 2026) (ledger addition: D6 CP plates)",
+   "licence": "project-authored (Halo assay-lab submission); redistribution decided by the owner",
+   "sha256": "c308d18c76e5860057d61e6833acf40336c7683c5070df46bb027da11fb5dc65",
+   "bytes": 723
+  },
+  {
+   "path": "assay_lab/v3/strings/registry.jsonl",
+   "category": "v3 data",
+   "mode": "bundle",
+   "source": "V3 pinned tree assay_lab/v3 (Dec 4 2026) (string registry)",
+   "licence": "project-authored (Halo assay-lab submission); redistribution decided by the owner",
+   "sha256": "5e42dacd4803e7d8261c61cd4a5ae6ee7bf370f31fa7a599d00be871a99240f0",
+   "bytes": 1573
+  },
+  {
+   "path": "assay_lab/v3/strings/allowlist.json",
+   "category": "v3 data",
+   "mode": "bundle",
+   "source": "V3 pinned tree assay_lab/v3 (Dec 4 2026); PREREG-pinned",
+   "licence": "project-authored (Halo assay-lab submission); redistribution decided by the owner",
+   "sha256": "63ac9774610c4a3c5b18c26db1e18fb12f34280baa5cd496b711e1cdb513f2d6",
+   "bytes": 1511
+  },
+  {
+   "path": "assay_lab/v3/strings/registry.d/jmr_pool.jsonl",
+   "category": "v3 data",
+   "mode": "bundle",
+   "source": "V3 pinned tree assay_lab/v3 (Dec 4 2026); PREREG-pinned",
+   "licence": "project-authored (Halo assay-lab submission); redistribution decided by the owner",
+   "sha256": "da179d56328cb4dc9507990a21f725515b6f12cfe171f0493c74190692d7d916",
+   "bytes": 36223
+  },
+  {
+   "path": "assay_lab/v3/strings/registry.d/kill.jsonl",
+   "category": "v3 data",
+   "mode": "bundle",
+   "source": "V3 pinned tree assay_lab/v3 (Dec 4 2026); PREREG-pinned",
+   "licence": "project-authored (Halo assay-lab submission); redistribution decided by the owner",
+   "sha256": "2f97766aa50488d34f4feea7f01c0974aafab5a7b395a5c6ef1107eb58aec7ec",
+   "bytes": 69298
+  },
+  {
+   "path": "assay_lab/v3/strings/registry.d/v2.jsonl",
+   "category": "v3 data",
+   "mode": "bundle",
+   "source": "V3 pinned tree assay_lab/v3 (Dec 4 2026); PREREG-pinned",
+   "licence": "project-authored (Halo assay-lab submission); redistribution decided by the owner",
+   "sha256": "ca67fcd6a73c63e352244623c6fe8c1b2c677e497ff308b3d88afd0b4ce909ac",
+   "bytes": 90261
+  },
+  {
+   "path": "assay_lab/v3/strings/registry.d/wording.jsonl",
+   "category": "v3 data",
+   "mode": "bundle",
+   "source": "V3 pinned tree assay_lab/v3 (Dec 4 2026); PREREG-pinned. Claim wordings written by Nebius-hosted models for V3 (train pool) and the held-out eval pool",
+   "licence": "project-authored (Halo assay-lab submission); redistribution decided by the owner; model-generated text",
+   "filter": "wording_train_pool_only",
+   "filter_note": "dropped 1038 eval-pool lines, kept 1179",
+   "original_sha256": "5d833594a5d389adadcf3a1806d05a1ca1ce55be75e6f4aafade38ad09b607c9",
+   "original_bytes": 1560314,
+   "sha256": "cbeb3eab38b4cf4d50a45ed69d1f21f5eaef957ad57e9e2661034c0479b51a7f",
+   "bytes": 828460
+  },
+  {
+   "path": "assay_lab/v3/v2/slot_spec.json",
+   "category": "v3 data",
+   "mode": "bundle",
+   "source": "V3 pinned tree assay_lab/v3 (Dec 4 2026)",
+   "licence": "project-authored (Halo assay-lab submission); redistribution decided by the owner",
+   "filter": "slot_spec_drop_examples",
+   "filter_note": "deleted 56 'example'/'example_slots' entries",
+   "original_sha256": "ab15df16dc3c2f6788fa35698920cb159a1dab97d2d8fcbfe21f85f3c8151691",
+   "original_bytes": 27011,
+   "sha256": "400b796882ed9d087ef192a3cd141bb24afcc9526346059e3091d7cb589ed94f",
+   "bytes": 20376
+  },
+  {
+   "path": "assay_lab/v3/kill/slot_spec.json",
+   "category": "v3 data",
+   "mode": "bundle",
+   "source": "V3 pinned tree assay_lab/v3 (Dec 4 2026)",
+   "licence": "project-authored (Halo assay-lab submission); redistribution decided by the owner",
+   "filter": "slot_spec_drop_examples",
+   "filter_note": "deleted 21 'example'/'example_slots' entries",
+   "original_sha256": "6012364de93c1c4e72f7a58da59fe07077c57bcf33a8b310dc401a87558edb88",
+   "original_bytes": 20994,
+   "sha256": "1e55073176fd62db91b9d0bc241a62f15b0a8d5c3de10a47eee5d3d79f3d9341",
+   "bytes": 13055
+  },
+  {
+   "path": "assay_lab/v3/v2/data/canon_brca.json",
+   "category": "v3 data (derived table)",
+   "mode": "bundle",
+   "source": "V3 pinned tree assay_lab/v3 (Dec 4 2026); built by v3/v2/code/sources.py from grvalues.csv (labsyspharm/brca-profiling)",
+   "licence": "derived from MIT-licensed data",
+   "filter": "canon_brca_v3_train_only",
+   "filter_note": "kept 76179 of 98067 records (split == train); origin unchanged",
+   "original_sha256": "816fd116c7b64a451b86041dade0ac7e9a1094035588fce405817ffbcf09ef93",
+   "original_bytes": 17976733,
+   "sha256": "6c41e210e8215e0cff48a65929b5781e3e8f724afb3b6e10f939e9f98d093201",
+   "bytes": 13929522
+  },
+  {
+   "path": "assay_lab/v3/v2/data/canon_mc.json",
+   "category": "v3 data (derived table)",
+   "mode": "bundle",
+   "source": "V3 pinned tree assay_lab/v3 (Dec 4 2026); built by v3/v2/code/sources.py from grvalues_merged.csv (labsyspharm/MCF10A_DR_reproducibility)",
+   "licence": "derived from data whose source repo declares no licence (see README)",
+   "sha256": "d3d8420e9953f415ce057c1eeeb557cc4b7413b23d797f61fd665af86f0fcae9",
+   "bytes": 131506
+  },
+  {
+   "path": "assay_lab/v3/v2/data/canon_cp_train.json",
+   "category": "v3 data (derived table)",
+   "mode": "bundle",
+   "source": "V3 pinned tree assay_lab/v3 (Dec 4 2026); built by v3/v2/code/sources.py from cache_train (CC0 Cell Painting profiles)",
+   "licence": "derived from CC0 data",
+   "sha256": "3e7bc5d27f357d73a0181d97605a2a92b998f50d690b42caf125c94beac73dca",
+   "bytes": 710148
+  },
+  {
+   "path": "assay_lab/v3/wording/eval_retry.json",
+   "category": "v3 data",
+   "mode": "bundle",
+   "source": "V3 pinned tree assay_lab/v3 (Dec 4 2026) (g1b_fixup retry indices; rerender --eval-retry)",
+   "licence": "project-authored (Halo assay-lab submission); redistribution decided by the owner",
+   "filter": "eval_retry_empty",
+   "filter_note": "emptied: dropped all 7 keys (held-out renders)",
+   "original_sha256": "6c872fef33222feb33b6df59f55abe377a2686c201cda71ce93638ee907754b7",
+   "original_bytes": 225,
+   "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+   "bytes": 2
+  },
+  {
+   "path": "assay_lab/v3/tooluse_fix/rows/tooluse_rehearsal.jsonl",
+   "category": "V3T data (rehearsal rows)",
+   "mode": "bundle",
+   "source": "V3T tool-use rehearsal rows built by assay_lab/v3/tooluse_fix/build_rows.py (Dec 5 2026; see portable/provenance/tooluse_fix); sha256 pinned in tooluse_fix/rows/ROWS_MANIFEST.json, V3T_SFT_MANIFEST.json and PREREG_V3T.sha256; 1,993 rows",
+   "licence": "assistant turns: base Qwen/Qwen3-8B's own greedy outputs (model Apache-2.0); system/user turns: function schemas and queries written by openai/gpt-oss-120b (Apache-2.0) through Nebius Token Factory, rendered with Qwen3's native tools template; redistribution under the provider's terms is the owner's decision",
+   "sha256": "0ccde9cbacaa0592cf0c00bfb7b3bc3cf247aad537804ec4707e8f4eb7556f6e",
+   "bytes": 5434476
+  },
+  {
+   "path": "assay_lab/v3/tooluse_fix/rows/tooluse_rehearsal.jsonl.meta.jsonl",
+   "category": "V3T data (rehearsal rows sidecar)",
+   "mode": "bundle",
+   "source": "V3T rehearsal-row sidecar built by assay_lab/v3/tooluse_fix/build_rows.py (Dec 5 2026; see portable/provenance/tooluse_fix); sha256 pinned as meta_sha256 in tooluse_fix/rows/ROWS_MANIFEST.json; line-aligned item metadata (category, domain, request id, token counts); read by mix_v3t.py",
+   "licence": "project-authored metadata",
+   "sha256": "d34bb9cc00b2de16e262716a87589179da171f2c92d1ee3f8d48ac79b44bd348",
+   "bytes": 996533
+  },
+  {
+   "path": "overnight_assay/growth_stage0/growth.py",
+   "category": "frozen code",
+   "mode": "bundle",
+   "source": "growth env (Stage 0), sha-pinned",
+   "licence": "project-authored (Halo assay-lab submission); redistribution decided by the owner",
+   "sha256": "1ab33e1ea8bb504f1bdf8c916fea2924f05e7526d6d425b648318980fc8b2235",
+   "bytes": 7695
+  },
+  {
+   "path": "overnight_assay/growth_stage0/model_dev.py",
+   "category": "frozen code",
+   "mode": "bundle",
+   "source": "growth eval loop, sha-pinned",
+   "licence": "project-authored (Halo assay-lab submission); redistribution decided by the owner",
+   "sha256": "29fbb86dc846860c30ce7ba667d204ceb1286c3706a7e91550d49215074e7278",
+   "bytes": 3746
+  },
+  {
+   "path": "overnight_assay/chat.jinja",
+   "category": "frozen code",
+   "mode": "bundle",
+   "source": "Halo's forced chat template, sha-pinned (PREREG)",
+   "licence": "project-authored (Halo assay-lab submission); redistribution decided by the owner",
+   "sha256": "ff1dfe032d83b7d60d8cd1c57845c29146134e79ec76cda22b502b04593bd553",
+   "bytes": 330
+  },
+  {
+   "path": "assay_lab/cellpainting/code/env.py",
+   "category": "frozen code",
+   "mode": "bundle",
+   "source": "CP env, sha-pinned",
+   "licence": "project-authored (Halo assay-lab submission); redistribution decided by the owner",
+   "sha256": "510dc8cee1a15976e62ba3ac0e176c7267c090880041f0edf36a31e2aa092c13",
+   "bytes": 9338
+  },
+  {
+   "path": "assay_lab/cellpainting/code/menu.py",
+   "category": "frozen code",
+   "mode": "bundle",
+   "source": "CP menu, sha-pinned",
+   "licence": "project-authored (Halo assay-lab submission); redistribution decided by the owner",
+   "sha256": "15784624c2223376328f80dde8fdbea16967b65e5d1841f65c30dbbb35982a0d",
+   "bytes": 17615
+  },
+  {
+   "path": "assay_lab/cellpainting/code/run_base.py",
+   "category": "frozen code",
+   "mode": "bundle",
+   "source": "CP eval runner (parse_action read by ast), sha-pinned",
+   "licence": "project-authored (Halo assay-lab submission); redistribution decided by the owner",
+   "sha256": "7bd82059db169616331e7a27b1b3ae2400d8b3bbd3953eeed2525bda4fc4a64d",
+   "bytes": 12254
+  },
+  {
+   "path": "submission/halo/competition/assay_lab/envs/cellpainting/env.py",
+   "category": "frozen code",
+   "mode": "bundle",
+   "source": "submitted CP env, sha-pinned",
+   "licence": "project-authored (Halo assay-lab submission); redistribution decided by the owner",
+   "sha256": "510dc8cee1a15976e62ba3ac0e176c7267c090880041f0edf36a31e2aa092c13",
+   "bytes": 9338
+  },
+  {
+   "path": "submission/halo/competition/assay_lab/envs/cellpainting/menu.py",
+   "category": "frozen code",
+   "mode": "bundle",
+   "source": "submitted CP menu, sha-pinned",
+   "licence": "project-authored (Halo assay-lab submission); redistribution decided by the owner",
+   "sha256": "15784624c2223376328f80dde8fdbea16967b65e5d1841f65c30dbbb35982a0d",
+   "bytes": 17615
+  },
+  {
+   "path": "assay_lab/v2/code/engine.py",
+   "category": "frozen code",
+   "mode": "bundle",
+   "source": "v2 engine, sha-pinned",
+   "licence": "project-authored (Halo assay-lab submission); redistribution decided by the owner",
+   "sha256": "9113fca06832c91aec5903380bc8ec1420370def3e67b085c54ee6497c1f25f9",
+   "bytes": 29059
+  },
+  {
+   "path": "assay_lab/v2/kill/code/kengine.py",
+   "category": "frozen code",
+   "mode": "bundle",
+   "source": "kill engine, sha-pinned",
+   "licence": "project-authored (Halo assay-lab submission); redistribution decided by the owner",
+   "sha256": "0d200c63ebe24748a3110597b9e9264dc4cafb881ae719edaab3e876acb8346e",
+   "bytes": 9775
+  },
+  {
+   "path": "assay_lab/v2/kill/code/engine.py",
+   "category": "frozen code",
+   "mode": "bundle",
+   "source": "v2 engine copy, sha-pinned",
+   "licence": "project-authored (Halo assay-lab submission); redistribution decided by the owner",
+   "sha256": "9113fca06832c91aec5903380bc8ec1420370def3e67b085c54ee6497c1f25f9",
+   "bytes": 29059
+  },
+  {
+   "path": "assay_lab/modal/eval_v2sft.py",
+   "category": "frozen code",
+   "mode": "bundle",
+   "source": "v2 eval runner; only its sha is checked (never imported)",
+   "licence": "project-authored (Halo assay-lab submission); redistribution decided by the owner",
+   "sha256": "b7759bc3eba2c030e22679e5f9c4e08b0c09c123681e98b53c678e278022a581",
+   "bytes": 7551
+  },
+  {
+   "path": "assay_lab/rigor_kit/halo_rigor/__init__.py",
+   "category": "frozen code",
+   "mode": "bundle",
+   "source": "halo_rigor kit (rerender imports checks.leakage)",
+   "licence": "project-authored (Halo assay-lab submission); redistribution decided by the owner",
+   "sha256": "44751d9316e69a68cb472628b288871d2916f033ec3d5efe7b180aba92595375",
+   "bytes": 539
+  },
+  {
+   "path": "assay_lab/rigor_kit/halo_rigor/core.py",
+   "category": "frozen code",
+   "mode": "bundle",
+   "source": "halo_rigor kit (rerender imports checks.leakage)",
+   "licence": "project-authored (Halo assay-lab submission); redistribution decided by the owner",
+   "sha256": "836f25348c5a91f647a71bfd61ff593cfce1efa40285786369fba6ad1f4ec0d3",
+   "bytes": 4595
+  },
+  {
+   "path": "assay_lab/rigor_kit/halo_rigor/halo.py",
+   "category": "frozen code",
+   "mode": "bundle",
+   "source": "halo_rigor kit (rerender imports checks.leakage)",
+   "licence": "project-authored (Halo assay-lab submission); redistribution decided by the owner",
+   "sha256": "7adbdd78d394829b328344a7ea92fa4d70ef264207cea00ac4f7faa17ce6d691",
+   "bytes": 9574
+  },
+  {
+   "path": "assay_lab/rigor_kit/halo_rigor/io.py",
+   "category": "frozen code",
+   "mode": "bundle",
+   "source": "halo_rigor kit (rerender imports checks.leakage)",
+   "licence": "project-authored (Halo assay-lab submission); redistribution decided by the owner",
+   "sha256": "bad19fe4caf44d975ecb48fcb0e30f6aaee17a3b2d1b2b6ceaa35efaac19287f",
+   "bytes": 4231
+  },
+  {
+   "path": "assay_lab/rigor_kit/halo_rigor/runs.py",
+   "category": "frozen code",
+   "mode": "bundle",
+   "source": "halo_rigor kit (rerender imports checks.leakage)",
+   "licence": "project-authored (Halo assay-lab submission); redistribution decided by the owner",
+   "sha256": "f59eb63280bb40868e49733a8a58af0b2d970c829de32e5e971bdc36ee6a7ed7",
+   "bytes": 5179
+  },
+  {
+   "path": "assay_lab/rigor_kit/halo_rigor/stats.py",
+   "category": "frozen code",
+   "mode": "bundle",
+   "source": "halo_rigor kit (rerender imports checks.leakage)",
+   "licence": "project-authored (Halo assay-lab submission); redistribution decided by the owner",
+   "sha256": "f377394ce375ed7fb4e4416191bcfb12a4f443b31b7f4f9a5d39b36fef8a9a19",
+   "bytes": 1426
+  },
+  {
+   "path": "assay_lab/rigor_kit/halo_rigor/checks/__init__.py",
+   "category": "frozen code",
+   "mode": "bundle",
+   "source": "halo_rigor kit (rerender imports checks.leakage)",
+   "licence": "project-authored (Halo assay-lab submission); redistribution decided by the owner",
+   "sha256": "0a59f3ca121df0ad51f38d8546cfb2270b5b53c8a0e45ee83bf748a0c14dd714",
+   "bytes": 363
+  },
+  {
+   "path": "assay_lab/rigor_kit/halo_rigor/checks/baseline.py",
+   "category": "frozen code",
+   "mode": "bundle",
+   "source": "halo_rigor kit (rerender imports checks.leakage)",
+   "licence": "project-authored (Halo assay-lab submission); redistribution decided by the owner",
+   "sha256": "3e9b4c61f1f5db1c31a2e27c58a536e43668fd9114ca69f4c0b258e2f9d965c9",
+   "bytes": 4482
+  },
+  {
+   "path": "assay_lab/rigor_kit/halo_rigor/checks/compare.py",
+   "category": "frozen code",
+   "mode": "bundle",
+   "source": "halo_rigor kit (rerender imports checks.leakage)",
+   "licence": "project-authored (Halo assay-lab submission); redistribution decided by the owner",
+   "sha256": "3cb66d4ef8560c61b11d0153f721ab65f065691520419900d1b2bff7ab8d56a7",
+   "bytes": 10732
+  },
+  {
+   "path": "assay_lab/rigor_kit/halo_rigor/checks/determinism.py",
+   "category": "frozen code",
+   "mode": "bundle",
+   "source": "halo_rigor kit (rerender imports checks.leakage)",
+   "licence": "project-authored (Halo assay-lab submission); redistribution decided by the owner",
+   "sha256": "3e12b47a417a882a21fa3f93fb70f961209bef4919f0d713ed850b633025a0eb",
+   "bytes": 3367
+  },
+  {
+   "path": "assay_lab/rigor_kit/halo_rigor/checks/leakage.py",
+   "category": "frozen code",
+   "mode": "bundle",
+   "source": "halo_rigor kit (rerender imports checks.leakage)",
+   "licence": "project-authored (Halo assay-lab submission); redistribution decided by the owner",
+   "sha256": "1c6ed00dd294debf04a5d82d2992004979bf19fa8d44220ebaff42e4fee49f35",
+   "bytes": 21038
+  },
+  {
+   "path": "assay_lab/rigor_kit/halo_rigor/checks/prereg.py",
+   "category": "frozen code",
+   "mode": "bundle",
+   "source": "halo_rigor kit (rerender imports checks.leakage)",
+   "licence": "project-authored (Halo assay-lab submission); redistribution decided by the owner",
+   "sha256": "a9e6770375a846a8099023d9a2a97483e3bfc1639352b49c0bc0401a4fdfed19",
+   "bytes": 13716
+  },
+  {
+   "path": "assay_lab/rigor_kit/halo_rigor/checks/recipe.py",
+   "category": "frozen code",
+   "mode": "bundle",
+   "source": "halo_rigor kit (rerender imports checks.leakage)",
+   "licence": "project-authored (Halo assay-lab submission); redistribution decided by the owner",
+   "sha256": "af386b83c44ae1faa526a48f757a39a8cdb6cca54b5c1b93ade231cc0b5f8240",
+   "bytes": 4667
+  },
+  {
+   "path": "overnight_assay/protocol.json",
+   "category": "project data",
+   "mode": "bundle",
+   "source": "growth Stage-0 protocol (BRCA line split, source URL + sha256)",
+   "licence": "project-authored (Halo assay-lab submission); redistribution decided by the owner",
+   "sha256": "d82f4329349502db24e51deebc034f9420d48c72c1c9cff734f6d3e9f9c87432",
+   "bytes": 2021
+  },
+  {
+   "path": "assay_lab/cellpainting/data/compound_partition.json",
+   "category": "project data",
+   "mode": "bundle",
+   "source": "CP compound train/eval partition",
+   "licence": "project-authored (Halo assay-lab submission); redistribution decided by the owner",
+   "filter": "partition_train_only",
+   "filter_note": "emptied eval lists {'moa_eval': 50, 'cmp_eval': 156, 'cmp_eval_core': 156}",
+   "original_sha256": "876d5b55c80e332af79679e69dda1a930f333c0c20bc40df018271bdb074d488",
+   "original_bytes": 14952,
+   "sha256": "9953739697be1455ee78a3b8d01c36ec6bbf694096f3dee3869ad05ce857b53c",
+   "bytes": 6269
+  },
+  {
+   "path": "assay_lab/cellpainting/data/cache_train.json",
+   "category": "derived data (pickle replacement)",
+   "mode": "bundle",
+   "source": "cache_train.pkl (sha256 1b138ca6...) converted by tools/convert_cache.py; built by assay_lab/cellpainting/code/make_cache.py from 15 CC0 CellProfiler profiles (tools/upstream_cp_raw.tsv)",
+   "licence": "derived from CC0 data",
+   "sha256": "108de224db530120f2189a8e37e2b531c5fa9c6e757ed307094788ee0fac6386",
+   "bytes": 766054
+  },
+  {
+   "path": "assay_lab/cellpainting/data/cache_train.npz",
+   "category": "derived data (pickle replacement)",
+   "mode": "bundle",
+   "source": "as cache_train.json",
+   "licence": "derived from CC0 data",
+   "sha256": "24ffe18ab50750a09aa927d00974b3866b1b253a8a5adbc3c0bc1f5ca2770efd",
+   "bytes": 81124084
+  },
+  {
+   "path": "assay_lab/v2/data/canon_brca.json",
+   "category": "project data (derived table)",
+   "mode": "bundle",
+   "source": "v2-era canon built from grvalues.csv (labsyspharm/brca-profiling); read by the kill builder",
+   "licence": "derived from MIT-licensed data",
+   "filter": "canon_brca_v2_train_lines_only",
+   "filter_note": "kept 76179 of 113205 records (V3 ledger line label == train); origin unchanged",
+   "original_sha256": "0e7fcfbc77c84925f2919c94bf09a14650acd2af62b542fadfdc6b3b89c410eb",
+   "original_bytes": 18889087,
+   "sha256": "851d7840851416e275f9a2cf658169ef8b8816ea84ac5ed83cbc1b710d38efff",
+   "bytes": 12719436
+  },
+  {
+   "path": "overnight_assay/grvalues.csv",
+   "category": "public data",
+   "mode": "fetch",
+   "source": "labsyspharm/brca-profiling @ 1e5e073fde2f367c63e7e2ead96ee7bb9353d21f, data/grvalues.csv",
+   "licence": "MIT (repo LICENSE, Laboratory of Systems Pharmacology @ Harvard)",
+   "sha256": "e420c0a8efd73e2e49687378e8ee51f1fd5aa433c3b28568eddb28b1b6feb9be",
+   "bytes": 20277849,
+   "url": "https://raw.githubusercontent.com/labsyspharm/brca-profiling/1e5e073fde2f367c63e7e2ead96ee7bb9353d21f/data/grvalues.csv"
+  },
+  {
+   "path": "overnight_assay/source_rl/grvalues_merged.csv",
+   "category": "public data",
+   "mode": "fetch",
+   "source": "labsyspharm/MCF10A_DR_reproducibility @ f72504c86f57b9ff1adead8a3feade2b235dbf05, grvalues_merged.csv",
+   "licence": "no licence file in the source repo (GitHub reports none); fetched, not redistributed",
+   "sha256": "aaede3177caf1b6705c172240e86c5b6bb228cf4a74f8a0d6987e357c0739bd8",
+   "bytes": 88115,
+   "url": "https://raw.githubusercontent.com/labsyspharm/MCF10A_DR_reproducibility/f72504c86f57b9ff1adead8a3feade2b235dbf05/grvalues_merged.csv"
+  },
+  {
+   "path": "day1_tests/assay_v2/hf/qwen3-8b/tokenizer.json",
+   "category": "tokenizer",
+   "mode": "fetch",
+   "source": "Hugging Face Qwen/Qwen3-8B @ b968826d9c46dd6066d109eabc6255188de91218",
+   "licence": "Apache-2.0 (model repo LICENSE)",
+   "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+   "bytes": 11422654,
+   "url": "https://huggingface.co/Qwen/Qwen3-8B/resolve/b968826d9c46dd6066d109eabc6255188de91218/tokenizer.json"
+  },
+  {
+   "path": "day1_tests/assay_v2/hf/qwen3-8b/tokenizer_config.json",
+   "category": "tokenizer",
+   "mode": "fetch",
+   "source": "Hugging Face Qwen/Qwen3-8B @ b968826d9c46dd6066d109eabc6255188de91218",
+   "licence": "Apache-2.0 (model repo LICENSE)",
+   "sha256": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+   "bytes": 9732,
+   "url": "https://huggingface.co/Qwen/Qwen3-8B/resolve/b968826d9c46dd6066d109eabc6255188de91218/tokenizer_config.json"
+  },
+  {
+   "path": "day1_tests/assay_v2/hf/qwen3-8b/config.json",
+   "category": "tokenizer",
+   "mode": "fetch",
+   "source": "Hugging Face Qwen/Qwen3-8B @ b968826d9c46dd6066d109eabc6255188de91218",
+   "licence": "Apache-2.0 (model repo LICENSE)",
+   "sha256": "f7c4eadfbbf522470667b797a3c89be2524832d2d599797248dc304fff447c30",
+   "bytes": 728,
+   "url": "https://huggingface.co/Qwen/Qwen3-8B/resolve/b968826d9c46dd6066d109eabc6255188de91218/config.json"
+  }
+ ],
+ "filters_applied": true,
+ "dropped": [],
+ "not_shipped": {
+  "assay_lab/v3/contract/quotas.json": "never opened by the train chain (PREREG-pinned; part of the V3 tree)",
+  "assay_lab/v3/strings/protected_sources.json": "never opened by the train chain",
+  "assay_lab/v3/strings/registry.d/growth.jsonl": "an output: the growth stage writes it (pinned, checked)",
+  "assay_lab/v3/strings/registry.d/cp.jsonl": "an output: the cp stage writes it (pinned, checked)",
+  "assay_lab/v3/v2/data/canon_center1.json": "never opened by the train chain; holds only the held-out center-1 labs (one ho_open, two ho_sealed)",
+  "assay_lab/rigor_kit/halo_rigor/{__main__,cli,selftest}.py": "never imported by the chain",
+  "day1_tests/assay_v2/hf/qwen3-8b/{vocab.json,merges.txt}": "not opened: the fast tokenizer loads tokenizer.json"
+ }
+}

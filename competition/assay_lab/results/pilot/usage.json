@@ -1,0 +1,111 @@
+{
+  "date_pacific": "2026-12-01",
+  "explicit_control_test": {
+    "pairs": 32,
+    "primary_joint_rate": 1.0,
+    "primary_repeats": 4,
+    "teacher_joint_rate": 1.0,
+    "teacher_repeats": 2
+  },
+  "groups": [
+    {
+      "input_tokens": 104410,
+      "model": "openai/gpt-oss-120b",
+      "output_tokens": 39160,
+      "phase": "grading",
+      "records": 39,
+      "usd": "0.021875249"
+    },
+    {
+      "input_tokens": 256044,
+      "model": "openai/gpt-oss-120b",
+      "output_tokens": 131710,
+      "phase": "pairs",
+      "records": 258,
+      "usd": "0.049864058"
+    },
+    {
+      "input_tokens": 445079,
+      "model": "qwen/qwen3-vl-8b-instruct",
+      "output_tokens": 34435,
+      "phase": "pairs",
+      "records": 479,
+      "usd": "0.08782496"
+    },
+    {
+      "input_tokens": 494284,
+      "model": "qwen/qwen3.5-9b",
+      "output_tokens": 40387,
+      "phase": "pairs",
+      "records": 514,
+      "usd": "0.06994221924"
+    },
+    {
+      "input_tokens": 120893,
+      "model": "openai/gpt-oss-120b",
+      "output_tokens": 1136809,
+      "phase": "programs",
+      "records": 64,
+      "usd": "0.373529113"
+    },
+    {
+      "input_tokens": 238738,
+      "model": "qwen/qwen3-vl-8b-instruct",
+      "output_tokens": 400603,
+      "phase": "programs",
+      "records": 121,
+      "usd": "0.33590891"
+    },
+    {
+      "input_tokens": 252186,
+      "model": "qwen/qwen3.5-9b",
+      "output_tokens": 718185,
+      "phase": "programs",
+      "records": 124,
+      "usd": "0.190503124"
+    },
+    {
+      "input_tokens": 86,
+      "model": "openai/gpt-oss-120b",
+      "output_tokens": 359,
+      "phase": "smoke",
+      "records": 1,
+      "usd": "0.000069713"
+    },
+    {
+      "input_tokens": 27,
+      "model": "qwen/qwen3-vl-8b-instruct",
+      "output_tokens": 8,
+      "phase": "smoke",
+      "records": 1,
+      "usd": "0.00001275"
+    },
+    {
+      "input_tokens": 31,
+      "model": "qwen/qwen3.5-9b",
+      "output_tokens": 8,
+      "phase": "smoke",
+      "records": 1,
+      "usd": "0.0000051"
+    }
+  ],
+  "ledger_sha256": "6f7173bd2418f70a8ab5e8175fd4e02019f2e003bb083c24ae62d74eb311fcf9",
+  "program_test": {
+    "api_failure": 1,
+    "attempts": 120,
+    "crashes": 94,
+    "fully_correct_measurement_sets": 1,
+    "items": 30,
+    "truncated_without_code": 12,
+    "valid": 13
+  },
+  "purpose": "development only",
+  "release_score_input": false,
+  "service": "OpenRouter",
+  "total": {
+    "input_tokens": 1911778,
+    "output_tokens": 2501664,
+    "records": 1602,
+    "usd": "1.12953519624"
+  }
+}

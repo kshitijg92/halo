@@ -1,0 +1,55 @@
+# V3Tc s20261202 (clean V3T): V3's Halo SFT recipe on V3's 11,991 rows + 1800 cleaned tool-use rehearsal rows (13791 rows, 2586 updates = 3.0 passes).
+# V3T seed 1's YAML (sha e396b4a4d0ea...) with only dataset, max_steps, output_dir, save_steps changed. Written by assay_lab/v3/tooluse_fix_clean/mkspec_train_v3tc.py.
+# Modal form (container locations).
+model_name_or_path: /vol/qwen3-8b
+dataset:
+- /workspace/participant/halo-assay-investigator/assay_lab/v3/tooluse_fix_clean/v3tc_sft.jsonl
+conversation_field: messages
+chat_template: /workspace/participant/halo-assay-investigator/overnight_assay/chat.jinja
+force_chat_template: true
+train_on_completions_only: true
+assistant_message_template: '<|im_start|>assistant
+
+  <think>
+
+
+  </think>
+
+
+  '
+test_size: null
+use_peft: true
+lora_r: 16
+lora_alpha: 32
+lora_target_modules:
+- q_proj
+- k_proj
+- v_proj
+- o_proj
+- gate_proj
+- up_proj
+- down_proj
+seed: 20261202
+learning_rate: 0.0001
+lr_scheduler_type: cosine
+warmup_steps: 5
+num_train_epochs: 2
+max_steps: 2586
+per_device_train_batch_size: 4
+gradient_accumulation_steps: 4
+max_length: 3072
+packing: false
+bf16: true
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+output_dir: /vol/runs/V3Tc_s20261202
+eval_strategy: 'no'
+save_strategy: steps
+save_steps: 431
+save_total_limit: 7
+save_only_model: true
+logging_steps: 5
+logging_first_step: true
+report_to: none
+dataloader_num_workers: 0

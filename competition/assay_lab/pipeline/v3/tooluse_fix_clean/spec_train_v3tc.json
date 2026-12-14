@@ -1,0 +1,50 @@
+[
+ {
+  "cmd": [
+   "PY",
+   "-u",
+   "-I",
+   "-B",
+   "/workspace/participant/halo-assay-investigator/assay_lab/v3/tooluse_fix/train_v3t_check.py",
+   "pre",
+   "--yaml",
+   "/workspace/participant/halo-assay-investigator/assay_lab/v3/tooluse_fix_clean/train/qwen3-8b-assay-v3tc-lora.modal.yaml",
+   "--data-sha",
+   "05a164d867fb0cc5428626ccc4f9761e86ed86d23cdc53c156164a61a07fa42d",
+   "--rows",
+   "13791"
+  ],
+  "cwd": "/workspace",
+  "limit": 300,
+  "stall": 240
+ },
+ {
+  "cmd": [
+   "PY",
+   "scripts/training/sft.py",
+   "/workspace/participant/halo-assay-investigator/assay_lab/v3/tooluse_fix_clean/train/qwen3-8b-assay-v3tc-lora.modal.yaml"
+  ],
+  "cwd": "/workspace",
+  "limit": 11100,
+  "stall": 600
+ },
+ {
+  "cmd": [
+   "PY",
+   "-u",
+   "-I",
+   "-B",
+   "/workspace/participant/halo-assay-investigator/assay_lab/v3/tooluse_fix/train_v3t_check.py",
+   "post",
+   "--yaml",
+   "/workspace/participant/halo-assay-investigator/assay_lab/v3/tooluse_fix_clean/train/qwen3-8b-assay-v3tc-lora.modal.yaml",
+   "--data-sha",
+   "05a164d867fb0cc5428626ccc4f9761e86ed86d23cdc53c156164a61a07fa42d",
+   "--rows",
+   "13791"
+  ],
+  "cwd": "/workspace",
+  "limit": 600,
+  "stall": 300
+ }
+]

@@ -1,0 +1,15 @@
+upstream_cache	0	7.827
+start Sun Dec  6 01:15:01 PST 2026 stages=growth cp v2 kill rerender render tokens mix rehearsal
+growth	0	28.044	Sun Dec  6 01:15:01 PST 2026	Sun Dec  6 01:15:29 PST 2026	/tmp/replay/scratch/pv3/venv/bin/python -I -B growth/gen.py --split train --out growth/train.jsonl
+cp	0	88.490	Sun Dec  6 01:15:29 PST 2026	Sun Dec  6 01:16:57 PST 2026	/tmp/replay/scratch/pv3/venv/bin/python -I -B cp/gen.py --split train --out cp/train.jsonl
+v2	0	270.116	Sun Dec  6 01:16:57 PST 2026	Sun Dec  6 01:21:27 PST 2026	/tmp/replay/scratch/pv3/venv/bin/python -I -B v2/gen.py --split train --out v2/train.jsonl
+kill	0	8.430	Sun Dec  6 01:21:27 PST 2026	Sun Dec  6 01:21:36 PST 2026	/tmp/replay/scratch/pv3/venv/bin/python -I -B kill/gen.py --split train --out kill/train.jsonl
+rerender_growth	0	1.812	Sun Dec  6 01:21:36 PST 2026	Sun Dec  6 01:21:38 PST 2026	/tmp/replay/scratch/pv3/venv/bin/python -I -B wording/rerender.py --mode train --in growth/train.jsonl --out wording/rendered/growth_train.jsonl --eval-retry wording/eval_retry.json
+rerender_cp	0	1.547	Sun Dec  6 01:21:38 PST 2026	Sun Dec  6 01:21:39 PST 2026	/tmp/replay/scratch/pv3/venv/bin/python -I -B wording/rerender.py --mode train --in cp/train.jsonl --out wording/rendered/cp_train.jsonl --eval-retry wording/eval_retry.json
+rerender_v2	0	8.761	Sun Dec  6 01:21:39 PST 2026	Sun Dec  6 01:21:48 PST 2026	/tmp/replay/scratch/pv3/venv/bin/python -I -B wording/rerender.py --mode train --in v2/train.jsonl --out wording/rendered/v2_train.jsonl --eval-retry wording/eval_retry.json --also public.prompt
+rerender_kill	0	3.688	Sun Dec  6 01:21:48 PST 2026	Sun Dec  6 01:21:52 PST 2026	/tmp/replay/scratch/pv3/venv/bin/python -I -B wording/rerender.py --mode train --in kill/train.jsonl --out wording/rendered/kill_train.jsonl --eval-retry wording/eval_retry.json --also public.prompt,strings_render[].slots.claim
+render	0	3.281	Sun Dec  6 01:21:52 PST 2026	Sun Dec  6 01:21:55 PST 2026	/tmp/replay/scratch/pv3/venv/bin/python -I -B train/render_sft.py --in growth=wording/rendered/growth_train.jsonl --in cp=wording/rendered/cp_train.jsonl --in v2=wording/rendered/v2_train.jsonl --in kill=wording/rendered/kill_train.jsonl --out-dir train/rows
+tokens	0	45.165	Sun Dec  6 01:21:55 PST 2026	Sun Dec  6 01:22:40 PST 2026	/tmp/replay/scratch/pv3/venv/bin/python -I -B train/tokens.py
+mix	0	1.307	Sun Dec  6 01:22:40 PST 2026	Sun Dec  6 01:22:42 PST 2026	/tmp/replay/scratch/pv3/venv/bin/python -I -B train/mix_v3.py
+rehearsal	0	24.104	Sun Dec  6 01:22:42 PST 2026	Sun Dec  6 01:23:06 PST 2026	/tmp/replay/scratch/pv3/venv/bin/python -I -B tooluse_fix/mix_v3t.py
+done Sun Dec  6 01:23:06 PST 2026

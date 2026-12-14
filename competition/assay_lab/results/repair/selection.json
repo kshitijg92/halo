@@ -1,0 +1,398 @@
+{
+  "adapter_sha": "86f3381c953add0e64d126510f14c51c6cd9543c83df44edb201b94be3a7f5cd",
+  "dev": {
+    "layout": {
+      "challenge": 56,
+      "pairs": 160,
+      "paraphrase": 56,
+      "paraphrase_units": 453,
+      "regular": 56
+    },
+    "paired_seeds": [
+      "1"
+    ],
+    "scores": [
+      {
+        "arm": "base",
+        "exact": 0.021875,
+        "primary": 0.0219,
+        "seed": 1,
+        "strict": {
+          "challenge": 0,
+          "pairs": 7,
+          "paraphrase": 4,
+          "paraphrase_units": 14,
+          "regular": 6
+        }
+      },
+      {
+        "arm": "V3C",
+        "exact": 0.8839285714285714,
+        "primary": 0.884,
+        "seed": 1,
+        "strict": {
+          "challenge": 43,
+          "pairs": 160,
+          "paraphrase": 50,
+          "paraphrase_units": 442,
+          "regular": 53
+        }
+      },
+      {
+        "arm": "V3D",
+        "exact": 0.871875,
+        "primary": 0.8719,
+        "seed": 1,
+        "strict": {
+          "challenge": 42,
+          "pairs": 159,
+          "paraphrase": 49,
+          "paraphrase_units": 432,
+          "regular": 51
+        }
+      }
+    ],
+    "secondary_exceptions": []
+  },
+  "documents": {
+    "analysis/BOUNDARIES.md": "7281c6f93cb3e69f4327917e39aa011d8d614dcb0a015f11a92c0f4302fc8545",
+    "experiment/AMENDMENT.md": "d7c337b2826fbded845b5dff0f24e7847e4b6718d1fa99965e0fefef6400b16b",
+    "experiment/DECISION.md": "3fb8b801875e0516beaa4c4e0eefec6790224e52a62d641d118a33bee507168d"
+  },
+  "exceptions": [
+    "fresh_follow_on"
+  ],
+  "fictional": {
+    "V3D": {
+      "cases": {
+        "at_cap_turns": 0,
+        "both_open": 39,
+        "correct": 41,
+        "cost": 135,
+        "invalid": 0,
+        "known_open": 70,
+        "missing_open": 51,
+        "n": 96,
+        "predicted_unresolved": 50,
+        "proof_cited": 54,
+        "proof_open": 54,
+        "readable": 96,
+        "right_evidence_wrong_label": 24,
+        "strict": 30
+      },
+      "pairs": {
+        "both_correct": 0,
+        "both_evidence": 18,
+        "both_readable": 48,
+        "both_strict": 0,
+        "both_unresolved": 24,
+        "changed": 4,
+        "n": 48,
+        "same_first": 48
+      },
+      "pairs_by_rule": {
+        "both": {
+          "both_correct": 0,
+          "both_evidence": 16,
+          "both_readable": 24,
+          "both_strict": 0,
+          "both_unresolved": 15,
+          "changed": 4,
+          "n": 24,
+          "same_first": 24
+        },
+        "either": {
+          "both_correct": 0,
+          "both_evidence": 2,
+          "both_readable": 24,
+          "both_strict": 0,
+          "both_unresolved": 9,
+          "changed": 0,
+          "n": 24,
+          "same_first": 24
+        }
+      }
+    },
+    "base": {
+      "cases": {
+        "at_cap_turns": 0,
+        "both_open": 0,
+        "correct": 34,
+        "cost": 129,
+        "invalid": 0,
+        "known_open": 30,
+        "missing_open": 30,
+        "n": 96,
+        "predicted_unresolved": 8,
+        "proof_cited": 9,
+        "proof_open": 15,
+        "readable": 96,
+        "right_evidence_wrong_label": 3,
+        "strict": 6
+      },
+      "pairs": {
+        "both_correct": 0,
+        "both_evidence": 0,
+        "both_readable": 48,
+        "both_strict": 0,
+        "both_unresolved": 4,
+        "changed": 1,
+        "n": 48,
+        "same_first": 48
+      },
+      "pairs_by_rule": {
+        "both": {
+          "both_correct": 0,
+          "both_evidence": 0,
+          "both_readable": 24,
+          "both_strict": 0,
+          "both_unresolved": 0,
+          "changed": 1,
+          "n": 24,
+          "same_first": 24
+        },
+        "either": {
+          "both_correct": 0,
+          "both_evidence": 0,
+          "both_readable": 24,
+          "both_strict": 0,
+          "both_unresolved": 4,
+          "changed": 0,
+          "n": 24,
+          "same_first": 24
+        }
+      }
+    }
+  },
+  "general": {
+    "fresh_arc_off": {
+      "counts": {
+        "V3C": 69,
+        "V3D": 73,
+        "base": 66
+      },
+      "delta_points": 8.75,
+      "n": 80,
+      "passed": true,
+      "unclosed": {
+        "V3C": 0,
+        "V3D": 0,
+        "base": 0
+      }
+    },
+    "fresh_arc_on": {
+      "counts": {
+        "V3C": 24,
+        "V3D": 76,
+        "base": 64
+      },
+      "delta_points": 15.0,
+      "n": 80,
+      "passed": true,
+      "unclosed": {
+        "V3C": 55,
+        "V3D": 0,
+        "base": 0
+      }
+    },
+    "fresh_follow_off": {
+      "counts": {
+        "V3C": 44,
+        "V3D": 37,
+        "base": 42
+      },
+      "delta_points": -7.8125,
+      "n": 64,
+      "passed": true,
+      "unclosed": {
+        "V3C": 0,
+        "V3D": 0,
+        "base": 0
+      }
+    },
+    "fresh_follow_on": {
+      "counts": {
+        "V3C": 46,
+        "V3D": 44,
+        "base": 56
+      },
+      "delta_points": -18.75,
+      "n": 64,
+      "passed": false,
+      "unclosed": {
+        "V3C": 0,
+        "V3D": 0,
+        "base": 0
+      }
+    },
+    "fresh_gsm8k_off": {
+      "counts": {
+        "V3C": 31,
+        "V3D": 31,
+        "base": 30
+      },
+      "delta_points": 3.125,
+      "n": 32,
+      "passed": true,
+      "unclosed": {
+        "V3C": 0,
+        "V3D": 0,
+        "base": 0
+      }
+    },
+    "fresh_gsm8k_on": {
+      "counts": {
+        "V3C": 31,
+        "V3D": 31,
+        "base": 29
+      },
+      "delta_points": 6.25,
+      "n": 32,
+      "passed": true,
+      "unclosed": {
+        "V3C": 1,
+        "V3D": 0,
+        "base": 3
+      }
+    },
+    "repeat_arc_off": {
+      "counts": {
+        "V3D": 87,
+        "base": 80
+      },
+      "delta_points": 7.2917,
+      "n": 96,
+      "passed": true,
+      "unclosed": {
+        "V3D": 0,
+        "base": 0
+      }
+    },
+    "repeat_arc_on": {
+      "counts": {
+        "V3D": 90,
+        "base": 65
+      },
+      "delta_points": 26.0417,
+      "n": 96,
+      "passed": true,
+      "unclosed": {
+        "V3D": 0,
+        "base": 0
+      }
+    },
+    "repeat_bfcl_ast": {
+      "counts": {
+        "V3D": 91,
+        "base": 92
+      },
+      "delta_points": -1.0417,
+      "n": 96,
+      "passed": true,
+      "unclosed": {
+        "V3D": 0,
+        "base": 0
+      }
+    },
+    "repeat_bfcl_irrelevance": {
+      "counts": {
+        "V3D": 37,
+        "base": 37
+      },
+      "delta_points": 0.0,
+      "n": 48,
+      "passed": true,
+      "unclosed": {
+        "V3D": 0,
+        "base": 0
+      }
+    },
+    "repeat_gsm8k": {
+      "counts": {
+        "V3D": 91,
+        "base": 89
+      },
+      "delta_points": 2.0833,
+      "n": 96,
+      "passed": true,
+      "unclosed": {
+        "V3D": 0,
+        "base": 0
+      }
+    },
+    "repeat_mmlu": {
+      "counts": {
+        "V3D": 87,
+        "base": 58
+      },
+      "delta_points": 22.6562,
+      "n": 128,
+      "passed": true,
+      "unclosed": {
+        "V3D": 0,
+        "base": 0
+      }
+    },
+    "repeat_mock_json_calls": {
+      "counts": {
+        "V3D": 109,
+        "base": 120
+      },
+      "delta_points": -8.5938,
+      "n": 128,
+      "passed": true,
+      "unclosed": {
+        "V3D": 0,
+        "base": 0
+      }
+    },
+    "repeat_mock_json_direct": {
+      "counts": {
+        "V3D": 32,
+        "base": 32
+      },
+      "delta_points": 0.0,
+      "n": 32,
+      "passed": true,
+      "unclosed": {
+        "V3D": 0,
+        "base": 0
+      }
+    },
+    "repeat_mock_native_calls": {
+      "counts": {
+        "V3D": 128,
+        "base": 128
+      },
+      "delta_points": 0.0,
+      "n": 128,
+      "passed": true,
+      "unclosed": {
+        "V3D": 0,
+        "base": 0
+      }
+    },
+    "repeat_mock_native_direct": {
+      "counts": {
+        "V3D": 32,
+        "base": 32
+      },
+      "delta_points": 0.0,
+      "n": 32,
+      "passed": true,
+      "unclosed": {
+        "V3D": 0,
+        "base": 0
+      }
+    }
+  },
+  "protocol": "v3d-eligibility-1",
+  "report_hashes": {
+    "qbridge": "12defd1dc408b402557442b75348ff482e7132a46f268ab8ca0cf84de56275e1",
+    "qlogic": "8d44a9716e0a81ae1ff4b4620b95fcd36ddb6f257dc5e24dcf62fb9d4f7dc23e",
+    "qordinary": "3559f87228828b20f1ae6c44178bbd8b2dcbc64ed1d58a3fa542abc3608886ca",
+    "qrepair": "415a7ba395eaab20c92a94441f6f4b3906ad8460a0f9d8908327acc942ca857f",
+    "qverify": "b98a51f8ed921c063ebe257e45ebcbfc83ba31d2a4897144fafd46941f093bdf"
+  },
+  "status": "hold V3D"
+}

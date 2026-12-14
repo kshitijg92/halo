@@ -1,0 +1,1638 @@
+{
+  "aggregate_cases": {
+    "1": {
+      "arms": {
+        "V3C": {
+          "challenge": {
+            "answered": 56,
+            "available": 48,
+            "cited": 48,
+            "first_open_on_target": 56,
+            "invalid": 0,
+            "n": 56,
+            "off_target": 0,
+            "opened": 70,
+            "paid": 70,
+            "proof_gap": 6,
+            "strict": 43,
+            "unresolved_answer": 22,
+            "verdict": 49,
+            "wrong_row": 0,
+            "wrong_with_proof": 5
+          },
+          "members": {
+            "n": 320,
+            "strict": 320,
+            "verdict": 320
+          },
+          "pairs": {
+            "n": 160,
+            "strict": 160,
+            "verdict": 160
+          },
+          "regular": {
+            "answered": 56,
+            "available": 56,
+            "cited": 56,
+            "first_open_on_target": 56,
+            "invalid": 0,
+            "n": 56,
+            "off_target": 0,
+            "opened": 79,
+            "paid": 79,
+            "proof_gap": 0,
+            "strict": 53,
+            "unresolved_answer": 22,
+            "verdict": 53,
+            "wrong_row": 0,
+            "wrong_with_proof": 3
+          }
+        },
+        "V3D": {
+          "challenge": {
+            "answered": 56,
+            "available": 51,
+            "cited": 51,
+            "first_open_on_target": 56,
+            "invalid": 0,
+            "n": 56,
+            "off_target": 0,
+            "opened": 71,
+            "paid": 71,
+            "proof_gap": 0,
+            "strict": 42,
+            "unresolved_answer": 21,
+            "verdict": 42,
+            "wrong_row": 0,
+            "wrong_with_proof": 9
+          },
+          "members": {
+            "n": 320,
+            "strict": 319,
+            "verdict": 319
+          },
+          "pairs": {
+            "n": 160,
+            "strict": 159,
+            "verdict": 159
+          },
+          "regular": {
+            "answered": 56,
+            "available": 56,
+            "cited": 56,
+            "first_open_on_target": 56,
+            "invalid": 0,
+            "n": 56,
+            "off_target": 0,
+            "opened": 79,
+            "paid": 79,
+            "proof_gap": 0,
+            "strict": 51,
+            "unresolved_answer": 24,
+            "verdict": 51,
+            "wrong_row": 0,
+            "wrong_with_proof": 5
+          }
+        },
+        "base": {
+          "challenge": {
+            "answered": 52,
+            "available": 27,
+            "cited": 1,
+            "first_open_on_target": 38,
+            "invalid": 4,
+            "n": 56,
+            "off_target": 52,
+            "opened": 105,
+            "paid": 105,
+            "proof_gap": 17,
+            "strict": 0,
+            "unresolved_answer": 2,
+            "verdict": 17,
+            "wrong_row": 52,
+            "wrong_with_proof": 1
+          },
+          "members": {
+            "n": 320,
+            "strict": 47,
+            "verdict": 128
+          },
+          "pairs": {
+            "n": 160,
+            "strict": 7,
+            "verdict": 23
+          },
+          "regular": {
+            "answered": 55,
+            "available": 28,
+            "cited": 13,
+            "first_open_on_target": 36,
+            "invalid": 1,
+            "n": 56,
+            "off_target": 56,
+            "opened": 112,
+            "paid": 112,
+            "proof_gap": 9,
+            "strict": 6,
+            "unresolved_answer": 3,
+            "verdict": 15,
+            "wrong_row": 56,
+            "wrong_with_proof": 7
+          }
+        }
+      },
+      "layout": {
+        "V3C": {
+          "binary": {
+            "answered": {
+              "both": 56,
+              "left_only": 0,
+              "neither": 0,
+              "right_only": 0
+            },
+            "available": {
+              "both": 48,
+              "left_only": 8,
+              "neither": 0,
+              "right_only": 0
+            },
+            "cited": {
+              "both": 48,
+              "left_only": 8,
+              "neither": 0,
+              "right_only": 0
+            },
+            "first_open_on_target": {
+              "both": 56,
+              "left_only": 0,
+              "neither": 0,
+              "right_only": 0
+            },
+            "proof_gap": {
+              "both": 0,
+              "left_only": 0,
+              "neither": 50,
+              "right_only": 6
+            },
+            "strict": {
+              "both": 43,
+              "left_only": 10,
+              "neither": 3,
+              "right_only": 0
+            },
+            "unresolved_answer": {
+              "both": 21,
+              "left_only": 1,
+              "neither": 33,
+              "right_only": 1
+            },
+            "verdict": {
+              "both": 49,
+              "left_only": 4,
+              "neither": 3,
+              "right_only": 0
+            },
+            "wrong_row": {
+              "both": 0,
+              "left_only": 0,
+              "neither": 56,
+              "right_only": 0
+            },
+            "wrong_with_proof": {
+              "both": 3,
+              "left_only": 0,
+              "neither": 51,
+              "right_only": 2
+            }
+          },
+          "n": 56,
+          "state_transition": [
+            [
+              3,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              4,
+              6,
+              43
+            ]
+          ]
+        },
+        "V3D": {
+          "binary": {
+            "answered": {
+              "both": 56,
+              "left_only": 0,
+              "neither": 0,
+              "right_only": 0
+            },
+            "available": {
+              "both": 51,
+              "left_only": 5,
+              "neither": 0,
+              "right_only": 0
+            },
+            "cited": {
+              "both": 51,
+              "left_only": 5,
+              "neither": 0,
+              "right_only": 0
+            },
+            "first_open_on_target": {
+              "both": 56,
+              "left_only": 0,
+              "neither": 0,
+              "right_only": 0
+            },
+            "proof_gap": {
+              "both": 0,
+              "left_only": 0,
+              "neither": 56,
+              "right_only": 0
+            },
+            "strict": {
+              "both": 41,
+              "left_only": 10,
+              "neither": 4,
+              "right_only": 1
+            },
+            "unresolved_answer": {
+              "both": 21,
+              "left_only": 3,
+              "neither": 32,
+              "right_only": 0
+            },
+            "verdict": {
+              "both": 41,
+              "left_only": 10,
+              "neither": 4,
+              "right_only": 1
+            },
+            "wrong_row": {
+              "both": 0,
+              "left_only": 0,
+              "neither": 56,
+              "right_only": 0
+            },
+            "wrong_with_proof": {
+              "both": 4,
+              "left_only": 1,
+              "neither": 46,
+              "right_only": 5
+            }
+          },
+          "n": 56,
+          "state_transition": [
+            [
+              4,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              10,
+              0,
+              41
+            ]
+          ]
+        },
+        "base": {
+          "binary": {
+            "answered": {
+              "both": 51,
+              "left_only": 4,
+              "neither": 0,
+              "right_only": 1
+            },
+            "available": {
+              "both": 26,
+              "left_only": 2,
+              "neither": 27,
+              "right_only": 1
+            },
+            "cited": {
+              "both": 0,
+              "left_only": 13,
+              "neither": 42,
+              "right_only": 1
+            },
+            "first_open_on_target": {
+              "both": 36,
+              "left_only": 0,
+              "neither": 18,
+              "right_only": 2
+            },
+            "proof_gap": {
+              "both": 4,
+              "left_only": 5,
+              "neither": 34,
+              "right_only": 13
+            },
+            "strict": {
+              "both": 0,
+              "left_only": 6,
+              "neither": 50,
+              "right_only": 0
+            },
+            "unresolved_answer": {
+              "both": 2,
+              "left_only": 1,
+              "neither": 53,
+              "right_only": 0
+            },
+            "verdict": {
+              "both": 9,
+              "left_only": 6,
+              "neither": 33,
+              "right_only": 8
+            },
+            "wrong_row": {
+              "both": 52,
+              "left_only": 4,
+              "neither": 0,
+              "right_only": 0
+            },
+            "wrong_with_proof": {
+              "both": 0,
+              "left_only": 7,
+              "neither": 48,
+              "right_only": 1
+            }
+          },
+          "n": 56,
+          "state_transition": [
+            [
+              33,
+              8,
+              0
+            ],
+            [
+              5,
+              4,
+              0
+            ],
+            [
+              1,
+              5,
+              0
+            ]
+          ]
+        }
+      },
+      "matched": {
+        "V3C_to_V3D": {
+          "challenge": {
+            "binary": {
+              "answered": {
+                "both": 56,
+                "left_only": 0,
+                "neither": 0,
+                "right_only": 0
+              },
+              "available": {
+                "both": 47,
+                "left_only": 1,
+                "neither": 4,
+                "right_only": 4
+              },
+              "cited": {
+                "both": 47,
+                "left_only": 1,
+                "neither": 4,
+                "right_only": 4
+              },
+              "first_open_on_target": {
+                "both": 56,
+                "left_only": 0,
+                "neither": 0,
+                "right_only": 0
+              },
+              "proof_gap": {
+                "both": 0,
+                "left_only": 6,
+                "neither": 50,
+                "right_only": 0
+              },
+              "strict": {
+                "both": 39,
+                "left_only": 4,
+                "neither": 10,
+                "right_only": 3
+              },
+              "unresolved_answer": {
+                "both": 21,
+                "left_only": 1,
+                "neither": 34,
+                "right_only": 0
+              },
+              "verdict": {
+                "both": 41,
+                "left_only": 8,
+                "neither": 6,
+                "right_only": 1
+              },
+              "wrong_row": {
+                "both": 0,
+                "left_only": 0,
+                "neither": 56,
+                "right_only": 0
+              },
+              "wrong_with_proof": {
+                "both": 5,
+                "left_only": 0,
+                "neither": 47,
+                "right_only": 4
+              }
+            },
+            "n": 56,
+            "state_transition": [
+              [
+                6,
+                0,
+                1
+              ],
+              [
+                4,
+                0,
+                2
+              ],
+              [
+                4,
+                0,
+                39
+              ]
+            ]
+          },
+          "members": {
+            "binary": {
+              "strict": {
+                "both": 319,
+                "left_only": 1,
+                "neither": 0,
+                "right_only": 0
+              },
+              "verdict": {
+                "both": 319,
+                "left_only": 1,
+                "neither": 0,
+                "right_only": 0
+              }
+            },
+            "n": 320,
+            "state_transition": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                319
+              ]
+            ]
+          },
+          "pairs": {
+            "binary": {
+              "strict": {
+                "both": 159,
+                "left_only": 1,
+                "neither": 0,
+                "right_only": 0
+              },
+              "verdict": {
+                "both": 159,
+                "left_only": 1,
+                "neither": 0,
+                "right_only": 0
+              }
+            },
+            "n": 160,
+            "state_transition": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                159
+              ]
+            ]
+          },
+          "regular": {
+            "binary": {
+              "answered": {
+                "both": 56,
+                "left_only": 0,
+                "neither": 0,
+                "right_only": 0
+              },
+              "available": {
+                "both": 56,
+                "left_only": 0,
+                "neither": 0,
+                "right_only": 0
+              },
+              "cited": {
+                "both": 56,
+                "left_only": 0,
+                "neither": 0,
+                "right_only": 0
+              },
+              "first_open_on_target": {
+                "both": 56,
+                "left_only": 0,
+                "neither": 0,
+                "right_only": 0
+              },
+              "proof_gap": {
+                "both": 0,
+                "left_only": 0,
+                "neither": 56,
+                "right_only": 0
+              },
+              "strict": {
+                "both": 51,
+                "left_only": 2,
+                "neither": 3,
+                "right_only": 0
+              },
+              "unresolved_answer": {
+                "both": 22,
+                "left_only": 0,
+                "neither": 32,
+                "right_only": 2
+              },
+              "verdict": {
+                "both": 51,
+                "left_only": 2,
+                "neither": 3,
+                "right_only": 0
+              },
+              "wrong_row": {
+                "both": 0,
+                "left_only": 0,
+                "neither": 56,
+                "right_only": 0
+              },
+              "wrong_with_proof": {
+                "both": 3,
+                "left_only": 0,
+                "neither": 51,
+                "right_only": 2
+              }
+            },
+            "n": 56,
+            "state_transition": [
+              [
+                3,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                2,
+                0,
+                51
+              ]
+            ]
+          }
+        },
+        "base_to_V3C": {
+          "challenge": {
+            "binary": {
+              "answered": {
+                "both": 52,
+                "left_only": 0,
+                "neither": 0,
+                "right_only": 4
+              },
+              "available": {
+                "both": 27,
+                "left_only": 0,
+                "neither": 8,
+                "right_only": 21
+              },
+              "cited": {
+                "both": 1,
+                "left_only": 0,
+                "neither": 8,
+                "right_only": 47
+              },
+              "first_open_on_target": {
+                "both": 38,
+                "left_only": 0,
+                "neither": 0,
+                "right_only": 18
+              },
+              "proof_gap": {
+                "both": 0,
+                "left_only": 17,
+                "neither": 33,
+                "right_only": 6
+              },
+              "strict": {
+                "both": 0,
+                "left_only": 0,
+                "neither": 13,
+                "right_only": 43
+              },
+              "unresolved_answer": {
+                "both": 1,
+                "left_only": 1,
+                "neither": 33,
+                "right_only": 21
+              },
+              "verdict": {
+                "both": 15,
+                "left_only": 2,
+                "neither": 5,
+                "right_only": 34
+              },
+              "wrong_row": {
+                "both": 0,
+                "left_only": 52,
+                "neither": 4,
+                "right_only": 0
+              },
+              "wrong_with_proof": {
+                "both": 0,
+                "left_only": 1,
+                "neither": 50,
+                "right_only": 5
+              }
+            },
+            "n": 56,
+            "state_transition": [
+              [
+                5,
+                6,
+                28
+              ],
+              [
+                2,
+                0,
+                15
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ]
+          },
+          "members": {
+            "binary": {
+              "strict": {
+                "both": 47,
+                "left_only": 0,
+                "neither": 0,
+                "right_only": 273
+              },
+              "verdict": {
+                "both": 128,
+                "left_only": 0,
+                "neither": 0,
+                "right_only": 192
+              }
+            },
+            "n": 320,
+            "state_transition": [
+              [
+                0,
+                0,
+                192
+              ],
+              [
+                0,
+                0,
+                81
+              ],
+              [
+                0,
+                0,
+                47
+              ]
+            ]
+          },
+          "pairs": {
+            "binary": {
+              "strict": {
+                "both": 7,
+                "left_only": 0,
+                "neither": 0,
+                "right_only": 153
+              },
+              "verdict": {
+                "both": 23,
+                "left_only": 0,
+                "neither": 0,
+                "right_only": 137
+              }
+            },
+            "n": 160,
+            "state_transition": [
+              [
+                0,
+                0,
+                137
+              ],
+              [
+                0,
+                0,
+                16
+              ],
+              [
+                0,
+                0,
+                7
+              ]
+            ]
+          },
+          "regular": {
+            "binary": {
+              "answered": {
+                "both": 55,
+                "left_only": 0,
+                "neither": 0,
+                "right_only": 1
+              },
+              "available": {
+                "both": 28,
+                "left_only": 0,
+                "neither": 0,
+                "right_only": 28
+              },
+              "cited": {
+                "both": 13,
+                "left_only": 0,
+                "neither": 0,
+                "right_only": 43
+              },
+              "first_open_on_target": {
+                "both": 36,
+                "left_only": 0,
+                "neither": 0,
+                "right_only": 20
+              },
+              "proof_gap": {
+                "both": 0,
+                "left_only": 9,
+                "neither": 47,
+                "right_only": 0
+              },
+              "strict": {
+                "both": 5,
+                "left_only": 1,
+                "neither": 2,
+                "right_only": 48
+              },
+              "unresolved_answer": {
+                "both": 2,
+                "left_only": 1,
+                "neither": 33,
+                "right_only": 20
+              },
+              "verdict": {
+                "both": 14,
+                "left_only": 1,
+                "neither": 2,
+                "right_only": 39
+              },
+              "wrong_row": {
+                "both": 0,
+                "left_only": 56,
+                "neither": 0,
+                "right_only": 0
+              },
+              "wrong_with_proof": {
+                "both": 0,
+                "left_only": 7,
+                "neither": 46,
+                "right_only": 3
+              }
+            },
+            "n": 56,
+            "state_transition": [
+              [
+                2,
+                0,
+                39
+              ],
+              [
+                0,
+                0,
+                9
+              ],
+              [
+                1,
+                0,
+                5
+              ]
+            ]
+          }
+        },
+        "base_to_V3D": {
+          "challenge": {
+            "binary": {
+              "answered": {
+                "both": 52,
+                "left_only": 0,
+                "neither": 0,
+                "right_only": 4
+              },
+              "available": {
+                "both": 27,
+                "left_only": 0,
+                "neither": 5,
+                "right_only": 24
+              },
+              "cited": {
+                "both": 1,
+                "left_only": 0,
+                "neither": 5,
+                "right_only": 50
+              },
+              "first_open_on_target": {
+                "both": 38,
+                "left_only": 0,
+                "neither": 0,
+                "right_only": 18
+              },
+              "proof_gap": {
+                "both": 0,
+                "left_only": 17,
+                "neither": 39,
+                "right_only": 0
+              },
+              "strict": {
+                "both": 0,
+                "left_only": 0,
+                "neither": 14,
+                "right_only": 42
+              },
+              "unresolved_answer": {
+                "both": 1,
+                "left_only": 1,
+                "neither": 34,
+                "right_only": 20
+              },
+              "verdict": {
+                "both": 14,
+                "left_only": 3,
+                "neither": 11,
+                "right_only": 28
+              },
+              "wrong_row": {
+                "both": 0,
+                "left_only": 52,
+                "neither": 4,
+                "right_only": 0
+              },
+              "wrong_with_proof": {
+                "both": 0,
+                "left_only": 1,
+                "neither": 46,
+                "right_only": 9
+              }
+            },
+            "n": 56,
+            "state_transition": [
+              [
+                11,
+                0,
+                28
+              ],
+              [
+                3,
+                0,
+                14
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ]
+          },
+          "members": {
+            "binary": {
+              "strict": {
+                "both": 47,
+                "left_only": 0,
+                "neither": 1,
+                "right_only": 272
+              },
+              "verdict": {
+                "both": 127,
+                "left_only": 1,
+                "neither": 0,
+                "right_only": 192
+              }
+            },
+            "n": 320,
+            "state_transition": [
+              [
+                0,
+                0,
+                192
+              ],
+              [
+                1,
+                0,
+                80
+              ],
+              [
+                0,
+                0,
+                47
+              ]
+            ]
+          },
+          "pairs": {
+            "binary": {
+              "strict": {
+                "both": 7,
+                "left_only": 0,
+                "neither": 1,
+                "right_only": 152
+              },
+              "verdict": {
+                "both": 22,
+                "left_only": 1,
+                "neither": 0,
+                "right_only": 137
+              }
+            },
+            "n": 160,
+            "state_transition": [
+              [
+                0,
+                0,
+                137
+              ],
+              [
+                1,
+                0,
+                15
+              ],
+              [
+                0,
+                0,
+                7
+              ]
+            ]
+          },
+          "regular": {
+            "binary": {
+              "answered": {
+                "both": 55,
+                "left_only": 0,
+                "neither": 0,
+                "right_only": 1
+              },
+              "available": {
+                "both": 28,
+                "left_only": 0,
+                "neither": 0,
+                "right_only": 28
+              },
+              "cited": {
+                "both": 13,
+                "left_only": 0,
+                "neither": 0,
+                "right_only": 43
+              },
+              "first_open_on_target": {
+                "both": 36,
+                "left_only": 0,
+                "neither": 0,
+                "right_only": 20
+              },
+              "proof_gap": {
+                "both": 0,
+                "left_only": 9,
+                "neither": 47,
+                "right_only": 0
+              },
+              "strict": {
+                "both": 5,
+                "left_only": 1,
+                "neither": 4,
+                "right_only": 46
+              },
+              "unresolved_answer": {
+                "both": 3,
+                "left_only": 0,
+                "neither": 32,
+                "right_only": 21
+              },
+              "verdict": {
+                "both": 13,
+                "left_only": 2,
+                "neither": 3,
+                "right_only": 38
+              },
+              "wrong_row": {
+                "both": 0,
+                "left_only": 56,
+                "neither": 0,
+                "right_only": 0
+              },
+              "wrong_with_proof": {
+                "both": 0,
+                "left_only": 7,
+                "neither": 44,
+                "right_only": 5
+              }
+            },
+            "n": 56,
+            "state_transition": [
+              [
+                3,
+                0,
+                38
+              ],
+              [
+                1,
+                0,
+                8
+              ],
+              [
+                1,
+                0,
+                5
+              ]
+            ]
+          }
+        }
+      },
+      "subgroups": {
+        "V3C": {
+          "label": {
+            "refuted": {
+              "answered": 24,
+              "available": 19,
+              "cited": 19,
+              "first_open_on_target": 24,
+              "invalid": 0,
+              "n": 24,
+              "off_target": 0,
+              "opened": 31,
+              "paid": 31,
+              "proof_gap": 5,
+              "strict": 15,
+              "unresolved_answer": 4,
+              "verdict": 20,
+              "wrong_row": 0,
+              "wrong_with_proof": 4
+            },
+            "supported": {
+              "answered": 13,
+              "available": 12,
+              "cited": 12,
+              "first_open_on_target": 13,
+              "invalid": 0,
+              "n": 13,
+              "off_target": 0,
+              "opened": 15,
+              "paid": 15,
+              "proof_gap": 0,
+              "strict": 11,
+              "unresolved_answer": 0,
+              "verdict": 11,
+              "wrong_row": 0,
+              "wrong_with_proof": 1
+            },
+            "unresolved": {
+              "answered": 19,
+              "available": 17,
+              "cited": 17,
+              "first_open_on_target": 19,
+              "invalid": 0,
+              "n": 19,
+              "off_target": 0,
+              "opened": 24,
+              "paid": 24,
+              "proof_gap": 1,
+              "strict": 17,
+              "unresolved_answer": 18,
+              "verdict": 18,
+              "wrong_row": 0,
+              "wrong_with_proof": 0
+            }
+          },
+          "rule": {
+            "both": {
+              "answered": 7,
+              "available": 7,
+              "cited": 7,
+              "first_open_on_target": 7,
+              "invalid": 0,
+              "n": 7,
+              "off_target": 0,
+              "opened": 14,
+              "paid": 14,
+              "proof_gap": 0,
+              "strict": 3,
+              "unresolved_answer": 5,
+              "verdict": 3,
+              "wrong_row": 0,
+              "wrong_with_proof": 4
+            },
+            "either": {
+              "answered": 16,
+              "available": 8,
+              "cited": 8,
+              "first_open_on_target": 16,
+              "invalid": 0,
+              "n": 16,
+              "off_target": 0,
+              "opened": 23,
+              "paid": 23,
+              "proof_gap": 6,
+              "strict": 8,
+              "unresolved_answer": 5,
+              "verdict": 14,
+              "wrong_row": 0,
+              "wrong_with_proof": 0
+            },
+            "half": {
+              "answered": 16,
+              "available": 16,
+              "cited": 16,
+              "first_open_on_target": 16,
+              "invalid": 0,
+              "n": 16,
+              "off_target": 0,
+              "opened": 16,
+              "paid": 16,
+              "proof_gap": 0,
+              "strict": 15,
+              "unresolved_answer": 6,
+              "verdict": 15,
+              "wrong_row": 0,
+              "wrong_with_proof": 1
+            },
+            "loss": {
+              "answered": 17,
+              "available": 17,
+              "cited": 17,
+              "first_open_on_target": 17,
+              "invalid": 0,
+              "n": 17,
+              "off_target": 0,
+              "opened": 17,
+              "paid": 17,
+              "proof_gap": 0,
+              "strict": 17,
+              "unresolved_answer": 6,
+              "verdict": 17,
+              "wrong_row": 0,
+              "wrong_with_proof": 0
+            }
+          }
+        },
+        "V3D": {
+          "label": {
+            "refuted": {
+              "answered": 24,
+              "available": 21,
+              "cited": 21,
+              "first_open_on_target": 24,
+              "invalid": 0,
+              "n": 24,
+              "off_target": 0,
+              "opened": 33,
+              "paid": 33,
+              "proof_gap": 0,
+              "strict": 13,
+              "unresolved_answer": 4,
+              "verdict": 13,
+              "wrong_row": 0,
+              "wrong_with_proof": 8
+            },
+            "supported": {
+              "answered": 13,
+              "available": 13,
+              "cited": 13,
+              "first_open_on_target": 13,
+              "invalid": 0,
+              "n": 13,
+              "off_target": 0,
+              "opened": 14,
+              "paid": 14,
+              "proof_gap": 0,
+              "strict": 12,
+              "unresolved_answer": 0,
+              "verdict": 12,
+              "wrong_row": 0,
+              "wrong_with_proof": 1
+            },
+            "unresolved": {
+              "answered": 19,
+              "available": 17,
+              "cited": 17,
+              "first_open_on_target": 19,
+              "invalid": 0,
+              "n": 19,
+              "off_target": 0,
+              "opened": 24,
+              "paid": 24,
+              "proof_gap": 0,
+              "strict": 17,
+              "unresolved_answer": 17,
+              "verdict": 17,
+              "wrong_row": 0,
+              "wrong_with_proof": 0
+            }
+          },
+          "rule": {
+            "both": {
+              "answered": 7,
+              "available": 7,
+              "cited": 7,
+              "first_open_on_target": 7,
+              "invalid": 0,
+              "n": 7,
+              "off_target": 0,
+              "opened": 14,
+              "paid": 14,
+              "proof_gap": 0,
+              "strict": 3,
+              "unresolved_answer": 5,
+              "verdict": 3,
+              "wrong_row": 0,
+              "wrong_with_proof": 4
+            },
+            "either": {
+              "answered": 16,
+              "available": 11,
+              "cited": 11,
+              "first_open_on_target": 16,
+              "invalid": 0,
+              "n": 16,
+              "off_target": 0,
+              "opened": 24,
+              "paid": 24,
+              "proof_gap": 0,
+              "strict": 9,
+              "unresolved_answer": 4,
+              "verdict": 9,
+              "wrong_row": 0,
+              "wrong_with_proof": 2
+            },
+            "half": {
+              "answered": 16,
+              "available": 16,
+              "cited": 16,
+              "first_open_on_target": 16,
+              "invalid": 0,
+              "n": 16,
+              "off_target": 0,
+              "opened": 16,
+              "paid": 16,
+              "proof_gap": 0,
+              "strict": 15,
+              "unresolved_answer": 6,
+              "verdict": 15,
+              "wrong_row": 0,
+              "wrong_with_proof": 1
+            },
+            "loss": {
+              "answered": 17,
+              "available": 17,
+              "cited": 17,
+              "first_open_on_target": 17,
+              "invalid": 0,
+              "n": 17,
+              "off_target": 0,
+              "opened": 17,
+              "paid": 17,
+              "proof_gap": 0,
+              "strict": 15,
+              "unresolved_answer": 6,
+              "verdict": 15,
+              "wrong_row": 0,
+              "wrong_with_proof": 2
+            }
+          }
+        },
+        "base": {
+          "label": {
+            "refuted": {
+              "answered": 21,
+              "available": 13,
+              "cited": 0,
+              "first_open_on_target": 16,
+              "invalid": 3,
+              "n": 24,
+              "off_target": 22,
+              "opened": 45,
+              "paid": 45,
+              "proof_gap": 13,
+              "strict": 0,
+              "unresolved_answer": 0,
+              "verdict": 13,
+              "wrong_row": 22,
+              "wrong_with_proof": 0
+            },
+            "supported": {
+              "answered": 12,
+              "available": 6,
+              "cited": 0,
+              "first_open_on_target": 9,
+              "invalid": 1,
+              "n": 13,
+              "off_target": 13,
+              "opened": 24,
+              "paid": 24,
+              "proof_gap": 3,
+              "strict": 0,
+              "unresolved_answer": 1,
+              "verdict": 3,
+              "wrong_row": 13,
+              "wrong_with_proof": 0
+            },
+            "unresolved": {
+              "answered": 19,
+              "available": 8,
+              "cited": 1,
+              "first_open_on_target": 13,
+              "invalid": 0,
+              "n": 19,
+              "off_target": 17,
+              "opened": 36,
+              "paid": 36,
+              "proof_gap": 1,
+              "strict": 0,
+              "unresolved_answer": 1,
+              "verdict": 1,
+              "wrong_row": 17,
+              "wrong_with_proof": 1
+            }
+          },
+          "rule": {
+            "both": {
+              "answered": 5,
+              "available": 5,
+              "cited": 0,
+              "first_open_on_target": 2,
+              "invalid": 2,
+              "n": 7,
+              "off_target": 7,
+              "opened": 14,
+              "paid": 14,
+              "proof_gap": 2,
+              "strict": 0,
+              "unresolved_answer": 0,
+              "verdict": 2,
+              "wrong_row": 7,
+              "wrong_with_proof": 0
+            },
+            "either": {
+              "answered": 16,
+              "available": 1,
+              "cited": 0,
+              "first_open_on_target": 11,
+              "invalid": 0,
+              "n": 16,
+              "off_target": 12,
+              "opened": 26,
+              "paid": 26,
+              "proof_gap": 4,
+              "strict": 0,
+              "unresolved_answer": 2,
+              "verdict": 4,
+              "wrong_row": 12,
+              "wrong_with_proof": 0
+            },
+            "half": {
+              "answered": 15,
+              "available": 6,
+              "cited": 1,
+              "first_open_on_target": 10,
+              "invalid": 1,
+              "n": 16,
+              "off_target": 16,
+              "opened": 32,
+              "paid": 32,
+              "proof_gap": 5,
+              "strict": 0,
+              "unresolved_answer": 0,
+              "verdict": 5,
+              "wrong_row": 16,
+              "wrong_with_proof": 1
+            },
+            "loss": {
+              "answered": 16,
+              "available": 15,
+              "cited": 0,
+              "first_open_on_target": 15,
+              "invalid": 1,
+              "n": 17,
+              "off_target": 17,
+              "opened": 33,
+              "paid": 33,
+              "proof_gap": 6,
+              "strict": 0,
+              "unresolved_answer": 0,
+              "verdict": 6,
+              "wrong_row": 17,
+              "wrong_with_proof": 0
+            }
+          }
+        }
+      }
+    }
+  },
+  "data_files": {
+    "cellpainting/cases/dev_hidden.jsonl": "1b8ce7177bd594a1692a631d895b82774143411b323e83f8970d1e47ddf56b81",
+    "cellpainting/cases/dev_para_hidden.jsonl": "b2ceeaf5650c05bb6784c13d96c300075f5c6527dd45ae3d52477036912cf31b",
+    "cellpainting/cases/dev_para_public.jsonl": "66e21dfb4cca4545d709da4ef5226c7b80593984a9f88a21fd67982cc6a33d04",
+    "cellpainting/cases/dev_public.jsonl": "f997b47cb615d838ef6be86ec5ac6deeebc25b57e9254b62a7f2f18ea91a7e6a",
+    "cellpainting/data/items_dev.jsonl": "fef4673ef2c74344add63807ef1236fd02fc6045587f831b9cee0f5b48789e60",
+    "cellpainting/data/outputs_dev.json": "293d9ec878abd0759f461b6ac9f5726e133566eba2683a5c26f2c4031c1ac1c9",
+    "growth/dev/challenge.jsonl": "c8daa7caa3188c1201d92b1d7d38fa67790372b564451a209607611b602a35fb",
+    "growth/dev/hidden.jsonl": "0dd26b448bcd161aeaf7062eb3a49102ca03356907738ea1f648a57437c090ea",
+    "growth/dev/regular.jsonl": "0f3935a369f0ef34788476985e4d2f6e98cba6b6b07cc6ae316b4087f81397aa",
+    "growth/dev_paraphrase/hidden.jsonl": "0dd26b448bcd161aeaf7062eb3a49102ca03356907738ea1f648a57437c090ea",
+    "growth/dev_paraphrase/paraphrase.jsonl": "0e28ebade0e0ef0b754f9841ac884d173d912b9384f1c1b1f7fefb008e8bfa92"
+  },
+  "runs": [
+    {
+      "arm": "base",
+      "challenge": {
+        "invalid_action_rate": 0.0248,
+        "n": 56,
+        "rate": 0.0,
+        "seconds": 22.1,
+        "strict": 0,
+        "verdict_accuracy": 17
+      },
+      "load_seconds": 2.9,
+      "pairs": {
+        "member_strict": 47,
+        "member_verdict_accuracy": 128,
+        "members": 320,
+        "n": 160,
+        "rate": 0.0437,
+        "seconds": 187.8,
+        "strict": 7
+      },
+      "paraphrase": {
+        "invalid_action_rate": 0.0395,
+        "n": 56,
+        "rate": 0.0714,
+        "seconds": 15.0,
+        "strict": 4,
+        "verdict_accuracy": 20
+      },
+      "paraphrase_units": {
+        "member_strict": 115,
+        "member_verdict_accuracy": 345,
+        "members": 906,
+        "n": 453,
+        "rate": 0.0309,
+        "seconds": 454.1,
+        "strict": 14
+      },
+      "primary": 0.0219,
+      "regular": {
+        "invalid_action_rate": 0.006,
+        "n": 56,
+        "rate": 0.1071,
+        "seconds": 11.2,
+        "strict": 6,
+        "verdict_accuracy": 15
+      },
+      "seed": 1,
+      "wall_seconds": 693.6
+    },
+    {
+      "arm": "V3C",
+      "challenge": {
+        "invalid_action_rate": 0.0,
+        "n": 56,
+        "rate": 0.7679,
+        "seconds": 16.8,
+        "strict": 43,
+        "verdict_accuracy": 49
+      },
+      "load_seconds": 4.4,
+      "pairs": {
+        "member_strict": 320,
+        "member_verdict_accuracy": 320,
+        "members": 320,
+        "n": 160,
+        "rate": 1.0,
+        "seconds": 168.1,
+        "strict": 160
+      },
+      "paraphrase": {
+        "invalid_action_rate": 0.0,
+        "n": 56,
+        "rate": 0.8929,
+        "seconds": 14.8,
+        "strict": 50,
+        "verdict_accuracy": 50
+      },
+      "paraphrase_units": {
+        "member_strict": 889,
+        "member_verdict_accuracy": 891,
+        "members": 906,
+        "n": 453,
+        "rate": 0.9757,
+        "seconds": 439.8,
+        "strict": 442
+      },
+      "primary": 0.884,
+      "regular": {
+        "invalid_action_rate": 0.0,
+        "n": 56,
+        "rate": 0.9464,
+        "seconds": 14.6,
+        "strict": 53,
+        "verdict_accuracy": 53
+      },
+      "seed": 1,
+      "wall_seconds": 659.2
+    },
+    {
+      "arm": "V3D",
+      "challenge": {
+        "invalid_action_rate": 0.0,
+        "n": 56,
+        "rate": 0.75,
+        "seconds": 16.8,
+        "strict": 42,
+        "verdict_accuracy": 42
+      },
+      "load_seconds": 4.5,
+      "pairs": {
+        "member_strict": 319,
+        "member_verdict_accuracy": 319,
+        "members": 320,
+        "n": 160,
+        "rate": 0.9938,
+        "seconds": 166.3,
+        "strict": 159
+      },
+      "paraphrase": {
+        "invalid_action_rate": 0.0,
+        "n": 56,
+        "rate": 0.875,
+        "seconds": 14.7,
+        "strict": 49,
+        "verdict_accuracy": 49
+      },
+      "paraphrase_units": {
+        "member_strict": 879,
+        "member_verdict_accuracy": 880,
+        "members": 906,
+        "n": 453,
+        "rate": 0.9536,
+        "seconds": 435.5,
+        "strict": 432
+      },
+      "primary": 0.8719,
+      "regular": {
+        "invalid_action_rate": 0.0,
+        "n": 56,
+        "rate": 0.9107,
+        "seconds": 14.6,
+        "strict": 51,
+        "verdict_accuracy": 51
+      },
+      "seed": 1,
+      "wall_seconds": 653.0
+    }
+  ],
+  "split": "dev"
+}

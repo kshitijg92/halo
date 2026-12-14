@@ -1,0 +1,13 @@
+A2 norm both sides, min    (130, 125, 67, 19, 44, 78)
+raw eval, last-seg reh, min (67, 64, 50, 3, 14, 46)
+raw eval jac (67, 64, 50, 3, 14, 18)
+A2 names jac (130, 125, 67, 19, 44, 20)
+raw eval frac_eval (67, 64, 50, 3, 14, 29)
+A2 names frac_eval (130, 125, 67, 19, 44, 45)
+raw eval frac_reh (67, 64, 50, 3, 14, 42)
+A2 names frac_reh (130, 125, 67, 19, 44, 68)
+--- AST only
+A2 names min (120, 115, 67, 16, 37, 68) frac_eval (120, 115, 67, 16, 37, 38)
+GT names only (115, 110, 66, 17, 32, 66) (115, 110, 66, 17, 32, 38)
+--- case-sensitive last segment, all items
+cs min (115, 110, 66, 17, 32, 66) cs jac (115, 110, 66, 17, 32, 17)

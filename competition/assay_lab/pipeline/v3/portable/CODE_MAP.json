@@ -1,0 +1,467 @@
+{
+ "note": "portable/code/assay_lab/v3 vs the pinned V3 train-chain code (assay_lab/v3). Unpatched files are byte-identical.",
+ "original_generator_code_sha256": {
+  "growth": "dbe6c1633c127fe309a14005ae1ccc3a713b8e126f186f2da29fd56f798d7b66",
+  "cp": "6680b8932e37c2916016e52c75622ba86bf859e3a9cc831164d9e76f7656d12d",
+  "v2": "385f00c23b367cc35b89dfbe796dce2d3b57249dbf7df5a521880346c93c9714",
+  "kill": "0e431304eb981153f76b02692b2b487dec11e040e73cf1b9b36be460663ded71"
+ },
+ "files": {
+  "../v4/build/build_v4.py": {
+   "original_sha256": "7e8a5b1ad9aa183ea6621c738d1d29236c778e1edfd25befd076752e6259d93e",
+   "portable_sha256": "7e8a5b1ad9aa183ea6621c738d1d29236c778e1edfd25befd076752e6259d93e",
+   "patched": false,
+   "patch_kinds": [],
+   "copied_from": "assay_lab/v4/build/build_v4.py"
+  },
+  "../v4/build/episode_v4.py": {
+   "original_sha256": "e2b7cd63606289c28f3d47211799f48c4132fd8010512949d3b3939965430265",
+   "portable_sha256": "e2b7cd63606289c28f3d47211799f48c4132fd8010512949d3b3939965430265",
+   "patched": false,
+   "patch_kinds": [],
+   "copied_from": "assay_lab/v4/build/episode_v4.py"
+  },
+  "../v4/build/expected_v4.sha256": {
+   "original_sha256": "fbdc4ccfc10c2c5719784e001b4fe696f38b593b72fb11d9ab08e20162c82f21",
+   "portable_sha256": "fbdc4ccfc10c2c5719784e001b4fe696f38b593b72fb11d9ab08e20162c82f21",
+   "patched": false,
+   "patch_kinds": [],
+   "copied_from": "assay_lab/v4/build/expected_v4.sha256"
+  },
+  "../v4/build/gen_kill_extra.py": {
+   "original_sha256": "344c9d59159c4034d48ea71543ce30cd6b6c2103bf00e46d1aa199612b0e1cc1",
+   "portable_sha256": "344c9d59159c4034d48ea71543ce30cd6b6c2103bf00e46d1aa199612b0e1cc1",
+   "patched": false,
+   "patch_kinds": [],
+   "copied_from": "assay_lab/v4/build/gen_kill_extra.py"
+  },
+  "../v4/build/provenance.py": {
+   "original_sha256": "e72dd7b3d90e39e3f4072cc3c9697aecede824a3906aaf4222de002a081d5de4",
+   "portable_sha256": "e72dd7b3d90e39e3f4072cc3c9697aecede824a3906aaf4222de002a081d5de4",
+   "patched": false,
+   "patch_kinds": [],
+   "copied_from": "assay_lab/v4/build/provenance.py"
+  },
+  "../v4/build/stage_v4.sh": {
+   "original_sha256": "1fc1ab7ddbd135865c5719b834da150407777b4f5e22d1fa71e01207a75fda76",
+   "portable_sha256": "1fc1ab7ddbd135865c5719b834da150407777b4f5e22d1fa71e01207a75fda76",
+   "patched": false,
+   "patch_kinds": [],
+   "copied_from": "assay_lab/v4/build/stage_v4.sh"
+  },
+  "../v4/build/v4lib.py": {
+   "original_sha256": "7f935dfb7a6d497f08c2fcedf2245e597248fd989c3c8f8cceb510c7e819d87c",
+   "portable_sha256": "7f935dfb7a6d497f08c2fcedf2245e597248fd989c3c8f8cceb510c7e819d87c",
+   "patched": false,
+   "patch_kinds": [],
+   "copied_from": "assay_lab/v4/build/v4lib.py"
+  },
+  "contract/axes.py": {
+   "original_sha256": "ba1c43e1492d339dac6d0a2a8854124326eb093ae58ee5e5c485d14b6de3aacf",
+   "portable_sha256": "ba1c43e1492d339dac6d0a2a8854124326eb093ae58ee5e5c485d14b6de3aacf",
+   "patched": false,
+   "patch_kinds": []
+  },
+  "contract/validate.py": {
+   "original_sha256": "c413a1df09abe85f5cbd13fdf3b80f74e6d4f4622ec131c411b71b12b168ac48",
+   "portable_sha256": "c413a1df09abe85f5cbd13fdf3b80f74e6d4f4622ec131c411b71b12b168ac48",
+   "patched": false,
+   "patch_kinds": []
+  },
+  "cp/build_code/ORIGINAL_SHA256SUMS": {
+   "original_sha256": "da3e32b4b373562355505cf9f4b8f8a332040ce0f269b83b7d09a31e14a9fd47",
+   "portable_sha256": "da3e32b4b373562355505cf9f4b8f8a332040ce0f269b83b7d09a31e14a9fd47",
+   "patched": false,
+   "patch_kinds": []
+  },
+  "cp/build_code/assign_claims.py": {
+   "original_sha256": "fdcaa5e233028ac2b14d3f605201384232f0bfb0fd6b47a93a0130bf64275be0",
+   "portable_sha256": "f134e3328c21f25519bda4a62c40158477494a43283b563bb3693c700bf058f2",
+   "patched": true,
+   "patch_kinds": [
+    "path"
+   ]
+  },
+  "cp/build_code/build.py": {
+   "original_sha256": "3810f36edcadaa2c1c63fc919d3f7ad388333c677b7f95b10c1be75ff0d44f02",
+   "portable_sha256": "ec92523bcd0299c01292082ddf232680f6bec6030766ed3732469922950b76d4",
+   "patched": true,
+   "patch_kinds": [
+    "path"
+   ]
+  },
+  "cp/build_code/cache_io.py": {
+   "original_sha256": null,
+   "portable_sha256": "5e7f3a20d29096d173c69abb3fcac38bd909c93e2ac91b353d4c75c6f47563b7",
+   "patched": null,
+   "patch_kinds": [
+    "new"
+   ]
+  },
+  "cp/build_code/check_set.py": {
+   "original_sha256": "4248487e1b988bb8c2e71b194559918e4a56bc4cc35da9a10f4eb7998f8df501",
+   "portable_sha256": "060d9f3c7b4eaf00c52a7eb32d34c2a316d8973bec4537718e7b1e7d930b0882",
+   "patched": true,
+   "patch_kinds": [
+    "path"
+   ]
+  },
+  "cp/build_code/engine.py": {
+   "original_sha256": "e415a469c7b3387cb169f3d86cc7443fa5fec37cdce0fa45c2d4d27ba4de5e5a",
+   "portable_sha256": "e77ca22c8adf295d4cdcfa48bf685e019c78e5083d7fba782781c3486a7afbb6",
+   "patched": true,
+   "patch_kinds": [
+    "cache",
+    "path"
+   ]
+  },
+  "cp/build_code/env.py": {
+   "original_sha256": "6f271f1ea9db89bc40a459982534172c7da24cdc0edf8036f3eebe5b7c7a5f67",
+   "portable_sha256": "165533bd02ee3e8f0a270dd9c68ff8419d53a30a9b550204f1018888d11f1ac2",
+   "patched": true,
+   "patch_kinds": [
+    "path"
+   ]
+  },
+  "cp/build_code/make_cache.py": {
+   "original_sha256": "faedd3a82c690d7a488714ea488880965cec4644eb705f6f8a2a133c52fc8fab",
+   "portable_sha256": "4088b814b89483878171fbe972075c329244906cff7cc69c958cbc593b81a762",
+   "patched": true,
+   "patch_kinds": [
+    "path"
+   ]
+  },
+  "cp/build_code/menu.py": {
+   "original_sha256": "15784624c2223376328f80dde8fdbea16967b65e5d1841f65c30dbbb35982a0d",
+   "portable_sha256": "15784624c2223376328f80dde8fdbea16967b65e5d1841f65c30dbbb35982a0d",
+   "patched": false,
+   "patch_kinds": []
+  },
+  "cp/build_code/proofs.py": {
+   "original_sha256": "d70040f34c7ec4c6dd1755e516e216c411e07e65e4f8be4461e66fd90db8d0cc",
+   "portable_sha256": "d70040f34c7ec4c6dd1755e516e216c411e07e65e4f8be4461e66fd90db8d0cc",
+   "patched": false,
+   "patch_kinds": []
+  },
+  "cp/build_code/sources.py": {
+   "original_sha256": "c13fb70ae5352ed9621e284309ecb587647caa13e02b42be4bcf43111e73c285",
+   "portable_sha256": "396fbb26fc6d69d8d49a4c11d1c5ddfa4226d80cf1ed5e5edea269fa24a41a20",
+   "patched": true,
+   "patch_kinds": [
+    "path"
+   ]
+  },
+  "cp/build_code/templates_train.py": {
+   "original_sha256": "e384516b528e0cc8f4f2c01aaffc6d8931eb323cf1c8d22100cd1138acbad7cc",
+   "portable_sha256": "e384516b528e0cc8f4f2c01aaffc6d8931eb323cf1c8d22100cd1138acbad7cc",
+   "patched": false,
+   "patch_kinds": []
+  },
+  "cp/frames_train.py": {
+   "original_sha256": "86669d4ee1f1f278e26c476d31337802aa2053cc680b63b67fa01482b3838bff",
+   "portable_sha256": "86669d4ee1f1f278e26c476d31337802aa2053cc680b63b67fa01482b3838bff",
+   "patched": false,
+   "patch_kinds": []
+  },
+  "cp/gen.py": {
+   "original_sha256": "2e5e47745c9389f742a58b0d8db6689817d4625b34617491750c1a1ba36b5284",
+   "portable_sha256": "5ec992e1a9c4538d776f4d8aedf387f3e61b40f0cd6993327cecea88be5d9afb",
+   "patched": true,
+   "patch_kinds": [
+    "path",
+    "sha"
+   ]
+  },
+  "cp/routes.py": {
+   "original_sha256": "1028868331f8163c2a9ad9655477dbdac15d5dc8a3407873eeb7201b3689f929",
+   "portable_sha256": "1028868331f8163c2a9ad9655477dbdac15d5dc8a3407873eeb7201b3689f929",
+   "patched": false,
+   "patch_kinds": []
+  },
+  "cp/sft_render.py": {
+   "original_sha256": "a54c6c5992858f2a40c43b32197f61acc1f91105109993cc6b2c9219420fbcc8",
+   "portable_sha256": "fc533241060c03a46bd36c61eb91a7d761e61c957d57fc62ed38e4f309b407de",
+   "patched": true,
+   "patch_kinds": [
+    "path"
+   ]
+  },
+  "envs/_common.py": {
+   "original_sha256": "25e355e403d9a8c50807aa76e1bac126ac8937b171198a3ad06119538544935f",
+   "portable_sha256": "d99689e88fe96eb17604eeaab5ed5d43fda849156239df5609b3cbfe49ab4e62",
+   "patched": true,
+   "patch_kinds": [
+    "path"
+   ]
+  },
+  "envs/_engine.py": {
+   "original_sha256": "1be0ab327b55f48dd82c36d84ac8f8bf296ded6a10f95f21522809811b6235ea",
+   "portable_sha256": "1be0ab327b55f48dd82c36d84ac8f8bf296ded6a10f95f21522809811b6235ea",
+   "patched": false,
+   "patch_kinds": []
+  },
+  "envs/cp_adapter.py": {
+   "original_sha256": "8dd0129dfdc72ff2086ab52925319a289ac7613740bfed941bcf7a583434739a",
+   "portable_sha256": "8dd0129dfdc72ff2086ab52925319a289ac7613740bfed941bcf7a583434739a",
+   "patched": false,
+   "patch_kinds": []
+  },
+  "envs/growth_adapter.py": {
+   "original_sha256": "8b8e19a1a8b0380aee839c00fff958b11d84700375bed567533de591327d72bc",
+   "portable_sha256": "8b8e19a1a8b0380aee839c00fff958b11d84700375bed567533de591327d72bc",
+   "patched": false,
+   "patch_kinds": []
+  },
+  "envs/kill_adapter.py": {
+   "original_sha256": "7475714c4856394bc4fbf77fbd1cb400d3396439e124d79f1d667c86cd04cb43",
+   "portable_sha256": "7475714c4856394bc4fbf77fbd1cb400d3396439e124d79f1d667c86cd04cb43",
+   "patched": false,
+   "patch_kinds": []
+  },
+  "envs/v2_adapter.py": {
+   "original_sha256": "af68886a1cac5e370ebca0f9e7aa762d34c61ef11cfd19dd90615004bbde7d37",
+   "portable_sha256": "af68886a1cac5e370ebca0f9e7aa762d34c61ef11cfd19dd90615004bbde7d37",
+   "patched": false,
+   "patch_kinds": []
+  },
+  "gate/textnorm.py": {
+   "original_sha256": "da98aaecc5e3f64d4234a47819c317b280a5efba68e48e58ca07fb198bc45272",
+   "portable_sha256": "da98aaecc5e3f64d4234a47819c317b280a5efba68e48e58ca07fb198bc45272",
+   "patched": false,
+   "patch_kinds": []
+  },
+  "growth/gen.py": {
+   "original_sha256": "dbe6c1633c127fe309a14005ae1ccc3a713b8e126f186f2da29fd56f798d7b66",
+   "portable_sha256": "6998402eae141a7a93c4c7b849bfb514fee645923caef33fe80f2f4085df34ae",
+   "patched": true,
+   "patch_kinds": [
+    "path",
+    "sha"
+   ]
+  },
+  "guard.py": {
+   "original_sha256": "e6b0599a016623548cf8a9fe8b3fb173298605eae10a674aaa6925bfcda02835",
+   "portable_sha256": "21ad166fefc5a477226a42b5eca072988246c0bc30fb6152432c104324d261ff",
+   "patched": true,
+   "patch_kinds": [
+    "path"
+   ]
+  },
+  "kill/code/engine.py": {
+   "original_sha256": "9113fca06832c91aec5903380bc8ec1420370def3e67b085c54ee6497c1f25f9",
+   "portable_sha256": "9113fca06832c91aec5903380bc8ec1420370def3e67b085c54ee6497c1f25f9",
+   "patched": false,
+   "patch_kinds": []
+  },
+  "kill/code/gen.py": {
+   "original_sha256": "2816df9432d4576cdb4e766c38a281674a8113d254ad8a7e24e69abfa42bd108",
+   "portable_sha256": "2816df9432d4576cdb4e766c38a281674a8113d254ad8a7e24e69abfa42bd108",
+   "patched": false,
+   "patch_kinds": []
+  },
+  "kill/code/grammar.py": {
+   "original_sha256": "5b316156c31c8718e63630272d608f1b3bbec09dcc8d32b00bf8388ef0863676",
+   "portable_sha256": "5b316156c31c8718e63630272d608f1b3bbec09dcc8d32b00bf8388ef0863676",
+   "patched": false,
+   "patch_kinds": []
+  },
+  "kill/code/kengine.py": {
+   "original_sha256": "0d200c63ebe24748a3110597b9e9264dc4cafb881ae719edaab3e876acb8346e",
+   "portable_sha256": "0d200c63ebe24748a3110597b9e9264dc4cafb881ae719edaab3e876acb8346e",
+   "patched": false,
+   "patch_kinds": []
+  },
+  "kill/code/kgen.py": {
+   "original_sha256": "67cd5a701524c9312bcf69e3fba62a5ada6e74a5cf6a8920bddb04252e281d71",
+   "portable_sha256": "8ad3a667b3c322274e2c97cbb8a4930e42791b28a3ae9133b03c82931b838478",
+   "patched": true,
+   "patch_kinds": [
+    "sha"
+   ]
+  },
+  "kill/code/koracle.py": {
+   "original_sha256": "d61bb84e545865c2a00bb7df3763363e13502943b10452b5ecada6a12d55be5e",
+   "portable_sha256": "d61bb84e545865c2a00bb7df3763363e13502943b10452b5ecada6a12d55be5e",
+   "patched": false,
+   "patch_kinds": []
+  },
+  "kill/code/kprompt.py": {
+   "original_sha256": "9cd443a8f4fe66ce99da5e8bc05f773875fff7322be235e7323d35843ff74d87",
+   "portable_sha256": "9cd443a8f4fe66ce99da5e8bc05f773875fff7322be235e7323d35843ff74d87",
+   "patched": false,
+   "patch_kinds": []
+  },
+  "kill/code/prompt.py": {
+   "original_sha256": "d5418d06575cbda31ed923d0208549d17b7fb6933e58d1105ae995f8e173168f",
+   "portable_sha256": "d5418d06575cbda31ed923d0208549d17b7fb6933e58d1105ae995f8e173168f",
+   "patched": false,
+   "patch_kinds": []
+  },
+  "kill/gen.py": {
+   "original_sha256": "77c85836a11bab3e30d62e300faf366c5bb525b6210aac15eba75085a01139f5",
+   "portable_sha256": "22cd089d1f3bf0595cf1a52fda3fb6a19a16e704d2f3e3523938e0e1f9b9e6a0",
+   "patched": true,
+   "patch_kinds": [
+    "path"
+   ]
+  },
+  "ledger/ledger.py": {
+   "original_sha256": "4e51692494939ec7a03f88f144bd7683670bc251ecaec123e9939aa04cd6963a",
+   "portable_sha256": "4e51692494939ec7a03f88f144bd7683670bc251ecaec123e9939aa04cd6963a",
+   "patched": false,
+   "patch_kinds": []
+  },
+  "strings/registry.py": {
+   "original_sha256": "b18ab4bcd84230d2fe9d479f50fb03b008e68bf1c1a0632d0c8d7ba884a3831e",
+   "portable_sha256": "b18ab4bcd84230d2fe9d479f50fb03b008e68bf1c1a0632d0c8d7ba884a3831e",
+   "patched": false,
+   "patch_kinds": []
+  },
+  "tooluse_fix/mix_v3t.py": {
+   "original_sha256": "2d4cc79e9f0c33038e6946772ad2234cf178916d50b5108d5603e9bd9ed97c41",
+   "portable_sha256": "a646576c2cc1e54a64714f5947435dfba9f7a594122c134d1e8c26ff40889758",
+   "patched": true,
+   "patch_kinds": [
+    "path"
+   ]
+  },
+  "tooluse_fix/v3t_common.py": {
+   "original_sha256": "6ef27fe8ad63f5251870fb1aee0a5174c22c75b76529e272f52b9391cd848fe5",
+   "portable_sha256": "d31a1db638f6ea1ea032d3d4038c2332c498867c90dd7951bc09e384327d207d",
+   "patched": true,
+   "patch_kinds": [
+    "path"
+   ]
+  },
+  "train/jm_check.py": {
+   "original_sha256": null,
+   "portable_sha256": "e1bfc3cde7b891fba4422d677410d87e921c319a14da2ee32e4241429c8c1347",
+   "patched": null,
+   "patch_kinds": [
+    "new"
+   ]
+  },
+  "train/mix_v3.py": {
+   "original_sha256": "fc4b31e5a141c4e1abca4d5b39e111103dc42c3d81b98ed60d13f98fc8e4f365",
+   "portable_sha256": "83733ddc2dee0293289388df5b5c1b2bce0195002aa5f0ae132a09187ab93318",
+   "patched": true,
+   "patch_kinds": [
+    "path"
+   ]
+  },
+  "train/render_sft.py": {
+   "original_sha256": "a167619325293993f9af97ada9eb56bc461aee0426525859ec9e65d6c68f90a8",
+   "portable_sha256": "a699da4c522d25eec64564721dc71c82685f57e7a81bbc07da7e2975ce8e3dee",
+   "patched": true,
+   "patch_kinds": [
+    "path"
+   ]
+  },
+  "train/schedule_v3.py": {
+   "original_sha256": "685397160aaede1d935fa243e5fb32549bc5b50f2aacc96403ab246ea61bfff5",
+   "portable_sha256": "685397160aaede1d935fa243e5fb32549bc5b50f2aacc96403ab246ea61bfff5",
+   "patched": false,
+   "patch_kinds": []
+  },
+  "train/tokens.py": {
+   "original_sha256": "668e72c5e3a02f90142fbe9c57b511fca98c9c4e38e91f29d467f6aa0b7d5e9c",
+   "portable_sha256": "fd1bc29eaad212c77e9afd4b914bf9e0c1ffb887a8d8554f17f834abf8a77966",
+   "patched": true,
+   "patch_kinds": [
+    "jm",
+    "path"
+   ]
+  },
+  "v2/code/cases.py": {
+   "original_sha256": "a751e09de326d3536d8638c0a4e089740766a3714ada7df631effa153c37bc5a",
+   "portable_sha256": "a751e09de326d3536d8638c0a4e089740766a3714ada7df631effa153c37bc5a",
+   "patched": false,
+   "patch_kinds": []
+  },
+  "v2/code/engine.py": {
+   "original_sha256": "9113fca06832c91aec5903380bc8ec1420370def3e67b085c54ee6497c1f25f9",
+   "portable_sha256": "9113fca06832c91aec5903380bc8ec1420370def3e67b085c54ee6497c1f25f9",
+   "patched": false,
+   "patch_kinds": []
+  },
+  "v2/code/gen.py": {
+   "original_sha256": "712b9c673e180b7333aa8879f6f174ac280905fbd7563d5b694daa87c5709783",
+   "portable_sha256": "712b9c673e180b7333aa8879f6f174ac280905fbd7563d5b694daa87c5709783",
+   "patched": false,
+   "patch_kinds": []
+  },
+  "v2/code/grammar.py": {
+   "original_sha256": "dc47920134837cb88c171594708cbbbca75590752e74ef53866ebe29e457a25b",
+   "portable_sha256": "dc47920134837cb88c171594708cbbbca75590752e74ef53866ebe29e457a25b",
+   "patched": false,
+   "patch_kinds": []
+  },
+  "v2/code/oracle.py": {
+   "original_sha256": "ad0440258e225eb6b5cac3b2b2bdba615301ca48aac7e7968107f1902789a4de",
+   "portable_sha256": "ab4c15cb8dd31d8e8c278693e672ffdc3170793c41a4696d7b4129a98265d6a8",
+   "patched": true,
+   "patch_kinds": [
+    "path"
+   ]
+  },
+  "v2/code/prompt.py": {
+   "original_sha256": "d5418d06575cbda31ed923d0208549d17b7fb6933e58d1105ae995f8e173168f",
+   "portable_sha256": "d5418d06575cbda31ed923d0208549d17b7fb6933e58d1105ae995f8e173168f",
+   "patched": false,
+   "patch_kinds": []
+  },
+  "v2/code/routes.py": {
+   "original_sha256": "12cd4257749dd3178a8cc7f58f66d55f1037afcfc92a8e43e60ddd79a09c6c61",
+   "portable_sha256": "12cd4257749dd3178a8cc7f58f66d55f1037afcfc92a8e43e60ddd79a09c6c61",
+   "patched": false,
+   "patch_kinds": []
+  },
+  "v2/code/sources.py": {
+   "original_sha256": "d034c9351e3064227f3e0fe0834156da45cfcf493ec20056cf622430ae69570c",
+   "portable_sha256": "5ff1eaf790178b50f9fc74034fddeb105a6530435ea3cd625549df178c71da6d",
+   "patched": true,
+   "patch_kinds": [
+    "cache",
+    "path"
+   ]
+  },
+  "v2/code/verify_independent.py": {
+   "original_sha256": "f633ca1e03afefaa209504e5e71cb9efdd5fdc4d7acd45b7ccba10f1cac26ae4",
+   "portable_sha256": "c86a328efa179de268a18cf04987f03eff210e93b61e2c8438e2380afca0b2fa",
+   "patched": true,
+   "patch_kinds": [
+    "path"
+   ]
+  },
+  "v2/code/wording.py": {
+   "original_sha256": "dac20eeffd3b0152c394c4735d576eb7b9c618d6db9f8309fa52e45fafecdf37",
+   "portable_sha256": "dac20eeffd3b0152c394c4735d576eb7b9c618d6db9f8309fa52e45fafecdf37",
+   "patched": false,
+   "patch_kinds": []
+  },
+  "v2/gen.py": {
+   "original_sha256": "722e7257cb3e89a48a42ef429bb5bec25c24e514a60b5e3c1301a896da3a2bc3",
+   "portable_sha256": "6f11c61dcb23927fc988e25462b1e0b1d700d2f32fb051a2690ca8aaa756a050",
+   "patched": true,
+   "patch_kinds": [
+    "path",
+    "sha"
+   ]
+  },
+  "wording/rerender.py": {
+   "original_sha256": "9528feb4f9eda317f7486770b7c801687f54bd0493bb96f1ab4627919fa5e0da",
+   "portable_sha256": "849bc1e1f229b121613320e8265333f7b6bda26c7189f1725b4af6ad0f276141",
+   "patched": true,
+   "patch_kinds": [
+    "loud",
+    "path"
+   ]
+  },
+  "wording/slotgroups.py": {
+   "original_sha256": "e97dfe799c42f80e7c38d1bc9750ab5a00ac613262dd81f0b26010051d735fb5",
+   "portable_sha256": "e97dfe799c42f80e7c38d1bc9750ab5a00ac613262dd81f0b26010051d735fb5",
+   "patched": false,
+   "patch_kinds": []
+  }
+ }
+}

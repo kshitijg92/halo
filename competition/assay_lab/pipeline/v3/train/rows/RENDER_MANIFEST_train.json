@@ -1,0 +1,114 @@
+{
+ "tool": "assay_lab/v3/train/render_sft.py",
+ "tool_sha256": "a167619325293993f9af97ada9eb56bc461aee0426525859ec9e65d6c68f90a8",
+ "started": "Fri Dec  4 18:57:19 PST 2026",
+ "tag": "train",
+ "dedupe": true,
+ "v2_kill_format": "multiturn",
+ "pins": "../gate/GATES.json",
+ "pin_report": [
+  {
+   "family": "growth",
+   "file": "assay_lab/v3/wording/rendered/growth_train.jsonl",
+   "sha256": "fe36e77dcad15b05f85e1f78c9db57b943fa01c533531b3e50b5acd6dfcc7380",
+   "pin": "fe36e77dcad15b05f85e1f78c9db57b943fa01c533531b3e50b5acd6dfcc7380",
+   "ok": true
+  },
+  {
+   "family": "cp",
+   "file": "assay_lab/v3/wording/rendered/cp_train.jsonl",
+   "sha256": "9a1569cf9f8abff60b82b531bdd4635d11f2fb16add39b8d783ccd651d969985",
+   "pin": "9a1569cf9f8abff60b82b531bdd4635d11f2fb16add39b8d783ccd651d969985",
+   "ok": true
+  },
+  {
+   "family": "v2",
+   "file": "assay_lab/v3/wording/rendered/v2_train.jsonl",
+   "sha256": "1e54a8cbf556f3ad930166abddd2e7b62774f75cd38a5b6d0c2057602fda5878",
+   "pin": "1e54a8cbf556f3ad930166abddd2e7b62774f75cd38a5b6d0c2057602fda5878",
+   "ok": true
+  },
+  {
+   "family": "kill",
+   "file": "assay_lab/v3/wording/rendered/kill_train.jsonl",
+   "sha256": "f47560c967f13b62c5c3b533645720f0878dbbb181ec789271b5b58aa38df489",
+   "pin": "f47560c967f13b62c5c3b533645720f0878dbbb181ec789271b5b58aa38df489",
+   "ok": true
+  }
+ ],
+ "adapters_sha256": {
+  "_common.py": "25e355e403d9a8c50807aa76e1bac126ac8937b171198a3ad06119538544935f",
+  "_engine.py": "1be0ab327b55f48dd82c36d84ac8f8bf296ded6a10f95f21522809811b6235ea",
+  "cp_adapter.py": "8dd0129dfdc72ff2086ab52925319a289ac7613740bfed941bcf7a583434739a",
+  "growth_adapter.py": "8b8e19a1a8b0380aee839c00fff958b11d84700375bed567533de591327d72bc",
+  "kill_adapter.py": "7475714c4856394bc4fbf77fbd1cb400d3396439e124d79f1d667c86cd04cb43",
+  "v2_adapter.py": "af68886a1cac5e370ebca0f9e7aa762d34c61ef11cfd19dd90615004bbde7d37"
+ },
+ "frozen_sha256": {
+  "overnight_assay/growth_stage0/growth.py": "1ab33e1ea8bb504f1bdf8c916fea2924f05e7526d6d425b648318980fc8b2235",
+  "overnight_assay/growth_stage0/model_dev.py": "29fbb86dc846860c30ce7ba667d204ceb1286c3706a7e91550d49215074e7278",
+  "overnight_assay/chat.jinja": "ff1dfe032d83b7d60d8cd1c57845c29146134e79ec76cda22b502b04593bd553",
+  "assay_lab/cellpainting/code/env.py": "510dc8cee1a15976e62ba3ac0e176c7267c090880041f0edf36a31e2aa092c13",
+  "assay_lab/cellpainting/code/menu.py": "15784624c2223376328f80dde8fdbea16967b65e5d1841f65c30dbbb35982a0d",
+  "assay_lab/cellpainting/code/run_base.py": "7bd82059db169616331e7a27b1b3ae2400d8b3bbd3953eeed2525bda4fc4a64d",
+  "assay_lab/eval/growth_base/run_growth_base.py": "90491169aacbc87f58fb13dc39c9568f1b4447ffb23392f59db6eaa381a365b1",
+  "assay_lab/eval/runner/loaders.py": "81e9afb9e27833d73873253c0521a4451e078504f90e41147aef3ad013688dab",
+  "assay_lab/modal/compat.py": "1e212d2c66a3101693b67fdab1a562640a81c64e48c3e48beb547f2ab412bbe1",
+  "assay_lab/modal/eval_v2sft.py": "b7759bc3eba2c030e22679e5f9c4e08b0c09c123681e98b53c678e278022a581",
+  "assay_lab/v2/code/engine.py": "9113fca06832c91aec5903380bc8ec1420370def3e67b085c54ee6497c1f25f9",
+  "assay_lab/v2/kill/code/kengine.py": "0d200c63ebe24748a3110597b9e9264dc4cafb881ae719edaab3e876acb8346e",
+  "assay_lab/v2/kill/code/engine.py": "9113fca06832c91aec5903380bc8ec1420370def3e67b085c54ee6497c1f25f9"
+ },
+ "w3_cp_sft_render_sha256": "a54c6c5992858f2a40c43b32197f61acc1f91105109993cc6b2c9219420fbcc8",
+ "families": {
+  "growth": {
+   "input": "assay_lab/v3/wording/rendered/growth_train.jsonl",
+   "input_sha256": "fe36e77dcad15b05f85e1f78c9db57b943fa01c533531b3e50b5acd6dfcc7380",
+   "output": "assay_lab/v3/train/rows/growth_train.jsonl",
+   "output_sha256": "999a6783297f0356829a42b67873489d3168315accc2b7fb161d88fbd8194fbd",
+   "row_format": "single_turn_per_decision (JM jm_growth.jsonl)",
+   "episodes": 2400,
+   "rows_raw": 5840,
+   "rows_written": 5840,
+   "decisions_trained": 5840
+  },
+  "cp": {
+   "input": "assay_lab/v3/wording/rendered/cp_train.jsonl",
+   "input_sha256": "9a1569cf9f8abff60b82b531bdd4635d11f2fb16add39b8d783ccd651d969985",
+   "output": "assay_lab/v3/train/rows/cp_train.jsonl",
+   "output_sha256": "9ea9a436af37c80759ac6feb8bf3bc7daceedf0ecb2b29dfe60db35cdf0284aa",
+   "row_format": "single_turn_per_decision (CP executor_variant sft_singleturn.jsonl; history embedded with literal role markers)",
+   "episodes": 1200,
+   "rows_raw": 4053,
+   "rows_duplicate": 60,
+   "conflict_contexts": 39,
+   "rows_conflict_dropped": 42,
+   "rows_written": 3951,
+   "decisions_trained": 3951
+  },
+  "v2": {
+   "input": "assay_lab/v3/wording/rendered/v2_train.jsonl",
+   "input_sha256": "1e54a8cbf556f3ad930166abddd2e7b62774f75cd38a5b6d0c2057602fda5878",
+   "output": "assay_lab/v3/train/rows/v2_train.jsonl",
+   "output_sha256": "f44d6492a64f1468c9cba60890eadd951c60d8638c9086af8e17b52227913dd7",
+   "row_format": "multiturn (one row per episode; make_v2sft.py shape; chat.jinja context == eval_v2sft.run_split)",
+   "episodes": 1600,
+   "rows_raw": 1600,
+   "rows_written": 1600,
+   "decisions_trained": 5294
+  },
+  "kill": {
+   "input": "assay_lab/v3/wording/rendered/kill_train.jsonl",
+   "input_sha256": "f47560c967f13b62c5c3b533645720f0878dbbb181ec789271b5b58aa38df489",
+   "output": "assay_lab/v3/train/rows/kill_train.jsonl",
+   "output_sha256": "51c5fac41d8a2c6b652515604f62c86edf30f14d09bd44badcd753bddb26e27c",
+   "row_format": "multiturn (one row per episode; make_v2sft.py shape; chat.jinja context == eval_v2sft.run_split)",
+   "episodes": 600,
+   "rows_raw": 600,
+   "rows_written": 600,
+   "decisions_trained": 1727
+  }
+ },
+ "finished": "Fri Dec  4 18:57:24 PST 2026",
+ "runtime_s": 5.6
+}

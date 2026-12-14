@@ -1,0 +1,251 @@
+{
+ "assay_lab_eval": "1.0",
+ "primary": 0.9254,
+ "primary_metric": "mean of per-family strict rates: growth challenge layout (cases) and Cell Painting matched pairs",
+ "partial": false,
+ "split": "final",
+ "seed": 3,
+ "budget": "A: thinking off, greedy; growth 128 and Cell Painting 400 new tokens per turn",
+ "engine": {
+  "engine": "hf-bf16",
+  "attn_implementation": "sdpa",
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "torch": "2.11.0+cu130",
+  "mem_budget_gib": 40.0,
+  "reserved_cap_gib": 70.0
+ },
+ "model": {
+  "model": "/vol/staged/V3T_s20261202_fh",
+  "model_revision": null,
+  "base_model": "Qwen/Qwen3-8B",
+  "base_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "adapter": "/vol/staged/V3T_s20261202_fh",
+  "adapter_config": {
+   "peft_type": "LORA",
+   "r": 16,
+   "lora_alpha": 32,
+   "target_modules": [
+    "gate_proj",
+    "v_proj",
+    "o_proj",
+    "k_proj",
+    "up_proj",
+    "down_proj",
+    "q_proj"
+   ],
+   "base_model_name_or_path": "Qwen/Qwen3-8B"
+  },
+  "adapter_sha256": "7582b65607ad9c2cbcfe155e4ca4e9ffba7066576301ee68df55ee3c08fe5947"
+ },
+ "families": {
+  "growth": {
+   "challenge": {
+    "strict": 57,
+    "n": 67,
+    "rate": 0.8507,
+    "verdict_accuracy": 57,
+    "invalid_action_rate": 0.0,
+    "seconds": 25.1,
+    "batching": {
+     "budget": 42949672960.0,
+     "calls": 3,
+     "peak_reserved_gib": 29.28,
+     "budget_shrinks": 0
+    }
+   },
+   "regular": {
+    "strict": 59,
+    "n": 67,
+    "rate": 0.8806,
+    "verdict_accuracy": 59,
+    "invalid_action_rate": 0.0,
+    "seconds": 21.7,
+    "batching": {
+     "budget": 42949672960.0,
+     "calls": 3,
+     "peak_reserved_gib": 29.15,
+     "budget_shrinks": 0
+    }
+   },
+   "paraphrase": null
+  },
+  "cellpainting": {
+   "pairs": {
+    "strict": 192,
+    "n": 192,
+    "rate": 1.0,
+    "member_strict": 384,
+    "members": 384,
+    "member_verdict_accuracy": 384,
+    "seconds": 239.0,
+    "batching": {
+     "budget": 36507222016.0,
+     "calls": 20,
+     "peak_reserved_gib": 73.72,
+     "budget_shrinks": 1
+    }
+   },
+   "paraphrase_units": null
+  }
+ },
+ "data_sha256": {
+  "growth/final/challenge.jsonl": "02900f796b6c53d31749d278ca9a9380be5df1d56dd4ae1efe3eb9248945ecd9",
+  "growth/final/hidden.jsonl": "6a411ee083a91b3cb6b80c029617f509922d3e3b62e3ad9825da88cf06556c7f",
+  "growth/final/regular.jsonl": "da775f1e08a77d33b93fe1e9f2c596d101b27d0ad38afeca03b862a268dbc6f6",
+  "cellpainting/cases/final_public.jsonl": "e40cc4923ee963c8f4a73ac551487b60e2ab95bd5220afea80e5799d97da8519",
+  "cellpainting/cases/final_hidden.jsonl": "46dea0fc4cee5b6e3319dbc9ff48f6ab865c0df41708dbdb5bca8b10a52475f3",
+  "cellpainting/data/items_final.jsonl": "49232842998882f4705e9e098804f9d33c5e9b016938f21d2d8c485b6c8cd77d",
+  "cellpainting/data/outputs_final.json": "54952ddfb81ee496570586f1a57dd995f4b55e732f33b73313b6c76f3e14f372"
+ },
+ "load_seconds": 5.1,
+ "wall_seconds": 871.4,
+ "finished": "2026-12-10T23:11:35+00:00",
+ "v3_sealed": {
+  "dir": "/workspace/participant/halo-assay-investigator/assay_lab/v3/sealed",
+  "cp_data_root": "/workspace/participant/halo-assay-investigator/assay_lab/v3/sealed/cp_work",
+  "families": {
+   "growth": {
+    "file": "rendered/growth_ho_sealed.jsonl",
+    "episodes": 1300,
+    "by_render": {
+     "eval_wording": {
+      "strict": 579,
+      "n": 650,
+      "rate": 0.8908,
+      "verdict_accuracy": 579,
+      "cluster_bootstrap_95": {
+       "clusters": 14,
+       "lo": 0.8715,
+       "hi": 0.909
+      }
+     },
+     "eval_wording/GH-L": {
+      "strict": 227,
+      "n": 250,
+      "rate": 0.908,
+      "verdict_accuracy": 227,
+      "cluster_bootstrap_95": {
+       "clusters": 5,
+       "lo": 0.8844,
+       "hi": 0.9278
+      }
+     },
+     "eval_wording/GH-X": {
+      "strict": 352,
+      "n": 400,
+      "rate": 0.88,
+      "verdict_accuracy": 352,
+      "cluster_bootstrap_95": {
+       "clusters": 9,
+       "lo": 0.8557,
+       "hi": 0.9055
+      }
+     },
+     "train_wording": {
+      "strict": 582,
+      "n": 650,
+      "rate": 0.8954,
+      "verdict_accuracy": 582,
+      "cluster_bootstrap_95": {
+       "clusters": 14,
+       "lo": 0.8775,
+       "hi": 0.9116
+      }
+     },
+     "train_wording/GH-L": {
+      "strict": 230,
+      "n": 250,
+      "rate": 0.92,
+      "verdict_accuracy": 230,
+      "cluster_bootstrap_95": {
+       "clusters": 5,
+       "lo": 0.9048,
+       "hi": 0.9333
+      }
+     },
+     "train_wording/GH-X": {
+      "strict": 352,
+      "n": 400,
+      "rate": 0.88,
+      "verdict_accuracy": 352,
+      "cluster_bootstrap_95": {
+       "clusters": 9,
+       "lo": 0.8592,
+       "hi": 0.899
+      }
+     }
+    },
+    "batching": [
+     {
+      "budget": 31031138713.6,
+      "calls": 8,
+      "peak_reserved_gib": 77.57,
+      "budget_shrinks": 2
+     },
+     {
+      "budget": 36507222016.0,
+      "calls": 8,
+      "peak_reserved_gib": 77.88,
+      "budget_shrinks": 1
+     }
+    ]
+   },
+   "cellpainting": {
+    "file": "rendered/cp_ho_sealed.jsonl",
+    "episodes": 600,
+    "by_render": {
+     "eval_wording": {
+      "strict": 148,
+      "n": 150,
+      "rate": 0.9867,
+      "member_strict": 298,
+      "members": 300
+     },
+     "eval_wording/CH-P": {
+      "strict": 148,
+      "n": 150,
+      "rate": 0.9867,
+      "member_strict": 298,
+      "members": 300
+     },
+     "train_wording": {
+      "strict": 149,
+      "n": 150,
+      "rate": 0.9933,
+      "member_strict": 299,
+      "members": 300
+     },
+     "train_wording/CH-P": {
+      "strict": 149,
+      "n": 150,
+      "rate": 0.9933,
+      "member_strict": 299,
+      "members": 300
+     }
+    },
+    "batching": [
+     {
+      "budget": 36507222016.0,
+      "calls": 16,
+      "peak_reserved_gib": 73.36,
+      "budget_shrinks": 1
+     },
+     {
+      "budget": 36507222016.0,
+      "calls": 16,
+      "peak_reserved_gib": 73.32,
+      "budget_shrinks": 1
+     }
+    ]
+   }
+  },
+  "sha256sums_checked": 4,
+  "data_sha256": {
+   "rendered/growth_ho_sealed.jsonl": "c9487c8bb585ff2a5ee344bae3d3c0d0f8890b6d00976ad794a5ee6301016217",
+   "rendered/cp_ho_sealed.jsonl": "1a8963b59b6a2973c7b00d235eeb6314e94d09b63cff6ac3052c38d8af796540",
+   "cp_work/data/items_v3hs.jsonl": "9d3244f4cc565fb0856ef8aaf72c13846ca28a4e9a9ac8e3a51076e5bf116aa2",
+   "cp_work/data/outputs_v3hs.json": "7e42130a1652c5998857db1133aff20cef039034fc7e7d5ee101b6bde434e7b9"
+  },
+  "partial": false
+ }
+}

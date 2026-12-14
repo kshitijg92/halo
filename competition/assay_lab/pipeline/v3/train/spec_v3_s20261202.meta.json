@@ -1,0 +1,182 @@
+{
+ "tool": "mkspec_v3.py",
+ "tool_sha256": "7792868686a269619aaf8c7c06f1c81a1276355b52903b79e06ac275a86aa823",
+ "date": "Fri Dec  4 19:09:25 PST 2026",
+ "seed": 20261202,
+ "data": {
+  "/workspace/participant/halo-assay-investigator/assay_lab/v3/train/v3_sft.jsonl": "9eccdd1ea39a9dc9ed80d07b6d248df5e41c57bc6255474bcd1e7a1d16e1c5ea"
+ },
+ "rows": 11991,
+ "schedule": {
+  "rows": 11991,
+  "updates_per_pass": 750,
+  "save_steps": 375,
+  "max_steps": 2250,
+  "checkpoints": [
+   375,
+   750,
+   1125,
+   1500,
+   1875,
+   2250
+  ],
+  "required_checkpoints": [
+   750,
+   1125,
+   1500,
+   1875,
+   2250
+  ],
+  "required_passes_nominal": [
+   1.0,
+   1.5,
+   2.0,
+   2.5,
+   3.0
+  ],
+  "required_passes_actual": [
+   1.0,
+   1.5,
+   2.0,
+   2.5,
+   3.0
+  ],
+  "total_passes": 3.0
+ },
+ "max_length": 3072,
+ "tokens_per_pass": 15852010,
+ "train_tok_per_s_assumed": 5549,
+ "est_s": {
+  "preflight": 150,
+  "train": 8571,
+  "probes": 3375,
+  "select": 30,
+  "dev": 610,
+  "open": 4145,
+  "g4_gen": 420
+ },
+ "est_container_s": 17301,
+ "est_container_h": 4.81,
+ "est_usd": 22.59,
+ "est_refs_job_s": 16580,
+ "est_refs_job_usd": 21.65,
+ "usd_per_h": 4.7,
+ "train_limit_s": 17400,
+ "lab_v3_timeout_s": 28800,
+ "open_episodes": {
+  "growth": 1200,
+  "cp": 600,
+  "v2": 1050,
+  "kill": 200
+ },
+ "spec_sha256": "23fdaba99107e6b78a3449c876f97af10c82a1dea8fdd9b0b1a52672e40f071d",
+ "refs_spec_sha256": "4231d348336cec58a1ea155b4bc54152deaf1cdcd35cf0986ae1ec0d96e536c5",
+ "extra_files_sha256": "07aef20a4d2c834d455d473ee59c5a74560f2ba60eb8af7bdc2c9b0c90b213d3",
+ "g4_wrapper_sha256": "f321ab7529cdcf2a5e1a64d7851e6be163560db0d16a5f9a4ff6439093de486b",
+ "ready": {
+  "pins": {
+   "ok": true,
+   "gates_date": "Fri Dec  4 19:05:39 PST 2026",
+   "gates_overall": "pass_with_pending",
+   "per_family": {
+    "growth": true,
+    "cp": true,
+    "v2": true,
+    "kill": true
+   }
+  },
+  "data": {
+   "ok": true,
+   "file": [
+    "/workspace/participant/halo-assay-investigator/assay_lab/v3/train/v3_sft.jsonl"
+   ],
+   "sha256": "9eccdd1ea39a9dc9ed80d07b6d248df5e41c57bc6255474bcd1e7a1d16e1c5ea",
+   "rows": 11991,
+   "rows_files_match": {
+    "growth": true,
+    "cp": true,
+    "v2": true,
+    "kill": true
+   }
+  },
+  "tokens": {
+   "ok": true,
+   "over_3072": 0,
+   "over_3000": 0,
+   "max": {
+    "growth": 869,
+    "cp": 2315,
+    "v2": 2983,
+    "kill": 2988
+   }
+  },
+  "parity": {
+   "ok": true,
+   "per_family": {
+    "growth": true,
+    "cp": true,
+    "v2": true,
+    "kill": true
+   }
+  },
+  "probe": {
+   "ok": true,
+   "sha256": "aa788def7b97f7c8a559cc76efed4f3edd5ab0a8fc34614e06a281e6420915f0"
+  },
+  "open_sets": {
+   "ok": true,
+   "per_family": {
+    "growth": "ok",
+    "cp": "ok",
+    "v2": "ok",
+    "kill": "ok"
+   },
+   "episodes": {
+    "growth": 1200,
+    "cp": 600,
+    "v2": 1050,
+    "kill": 200
+   }
+  },
+  "image_files": {
+   "ok": true,
+   "missing": []
+  },
+  "trace_covers_open_sets": {
+   "ok": true,
+   "traced_episode_inputs": [
+    "assay_lab/v3/wording/rendered/growth_train.jsonl",
+    "assay_lab/v3/eval/open/growth.jsonl",
+    "assay_lab/v3/wording/rendered/cp_train.jsonl",
+    "assay_lab/v3/eval/open/cp.jsonl",
+    "assay_lab/v3/wording/rendered/v2_train.jsonl",
+    "assay_lab/v3/eval/open/v2.jsonl",
+    "assay_lab/v3/wording/rendered/kill_train.jsonl",
+    "assay_lab/v3/eval/open/kill.jsonl"
+   ]
+  }
+ },
+ "READY_TO_LAUNCH": true,
+ "not_ready_because": [],
+ "launch": "EXTRA_FILES=$(cat /workspace/participant/halo-assay-investigator/assay_lab/v3/train/extra_files_v3.txt) APP=assay-lab-v3 modal run /workspace/participant/halo-assay-investigator/assay_lab/v3/train/lab_v3.py::job --label V3_s20261202 --spec /workspace/participant/halo-assay-investigator/assay_lab/v3/train/spec_v3_s20261202.json   (NOT run by W8)",
+ "steps": [
+  "PY -u -I -B ... 2",
+  "PY /workspace/participant/halo-assay-investigator/assay_lab/v3/train/train_halo_v3.py /vol/runs/V3_s20261202 20261202 ... limit_s=17400",
+  "PY -u -I -B ... /vol/runs/V3_s20261202/checkpoint-750",
+  "PY -u -I -B ... /vol/runs/V3_s20261202/checkpoint-1125",
+  "PY -u -I -B ... /vol/runs/V3_s20261202/checkpoint-1500",
+  "PY -u -I -B ... /vol/runs/V3_s20261202/checkpoint-1875",
+  "PY -u -I -B ... /vol/runs/V3_s20261202/checkpoint-2250",
+  "PY -I -B /workspace/participant/halo-assay-investigator/assay_lab/v3/eval/select_ckpt_v3.py ... /vol/runs/V3_s20261202_SEL",
+  "PY -I -B /workspace/participant/halo-assay-investigator/assay_lab/modal/unmerged.py ... LATEST:/vol/runs/V3_s20261202_SEL",
+  "PY -I -B /workspace/participant/halo-assay-investigator/assay_lab/modal/unmerged.py ... LATEST:/vol/runs/V3_s20261202_SEL",
+  "PY -I -B /workspace/participant/halo-assay-investigator/assay_lab/modal/unmerged.py ... LATEST:/vol/runs/V3_s20261202_SEL",
+  "PY -I -B /workspace/participant/halo-assay-investigator/assay_lab/modal/unmerged.py ... LATEST:/vol/runs/V3_s20261202_SEL",
+  "PY -I -B /workspace/participant/halo-assay-investigator/assay_lab/modal/unmerged.py ... LATEST:/vol/runs/V3_s20261202_SEL",
+  "PY -u -I -B ... SELECTED:/vol/out/v3/selected_s20261202.json",
+  "PY -u -I -B ... SELECTED:/vol/out/v3/selected_s20261202.json",
+  "PY -u -I -B ... SELECTED:/vol/out/v3/selected_s20261202.json",
+  "PY -u -I -B ... SELECTED:/vol/out/v3/selected_s20261202.json",
+  "PY -u -I -B ... 2400"
+ ]
+}

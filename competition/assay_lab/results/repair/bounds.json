@@ -1,0 +1,1088 @@
+{
+  "fresh": {
+    "V3C_to_V3D": {
+      "arc_off_all": {
+        "both": 69,
+        "from_state": {
+          "other_unparsed": [
+            0,
+            3
+          ],
+          "parsed_wrong": [
+            1,
+            4
+          ],
+          "unclosed": [
+            0,
+            0
+          ],
+          "unparsed": [
+            0,
+            3
+          ]
+        },
+        "gains": 4,
+        "losses": 0,
+        "n": 80,
+        "neither": 7,
+        "to_state": {
+          "other_unparsed": [
+            0,
+            0
+          ],
+          "parsed_wrong": [
+            0,
+            0
+          ],
+          "unclosed": [
+            0,
+            0
+          ],
+          "unparsed": [
+            0,
+            0
+          ]
+        }
+      },
+      "arc_off_sensitivity": {
+        "both": 68,
+        "from_state": {
+          "other_unparsed": [
+            0,
+            3
+          ],
+          "parsed_wrong": [
+            1,
+            4
+          ],
+          "unclosed": [
+            0,
+            0
+          ],
+          "unparsed": [
+            0,
+            3
+          ]
+        },
+        "gains": 4,
+        "losses": 0,
+        "n": 79,
+        "neither": 7,
+        "to_state": {
+          "other_unparsed": [
+            0,
+            0
+          ],
+          "parsed_wrong": [
+            0,
+            0
+          ],
+          "unclosed": [
+            0,
+            0
+          ],
+          "unparsed": [
+            0,
+            0
+          ]
+        }
+      },
+      "arc_on_all": {
+        "both": 23,
+        "from_state": {
+          "other_unparsed": [
+            0,
+            0
+          ],
+          "parsed_wrong": [
+            0,
+            1
+          ],
+          "unclosed": [
+            52,
+            53
+          ],
+          "unparsed": [
+            52,
+            53
+          ]
+        },
+        "gains": 53,
+        "losses": 1,
+        "n": 80,
+        "neither": 3,
+        "to_state": {
+          "other_unparsed": [
+            0,
+            0
+          ],
+          "parsed_wrong": [
+            1,
+            1
+          ],
+          "unclosed": [
+            0,
+            0
+          ],
+          "unparsed": [
+            0,
+            0
+          ]
+        }
+      },
+      "arc_on_sensitivity": {
+        "both": 22,
+        "from_state": {
+          "other_unparsed": [
+            0,
+            0
+          ],
+          "parsed_wrong": [
+            0,
+            1
+          ],
+          "unclosed": [
+            52,
+            53
+          ],
+          "unparsed": [
+            52,
+            53
+          ]
+        },
+        "gains": 53,
+        "losses": 1,
+        "n": 79,
+        "neither": 3,
+        "to_state": {
+          "other_unparsed": [
+            0,
+            0
+          ],
+          "parsed_wrong": [
+            1,
+            1
+          ],
+          "unclosed": [
+            0,
+            0
+          ],
+          "unparsed": [
+            0,
+            0
+          ]
+        }
+      },
+      "gsm8k_off_all": {
+        "both": 31,
+        "from_state": {
+          "other_unparsed": [
+            0,
+            0
+          ],
+          "parsed_wrong": [
+            0,
+            0
+          ],
+          "unclosed": [
+            0,
+            0
+          ],
+          "unparsed": [
+            0,
+            0
+          ]
+        },
+        "gains": 0,
+        "losses": 0,
+        "n": 32,
+        "neither": 1,
+        "to_state": {
+          "other_unparsed": [
+            0,
+            0
+          ],
+          "parsed_wrong": [
+            0,
+            0
+          ],
+          "unclosed": [
+            0,
+            0
+          ],
+          "unparsed": [
+            0,
+            0
+          ]
+        }
+      },
+      "gsm8k_on_all": {
+        "both": 30,
+        "from_state": {
+          "other_unparsed": [
+            0,
+            0
+          ],
+          "parsed_wrong": [
+            0,
+            0
+          ],
+          "unclosed": [
+            1,
+            1
+          ],
+          "unparsed": [
+            1,
+            1
+          ]
+        },
+        "gains": 1,
+        "losses": 1,
+        "n": 32,
+        "neither": 0,
+        "to_state": {
+          "other_unparsed": [
+            0,
+            0
+          ],
+          "parsed_wrong": [
+            1,
+            1
+          ],
+          "unclosed": [
+            0,
+            0
+          ],
+          "unparsed": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "base_to_V3C": {
+      "arc_off_all": {
+        "both": 66,
+        "from_state": {
+          "other_unparsed": [
+            0,
+            3
+          ],
+          "parsed_wrong": [
+            0,
+            3
+          ],
+          "unclosed": [
+            0,
+            0
+          ],
+          "unparsed": [
+            0,
+            3
+          ]
+        },
+        "gains": 3,
+        "losses": 0,
+        "n": 80,
+        "neither": 11,
+        "to_state": {
+          "other_unparsed": [
+            0,
+            0
+          ],
+          "parsed_wrong": [
+            0,
+            0
+          ],
+          "unclosed": [
+            0,
+            0
+          ],
+          "unparsed": [
+            0,
+            0
+          ]
+        }
+      },
+      "arc_off_sensitivity": {
+        "both": 65,
+        "from_state": {
+          "other_unparsed": [
+            0,
+            3
+          ],
+          "parsed_wrong": [
+            0,
+            3
+          ],
+          "unclosed": [
+            0,
+            0
+          ],
+          "unparsed": [
+            0,
+            3
+          ]
+        },
+        "gains": 3,
+        "losses": 0,
+        "n": 79,
+        "neither": 11,
+        "to_state": {
+          "other_unparsed": [
+            0,
+            0
+          ],
+          "parsed_wrong": [
+            0,
+            0
+          ],
+          "unclosed": [
+            0,
+            0
+          ],
+          "unparsed": [
+            0,
+            0
+          ]
+        }
+      },
+      "arc_on_all": {
+        "both": 20,
+        "from_state": {
+          "other_unparsed": [
+            3,
+            4
+          ],
+          "parsed_wrong": [
+            0,
+            1
+          ],
+          "unclosed": [
+            0,
+            0
+          ],
+          "unparsed": [
+            3,
+            4
+          ]
+        },
+        "gains": 4,
+        "losses": 44,
+        "n": 80,
+        "neither": 12,
+        "to_state": {
+          "other_unparsed": [
+            0,
+            0
+          ],
+          "parsed_wrong": [
+            0,
+            1
+          ],
+          "unclosed": [
+            43,
+            44
+          ],
+          "unparsed": [
+            43,
+            44
+          ]
+        }
+      },
+      "arc_on_sensitivity": {
+        "both": 19,
+        "from_state": {
+          "other_unparsed": [
+            3,
+            4
+          ],
+          "parsed_wrong": [
+            0,
+            1
+          ],
+          "unclosed": [
+            0,
+            0
+          ],
+          "unparsed": [
+            3,
+            4
+          ]
+        },
+        "gains": 4,
+        "losses": 44,
+        "n": 79,
+        "neither": 12,
+        "to_state": {
+          "other_unparsed": [
+            0,
+            0
+          ],
+          "parsed_wrong": [
+            0,
+            1
+          ],
+          "unclosed": [
+            43,
+            44
+          ],
+          "unparsed": [
+            43,
+            44
+          ]
+        }
+      },
+      "gsm8k_off_all": {
+        "both": 30,
+        "from_state": {
+          "other_unparsed": [
+            0,
+            0
+          ],
+          "parsed_wrong": [
+            1,
+            1
+          ],
+          "unclosed": [
+            0,
+            0
+          ],
+          "unparsed": [
+            0,
+            0
+          ]
+        },
+        "gains": 1,
+        "losses": 0,
+        "n": 32,
+        "neither": 1,
+        "to_state": {
+          "other_unparsed": [
+            0,
+            0
+          ],
+          "parsed_wrong": [
+            0,
+            0
+          ],
+          "unclosed": [
+            0,
+            0
+          ],
+          "unparsed": [
+            0,
+            0
+          ]
+        }
+      },
+      "gsm8k_on_all": {
+        "both": 28,
+        "from_state": {
+          "other_unparsed": [
+            0,
+            0
+          ],
+          "parsed_wrong": [
+            0,
+            0
+          ],
+          "unclosed": [
+            3,
+            3
+          ],
+          "unparsed": [
+            3,
+            3
+          ]
+        },
+        "gains": 3,
+        "losses": 1,
+        "n": 32,
+        "neither": 0,
+        "to_state": {
+          "other_unparsed": [
+            0,
+            0
+          ],
+          "parsed_wrong": [
+            0,
+            0
+          ],
+          "unclosed": [
+            1,
+            1
+          ],
+          "unparsed": [
+            1,
+            1
+          ]
+        }
+      }
+    },
+    "base_to_V3D": {
+      "arc_off_all": {
+        "both": 66,
+        "from_state": {
+          "other_unparsed": [
+            1,
+            6
+          ],
+          "parsed_wrong": [
+            1,
+            6
+          ],
+          "unclosed": [
+            0,
+            0
+          ],
+          "unparsed": [
+            1,
+            6
+          ]
+        },
+        "gains": 7,
+        "losses": 0,
+        "n": 80,
+        "neither": 7,
+        "to_state": {
+          "other_unparsed": [
+            0,
+            0
+          ],
+          "parsed_wrong": [
+            0,
+            0
+          ],
+          "unclosed": [
+            0,
+            0
+          ],
+          "unparsed": [
+            0,
+            0
+          ]
+        }
+      },
+      "arc_off_sensitivity": {
+        "both": 65,
+        "from_state": {
+          "other_unparsed": [
+            1,
+            6
+          ],
+          "parsed_wrong": [
+            1,
+            6
+          ],
+          "unclosed": [
+            0,
+            0
+          ],
+          "unparsed": [
+            1,
+            6
+          ]
+        },
+        "gains": 7,
+        "losses": 0,
+        "n": 79,
+        "neither": 7,
+        "to_state": {
+          "other_unparsed": [
+            0,
+            0
+          ],
+          "parsed_wrong": [
+            0,
+            0
+          ],
+          "unclosed": [
+            0,
+            0
+          ],
+          "unparsed": [
+            0,
+            0
+          ]
+        }
+      },
+      "arc_on_all": {
+        "both": 63,
+        "from_state": {
+          "other_unparsed": [
+            12,
+            13
+          ],
+          "parsed_wrong": [
+            0,
+            1
+          ],
+          "unclosed": [
+            0,
+            0
+          ],
+          "unparsed": [
+            12,
+            13
+          ]
+        },
+        "gains": 13,
+        "losses": 1,
+        "n": 80,
+        "neither": 3,
+        "to_state": {
+          "other_unparsed": [
+            0,
+            0
+          ],
+          "parsed_wrong": [
+            1,
+            1
+          ],
+          "unclosed": [
+            0,
+            0
+          ],
+          "unparsed": [
+            0,
+            0
+          ]
+        }
+      },
+      "arc_on_sensitivity": {
+        "both": 62,
+        "from_state": {
+          "other_unparsed": [
+            12,
+            13
+          ],
+          "parsed_wrong": [
+            0,
+            1
+          ],
+          "unclosed": [
+            0,
+            0
+          ],
+          "unparsed": [
+            12,
+            13
+          ]
+        },
+        "gains": 13,
+        "losses": 1,
+        "n": 79,
+        "neither": 3,
+        "to_state": {
+          "other_unparsed": [
+            0,
+            0
+          ],
+          "parsed_wrong": [
+            1,
+            1
+          ],
+          "unclosed": [
+            0,
+            0
+          ],
+          "unparsed": [
+            0,
+            0
+          ]
+        }
+      },
+      "gsm8k_off_all": {
+        "both": 30,
+        "from_state": {
+          "other_unparsed": [
+            0,
+            0
+          ],
+          "parsed_wrong": [
+            1,
+            1
+          ],
+          "unclosed": [
+            0,
+            0
+          ],
+          "unparsed": [
+            0,
+            0
+          ]
+        },
+        "gains": 1,
+        "losses": 0,
+        "n": 32,
+        "neither": 1,
+        "to_state": {
+          "other_unparsed": [
+            0,
+            0
+          ],
+          "parsed_wrong": [
+            0,
+            0
+          ],
+          "unclosed": [
+            0,
+            0
+          ],
+          "unparsed": [
+            0,
+            0
+          ]
+        }
+      },
+      "gsm8k_on_all": {
+        "both": 28,
+        "from_state": {
+          "other_unparsed": [
+            0,
+            0
+          ],
+          "parsed_wrong": [
+            0,
+            0
+          ],
+          "unclosed": [
+            3,
+            3
+          ],
+          "unparsed": [
+            3,
+            3
+          ]
+        },
+        "gains": 3,
+        "losses": 1,
+        "n": 32,
+        "neither": 0,
+        "to_state": {
+          "other_unparsed": [
+            0,
+            0
+          ],
+          "parsed_wrong": [
+            1,
+            1
+          ],
+          "unclosed": [
+            0,
+            0
+          ],
+          "unparsed": [
+            0,
+            0
+          ]
+        }
+      }
+    }
+  },
+  "repeat": {
+    "arc_off": {
+      "both": 79,
+      "from_state": {
+        "other_unparsed": [
+          0,
+          8
+        ],
+        "parsed_wrong": [
+          0,
+          8
+        ],
+        "unclosed": [
+          0,
+          0
+        ],
+        "unparsed": [
+          0,
+          8
+        ]
+      },
+      "gains": 8,
+      "losses": 1,
+      "n": 96,
+      "neither": 8,
+      "to_state": {
+        "other_unparsed": [
+          0,
+          0
+        ],
+        "parsed_wrong": [
+          1,
+          1
+        ],
+        "unclosed": [
+          0,
+          0
+        ],
+        "unparsed": [
+          0,
+          0
+        ]
+      }
+    },
+    "arc_on": {
+      "both": 61,
+      "from_state": {
+        "other_unparsed": [
+          26,
+          28
+        ],
+        "parsed_wrong": [
+          1,
+          3
+        ],
+        "unclosed": [
+          0,
+          0
+        ],
+        "unparsed": [
+          26,
+          28
+        ]
+      },
+      "gains": 29,
+      "losses": 4,
+      "n": 96,
+      "neither": 2,
+      "to_state": {
+        "other_unparsed": [
+          0,
+          0
+        ],
+        "parsed_wrong": [
+          4,
+          4
+        ],
+        "unclosed": [
+          0,
+          0
+        ],
+        "unparsed": [
+          0,
+          0
+        ]
+      }
+    },
+    "gsm8k": {
+      "both": 87,
+      "from_state": {
+        "other_unparsed": [
+          0,
+          0
+        ],
+        "parsed_wrong": [
+          4,
+          4
+        ],
+        "unclosed": [
+          0,
+          0
+        ],
+        "unparsed": [
+          0,
+          0
+        ]
+      },
+      "gains": 4,
+      "losses": 2,
+      "n": 96,
+      "neither": 3,
+      "to_state": {
+        "other_unparsed": [
+          0,
+          0
+        ],
+        "parsed_wrong": [
+          2,
+          2
+        ],
+        "unclosed": [
+          0,
+          0
+        ],
+        "unparsed": [
+          0,
+          0
+        ]
+      }
+    },
+    "mmlu": {
+      "both": 56,
+      "from_state": {
+        "other_unparsed": [
+          15,
+          31
+        ],
+        "parsed_wrong": [
+          0,
+          16
+        ],
+        "unclosed": [
+          0,
+          0
+        ],
+        "unparsed": [
+          15,
+          31
+        ]
+      },
+      "gains": 31,
+      "losses": 2,
+      "n": 128,
+      "neither": 39,
+      "to_state": {
+        "other_unparsed": [
+          0,
+          0
+        ],
+        "parsed_wrong": [
+          2,
+          2
+        ],
+        "unclosed": [
+          0,
+          0
+        ],
+        "unparsed": [
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "three_models": {
+    "arc_off_all": {
+      "all_correct": [
+        66,
+        66
+      ],
+      "base_correct_on_gains": [
+        0,
+        0
+      ],
+      "base_wrong_on_gains": [
+        4,
+        4
+      ],
+      "gains": 4,
+      "n": 80
+    },
+    "arc_off_sensitivity": {
+      "all_correct": [
+        65,
+        65
+      ],
+      "base_correct_on_gains": [
+        0,
+        0
+      ],
+      "base_wrong_on_gains": [
+        4,
+        4
+      ],
+      "gains": 4,
+      "n": 79
+    },
+    "arc_on_all": {
+      "all_correct": [
+        19,
+        20
+      ],
+      "base_correct_on_gains": [
+        43,
+        44
+      ],
+      "base_wrong_on_gains": [
+        9,
+        10
+      ],
+      "gains": 53,
+      "n": 80
+    },
+    "arc_on_sensitivity": {
+      "all_correct": [
+        18,
+        19
+      ],
+      "base_correct_on_gains": [
+        43,
+        44
+      ],
+      "base_wrong_on_gains": [
+        9,
+        10
+      ],
+      "gains": 53,
+      "n": 79
+    },
+    "follow_off_all": {
+      "all_correct": [
+        37,
+        37
+      ],
+      "base_correct_on_gains": [
+        0,
+        0
+      ],
+      "base_wrong_on_gains": [
+        0,
+        0
+      ],
+      "gains": 0,
+      "n": 64
+    },
+    "follow_on_all": {
+      "all_correct": [
+        35,
+        35
+      ],
+      "base_correct_on_gains": [
+        7,
+        7
+      ],
+      "base_wrong_on_gains": [
+        2,
+        2
+      ],
+      "gains": 9,
+      "n": 64
+    },
+    "gsm8k_off_all": {
+      "all_correct": [
+        30,
+        30
+      ],
+      "base_correct_on_gains": [
+        0,
+        0
+      ],
+      "base_wrong_on_gains": [
+        0,
+        0
+      ],
+      "gains": 0,
+      "n": 32
+    },
+    "gsm8k_on_all": {
+      "all_correct": [
+        27,
+        27
+      ],
+      "base_correct_on_gains": [
+        1,
+        1
+      ],
+      "base_wrong_on_gains": [
+        0,
+        0
+      ],
+      "gains": 1,
+      "n": 32
+    }
+  }
+}

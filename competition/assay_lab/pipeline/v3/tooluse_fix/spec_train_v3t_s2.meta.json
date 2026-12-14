@@ -1,0 +1,93 @@
+{
+ "tool": "assay_lab/v3/tooluse_fix/mkspec_train_v3t_s2.py",
+ "tool_sha256": "7ac00349c9d804f1a27ab8afb896ce04736710655018e13a2477277e46b7d7a0",
+ "date": "Sun Dec  6 01:25:34 PST 2026",
+ "status": "PREPARED, NOT LAUNCHED",
+ "amendment": "AMENDMENT_V3T_A1.md \u00a7A1.3 (sha256 ac634da9...)",
+ "prereg_v3t_sha256_files_verified": 29,
+ "prereg_v3t_sha256_note": "A1.3 says 30 files; PREREG_V3T.sha256 has 29 hash lines (+1 comment line); all 29 verify",
+ "data": "assay_lab/v3/tooluse_fix/v3t_sft.jsonl",
+ "data_sha256": "437ab428770ba47ad76acb7e04fdb94b211acd6d4b4889a2ffe9ea4a32529b9c",
+ "rows": 13984,
+ "seed": 20261203,
+ "output": "/vol/runs/V3T_s20261203",
+ "meta_dir": "/vol/runs/V3T_s20261203_meta",
+ "last_checkpoint": "/vol/runs/V3T_s20261203/checkpoint-2622 (2622 steps = 3.0 passes; no selection)",
+ "yaml": "assay_lab/v3/tooluse_fix/train/qwen3-8b-assay-v3t-s2-lora.modal.yaml",
+ "yaml_sha256": "db5865d5bc0a54f30f94539540d0f3d09f7e16e89132d4ad1465d783f876b23f",
+ "keys_differing_from_seed1_modal_yaml": {
+  "output_dir": {
+   "seed1": "/vol/runs/V3T_s20261202",
+   "seed2": "/vol/runs/V3T_s20261203"
+  },
+  "seed": {
+   "seed1": 20261202,
+   "seed2": 20261203
+  }
+ },
+ "keys_differing_from_competition_yaml": {
+  "chat_template": {
+   "competition": "competition/assay_lab/envs/growth/chat.jinja",
+   "seed2": "/workspace/participant/halo-assay-investigator/overnight_assay/chat.jinja"
+  },
+  "dataset": {
+   "competition": [
+    "TODO-hf-user/assay-lab-train@train"
+   ],
+   "seed2": [
+    "/workspace/participant/halo-assay-investigator/assay_lab/v3/tooluse_fix/v3t_sft.jsonl"
+   ]
+  },
+  "max_steps": {
+   "competition": 2250,
+   "seed2": 2622
+  },
+  "model_name_or_path": {
+   "competition": "Qwen/Qwen3-8B",
+   "seed2": "/vol/qwen3-8b"
+  },
+  "output_dir": {
+   "competition": "outputs/assay-lab-v3-s20261202",
+   "seed2": "/vol/runs/V3T_s20261203"
+  },
+  "save_steps": {
+   "competition": 375,
+   "seed2": 437
+  },
+  "seed": {
+   "competition": 20261202,
+   "seed2": 20261203
+  }
+ },
+ "competition_yaml": "submission/halo/competition/assay_lab/train/qwen3-8b-assay-v3-lora.yaml",
+ "competition_yaml_sha256": "2ff1ab77d04064d652ffd309ba82a2e64023c5cd551ed09242a06ad7f6d64c69",
+ "training_step": "the literal `python scripts/training/sft.py <yaml>` in /workspace (run.command form), as seed 1",
+ "files_sha256": {
+  "assay_lab/v3/tooluse_fix/v3t_sft.jsonl": "437ab428770ba47ad76acb7e04fdb94b211acd6d4b4889a2ffe9ea4a32529b9c",
+  "assay_lab/v3/tooluse_fix/train_v3t_check.py": "8a4fb64597598db2f976fa54c35a36f3909a8ddfa85b1765296d42ad213f7e2a",
+  "assay_lab/v3/tooluse_fix/train/qwen3-8b-assay-v3t-s2-lora.modal.yaml": "db5865d5bc0a54f30f94539540d0f3d09f7e16e89132d4ad1465d783f876b23f",
+  "assay_lab/v3/train/schedule_v3.py": "685397160aaede1d935fa243e5fb32549bc5b50f2aacc96403ab246ea61bfff5"
+ },
+ "seed1_inputs_sha256": {
+  "yaml": "e396b4a4d0ea91241aa79e9ac8b796bf1c0c24180502b7f3e85e0f4a8e8dc09a",
+  "spec": "35b49259d6a7850a28b8465359183f73992482444a6a3468c3522ef6634c7aae"
+ },
+ "spec": "assay_lab/v3/tooluse_fix/spec_train_v3t_s2.json",
+ "spec_sha256": "7e07f16a887a8605b63c53e593b5298477b4ac533c68d7ad71fac0a0a70e452a",
+ "extra_files_sha256": "19205e49b6b377bf06ab3e1eebdccc66d2de4f7781b92c6c2859a6f3855917cf",
+ "app": "assay-lab-v3-tooluse-fix-train-s2",
+ "label": "v3_tooluse_fix_train_v3t_s2",
+ "estimate": {
+  "basis": "V3T seed 1's measured STEP times (same data, recipe and schedule)",
+  "steps_s": {
+   "pre": 0.5,
+   "sft.py": 8982.9,
+   "post": 3.3
+  },
+  "expected_s": 8986.7,
+  "expected_usd": 11.08,
+  "worst_case_all_limits_s": 12300,
+  "worst_case_usd": 15.13
+ },
+ "launch": "systemd-run --user --unit=v3-tooluse-fix-train-s2 bash /workspace/participant/halo-assay-investigator/assay_lab/v3/tooluse_fix/launch_train_v3t_s2.sh"
+}

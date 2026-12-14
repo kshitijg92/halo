@@ -7,7 +7,7 @@
 # are. Section 7 also says which submission is judged.
 #
 # You submit by pushing your final code, with this file filled in, to your public fork before the cutoff,
-# Dec 10, 11:59 PM CET. Pull requests are not submissions, and nothing replies when you push. The judges
+# Dec 13, 11:59 PM PT (Dec 14, 7:59 AM UTC). Pull requests are not submissions, and nothing replies when you push. The judges
 # rerun and measure your submission after the cutoff.
 #
 # Nothing checks this file before then. Keep to the fields below and to the type of each value: a key this
@@ -23,28 +23,29 @@ schema: 1
 #   optimization    opt-<model>   make Halo train that model faster or with less memory
 #   post-training   ft-<model>    post-train that model with Halo so it gets better at something useful
 # The models: gpt-oss, gemma, mistral, inkling, nemotron, hf, meta.
-track: ""
+track: "ft-hf"
 
 # Best-use tracks this project also enters, one per partner platform you used:
 #   modal, baseten, nebius (Token Factory), openrouter, firecrawl, lovable, white-circle
 # They aren't separate projects. Each is judged on its own.
-partner_tracks: []
+partner_tracks: ["modal", "nebius", "firecrawl", "baseten", "lovable", "openrouter"]
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: ""
+title: "Assay Lab | Can Qwen show the evidence behind its verdict?"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: ""
+description: "We trained an unmerged Qwen3-8B LoRA to check claims about previously recorded data. The verifier requires both a correct verdict and sufficient evidence from observations the model opened. On 67 growth challenges, correct verdicts were 26/67 → 55/67. Strict answers were 5/67 → 47/67. On 192 Cell Painting pairs, strict pairs were 2/192 → 191/192. We trained V3C from the base after excluding 961 examples from an earlier study. The evaluation was already known."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
 # and the submitted commit is your submission.
-base_commit: ""
+base_commit: "b33183caa566f75af85d7d9d71b53f28ac91bd47"
 
 # ------------------------------------------------------------------------------------------------------------
 # 2. How we run it                                                                              (every track)
 # ------------------------------------------------------------------------------------------------------------
-# We run this from a clean checkout on the public Halo image, on a single node, and compare with what you
+# We run this from a clean checkout on the public Halo image of the release base_commit is on (1.3.0 before the
+# branch moved to 1.3.1, 1.3.1 after), on a single node, and compare with what you
 # report in section 3. Apart from retraining and evaluating a model, the whole rerun has 30 minutes. In that
 # time your command runs at least twice on the base commit and twice on yours, so keep it to a few minutes.
 # The same command runs on the base commit, so use only scripts and config keys that exist there: Halo refuses
@@ -54,11 +55,11 @@ base_commit: ""
 # With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: ""       # ONE command that reproduces your result
-  config: ""        # path of the configuration it uses, if any
+  command: "python scripts/training/sft.py competition/assay_lab/train/qwen3-8b-assay-v3c-lora.yaml"       # ONE command that reproduces your result
+  config: "competition/assay_lab/train/qwen3-8b-assay-v3c-lora.yaml"        # path of the configuration it uses, if any
   gpus: 1           # GPUs it needs, 1 to 8, on one node
-  hardware: ""      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
-  minutes: null     # how long the command takes on that hardware
+  hardware: "H200"      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
+  minutes: 128.27     # how long the command takes on that hardware
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
@@ -68,18 +69,18 @@ run:
 # and the same data. With a reference row, python scripts/benchmarks/reference/compare.py run measures both,
 # and compare.py report prints the block for this section (README, "Measuring an optimization").
 result:
-  metric: ""        # what you measured, for example "tokens per second per GPU" or "task success"
-  unit: ""
-  baseline: null    # headline number WITHOUT your change (base commit, or the base model)
-  value: null       # the same WITH it
-  repeats: null     # how many times you measured each side. At least 3.
-  seed: null
-  conditions: ""    # anything else that fixes the measurement: batch size, context length, sampling settings
+  metric: "Equal-weight mean of strict success on growth challenges and matched Cell Painting pairs"        # what you measured, for example "tokens per second per GPU" or "task success"
+  unit: "fraction from 0 to 1"
+  baseline: 0.042522    # headline number WITHOUT your change (base commit, or the base model)
+  value: 0.848142       # the same WITH it
+  repeats: 3     # how many times you measured each side. At least 3.
+  seed: 20261202
+  conditions: "Three runs per model in one H200 job. Base followed by V3C at seeds 1, 2 and 3. Final split, 67 growth challenges and 192 Cell Painting pairs. Each seed gives equal weight to the two rates. A pair needs two strict successes. Budget A. Greedy decoding with thinking off, 128 new tokens per growth turn and 400 per Cell Painting turn. HF Transformers bf16, adapter unmerged. Dynamic batching with 40 GiB budget, reserved cap 70 GiB. We average exact fractions and report the base rounded up and the adapter rounded down to six places. The CLI rounds intermediate rates to four places. The first three points are per-seed primary scores. Remaining points give means for components and diagnostics. Only challenge strict and pair strict enter the headline. The regular layout uses the same cases."    # anything else that fixes the measurement: batch size, context length, sampling settings
   # Every point you measured, slowdowns included, and every point your category requires. A submission that
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
   # and 128k.
-  points: []        # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
+  points: [{"label": "Equal-weight primary, seed 1", "value": 0.848142, "baseline": 0.042522}, {"label": "Equal-weight primary, seed 2", "value": 0.848142, "baseline": 0.042522}, {"label": "Equal-weight primary, seed 3", "value": 0.848142, "baseline": 0.042522}, {"label": "Growth, strict, mean fraction over three passes. Counts out of 67 by seed, base [5, 5, 5], V3C [47, 47, 47]", "value": 0.701492, "baseline": 0.074627}, {"label": "Growth, verdict only, mean fraction over three passes. Counts out of 67 by seed, base [26, 26, 26], V3C [55, 55, 55]", "value": 0.820895, "baseline": 0.38806}, {"label": "Regular layout, strict, mean fraction over three passes. Counts out of 67 by seed, base [2, 2, 2], V3C [58, 58, 58]", "value": 0.865671, "baseline": 0.029851}, {"label": "Regular layout, verdict only, mean fraction over three passes. Counts out of 67 by seed, base [26, 26, 26], V3C [58, 58, 58]", "value": 0.865671, "baseline": 0.38806}, {"label": "Cell Painting, strict pairs, mean fraction over three passes. Counts out of 192 by seed, base [2, 2, 2], V3C [191, 191, 191]", "value": 0.994791, "baseline": 0.010417}, {"label": "Cell Painting, strict members, mean fraction over three passes. Counts out of 384 by seed, base [44, 44, 44], V3C [383, 383, 383]", "value": 0.997395, "baseline": 0.114584}, {"label": "Cell Painting, verdict only, mean fraction over three passes. Counts out of 384 by seed, base [162, 162, 162], V3C [383, 383, 383]", "value": 0.997395, "baseline": 0.421875}]        # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
@@ -102,16 +103,16 @@ optimization:
 # 5. Post-training tracks                                                                         (ft-* only)
 # ------------------------------------------------------------------------------------------------------------
 finetune:
-  checkpoint: ""        # HuggingFace repo with your checkpoint or adapter. Private while you work;
+  checkpoint: "kshgupta1/assay-lab-qwen3-8b-v3c-lora"        # HuggingFace repo with your checkpoint or adapter. Private while you work;
                         # make it public for your final submission.
-  recipe: ""            # path of the Halo config you trained with
-  command: ""           # the training command you ran. Its seed goes in result.seed.
-  dataset: ""           # where your FULL training dataset is, on HuggingFace
-  dataset_code: ""      # path of the code that generated it
-  generated_with: []    # models that generated the data, each as "<service>: <model>"
-  eval_command: ""      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
-  eval_data: ""         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
-  post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
+  recipe: "competition/assay_lab/train/qwen3-8b-assay-v3c-lora.yaml"            # path of the Halo config you trained with
+  command: "python scripts/training/sft.py competition/assay_lab/train/qwen3-8b-assay-v3c-lora.yaml"           # the training command you ran. Its seed goes in result.seed.
+  dataset: "kshgupta1/assay-lab-train-v3c"           # where your FULL training dataset is, on HuggingFace
+  dataset_code: "competition/assay_lab/pipeline/v3/rebuild_clean.py"      # path of the code that generated it
+  generated_with: ["Nebius Token Factory: Qwen/Qwen3-30B-A3B-Instruct-2507", "Nebius Token Factory: openai/gpt-oss-120b", "Modal: Qwen/Qwen3-8B"]    # models that generated the data, each as "<service>: <model>"
+  eval_command: "python competition/assay_lab/run_eval.py --model kshgupta1/assay-lab-qwen3-8b-v3c-lora --data kshgupta1/assay-lab-eval --split final --seed 1 --out-parent /tmp"      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
+  eval_data: "kshgupta1/assay-lab-eval"         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
+  post: "https://x.com/latentcodon/status/2132374548419068154"              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
                         # about what you fine-tuned with Halo, with a link to your writeup
 
 # ------------------------------------------------------------------------------------------------------------
@@ -120,9 +121,9 @@ finetune:
 # Every platform you list must also be in the "Platforms used" section of your writeup: what ran where, how
 # much, and why. A platform you don't disclose there can't count toward its partner's track.
 partner:
-  used: ""          # which partner platforms you used, and for what
-  url: ""           # where to look at what you built, for example a demo
-  video: ""
+  used: "Modal: historical development and rehearsal for the input pool, on 1x H100 (NVIDIA H100 80GB HBM3). V3T training (sft.py, 13,984 rows, 2,622 steps), 8,986.6 s wall (2.50 H100-h); the tool-use rehearsal targets, base Qwen3-8B greedy on 3,360 items, 591.5 s; the V3T ship-rule eval, 1,423.2 s; open-set evals, 2,526.6 s; the eval-command layout dry run, 1,871.5 s; a vLLM-server engine check, 742.2 s. Together 6 jobs, 4.48 H100-h, about $20 (estimate at $4.395 per container-hour; the billed figure for targets, training and ship-rule eval is $14.53). Other development runs (the earlier models from stage 1 to V3, a second V3T seed, V4 and checks) used about $126 more (estimate). Code: competition/assay_lab/pipeline/v3/train/lab_v3.py, competition/assay_lab/pipeline/v3/tooluse_fix/launch_train_v3t.sh, competition/assay_lab/pipeline/v3/tooluse_fix/mkspec_train_v3t.py, competition/assay_lab/pipeline/v3/tooluse_fix/eval/launch_eval_v3t.sh, competition/assay_lab/pipeline/modal/lab_vllm_server.py. Nebius Token Factory (drivers ran as CPU-only Modal apps holding the API key as a Modal secret): (1) the wording of V3's rows, before source filtering for V3C: Qwen/Qwen3-30B-A3B-Instruct-2507 writes (11,196 requests, $0.55) and openai/gpt-oss-120b checks (8,360 requests, $3.19); in total 19,556 requests, 7,589,323 input and 4,937,554 output tokens, $3.74 by the request ledger (competition/assay_lab/pipeline/v3/wording/nebius_modal.py); (2) the tool-use rehearsal shared with V3C, written by openai/gpt-oss-120b: 1,180 requests, 1,612,268 input and 4,323,009 output tokens, $2.84 (competition/assay_lab/pipeline/v3/tooluse_fix/nebius_tooluse_modal.py); (3) the wording of the GH-I test claims: 605 requests, 198,041 input and 188,129 output tokens, $0.24 (competition/assay_lab/pipeline/v3/indep/nebius_indep_modal.py). Firecrawl (drivers ran as CPU-only Modal apps holding the API key as a Modal secret; neither use fed the release training or evaluation data): (1) source scouting for V3, Dec 4: 250 credits (58 searches, 57 scrapes, 30 Alexandria calls), 12 ranked public sources, none of which went into the release training data (competition/assay_lab/pipeline/sources/fc_code/fc_run.py, log competition/assay_lab/pipeline/sources/FIRECRAWL_LOG.md); (2) a case study on published drug-response claims, Dec 6: searches and scrapes for 806 credits by account balance (the run ledgers give 782 and 858, because runs overlapped) (competition/assay_lab/pipeline/casestudy/code/fc_run_cs.py, competition/assay_lab/pipeline/casestudy/code/make_fc_search_jobs.py, competition/assay_lab/pipeline/casestudy/code/make_fc_search_ranked.py). Baseten Model APIs supported a historical reference panel (openai/gpt-oss-120b, deepseek-ai/DeepSeek-V4-Pro-0813, nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B; reasoning high) on the growth and Cell Painting dev sets, GH-I and the open sets: 11,207 calls, 17,280,426 input and 13,804,640 output tokens, $43.22, plus a 207-call smoke on training items ($0.73); $43.95 settled by the call ledger. The panel was compared with the historical V3 model (competition/assay_lab/pipeline/eval/references/baseten/panel_modal.py, competition/assay_lab/pipeline/eval/references/baseten/providers.py). Later private verification used Modal CPU functions to coordinate Hugging Face Jobs. Hugging Face Jobs ran two single-H200 historical verification jobs and one single-H200 supplementary job. For the V3C release, HF Jobs ran one clean SFT, one paired evaluation and two diagnostic jobs, each on one H200. Completed jobs totaled 12425.4 seconds including startup. Modal CPU functions coordinated these runs. The release job used the 1,993 rehearsal targets and retained only the eligible assay examples from the historical generation counts. We then ran one refit, two general checks, one development comparison and one fictional test. Hugging Face Jobs provided one H200 for each job. The 5 completed jobs used 10,844.9 seconds in total from creation through completion, including setup. Modal CPU functions coordinated the jobs. Lovable hosts The Assay Investigator, a shared showcase with two articles. Both entries together used 9.9 build credits, including 6.3 for the initial showcase, 3.0 for this edition and 0.6 for the homepage correction. The Missing Page includes a 216-second film, a five-page comic and a three-round playable case. Readers compare paired reports and decide which verdicts still depend on the missing page. Interactive figures show the recorded results. The playable case runs without live inference. OpenRouter supported the December 1 task-design pilot. Across 1,602 response records the API reported 1,911,778 input and 2,501,664 output tokens, about $1.13. The requested models were qwen/qwen3.5-9b, qwen/qwen3-vl-8b-instruct and openai/gpt-oss-120b. In 120 attempts by Qwen3.5-9B, 94 programs crashed. On 32 separate pairs with explicit controls the primary model and teacher both reached the ceiling. These failures informed the decision to use fixed actions and check the evidence. The pilot did not score V3C. The transport and grouped ledger are in competition/assay_lab/results/pilot/openrouter_client.py and competition/assay_lab/results/pilot/usage.json. For a separate historical development comparison, Tinker served untuned Inkling 2 Mini and Small for 9,590 response records and 2,069 follow-up records. Neither reference was post-trained for this entry. Linked code and platform breakdown at https://github.com/kshitijg92/halo/blob/assay-lab-ft-hf/competition/assay_lab/PLATFORMS.md The public showcase source is at https://github.com/kshitijg92/assay-investigator"          # which partner platforms you used, and for what
+  url: "https://assay-investigator.lovable.app/play/index.html#page"           # where to look at what you built, for example a demo
+  video: "https://assay-investigator.lovable.app/films/page.mp4"
 
 # ------------------------------------------------------------------------------------------------------------
 # 7. Which submission is judged, and the rest                                                   (every track)
@@ -138,7 +139,7 @@ partner:
 #   - Before the cutoff, for the judged submission: publish your writeup (below), post on X for a
 #     post-training track (finetune.post), push your final code to your public fork, and make your HuggingFace
 #     model and datasets public. Push nothing after the cutoff, to GitHub or to HuggingFace.
-final_review: false
+final_review: true
 # TRAJECTORIES. Some tracks judge how you worked with coding agents and models. If you used agents and don't
 # submit your trajectories, you're not in those tracks. A submission without trajectories is still judged.
 # Trajectories are the session logs your agents saved while you worked, from your own harness too. Send only
@@ -148,18 +149,18 @@ final_review: false
 #   3. Upload the archive to a Hugging Face repository, public by your final submission, and list its
 #      https://huggingface.co/ address here. An archive under 10 MB can be committed instead: list its path,
 #      for example trajectories.tar.gz.
-trajectories: []
-builds_on: []       # anyone else's published work you reused. You only get credit for what you add on top.
-writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
+trajectories: ["competition/trajectories/track.tar.gz", "competition/trajectories/shared.tar.gz"]
+builds_on: ["BRCA profiling. MIT-licensed growth table, training and development. https://github.com/labsyspharm/brca-profiling/tree/1e5e073fde2f367c63e7e2ead96ee7bb9353d21f", "HMS LINCS. Hafner et al. (2016), dataset 20256 for final growth evaluation. https://lincs.hms.harvard.edu/hafner-natmethods-2016/", "Cell Painting Gallery. Weisbart et al. (2024), CC0 profiles. https://github.com/broadinstitute/cellpainting-gallery#complete-datasets", "JUMP-MOA. Cimini et al. (2023), cpg0001 and plate metadata. https://github.com/jump-cellpainting/pilot-data-public/tree/c1a5dd9304d02c18605dab11aad1440f91eaa2e2", "CPJUMP1. Chandrasekaran et al. (2024), cpg0000. https://github.com/jump-cellpainting/2024_Chandrasekaran_NatureMethods_CPJUMP1/tree/0d64eabc8ca665b2c75a49a03bcdbd97924b1385", "Qwen3-8B. Base weights, tokenizer and tool rehearsal. https://huggingface.co/Qwen/Qwen3-8B/tree/b968826d9c46dd6066d109eabc6255188de91218", "Qwen3-30B. Claim paraphrases via Nebius, exact hosted revision unverified. https://huggingface.co/Qwen/Qwen3-30B-A3B-Instruct-2507", "gpt-oss. Checks and tool schemas via Nebius, exact hosted revision unverified. https://huggingface.co/openai/gpt-oss-120b", "BFCL. Berkeley Function Calling Leaderboard v3 reference and overlap audit. https://github.com/ShishirPatil/gorilla/tree/cd9429ccf3d4d04156affe883c495b3b047e6b64/berkeley-function-call-leaderboard", "ARC. ARC-Challenge diagnostic. https://huggingface.co/datasets/allenai/ai2_arc/tree/210d026faf9955653af8916fad021475a3f00453", "MMLU. Eight-subject diagnostic. https://huggingface.co/datasets/cais/mmlu/tree/c30699e8356da336a370243923dbaf21066bb9fe", "GSM8K. Arithmetic diagnostic. https://huggingface.co/datasets/openai/gsm8k/tree/740312add88f781978c0658806c59bc2815b9866", "NCI-ALMANAC. Historical GH-I check. https://wiki.nci.nih.gov/display/NCIDTPdata/NCI-ALMANAC", "MiniLM. Historical prompt overlap check, model.safetensors SHA-256 53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db. https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2", "IFEval. Historical instruction check. https://huggingface.co/datasets/google/IFEval/tree/966cd89545d6b6acfd7638bc708b98261ca58e84", "Development references only. OpenRouter served qwen/qwen3.5-9b, qwen/qwen3-vl-8b-instruct and openai/gpt-oss-120b. Tinker served thinkingmachines/Inkling-2-Mini:peft:65536:free and thinkingmachines/Inkling-2-Small. The Baseten comparison included deepseek-ai/DeepSeek-V4-Pro-0813 and nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B. These are API model IDs. Exact hosted revisions were unavailable."]       # anyone else's published work you reused. You only get credit for what you add on top.
+writeup: "https://assay-investigator.lovable.app/assay-lab/index.html"         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
                     # without signing in. Required with final_review: true. Keep it online until results
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
-artifacts: []       # paths with logs, traces or profiles
-agents: []          # coding agents used: - {name: "Claude Code", model: "..."}
-notes: ""           # free form: anything else the judges should know
-limitations: ""     # free form: where it does not help, what it costs, what you did not test
+artifacts: ["competition/assay_lab/results/training.json", "competition/assay_lab/results/counts.json", "competition/assay_lab/results/analysis.json", "competition/assay_lab/results/proof_credit.json", "competition/assay_lab/results/evaluators.json", "competition/assay_lab/results/contrast/fresh_results.json", "competition/assay_lab/results/contrast/fresh_stats.json", "competition/assay_lab/results/general/scores.json", "competition/assay_lab/results/general/job_record.json", "competition/assay_lab/results/contrast/job_record.json", "competition/assay_lab/results/overlap/counts.json", "competition/assay_lab/results/overlap/replay.json", "competition/assay_lab/results/repair/selection.json", "competition/assay_lab/results/repair/previous.json", "competition/assay_lab/results/repair/bounds.json", "competition/assay_lab/results/repair/fit.json", "competition/assay_lab/results/repair/jobs.json", "competition/assay_lab/results/repair/development.json", "competition/assay_lab/results/repair/fresh/scores.json", "competition/assay_lab/results/repair/repeat/scores.json", "competition/assay_lab/results/repair/rules/scores.json", "competition/assay_lab/results/repair/points.json", "competition/assay_lab/results/repair/shifts.json", "competition/assay_lab/results/repair/shared_answers.json", "competition/assay_lab/results/repair/inventory.json", "competition/assay_lab/results/pilot/usage.json"]       # paths with logs, traces or profiles
+agents: [{"name": "Claude Code", "model": "claude-opus-5-5"}, {"name": "Codex", "model": "gpt-6-astra"}, {"name": "Codex", "model": "gpt-6.3-astra"}]          # coding agents used: - {name: "Claude Code", model: "..."}
+notes: "Release model V3C, trained from Qwen/Qwen3-8B at b968826d9c46dd6066d109eabc6255188de91218. One H200 on HF Jobs in public.ecr.aws/whitecircle/halo:hopper-1.3.0. The SFT process took 7695.740 seconds after staging, including checkpointing. SHA-256 of 13,023 rows 21ddde0a6d4ae7e312e9a5ff90abf196f17392b2fe47abe746f546252e2a3587. The initial 13,984-row pool lost 961 rows associated with 584 episodes from the multicenter reproducibility study. The retained data comprise 11,030 assay rows and 1,993 tool-rehearsal rows. The new data and adapter are independent of the old adapter weights. Sampling choices retain historical influence. Last checkpoint only, 2,442 updates, batch size 4, gradient accumulation 4, max length 3072, no packing, rank 16, alpha 32. max_steps controls the schedule. Adapter SHA-256 21c9fabb349b04994bb063b503a9ed8ecc5b88bf8bccdd84ef088e9e053ae0f4. The pinned evaluation snapshot was 442e0012b90cd35f85df74fe1d47a0f11051b246. The trained adapter snapshot was 47658be4aa76dbc54cca9a45d6fdef7ce967b8ea. Card revisions may change the latest repository commit. The actual job used local copies of the verified files, template and model with a temporary output directory. The release YAML pins the same base revision as the offline snapshot. See competition/assay_lab/results/lineage.md for both reconstruction paths, the SFT program digest and the VLM probe difference between the tagged image code and the competition checkout. The evaluation split had been opened for prior adapters. This was a refit for redistribution, with the decision fixed in advance of this run. No extra checkpoint selection. All diagnostics outside the primary metric are recorded separately in competition/assay_lab/results/. Both reconstruction routes regenerated the same clean export. See results/overlap for source, template and function-name checks. We subsequently made one separate V3D fit from the same base. On 80 additional ARC questions with thinking on, visible successes for base, V3C and V3D were 64 → 24 → 76. The later fit missed the criteria in results/repair. We did not measure it on the final split. V3C remains the evaluated model. The attached trajectories are partial, privacy-filtered excerpts through December 13, 2026 at 10:43:17 pm Pacific. We omitted sensitive and unrelated material, tool contents and later work. The shared archive is identical in both entries. Count it once. Of its 29 events, 25 are redaction markers and four retain UI messages."           # free form: anything else the judges should know
+limitations: "Repeated greedy measurements on a fixed evaluation after development. Related cases within six growth cell lines. Fixed action menus. A hand-built program solved both development tasks and a classifier with a fixed executor solved all 192 final pairs. No clinical or open-ended discovery claim. The established missing-observation check gave 0/48 to 2/48 strict pairs. In its 96-question ARC check with thinking on, visible correct answers changed from 68 to 25. The broader topic-filtered ARC sample, thinking on, gave 65/96 to 28/96. BFCL AST 92/96 to 92/96. Mock JSON calls 120/128 to 106/128. Mock native calls 128/128 to 128/128. A historical decontamination bug missed 130 namespaced schemas among 125 of the 1,993 retained rehearsal rows. Their last name segments matched BFCL functions. The historical audit found no full-name matches and two exact description matches. The separate BFCL subset excludes the known suffix matches. No guarantee against near duplicates or pretraining exposure. The public diagnostics use custom scoring and reused task designs. Their outcomes do not estimate the hidden general check. On the fictional rule requiring both conditions, V3C cited enough evidence on both versions in 24/24 pairs, answered unresolved twice in 24/24 and passed both versions in 0/24. All regular claim templates recur in training. Three of 34 displayed growth combinations recur. Fixed text is a median 97.89% of each Cell Painting opening. The record checks cannot establish independence. With thinking on, the base, V3C and a later refit, V3D, got 56 → 46 → 44 of 64 exact instructions right. V3D lost 18.75 percentage points against the base, exceeding our 10-point limit. The two earlier ARC checks had 99 lost and 19 gained successes for V3C with thinking on. At least 94 of those losses were unclosed responses. The extra training comparison is an engineering check on selected tasks, with one pass per mode. Checks outside the stated limits for V3D were fresh_follow_on."     # free form: where it does not help, what it costs, what you did not test
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.
-extra: {}           # for example {model: "openai/gpt-oss-20b", reference_row: "gpt-oss-20b-sft-ep8"}
+extra: {"model": "Qwen/Qwen3-8B"}           # for example {model: "openai/gpt-oss-20b", reference_row: "gpt-oss-20b-sft-ep8"}

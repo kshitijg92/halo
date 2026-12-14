@@ -1,0 +1,15 @@
+{
+  "competition/assay_lab/assay_eval/__init__.py": "1e3d9939003dd65e58d0e754e18709df612177199f38b47359c2a31954e6bf5a",
+  "competition/assay_lab/assay_eval/cp_runner.py": "1202f7f75296f94325f12df68899e75fed27e9d99e3ed41b1f5593cda2684ead",
+  "competition/assay_lab/assay_eval/engine_hf.py": "275cb2d69a8fb8fc3f68c1d8b364fa3d97b1fa0507ad956f95c7e8fd06472b00",
+  "competition/assay_lab/assay_eval/generation.py": "533ceb30e90ead82b9e4e0d3a321df1584295e91c7f9ff17a26d548ee0197188",
+  "competition/assay_lab/assay_eval/growth_runner.py": "7ea3c3af2cd7cb7ba9f8b399b085550f79334d42ba1e56c1ef39597f670d97a8",
+  "competition/assay_lab/assay_eval/paths.py": "c4d6ecfcbcc54732de0c917a7de43ca97c4813b1bb7ef37a41e5631cea671ec3",
+  "competition/assay_lab/assay_eval/resolve.py": "67e562edfaad6a307919ef086cf58ccb872df381f266f5a062cbd122bcff19c1",
+  "competition/assay_lab/envs/cellpainting/env.py": "510dc8cee1a15976e62ba3ac0e176c7267c090880041f0edf36a31e2aa092c13",
+  "competition/assay_lab/envs/cellpainting/menu.py": "15784624c2223376328f80dde8fdbea16967b65e5d1841f65c30dbbb35982a0d",
+  "competition/assay_lab/envs/growth/chat.jinja": "ff1dfe032d83b7d60d8cd1c57845c29146134e79ec76cda22b502b04593bd553",
+  "competition/assay_lab/envs/growth/growth.py": "1ab33e1ea8bb504f1bdf8c916fea2924f05e7526d6d425b648318980fc8b2235",
+  "competition/assay_lab/envs/growth/model_dev.py": "29fbb86dc846860c30ce7ba667d204ceb1286c3706a7e91550d49215074e7278",
+  "competition/assay_lab/run_eval.py": "4563f1b58bc49bb55d3bdadd639a2e3cc47217aed809686a81f30f74c5e0fb97"
+}

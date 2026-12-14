@@ -1,0 +1,10 @@
+Sun Dec  6 02:35:47 PST 2026
+Running as unit: portable-regress-v3-023547.service; invocation ID: ae124a19a6444ced9798f2f2042e672e
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 8min 29.344s
+CPU time consumed: 9min 1.715s
+Memory peak: 256.0K
+Memory swap peak: 0B
+systemd-run rc=0
+Sun Dec  6 02:43:37 PST 2026
