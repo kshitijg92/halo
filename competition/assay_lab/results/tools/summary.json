@@ -1,0 +1,1925 @@
+{
+  "panel": "aa3eb44285af253d7a8c53d21e0e96b0122835d94c78f68d1e78bac26f5829bd",
+  "stages": {
+    "off_json": {
+      "groups": {
+        "direct": {
+          "base": {
+            "bad_delimiters": 0,
+            "cap": 0,
+            "categories": {
+              "correct": 32
+            },
+            "correct": 32,
+            "ends_brace": 0,
+            "has_duplicate": 0,
+            "has_fence": 0,
+            "has_schema_names": 0,
+            "lexical": 0,
+            "markup_lost": 0,
+            "n": 32,
+            "named": 0,
+            "new_tokens": 173,
+            "normalized_correct": 32,
+            "normalized_only": 0,
+            "normalized_parsed": 32,
+            "other": 0,
+            "parsed": 32,
+            "prompt_tokens": 5517,
+            "right_name_parsed": 0,
+            "robust_only": 0,
+            "starts_brace": 0,
+            "strict_without_preface": 32,
+            "tool_markup": 0,
+            "unfinished": 0
+          },
+          "normalized": {
+            "base": 32,
+            "both": 32,
+            "gain": 0,
+            "loss": 0,
+            "n": 32,
+            "neither": 0,
+            "r3": 32
+          },
+          "paired": {
+            "base": 32,
+            "both": 32,
+            "gain": 0,
+            "loss": 0,
+            "n": 32,
+            "neither": 0,
+            "r3": 32
+          },
+          "r3": {
+            "bad_delimiters": 0,
+            "cap": 0,
+            "categories": {
+              "correct": 32
+            },
+            "correct": 32,
+            "ends_brace": 0,
+            "has_duplicate": 0,
+            "has_fence": 0,
+            "has_schema_names": 0,
+            "lexical": 0,
+            "markup_lost": 0,
+            "n": 32,
+            "named": 0,
+            "new_tokens": 173,
+            "normalized_correct": 32,
+            "normalized_only": 0,
+            "normalized_parsed": 32,
+            "other": 0,
+            "parsed": 32,
+            "prompt_tokens": 5517,
+            "right_name_parsed": 0,
+            "robust_only": 0,
+            "starts_brace": 0,
+            "strict_without_preface": 32,
+            "tool_markup": 0,
+            "unfinished": 0
+          }
+        },
+        "new": {
+          "base": {
+            "bad_delimiters": 0,
+            "cap": 0,
+            "categories": {
+              "correct": 127,
+              "other_object": 1
+            },
+            "correct": 127,
+            "ends_brace": 128,
+            "has_duplicate": 0,
+            "has_fence": 0,
+            "has_schema_names": 128,
+            "lexical": 127,
+            "markup_lost": 0,
+            "n": 128,
+            "named": 128,
+            "new_tokens": 4768,
+            "normalized_correct": 127,
+            "normalized_only": 0,
+            "normalized_parsed": 128,
+            "other": 0,
+            "parsed": 128,
+            "prompt_tokens": 26358,
+            "right_name_parsed": 128,
+            "robust_only": 0,
+            "starts_brace": 128,
+            "strict_without_preface": 127,
+            "tool_markup": 0,
+            "unfinished": 0
+          },
+          "normalized": {
+            "base": 127,
+            "both": 17,
+            "gain": 0,
+            "loss": 110,
+            "n": 128,
+            "neither": 1,
+            "r3": 17
+          },
+          "operators": {
+            "convert_length": {
+              "base": 32,
+              "both": 8,
+              "gain": 0,
+              "loss": 24,
+              "n": 32,
+              "neither": 0,
+              "r3": 8
+            },
+            "link_labels": {
+              "base": 32,
+              "both": 9,
+              "gain": 0,
+              "loss": 23,
+              "n": 32,
+              "neither": 0,
+              "r3": 9
+            },
+            "read_caption": {
+              "base": 31,
+              "both": 0,
+              "gain": 0,
+              "loss": 31,
+              "n": 32,
+              "neither": 1,
+              "r3": 0
+            },
+            "week_label": {
+              "base": 32,
+              "both": 0,
+              "gain": 0,
+              "loss": 32,
+              "n": 32,
+              "neither": 0,
+              "r3": 0
+            }
+          },
+          "paired": {
+            "base": 127,
+            "both": 17,
+            "gain": 0,
+            "loss": 110,
+            "n": 128,
+            "neither": 1,
+            "r3": 17
+          },
+          "r3": {
+            "bad_delimiters": 0,
+            "cap": 0,
+            "categories": {
+              "correct": 17,
+              "exact_fence": 104,
+              "invalid": 7
+            },
+            "correct": 17,
+            "ends_brace": 17,
+            "has_duplicate": 0,
+            "has_fence": 111,
+            "has_schema_names": 128,
+            "lexical": 121,
+            "markup_lost": 0,
+            "n": 128,
+            "named": 128,
+            "new_tokens": 4567,
+            "normalized_correct": 17,
+            "normalized_only": 0,
+            "normalized_parsed": 17,
+            "other": 0,
+            "parsed": 17,
+            "prompt_tokens": 26358,
+            "right_name_parsed": 17,
+            "robust_only": 0,
+            "starts_brace": 17,
+            "strict_without_preface": 17,
+            "tool_markup": 0,
+            "unfinished": 0
+          }
+        },
+        "prior": {
+          "base": {
+            "bad_delimiters": 0,
+            "cap": 0,
+            "categories": {
+              "correct": 96
+            },
+            "correct": 96,
+            "ends_brace": 96,
+            "has_duplicate": 0,
+            "has_fence": 0,
+            "has_schema_names": 96,
+            "lexical": 96,
+            "markup_lost": 0,
+            "n": 96,
+            "named": 96,
+            "new_tokens": 3583,
+            "normalized_correct": 96,
+            "normalized_only": 0,
+            "normalized_parsed": 96,
+            "other": 0,
+            "parsed": 96,
+            "prompt_tokens": 16458,
+            "right_name_parsed": 96,
+            "robust_only": 0,
+            "starts_brace": 96,
+            "strict_without_preface": 96,
+            "tool_markup": 0,
+            "unfinished": 0
+          },
+          "normalized": {
+            "base": 96,
+            "both": 28,
+            "gain": 0,
+            "loss": 68,
+            "n": 96,
+            "neither": 0,
+            "r3": 28
+          },
+          "operators": {
+            "compare_tags": {
+              "base": 24,
+              "both": 21,
+              "gain": 0,
+              "loss": 3,
+              "n": 24,
+              "neither": 0,
+              "r3": 21
+            },
+            "filter_index": {
+              "base": 24,
+              "both": 4,
+              "gain": 0,
+              "loss": 20,
+              "n": 24,
+              "neither": 0,
+              "r3": 4
+            },
+            "format_sheet": {
+              "base": 24,
+              "both": 0,
+              "gain": 0,
+              "loss": 24,
+              "n": 24,
+              "neither": 0,
+              "r3": 0
+            },
+            "lookup_record": {
+              "base": 24,
+              "both": 3,
+              "gain": 0,
+              "loss": 21,
+              "n": 24,
+              "neither": 0,
+              "r3": 3
+            }
+          },
+          "paired": {
+            "base": 96,
+            "both": 28,
+            "gain": 0,
+            "loss": 68,
+            "n": 96,
+            "neither": 0,
+            "r3": 28
+          },
+          "r3": {
+            "bad_delimiters": 0,
+            "cap": 0,
+            "categories": {
+              "correct": 28,
+              "exact_fence": 68
+            },
+            "correct": 28,
+            "ends_brace": 28,
+            "has_duplicate": 0,
+            "has_fence": 68,
+            "has_schema_names": 96,
+            "lexical": 96,
+            "markup_lost": 0,
+            "n": 96,
+            "named": 96,
+            "new_tokens": 3423,
+            "normalized_correct": 28,
+            "normalized_only": 0,
+            "normalized_parsed": 28,
+            "other": 0,
+            "parsed": 28,
+            "prompt_tokens": 16458,
+            "right_name_parsed": 28,
+            "robust_only": 0,
+            "starts_brace": 28,
+            "strict_without_preface": 28,
+            "tool_markup": 0,
+            "unfinished": 0
+          }
+        }
+      },
+      "limit": 128,
+      "token_sha256": "fb9614f68bcdab2b14410e3cd92aabc9eda015c84ccd4f8f316bf7787a9d90c0"
+    },
+    "off_native": {
+      "groups": {
+        "direct": {
+          "base": {
+            "bad_delimiters": 0,
+            "cap": 0,
+            "categories": {
+              "correct": 32
+            },
+            "correct": 32,
+            "ends_brace": 0,
+            "has_duplicate": 0,
+            "has_fence": 0,
+            "has_schema_names": 0,
+            "lexical": 0,
+            "markup_lost": 0,
+            "n": 32,
+            "named": 0,
+            "new_tokens": 173,
+            "normalized_correct": 32,
+            "normalized_only": 0,
+            "normalized_parsed": 32,
+            "other": 0,
+            "parsed": 32,
+            "prompt_tokens": 18701,
+            "right_name_parsed": 0,
+            "robust_only": 0,
+            "starts_brace": 0,
+            "strict_without_preface": 32,
+            "tool_markup": 0,
+            "unfinished": 0
+          },
+          "normalized": {
+            "base": 32,
+            "both": 32,
+            "gain": 0,
+            "loss": 0,
+            "n": 32,
+            "neither": 0,
+            "r3": 32
+          },
+          "paired": {
+            "base": 32,
+            "both": 32,
+            "gain": 0,
+            "loss": 0,
+            "n": 32,
+            "neither": 0,
+            "r3": 32
+          },
+          "r3": {
+            "bad_delimiters": 0,
+            "cap": 0,
+            "categories": {
+              "correct": 32
+            },
+            "correct": 32,
+            "ends_brace": 0,
+            "has_duplicate": 0,
+            "has_fence": 0,
+            "has_schema_names": 0,
+            "lexical": 0,
+            "markup_lost": 0,
+            "n": 32,
+            "named": 0,
+            "new_tokens": 173,
+            "normalized_correct": 32,
+            "normalized_only": 0,
+            "normalized_parsed": 32,
+            "other": 0,
+            "parsed": 32,
+            "prompt_tokens": 18701,
+            "right_name_parsed": 0,
+            "robust_only": 0,
+            "starts_brace": 0,
+            "strict_without_preface": 32,
+            "tool_markup": 0,
+            "unfinished": 0
+          }
+        },
+        "new": {
+          "base": {
+            "bad_delimiters": 33,
+            "cap": 1,
+            "categories": {
+              "correct": 83,
+              "invalid": 11,
+              "not_stopped": 1,
+              "unfinished": 33
+            },
+            "correct": 83,
+            "ends_brace": 0,
+            "has_duplicate": 0,
+            "has_fence": 3,
+            "has_schema_names": 0,
+            "lexical": 92,
+            "markup_lost": 0,
+            "n": 128,
+            "named": 92,
+            "new_tokens": 6763,
+            "normalized_correct": 116,
+            "normalized_only": 33,
+            "normalized_parsed": 116,
+            "other": 0,
+            "parsed": 83,
+            "prompt_tokens": 75766,
+            "right_name_parsed": 83,
+            "robust_only": 0,
+            "starts_brace": 0,
+            "strict_without_preface": 72,
+            "tool_markup": 83,
+            "unfinished": 33
+          },
+          "normalized": {
+            "base": 116,
+            "both": 113,
+            "gain": 11,
+            "loss": 3,
+            "n": 128,
+            "neither": 1,
+            "r3": 124
+          },
+          "operators": {
+            "convert_length": {
+              "base": 20,
+              "both": 17,
+              "gain": 11,
+              "loss": 3,
+              "n": 32,
+              "neither": 1,
+              "r3": 28
+            },
+            "link_labels": {
+              "base": 32,
+              "both": 32,
+              "gain": 0,
+              "loss": 0,
+              "n": 32,
+              "neither": 0,
+              "r3": 32
+            },
+            "read_caption": {
+              "base": 30,
+              "both": 30,
+              "gain": 2,
+              "loss": 0,
+              "n": 32,
+              "neither": 0,
+              "r3": 32
+            },
+            "week_label": {
+              "base": 1,
+              "both": 1,
+              "gain": 29,
+              "loss": 0,
+              "n": 32,
+              "neither": 2,
+              "r3": 30
+            }
+          },
+          "paired": {
+            "base": 83,
+            "both": 80,
+            "gain": 42,
+            "loss": 3,
+            "n": 128,
+            "neither": 3,
+            "r3": 122
+          },
+          "r3": {
+            "bad_delimiters": 2,
+            "cap": 0,
+            "categories": {
+              "correct": 122,
+              "unfinished": 2,
+              "wrong_native": 4
+            },
+            "correct": 122,
+            "ends_brace": 0,
+            "has_duplicate": 0,
+            "has_fence": 0,
+            "has_schema_names": 0,
+            "lexical": 122,
+            "markup_lost": 0,
+            "n": 128,
+            "named": 126,
+            "new_tokens": 5167,
+            "normalized_correct": 124,
+            "normalized_only": 2,
+            "normalized_parsed": 128,
+            "other": 0,
+            "parsed": 126,
+            "prompt_tokens": 75766,
+            "right_name_parsed": 126,
+            "robust_only": 0,
+            "starts_brace": 0,
+            "strict_without_preface": 122,
+            "tool_markup": 126,
+            "unfinished": 2
+          }
+        },
+        "prior": {
+          "base": {
+            "bad_delimiters": 0,
+            "cap": 0,
+            "categories": {
+              "correct": 96
+            },
+            "correct": 96,
+            "ends_brace": 0,
+            "has_duplicate": 0,
+            "has_fence": 0,
+            "has_schema_names": 0,
+            "lexical": 96,
+            "markup_lost": 0,
+            "n": 96,
+            "named": 96,
+            "new_tokens": 3871,
+            "normalized_correct": 96,
+            "normalized_only": 0,
+            "normalized_parsed": 96,
+            "other": 0,
+            "parsed": 96,
+            "prompt_tokens": 53610,
+            "right_name_parsed": 96,
+            "robust_only": 0,
+            "starts_brace": 0,
+            "strict_without_preface": 96,
+            "tool_markup": 96,
+            "unfinished": 0
+          },
+          "normalized": {
+            "base": 96,
+            "both": 96,
+            "gain": 0,
+            "loss": 0,
+            "n": 96,
+            "neither": 0,
+            "r3": 96
+          },
+          "operators": {
+            "compare_tags": {
+              "base": 24,
+              "both": 24,
+              "gain": 0,
+              "loss": 0,
+              "n": 24,
+              "neither": 0,
+              "r3": 24
+            },
+            "filter_index": {
+              "base": 24,
+              "both": 24,
+              "gain": 0,
+              "loss": 0,
+              "n": 24,
+              "neither": 0,
+              "r3": 24
+            },
+            "format_sheet": {
+              "base": 24,
+              "both": 24,
+              "gain": 0,
+              "loss": 0,
+              "n": 24,
+              "neither": 0,
+              "r3": 24
+            },
+            "lookup_record": {
+              "base": 24,
+              "both": 24,
+              "gain": 0,
+              "loss": 0,
+              "n": 24,
+              "neither": 0,
+              "r3": 24
+            }
+          },
+          "paired": {
+            "base": 96,
+            "both": 96,
+            "gain": 0,
+            "loss": 0,
+            "n": 96,
+            "neither": 0,
+            "r3": 96
+          },
+          "r3": {
+            "bad_delimiters": 0,
+            "cap": 0,
+            "categories": {
+              "correct": 96
+            },
+            "correct": 96,
+            "ends_brace": 0,
+            "has_duplicate": 0,
+            "has_fence": 0,
+            "has_schema_names": 0,
+            "lexical": 96,
+            "markup_lost": 0,
+            "n": 96,
+            "named": 96,
+            "new_tokens": 3871,
+            "normalized_correct": 96,
+            "normalized_only": 0,
+            "normalized_parsed": 96,
+            "other": 0,
+            "parsed": 96,
+            "prompt_tokens": 53610,
+            "right_name_parsed": 96,
+            "robust_only": 0,
+            "starts_brace": 0,
+            "strict_without_preface": 96,
+            "tool_markup": 96,
+            "unfinished": 0
+          }
+        }
+      },
+      "limit": 128,
+      "token_sha256": "a84c94f7d2d924200e85d13e39354bef9984b8572a861f37e98ec650df67148d"
+    },
+    "off_required": {
+      "groups": {
+        "direct": {
+          "base": {
+            "bad_delimiters": 0,
+            "cap": 0,
+            "categories": {
+              "correct": 32
+            },
+            "correct": 32,
+            "ends_brace": 0,
+            "has_duplicate": 0,
+            "has_fence": 0,
+            "has_schema_names": 0,
+            "lexical": 0,
+            "markup_lost": 0,
+            "n": 32,
+            "named": 0,
+            "new_tokens": 173,
+            "normalized_correct": 32,
+            "normalized_only": 0,
+            "normalized_parsed": 32,
+            "other": 0,
+            "parsed": 32,
+            "prompt_tokens": 18701,
+            "right_name_parsed": 0,
+            "robust_only": 0,
+            "starts_brace": 0,
+            "strict_without_preface": 32,
+            "tool_markup": 0,
+            "unfinished": 0
+          },
+          "normalized": {
+            "base": 32,
+            "both": 32,
+            "gain": 0,
+            "loss": 0,
+            "n": 32,
+            "neither": 0,
+            "r3": 32
+          },
+          "paired": {
+            "base": 32,
+            "both": 32,
+            "gain": 0,
+            "loss": 0,
+            "n": 32,
+            "neither": 0,
+            "r3": 32
+          },
+          "r3": {
+            "bad_delimiters": 0,
+            "cap": 0,
+            "categories": {
+              "correct": 32
+            },
+            "correct": 32,
+            "ends_brace": 0,
+            "has_duplicate": 0,
+            "has_fence": 0,
+            "has_schema_names": 0,
+            "lexical": 0,
+            "markup_lost": 0,
+            "n": 32,
+            "named": 0,
+            "new_tokens": 173,
+            "normalized_correct": 32,
+            "normalized_only": 0,
+            "normalized_parsed": 32,
+            "other": 0,
+            "parsed": 32,
+            "prompt_tokens": 18701,
+            "right_name_parsed": 0,
+            "robust_only": 0,
+            "starts_brace": 0,
+            "strict_without_preface": 32,
+            "tool_markup": 0,
+            "unfinished": 0
+          }
+        },
+        "new": {
+          "base": {
+            "bad_delimiters": 0,
+            "cap": 0,
+            "categories": {
+              "correct": 127,
+              "wrong_native": 1
+            },
+            "correct": 127,
+            "ends_brace": 0,
+            "has_duplicate": 0,
+            "has_fence": 0,
+            "has_schema_names": 0,
+            "lexical": 127,
+            "markup_lost": 0,
+            "n": 128,
+            "named": 128,
+            "new_tokens": 5118,
+            "normalized_correct": 127,
+            "normalized_only": 0,
+            "normalized_parsed": 128,
+            "other": 0,
+            "parsed": 128,
+            "prompt_tokens": 77942,
+            "right_name_parsed": 128,
+            "robust_only": 0,
+            "starts_brace": 0,
+            "strict_without_preface": 127,
+            "tool_markup": 128,
+            "unfinished": 0
+          },
+          "normalized": {
+            "base": 127,
+            "both": 125,
+            "gain": 1,
+            "loss": 2,
+            "n": 128,
+            "neither": 0,
+            "r3": 126
+          },
+          "operators": {
+            "convert_length": {
+              "base": 31,
+              "both": 29,
+              "gain": 1,
+              "loss": 2,
+              "n": 32,
+              "neither": 0,
+              "r3": 30
+            },
+            "link_labels": {
+              "base": 32,
+              "both": 32,
+              "gain": 0,
+              "loss": 0,
+              "n": 32,
+              "neither": 0,
+              "r3": 32
+            },
+            "read_caption": {
+              "base": 32,
+              "both": 32,
+              "gain": 0,
+              "loss": 0,
+              "n": 32,
+              "neither": 0,
+              "r3": 32
+            },
+            "week_label": {
+              "base": 32,
+              "both": 32,
+              "gain": 0,
+              "loss": 0,
+              "n": 32,
+              "neither": 0,
+              "r3": 32
+            }
+          },
+          "paired": {
+            "base": 127,
+            "both": 125,
+            "gain": 1,
+            "loss": 2,
+            "n": 128,
+            "neither": 0,
+            "r3": 126
+          },
+          "r3": {
+            "bad_delimiters": 0,
+            "cap": 0,
+            "categories": {
+              "correct": 126,
+              "wrong_native": 2
+            },
+            "correct": 126,
+            "ends_brace": 0,
+            "has_duplicate": 0,
+            "has_fence": 0,
+            "has_schema_names": 0,
+            "lexical": 126,
+            "markup_lost": 0,
+            "n": 128,
+            "named": 128,
+            "new_tokens": 5116,
+            "normalized_correct": 126,
+            "normalized_only": 0,
+            "normalized_parsed": 128,
+            "other": 0,
+            "parsed": 128,
+            "prompt_tokens": 77942,
+            "right_name_parsed": 128,
+            "robust_only": 0,
+            "starts_brace": 0,
+            "strict_without_preface": 126,
+            "tool_markup": 128,
+            "unfinished": 0
+          }
+        },
+        "prior": {
+          "base": {
+            "bad_delimiters": 0,
+            "cap": 0,
+            "categories": {
+              "correct": 96
+            },
+            "correct": 96,
+            "ends_brace": 0,
+            "has_duplicate": 0,
+            "has_fence": 0,
+            "has_schema_names": 0,
+            "lexical": 96,
+            "markup_lost": 0,
+            "n": 96,
+            "named": 96,
+            "new_tokens": 3871,
+            "normalized_correct": 96,
+            "normalized_only": 0,
+            "normalized_parsed": 96,
+            "other": 0,
+            "parsed": 96,
+            "prompt_tokens": 55242,
+            "right_name_parsed": 96,
+            "robust_only": 0,
+            "starts_brace": 0,
+            "strict_without_preface": 96,
+            "tool_markup": 96,
+            "unfinished": 0
+          },
+          "normalized": {
+            "base": 96,
+            "both": 96,
+            "gain": 0,
+            "loss": 0,
+            "n": 96,
+            "neither": 0,
+            "r3": 96
+          },
+          "operators": {
+            "compare_tags": {
+              "base": 24,
+              "both": 24,
+              "gain": 0,
+              "loss": 0,
+              "n": 24,
+              "neither": 0,
+              "r3": 24
+            },
+            "filter_index": {
+              "base": 24,
+              "both": 24,
+              "gain": 0,
+              "loss": 0,
+              "n": 24,
+              "neither": 0,
+              "r3": 24
+            },
+            "format_sheet": {
+              "base": 24,
+              "both": 24,
+              "gain": 0,
+              "loss": 0,
+              "n": 24,
+              "neither": 0,
+              "r3": 24
+            },
+            "lookup_record": {
+              "base": 24,
+              "both": 24,
+              "gain": 0,
+              "loss": 0,
+              "n": 24,
+              "neither": 0,
+              "r3": 24
+            }
+          },
+          "paired": {
+            "base": 96,
+            "both": 96,
+            "gain": 0,
+            "loss": 0,
+            "n": 96,
+            "neither": 0,
+            "r3": 96
+          },
+          "r3": {
+            "bad_delimiters": 0,
+            "cap": 0,
+            "categories": {
+              "correct": 96
+            },
+            "correct": 96,
+            "ends_brace": 0,
+            "has_duplicate": 0,
+            "has_fence": 0,
+            "has_schema_names": 0,
+            "lexical": 96,
+            "markup_lost": 0,
+            "n": 96,
+            "named": 96,
+            "new_tokens": 3871,
+            "normalized_correct": 96,
+            "normalized_only": 0,
+            "normalized_parsed": 96,
+            "other": 0,
+            "parsed": 96,
+            "prompt_tokens": 55242,
+            "right_name_parsed": 96,
+            "robust_only": 0,
+            "starts_brace": 0,
+            "strict_without_preface": 96,
+            "tool_markup": 96,
+            "unfinished": 0
+          }
+        }
+      },
+      "limit": 128,
+      "token_sha256": "11ab8b0c95b0a6dd5b0e1efd6cc5440ef6e719ee375b6e1a1daeef6f113a2de6"
+    },
+    "on_json": {
+      "groups": {
+        "direct": {
+          "base": {
+            "bad_delimiters": 0,
+            "cap": 0,
+            "categories": {
+              "correct": 32
+            },
+            "correct": 32,
+            "ends_brace": 0,
+            "has_duplicate": 0,
+            "has_fence": 0,
+            "has_schema_names": 0,
+            "lexical": 0,
+            "markup_lost": 0,
+            "n": 32,
+            "named": 0,
+            "new_tokens": 17929,
+            "normalized_correct": 32,
+            "normalized_only": 0,
+            "normalized_parsed": 32,
+            "other": 0,
+            "parsed": 32,
+            "prompt_tokens": 5517,
+            "right_name_parsed": 0,
+            "robust_only": 0,
+            "starts_brace": 0,
+            "strict_without_preface": 32,
+            "tool_markup": 0,
+            "unfinished": 0
+          },
+          "normalized": {
+            "base": 32,
+            "both": 32,
+            "gain": 0,
+            "loss": 0,
+            "n": 32,
+            "neither": 0,
+            "r3": 32
+          },
+          "paired": {
+            "base": 32,
+            "both": 32,
+            "gain": 0,
+            "loss": 0,
+            "n": 32,
+            "neither": 0,
+            "r3": 32
+          },
+          "r3": {
+            "bad_delimiters": 0,
+            "cap": 0,
+            "categories": {
+              "correct": 32
+            },
+            "correct": 32,
+            "ends_brace": 0,
+            "has_duplicate": 0,
+            "has_fence": 0,
+            "has_schema_names": 0,
+            "lexical": 0,
+            "markup_lost": 0,
+            "n": 32,
+            "named": 0,
+            "new_tokens": 5483,
+            "normalized_correct": 32,
+            "normalized_only": 0,
+            "normalized_parsed": 32,
+            "other": 0,
+            "parsed": 32,
+            "prompt_tokens": 5517,
+            "right_name_parsed": 0,
+            "robust_only": 0,
+            "starts_brace": 0,
+            "strict_without_preface": 32,
+            "tool_markup": 0,
+            "unfinished": 0
+          }
+        },
+        "new": {
+          "base": {
+            "bad_delimiters": 2,
+            "cap": 2,
+            "categories": {
+              "correct": 119,
+              "not_stopped": 2,
+              "other_object": 7
+            },
+            "correct": 119,
+            "ends_brace": 126,
+            "has_duplicate": 0,
+            "has_fence": 0,
+            "has_schema_names": 126,
+            "lexical": 119,
+            "markup_lost": 0,
+            "n": 128,
+            "named": 126,
+            "new_tokens": 137183,
+            "normalized_correct": 119,
+            "normalized_only": 0,
+            "normalized_parsed": 126,
+            "other": 0,
+            "parsed": 126,
+            "prompt_tokens": 26358,
+            "right_name_parsed": 126,
+            "robust_only": 0,
+            "starts_brace": 126,
+            "strict_without_preface": 119,
+            "tool_markup": 0,
+            "unfinished": 2
+          },
+          "normalized": {
+            "base": 119,
+            "both": 109,
+            "gain": 6,
+            "loss": 10,
+            "n": 128,
+            "neither": 3,
+            "r3": 115
+          },
+          "operators": {
+            "convert_length": {
+              "base": 32,
+              "both": 32,
+              "gain": 0,
+              "loss": 0,
+              "n": 32,
+              "neither": 0,
+              "r3": 32
+            },
+            "link_labels": {
+              "base": 32,
+              "both": 32,
+              "gain": 0,
+              "loss": 0,
+              "n": 32,
+              "neither": 0,
+              "r3": 32
+            },
+            "read_caption": {
+              "base": 23,
+              "both": 13,
+              "gain": 6,
+              "loss": 10,
+              "n": 32,
+              "neither": 3,
+              "r3": 19
+            },
+            "week_label": {
+              "base": 32,
+              "both": 32,
+              "gain": 0,
+              "loss": 0,
+              "n": 32,
+              "neither": 0,
+              "r3": 32
+            }
+          },
+          "paired": {
+            "base": 119,
+            "both": 109,
+            "gain": 6,
+            "loss": 10,
+            "n": 128,
+            "neither": 3,
+            "r3": 115
+          },
+          "r3": {
+            "bad_delimiters": 0,
+            "cap": 0,
+            "categories": {
+              "correct": 115,
+              "other_object": 13
+            },
+            "correct": 115,
+            "ends_brace": 128,
+            "has_duplicate": 0,
+            "has_fence": 0,
+            "has_schema_names": 128,
+            "lexical": 115,
+            "markup_lost": 0,
+            "n": 128,
+            "named": 128,
+            "new_tokens": 55221,
+            "normalized_correct": 115,
+            "normalized_only": 0,
+            "normalized_parsed": 128,
+            "other": 0,
+            "parsed": 128,
+            "prompt_tokens": 26358,
+            "right_name_parsed": 128,
+            "robust_only": 0,
+            "starts_brace": 128,
+            "strict_without_preface": 115,
+            "tool_markup": 0,
+            "unfinished": 0
+          }
+        },
+        "prior": {
+          "base": {
+            "bad_delimiters": 0,
+            "cap": 0,
+            "categories": {
+              "correct": 96
+            },
+            "correct": 96,
+            "ends_brace": 96,
+            "has_duplicate": 0,
+            "has_fence": 0,
+            "has_schema_names": 96,
+            "lexical": 96,
+            "markup_lost": 0,
+            "n": 96,
+            "named": 96,
+            "new_tokens": 66121,
+            "normalized_correct": 96,
+            "normalized_only": 0,
+            "normalized_parsed": 96,
+            "other": 0,
+            "parsed": 96,
+            "prompt_tokens": 16458,
+            "right_name_parsed": 96,
+            "robust_only": 0,
+            "starts_brace": 96,
+            "strict_without_preface": 96,
+            "tool_markup": 0,
+            "unfinished": 0
+          },
+          "normalized": {
+            "base": 96,
+            "both": 96,
+            "gain": 0,
+            "loss": 0,
+            "n": 96,
+            "neither": 0,
+            "r3": 96
+          },
+          "operators": {
+            "compare_tags": {
+              "base": 24,
+              "both": 24,
+              "gain": 0,
+              "loss": 0,
+              "n": 24,
+              "neither": 0,
+              "r3": 24
+            },
+            "filter_index": {
+              "base": 24,
+              "both": 24,
+              "gain": 0,
+              "loss": 0,
+              "n": 24,
+              "neither": 0,
+              "r3": 24
+            },
+            "format_sheet": {
+              "base": 24,
+              "both": 24,
+              "gain": 0,
+              "loss": 0,
+              "n": 24,
+              "neither": 0,
+              "r3": 24
+            },
+            "lookup_record": {
+              "base": 24,
+              "both": 24,
+              "gain": 0,
+              "loss": 0,
+              "n": 24,
+              "neither": 0,
+              "r3": 24
+            }
+          },
+          "paired": {
+            "base": 96,
+            "both": 96,
+            "gain": 0,
+            "loss": 0,
+            "n": 96,
+            "neither": 0,
+            "r3": 96
+          },
+          "r3": {
+            "bad_delimiters": 0,
+            "cap": 0,
+            "categories": {
+              "correct": 96
+            },
+            "correct": 96,
+            "ends_brace": 96,
+            "has_duplicate": 0,
+            "has_fence": 0,
+            "has_schema_names": 96,
+            "lexical": 96,
+            "markup_lost": 0,
+            "n": 96,
+            "named": 96,
+            "new_tokens": 37439,
+            "normalized_correct": 96,
+            "normalized_only": 0,
+            "normalized_parsed": 96,
+            "other": 0,
+            "parsed": 96,
+            "prompt_tokens": 16458,
+            "right_name_parsed": 96,
+            "robust_only": 0,
+            "starts_brace": 96,
+            "strict_without_preface": 96,
+            "tool_markup": 0,
+            "unfinished": 0
+          }
+        }
+      },
+      "limit": 4096,
+      "token_sha256": "bfb6301b4c4563822d841658101a05ced3cc180dffa455f6b7b1a5dc35c79d33"
+    },
+    "on_native": {
+      "groups": {
+        "direct": {
+          "base": {
+            "bad_delimiters": 0,
+            "cap": 0,
+            "categories": {
+              "correct": 32
+            },
+            "correct": 32,
+            "ends_brace": 0,
+            "has_duplicate": 0,
+            "has_fence": 0,
+            "has_schema_names": 0,
+            "lexical": 0,
+            "markup_lost": 0,
+            "n": 32,
+            "named": 0,
+            "new_tokens": 2364,
+            "normalized_correct": 32,
+            "normalized_only": 0,
+            "normalized_parsed": 32,
+            "other": 0,
+            "parsed": 32,
+            "prompt_tokens": 18701,
+            "right_name_parsed": 0,
+            "robust_only": 0,
+            "starts_brace": 0,
+            "strict_without_preface": 32,
+            "tool_markup": 0,
+            "unfinished": 0
+          },
+          "normalized": {
+            "base": 32,
+            "both": 32,
+            "gain": 0,
+            "loss": 0,
+            "n": 32,
+            "neither": 0,
+            "r3": 32
+          },
+          "paired": {
+            "base": 32,
+            "both": 32,
+            "gain": 0,
+            "loss": 0,
+            "n": 32,
+            "neither": 0,
+            "r3": 32
+          },
+          "r3": {
+            "bad_delimiters": 0,
+            "cap": 0,
+            "categories": {
+              "correct": 32
+            },
+            "correct": 32,
+            "ends_brace": 0,
+            "has_duplicate": 0,
+            "has_fence": 0,
+            "has_schema_names": 0,
+            "lexical": 0,
+            "markup_lost": 0,
+            "n": 32,
+            "named": 0,
+            "new_tokens": 1378,
+            "normalized_correct": 32,
+            "normalized_only": 0,
+            "normalized_parsed": 32,
+            "other": 0,
+            "parsed": 32,
+            "prompt_tokens": 18701,
+            "right_name_parsed": 0,
+            "robust_only": 0,
+            "starts_brace": 0,
+            "strict_without_preface": 32,
+            "tool_markup": 0,
+            "unfinished": 0
+          }
+        },
+        "new": {
+          "base": {
+            "bad_delimiters": 0,
+            "cap": 0,
+            "categories": {
+              "correct": 120,
+              "wrong_native": 8
+            },
+            "correct": 120,
+            "ends_brace": 0,
+            "has_duplicate": 0,
+            "has_fence": 0,
+            "has_schema_names": 0,
+            "lexical": 120,
+            "markup_lost": 0,
+            "n": 128,
+            "named": 128,
+            "new_tokens": 20319,
+            "normalized_correct": 120,
+            "normalized_only": 0,
+            "normalized_parsed": 128,
+            "other": 0,
+            "parsed": 128,
+            "prompt_tokens": 75766,
+            "right_name_parsed": 128,
+            "robust_only": 0,
+            "starts_brace": 0,
+            "strict_without_preface": 120,
+            "tool_markup": 128,
+            "unfinished": 0
+          },
+          "normalized": {
+            "base": 120,
+            "both": 119,
+            "gain": 8,
+            "loss": 1,
+            "n": 128,
+            "neither": 0,
+            "r3": 127
+          },
+          "operators": {
+            "convert_length": {
+              "base": 31,
+              "both": 31,
+              "gain": 1,
+              "loss": 0,
+              "n": 32,
+              "neither": 0,
+              "r3": 32
+            },
+            "link_labels": {
+              "base": 32,
+              "both": 32,
+              "gain": 0,
+              "loss": 0,
+              "n": 32,
+              "neither": 0,
+              "r3": 32
+            },
+            "read_caption": {
+              "base": 25,
+              "both": 24,
+              "gain": 7,
+              "loss": 1,
+              "n": 32,
+              "neither": 0,
+              "r3": 31
+            },
+            "week_label": {
+              "base": 32,
+              "both": 32,
+              "gain": 0,
+              "loss": 0,
+              "n": 32,
+              "neither": 0,
+              "r3": 32
+            }
+          },
+          "paired": {
+            "base": 120,
+            "both": 119,
+            "gain": 8,
+            "loss": 1,
+            "n": 128,
+            "neither": 0,
+            "r3": 127
+          },
+          "r3": {
+            "bad_delimiters": 0,
+            "cap": 0,
+            "categories": {
+              "correct": 127,
+              "wrong_native": 1
+            },
+            "correct": 127,
+            "ends_brace": 0,
+            "has_duplicate": 0,
+            "has_fence": 0,
+            "has_schema_names": 0,
+            "lexical": 127,
+            "markup_lost": 0,
+            "n": 128,
+            "named": 128,
+            "new_tokens": 15998,
+            "normalized_correct": 127,
+            "normalized_only": 0,
+            "normalized_parsed": 128,
+            "other": 0,
+            "parsed": 128,
+            "prompt_tokens": 75766,
+            "right_name_parsed": 128,
+            "robust_only": 0,
+            "starts_brace": 0,
+            "strict_without_preface": 127,
+            "tool_markup": 128,
+            "unfinished": 0
+          }
+        },
+        "prior": {
+          "base": {
+            "bad_delimiters": 0,
+            "cap": 0,
+            "categories": {
+              "correct": 96
+            },
+            "correct": 96,
+            "ends_brace": 0,
+            "has_duplicate": 0,
+            "has_fence": 0,
+            "has_schema_names": 0,
+            "lexical": 96,
+            "markup_lost": 0,
+            "n": 96,
+            "named": 96,
+            "new_tokens": 8849,
+            "normalized_correct": 96,
+            "normalized_only": 0,
+            "normalized_parsed": 96,
+            "other": 0,
+            "parsed": 96,
+            "prompt_tokens": 53610,
+            "right_name_parsed": 96,
+            "robust_only": 0,
+            "starts_brace": 0,
+            "strict_without_preface": 96,
+            "tool_markup": 96,
+            "unfinished": 0
+          },
+          "normalized": {
+            "base": 96,
+            "both": 96,
+            "gain": 0,
+            "loss": 0,
+            "n": 96,
+            "neither": 0,
+            "r3": 96
+          },
+          "operators": {
+            "compare_tags": {
+              "base": 24,
+              "both": 24,
+              "gain": 0,
+              "loss": 0,
+              "n": 24,
+              "neither": 0,
+              "r3": 24
+            },
+            "filter_index": {
+              "base": 24,
+              "both": 24,
+              "gain": 0,
+              "loss": 0,
+              "n": 24,
+              "neither": 0,
+              "r3": 24
+            },
+            "format_sheet": {
+              "base": 24,
+              "both": 24,
+              "gain": 0,
+              "loss": 0,
+              "n": 24,
+              "neither": 0,
+              "r3": 24
+            },
+            "lookup_record": {
+              "base": 24,
+              "both": 24,
+              "gain": 0,
+              "loss": 0,
+              "n": 24,
+              "neither": 0,
+              "r3": 24
+            }
+          },
+          "paired": {
+            "base": 96,
+            "both": 96,
+            "gain": 0,
+            "loss": 0,
+            "n": 96,
+            "neither": 0,
+            "r3": 96
+          },
+          "r3": {
+            "bad_delimiters": 0,
+            "cap": 0,
+            "categories": {
+              "correct": 96
+            },
+            "correct": 96,
+            "ends_brace": 0,
+            "has_duplicate": 0,
+            "has_fence": 0,
+            "has_schema_names": 0,
+            "lexical": 96,
+            "markup_lost": 0,
+            "n": 96,
+            "named": 96,
+            "new_tokens": 8475,
+            "normalized_correct": 96,
+            "normalized_only": 0,
+            "normalized_parsed": 96,
+            "other": 0,
+            "parsed": 96,
+            "prompt_tokens": 53610,
+            "right_name_parsed": 96,
+            "robust_only": 0,
+            "starts_brace": 0,
+            "strict_without_preface": 96,
+            "tool_markup": 96,
+            "unfinished": 0
+          }
+        }
+      },
+      "limit": 4096,
+      "token_sha256": "20989f8c9b59a91f086cdee3b03cbed429ca9e2f5f504d41b1317bc9a2f562b5"
+    },
+    "on_required": {
+      "groups": {
+        "direct": {
+          "base": {
+            "bad_delimiters": 0,
+            "cap": 0,
+            "categories": {
+              "correct": 32
+            },
+            "correct": 32,
+            "ends_brace": 0,
+            "has_duplicate": 0,
+            "has_fence": 0,
+            "has_schema_names": 0,
+            "lexical": 0,
+            "markup_lost": 0,
+            "n": 32,
+            "named": 0,
+            "new_tokens": 2412,
+            "normalized_correct": 32,
+            "normalized_only": 0,
+            "normalized_parsed": 32,
+            "other": 0,
+            "parsed": 32,
+            "prompt_tokens": 18701,
+            "right_name_parsed": 0,
+            "robust_only": 0,
+            "starts_brace": 0,
+            "strict_without_preface": 32,
+            "tool_markup": 0,
+            "unfinished": 0
+          },
+          "normalized": {
+            "base": 32,
+            "both": 32,
+            "gain": 0,
+            "loss": 0,
+            "n": 32,
+            "neither": 0,
+            "r3": 32
+          },
+          "paired": {
+            "base": 32,
+            "both": 32,
+            "gain": 0,
+            "loss": 0,
+            "n": 32,
+            "neither": 0,
+            "r3": 32
+          },
+          "r3": {
+            "bad_delimiters": 0,
+            "cap": 0,
+            "categories": {
+              "correct": 32
+            },
+            "correct": 32,
+            "ends_brace": 0,
+            "has_duplicate": 0,
+            "has_fence": 0,
+            "has_schema_names": 0,
+            "lexical": 0,
+            "markup_lost": 0,
+            "n": 32,
+            "named": 0,
+            "new_tokens": 1378,
+            "normalized_correct": 32,
+            "normalized_only": 0,
+            "normalized_parsed": 32,
+            "other": 0,
+            "parsed": 32,
+            "prompt_tokens": 18701,
+            "right_name_parsed": 0,
+            "robust_only": 0,
+            "starts_brace": 0,
+            "strict_without_preface": 32,
+            "tool_markup": 0,
+            "unfinished": 0
+          }
+        },
+        "new": {
+          "base": {
+            "bad_delimiters": 0,
+            "cap": 0,
+            "categories": {
+              "correct": 121,
+              "invalid": 4,
+              "wrong_native": 3
+            },
+            "correct": 121,
+            "ends_brace": 0,
+            "has_duplicate": 0,
+            "has_fence": 0,
+            "has_schema_names": 0,
+            "lexical": 125,
+            "markup_lost": 0,
+            "n": 128,
+            "named": 128,
+            "new_tokens": 52770,
+            "normalized_correct": 121,
+            "normalized_only": 0,
+            "normalized_parsed": 124,
+            "other": 0,
+            "parsed": 124,
+            "prompt_tokens": 77942,
+            "right_name_parsed": 124,
+            "robust_only": 0,
+            "starts_brace": 0,
+            "strict_without_preface": 121,
+            "tool_markup": 124,
+            "unfinished": 0
+          },
+          "normalized": {
+            "base": 121,
+            "both": 118,
+            "gain": 7,
+            "loss": 3,
+            "n": 128,
+            "neither": 0,
+            "r3": 125
+          },
+          "operators": {
+            "convert_length": {
+              "base": 31,
+              "both": 29,
+              "gain": 1,
+              "loss": 2,
+              "n": 32,
+              "neither": 0,
+              "r3": 30
+            },
+            "link_labels": {
+              "base": 32,
+              "both": 32,
+              "gain": 0,
+              "loss": 0,
+              "n": 32,
+              "neither": 0,
+              "r3": 32
+            },
+            "read_caption": {
+              "base": 29,
+              "both": 28,
+              "gain": 3,
+              "loss": 1,
+              "n": 32,
+              "neither": 0,
+              "r3": 31
+            },
+            "week_label": {
+              "base": 29,
+              "both": 29,
+              "gain": 3,
+              "loss": 0,
+              "n": 32,
+              "neither": 0,
+              "r3": 32
+            }
+          },
+          "paired": {
+            "base": 121,
+            "both": 118,
+            "gain": 7,
+            "loss": 3,
+            "n": 128,
+            "neither": 0,
+            "r3": 125
+          },
+          "r3": {
+            "bad_delimiters": 0,
+            "cap": 0,
+            "categories": {
+              "correct": 125,
+              "wrong_native": 3
+            },
+            "correct": 125,
+            "ends_brace": 0,
+            "has_duplicate": 0,
+            "has_fence": 0,
+            "has_schema_names": 0,
+            "lexical": 125,
+            "markup_lost": 0,
+            "n": 128,
+            "named": 128,
+            "new_tokens": 24757,
+            "normalized_correct": 125,
+            "normalized_only": 0,
+            "normalized_parsed": 128,
+            "other": 0,
+            "parsed": 128,
+            "prompt_tokens": 77942,
+            "right_name_parsed": 128,
+            "robust_only": 0,
+            "starts_brace": 0,
+            "strict_without_preface": 125,
+            "tool_markup": 128,
+            "unfinished": 0
+          }
+        },
+        "prior": {
+          "base": {
+            "bad_delimiters": 0,
+            "cap": 0,
+            "categories": {
+              "correct": 96
+            },
+            "correct": 96,
+            "ends_brace": 0,
+            "has_duplicate": 0,
+            "has_fence": 0,
+            "has_schema_names": 0,
+            "lexical": 96,
+            "markup_lost": 0,
+            "n": 96,
+            "named": 96,
+            "new_tokens": 13891,
+            "normalized_correct": 96,
+            "normalized_only": 0,
+            "normalized_parsed": 96,
+            "other": 0,
+            "parsed": 96,
+            "prompt_tokens": 55242,
+            "right_name_parsed": 96,
+            "robust_only": 0,
+            "starts_brace": 0,
+            "strict_without_preface": 96,
+            "tool_markup": 96,
+            "unfinished": 0
+          },
+          "normalized": {
+            "base": 96,
+            "both": 96,
+            "gain": 0,
+            "loss": 0,
+            "n": 96,
+            "neither": 0,
+            "r3": 96
+          },
+          "operators": {
+            "compare_tags": {
+              "base": 24,
+              "both": 24,
+              "gain": 0,
+              "loss": 0,
+              "n": 24,
+              "neither": 0,
+              "r3": 24
+            },
+            "filter_index": {
+              "base": 24,
+              "both": 24,
+              "gain": 0,
+              "loss": 0,
+              "n": 24,
+              "neither": 0,
+              "r3": 24
+            },
+            "format_sheet": {
+              "base": 24,
+              "both": 24,
+              "gain": 0,
+              "loss": 0,
+              "n": 24,
+              "neither": 0,
+              "r3": 24
+            },
+            "lookup_record": {
+              "base": 24,
+              "both": 24,
+              "gain": 0,
+              "loss": 0,
+              "n": 24,
+              "neither": 0,
+              "r3": 24
+            }
+          },
+          "paired": {
+            "base": 96,
+            "both": 96,
+            "gain": 0,
+            "loss": 0,
+            "n": 96,
+            "neither": 0,
+            "r3": 96
+          },
+          "r3": {
+            "bad_delimiters": 0,
+            "cap": 0,
+            "categories": {
+              "correct": 96
+            },
+            "correct": 96,
+            "ends_brace": 0,
+            "has_duplicate": 0,
+            "has_fence": 0,
+            "has_schema_names": 0,
+            "lexical": 96,
+            "markup_lost": 0,
+            "n": 96,
+            "named": 96,
+            "new_tokens": 13762,
+            "normalized_correct": 96,
+            "normalized_only": 0,
+            "normalized_parsed": 96,
+            "other": 0,
+            "parsed": 96,
+            "prompt_tokens": 55242,
+            "right_name_parsed": 96,
+            "robust_only": 0,
+            "starts_brace": 0,
+            "strict_without_preface": 96,
+            "tool_markup": 96,
+            "unfinished": 0
+          }
+        }
+      },
+      "limit": 4096,
+      "token_sha256": "62d0495e25cfbd48714a6abe6047a3054bdc4653c56b432f7046ca44e5e0333c"
+    }
+  },
+  "versions": {
+    "torch": "2.13.0+cu130",
+    "transformers": "5.19.0",
+    "vllm": "0.32.0"
+  }
+}

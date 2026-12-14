@@ -1,0 +1,35 @@
+{
+  "local": {
+    "papers": 18,
+    "http_attempts": 26,
+    "first_successes": 10,
+    "first_http_500": 8,
+    "retries": 8,
+    "second_pass_papers": 0,
+    "xml_matches": 18,
+    "xml_changed": 0,
+    "supplied_prompt_matches": 140,
+    "rebuilt_prompt_matches": 23,
+    "excluded_prompts": 0,
+    "all_prompt_matches": 163,
+    "cached_prompt_matches": 163
+  },
+  "hosted_cpu": {
+    "xml_matches": 18,
+    "rebuilt_prompt_matches": 23
+  },
+  "earlier_local_interruptions": [
+    {
+      "papers_attempted": 12,
+      "http_200": 11,
+      "http_500": 2,
+      "interrupted": 1
+    },
+    {
+      "papers_attempted": 13,
+      "http_200": 12,
+      "http_500": 2,
+      "interrupted": 1
+    }
+  ]
+}

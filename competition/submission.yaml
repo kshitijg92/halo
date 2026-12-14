@@ -7,7 +7,7 @@
 # are. Section 7 also says which submission is judged.
 #
 # You submit by pushing your final code, with this file filled in, to your public fork before the cutoff,
-# Dec 10, 11:59 PM CET. Pull requests are not submissions, and nothing replies when you push. The judges
+# Dec 13, 11:59 PM PT (Dec 14, 7:59 AM UTC). Pull requests are not submissions, and nothing replies when you push. The judges
 # rerun and measure your submission after the cutoff.
 #
 # Nothing checks this file before then. Keep to the fields below and to the type of each value: a key this
@@ -23,28 +23,29 @@ schema: 1
 #   optimization    opt-<model>   make Halo train that model faster or with less memory
 #   post-training   ft-<model>    post-train that model with Halo so it gets better at something useful
 # The models: gpt-oss, gemma, mistral, inkling, nemotron, hf, meta.
-track: ""
+track: "ft-nemotron"
 
 # Best-use tracks this project also enters, one per partner platform you used:
 #   modal, baseten, nebius (Token Factory), openrouter, firecrawl, lovable, white-circle
 # They aren't separate projects. Each is judged on its own.
-partner_tracks: []
+partner_tracks: ["modal", "baseten", "nebius", "lovable"]
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: ""
+title: "Methods Reader | Can a model tell a new measurement from a citation?"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: ""
+description: "Nemotron 3.5 Lightning learns to extract seven fields from a published claim and its Methods text. A fixed rule uses six to flag reasons to exclude the claim from a review. A quoted result is one such reason. We trained with Halo SFT on 704 examples from 430 papers. The same prompt and rule on 163 claims from 95 other papers gave mean exclusion F1 0.732438 → 0.793843. A human reviewed only the 43 AI-flagged claims. For 40, the decision was saved after AI second opinions were shown."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
 # and the submitted commit is your submission.
-base_commit: ""
+base_commit: "b33183caa566f75af85d7d9d71b53f28ac91bd47"
 
 # ------------------------------------------------------------------------------------------------------------
 # 2. How we run it                                                                              (every track)
 # ------------------------------------------------------------------------------------------------------------
-# We run this from a clean checkout on the public Halo image, on a single node, and compare with what you
+# We run this from a clean checkout on the public Halo image of the release base_commit is on (1.3.0 before the
+# branch moved to 1.3.1, 1.3.1 after), on a single node, and compare with what you
 # report in section 3. Apart from retraining and evaluating a model, the whole rerun has 30 minutes. In that
 # time your command runs at least twice on the base commit and twice on yours, so keep it to a few minutes.
 # The same command runs on the base commit, so use only scripts and config keys that exist there: Halo refuses
@@ -54,11 +55,11 @@ base_commit: ""
 # With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: ""       # ONE command that reproduces your result
-  config: ""        # path of the configuration it uses, if any
-  gpus: 1           # GPUs it needs, 1 to 8, on one node
-  hardware: ""      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
-  minutes: null     # how long the command takes on that hardware
+  command: "torchrun --nproc_per_node=8 scripts/training/sft.py competition/assay_lab/train/methods-lightning-r3.yaml"       # ONE command that reproduces your result
+  config: "competition/assay_lab/train/methods-lightning-r3.yaml"        # path of the configuration it uses, if any
+  gpus: 8           # GPUs it needs, 1 to 8, on one node
+  hardware: "H200"      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
+  minutes: 7.45     # how long the command takes on that hardware
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
@@ -68,18 +69,18 @@ run:
 # and the same data. With a reference row, python scripts/benchmarks/reference/compare.py run measures both,
 # and compare.py report prints the block for this section (README, "Measuring an optimization").
 result:
-  metric: ""        # what you measured, for example "tokens per second per GPU" or "task success"
-  unit: ""
-  baseline: null    # headline number WITHOUT your change (base commit, or the base model)
-  value: null       # the same WITH it
-  repeats: null     # how many times you measured each side. At least 3.
-  seed: null
-  conditions: ""    # anything else that fixes the measurement: batch size, context length, sampling settings
+  metric: "Mean exclusion F1 on the Methods Reader seven-field task, unreadable replies scored as errors"        # what you measured, for example "tokens per second per GPU" or "task success"
+  unit: "F1 (0 to 1)"
+  baseline: 0.732438    # headline number WITHOUT your change (base commit, or the base model)
+  value: 0.793843       # the same WITH it
+  repeats: 3     # how many times you measured each side. At least 3.
+  seed: 20261215
+  conditions: "First complete same-job check. Two H200s on Hugging Face Jobs. A fresh vLLM 0.32.0 server for each model and seed, base then r3 at seeds 1, 2 and 3. Same 163 claims on 95 papers with 28 exclusions in every invocation. TP2, bf16, context 32768, concurrency up to 256, thinking on, temperature 0.6, top_p 0.95, top_k 20, max_tokens 16384. One retry for an unreadable answer. 140 supplied prompts plus 23 reconstructed from 18 papers. F1 from counts per seed, average exact fractions, round base up and trained down to six places. False positives 14, 15, 15 to 10, 11, 12. False negatives 4, 4, 2 to 3, 2, 2. Only the first three points enter the mean. The original separate jobs (0.720647 → 0.814782) requested two H100s per arm, hardware unrecorded. Base seed 3 and r3 seed 2 were rerun after 160 and 161 claims, respectively, because of retrieval failures. A separate attempt with seed 20261214 covered 162 claims. The later independent runs used two H200s per model in separate jobs (0.710933 → 0.807195). The offline and SCALE-1 points are single-run, separate studies. No additional papers entered the repetitions."    # anything else that fixes the measurement: batch size, context length, sampling settings
   # Every point you measured, slowdowns included, and every point your category requires. A submission that
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
   # and 128k.
-  points: []        # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
+  points: [{"baseline": 0.727273, "value": 0.79365, "label": "Paired release check, seed 1, two H200s"}, {"baseline": 0.716418, "value": 0.8, "label": "Paired release check, seed 2, two H200s"}, {"baseline": 0.753624, "value": 0.787878, "label": "Paired release check, seed 3, two H200s"}, {"label": "Original server study, seed 1, separate jobs", "baseline": 0.694445, "value": 0.806451}, {"label": "Original server study, seed 2, separate jobs", "baseline": 0.742858, "value": 0.825396}, {"label": "Original server study, seed 3, separate jobs", "baseline": 0.724638, "value": 0.8125}, {"label": "pre-registered one-time test, same 163 claims, offline vLLM (base_on_extract vs r3_extract)", "baseline": 0.686568, "value": 0.8}, {"label": "Separate SCALE-1 study, one run: 2,208 held-out main-pool claims, F1 against Nemotron 3 Ultra labels, pre-registered primary (base_on_extract vs r3_extract)", "baseline": 0.790811, "value": 0.878748}, {"label": "First H200 reproduction, seed 1, separate jobs", "baseline": 0.742858, "value": 0.78125}, {"label": "First H200 reproduction, seed 2, separate jobs", "baseline": 0.685715, "value": 0.852459}, {"label": "First H200 reproduction, seed 3, separate jobs", "baseline": 0.704226, "value": 0.787878}]        # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
@@ -102,16 +103,16 @@ optimization:
 # 5. Post-training tracks                                                                         (ft-* only)
 # ------------------------------------------------------------------------------------------------------------
 finetune:
-  checkpoint: ""        # HuggingFace repo with your checkpoint or adapter. Private while you work;
+  checkpoint: "kshgupta1/assay-lab-methods-nemotron-sft"        # HuggingFace repo with your checkpoint or adapter. Private while you work;
                         # make it public for your final submission.
-  recipe: ""            # path of the Halo config you trained with
-  command: ""           # the training command you ran. Its seed goes in result.seed.
-  dataset: ""           # where your FULL training dataset is, on HuggingFace
-  dataset_code: ""      # path of the code that generated it
-  generated_with: []    # models that generated the data, each as "<service>: <model>"
-  eval_command: ""      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
-  eval_data: ""         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
-  post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
+  recipe: "competition/assay_lab/train/methods-lightning-r3.yaml"            # path of the Halo config you trained with
+  command: "torchrun --nproc_per_node=8 scripts/training/sft.py competition/assay_lab/train/methods-lightning-r3.yaml"           # the training command you ran. Its seed goes in result.seed.
+  dataset: "kshgupta1/assay-lab-methods-train-nemotron"           # where your FULL training dataset is, on HuggingFace
+  dataset_code: "competition/assay_lab/pipeline"      # path of the code that generated it
+  generated_with: ["Nebius Token Factory: openai/gpt-oss-120b", "Baseten: nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B"]    # models that generated the data, each as "<service>: <model>"
+  eval_command: "python -I -B competition/assay_lab/methods_eval/run_eval.py --model kshgupta1/assay-lab-methods-nemotron-sft --server-url $VLLM_SERVER_URL --data kshgupta1/assay-lab-methods-eval-nemotron --seed 1 --out-parent /tmp --require-complete"      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
+  eval_data: "kshgupta1/assay-lab-methods-eval-nemotron"         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
+  post: "https://x.com/latentcodon/status/2132374546988912648"              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
                         # about what you fine-tuned with Halo, with a link to your writeup
 
 # ------------------------------------------------------------------------------------------------------------
@@ -120,9 +121,9 @@ finetune:
 # Every platform you list must also be in the "Platforms used" section of your writeup: what ran where, how
 # much, and why. A platform you don't disclose there can't count toward its partner's track.
 partner:
-  used: ""          # which partner platforms you used, and for what
-  url: ""           # where to look at what you built, for example a demo
-  video: ""
+  used: "Modal, a Modal workspace (GPU jobs mount no secrets): r3 training on 8x H200, 66 steps, 446.5 s container wall (about 0.99 GPU-h), competition/assay_lab/pipeline/methods_train/train/lab_train.py with competition/assay_lab/pipeline/methods_train/configs/methods-lightning-r3.modal.yaml; r3 decodes and the one-time 163-claim test on 2-GPU jobs (competition/assay_lab/pipeline/methods_train/baseline/lab_student.py); SCALE-1 decodes of r3 and of the base model, 10 jobs on 2 GPUs, 15,416 s (about 8.6 GPU-h; specs from competition/assay_lab/pipeline/scale1/students/make_scale_specs.py); the eval command on a vLLM 0.32.0 server for r3 and the base model, 4 jobs on 2 GPUs, 12,039 s (about 6.7 GPU-h; competition/assay_lab/pipeline/methods_train/submit_nemotron/evalrun/lab_evalrun.py, competition/assay_lab/pipeline/methods_train/submit_nemotron/evalrun/driver.py); a 2-step smoke of run.command on 8x H200 (297 s). The 2-GPU jobs requested H100; their GPU model was not logged. These cost about $98 by the workspace's billing meter (estimate); development runs for this entry (gates, baselines, runs 1 and 2) about $66 more. The Baseten and Nebius drivers below ran as CPU-only Modal apps holding the API keys as Modal secrets. Baseten Model APIs: nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B wrote the training targets (reasoning and the seven fields) for 2,550 claims in two prompt forms: 5,103 calls, 18,983,644 input and 9,294,425 output tokens, $33.70 by the call ledger (competition/assay_lab/pipeline/gateA/baseten/gatea_baseten_modal.py, competition/assay_lab/pipeline/gateA/baseten/gatea_baseten.py, competition/assay_lab/pipeline/gateA/baseten/providers_gatea.py, competition/assay_lab/pipeline/corpus2_pool/build_prompts2.py, competition/assay_lab/pipeline/corpus2_pool/teacher_labels.py); development tests of the task on the same API, 1,381 calls, 3,403,512 input and 4,674,980 output tokens, $13.41. Nebius Token Factory: openai/gpt-oss-120b extracted the claim fields of the training corpus, 13,954 requests, 16,120,124 input and 5,996,953 output tokens, $6.02 by the request ledger (competition/assay_lab/pipeline/corpus2/code/nebius_corpus2_modal.py); the same extraction for the eval set's papers, 3,308 requests, 3,694,905 input and 1,349,198 output tokens, $1.36 (competition/assay_lab/pipeline/casestudy/code/nebius_cs_modal.py); nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B wrote the SCALE-1 reference labels and a 200-claim agreement check against Baseten, 7,005 requests, 27,809,480 input and 13,750,620 output tokens, $69.06 (competition/assay_lab/pipeline/scale1/nebius/scale1_nebius_modal.py, competition/assay_lab/pipeline/scale1/nebius/teacher_scale1.py, competition/assay_lab/pipeline/scale1/teacher_round.sh). White Circle (CPU-only Modal apps holding the API key as a Modal secret; not on r3's training or eval path; White Circle's usage report shows $0 for these checks): (1) a pre-registered calibration of a White Circle policy, 'a stated field value contradicts its own quote', as a grounding check on r3's task, Dec 9: 80 checks, the teacher's final answers on 40 of r3's training rows and the same 40 with one value edited against its quote. It failed its gates: specificity 27/29 = 0.931 on clean answers (gate 0.80, pass), sensitivity 17/29 = 0.586 on edited answers (gate 0.60, fail) and 22 of 80 checks unscored (gate 4, fail). Finding: White Circle returns 'Rate limit exceeded' as HTTP 200 with a failed event, so neither Halo's max_retries nor the SDK retries it, and the unscored checks were rate-limited. (2) A paced rerun of the same 80 checks, Dec 10, a dated deviation: sequential checks at least 2 s apart scored 80/80 with no rate-limit hit, specificity 38/40 = 0.95 and sensitivity 24/40 = 0.600, exactly at the gate; 57 of the 58 checks scored in both runs got the same verdict. The pre-registered result stays the failed first run. Code: competition/assay_lab/pipeline/sftv2/wc_calib.py, competition/assay_lab/pipeline/sftv2/wc/wc_policies.json, competition/assay_lab/pipeline/sftv2/wc/wc_score.template.yaml, competition/assay_lab/pipeline/sftv2/cleanup/wc_rerun.py, competition/assay_lab/pipeline/sftv2/cleanup/compare_runs.py, competition/assay_lab/pipeline/sftv2/cleanup/RERUN_COMPARE.json (the first run's driver also launched other jobs and is not on the branch). (3) Dec 3, the first grader test, on 8 labelled decisions of an earlier growth-table task: the first policy agreed with the evidence checker on 3/8 and a revised policy on 1/8, so training rewards stayed deterministic (competition/assay_lab/pipeline/whitecircle_dec3/grade.py, competition/assay_lab/pipeline/whitecircle_dec3/calibration.py, competition/assay_lab/pipeline/whitecircle_dec3/usage.py). Later private verification used Modal CPU functions to coordinate Hugging Face Jobs. Hugging Face Jobs ran one CPU preflight, two dual-H200 release jobs and four single-H200 supplementary jobs. For the same-job release measurement we ran both models on the same two H200s for 2558.1 seconds of HF job lifetime. The 2 earlier starts of that job gave no model scores. A separate source-swap and format check on two H200s took 646.0 seconds of HF job lifetime. One earlier launch for that check ended after 75.8 seconds without producing scores. Each arm received 64 fictional passages and 32 format requests. Modal CPU functions coordinated these runs. We used White Circle for calibration only. It did not provide a reinforcement learning reward for this model. Lovable hosts The Assay Investigator, a shared showcase with two articles. Both entries together used 9.9 build credits, including 6.3 for the initial showcase, 3.0 for this edition and 0.6 for the homepage correction. The Footnote includes a 242-second film, a six-chapter comic and a three-round playable case. Readers decide which findings count as independent measurements and which results belong in the database. Interactive figures show the recorded results. The playable case runs without live inference. Linked code and platform breakdown at https://github.com/kshitijg92/halo/blob/assay-lab-ft-nemotron/competition/assay_lab/PLATFORMS.md The public showcase source is at https://github.com/kshitijg92/assay-investigator"          # which partner platforms you used, and for what
+  url: "https://assay-investigator.lovable.app/play/index.html#paper"           # where to look at what you built, for example a demo
+  video: "https://assay-investigator.lovable.app/films/paper.mp4"
 
 # ------------------------------------------------------------------------------------------------------------
 # 7. Which submission is judged, and the rest                                                   (every track)
@@ -138,7 +139,7 @@ partner:
 #   - Before the cutoff, for the judged submission: publish your writeup (below), post on X for a
 #     post-training track (finetune.post), push your final code to your public fork, and make your HuggingFace
 #     model and datasets public. Push nothing after the cutoff, to GitHub or to HuggingFace.
-final_review: false
+final_review: true
 # TRAJECTORIES. Some tracks judge how you worked with coding agents and models. If you used agents and don't
 # submit your trajectories, you're not in those tracks. A submission without trajectories is still judged.
 # Trajectories are the session logs your agents saved while you worked, from your own harness too. Send only
@@ -148,18 +149,18 @@ final_review: false
 #   3. Upload the archive to a Hugging Face repository, public by your final submission, and list its
 #      https://huggingface.co/ address here. An archive under 10 MB can be committed instead: list its path,
 #      for example trajectories.tar.gz.
-trajectories: []
-builds_on: []       # anyone else's published work you reused. You only get credit for what you add on top.
-writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
+trajectories: ["competition/trajectories/track.tar.gz", "competition/trajectories/shared.tar.gz"]
+builds_on: ["Europe PMC and PubMed Central open-access full text. Training uses CC BY and CC0 papers with per-row attribution. For evaluation, 76 CC BY and one CC0 paper supply the open prompts. Text from 18 non-commercial papers is rebuilt locally. Europe PMC REST API https://www.ebi.ac.uk/europepmc/webservices/rest/ and NCBI E-utilities efetch.", "Cellosaurus (SIB Swiss Institute of Bioinformatics, CC BY 4.0), the cell-line lexicon: https://ftp.expasy.org/databases/cellosaurus/cellosaurus.txt, downloaded 2026-12-08", "Outputs of nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B (training targets and SCALE-1 reference labels); open weights https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16 at 77df655d, OpenMDW-1.1", "Outputs of openai/gpt-oss-120b (claim-field extraction); https://huggingface.co/openai/gpt-oss-120b at b5c939de, Apache-2.0", "NCI-ALMANAC screener protocol (https://wiki.nci.nih.gov/display/NCIDTPdata/NCI-ALMANAC): the reference conditions each claim is checked against (the screen uses 48 h drug exposure and an SRB readout)", "ARC-Challenge at 210d026f, general capability checks. https://huggingface.co/datasets/allenai/ai2_arc/tree/210d026faf9955653af8916fad021475a3f00453", "MMLU at c30699e8, general capability checks. https://huggingface.co/datasets/cais/mmlu/tree/c30699e8356da336a370243923dbaf21066bb9fe", "GSM8K at 740312ad, general capability checks. https://huggingface.co/datasets/openai/gsm8k/tree/740312add88f781978c0658806c59bc2815b9866", "Tsuchiya et al., 2021. Table 3 adapted in the writeup. CC BY 4.0. https://doi.org/10.3390/jpm11111075"]       # anyone else's published work you reused. You only get credit for what you add on top.
+writeup: "https://assay-investigator.lovable.app/methods-reader/index.html"         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
                     # without signing in. Required with final_review: true. Keep it online until results
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
-artifacts: []       # paths with logs, traces or profiles
-agents: []          # coding agents used: - {name: "Claude Code", model: "..."}
-notes: ""           # free form: anything else the judges should know
-limitations: ""     # free form: where it does not help, what it costs, what you did not test
+artifacts: ["competition/assay_lab/pipeline/methods_train/submit_nemotron/evalrun/E2_RESULTS.json", "competition/assay_lab/pipeline/methods_train/submit_nemotron/evalrun/E2_RESULTS.md", "competition/assay_lab/pipeline/methods_train/submit_nemotron/DEVIATION_E2_2026-12-09.md", "competition/assay_lab/pipeline/scale1/SCORE_SCALE.json", "competition/assay_lab/pipeline/scale1/POSTHOC_INVALID.json", "competition/assay_lab/pipeline/scale1/RESULTS_SCALE1.md", "competition/assay_lab/results/counts.json", "competition/assay_lab/results/analysis.json", "competition/assay_lab/results/sensitivity.json", "competition/assay_lab/results/evaluators.json", "competition/assay_lab/results/history/reproduction.json", "competition/assay_lab/results/recovery/counts.json", "competition/assay_lab/results/selection/facts.json", "competition/assay_lab/results/training/results.json", "competition/assay_lab/results/transfer/summary.json", "competition/assay_lab/results/tools/summary.json", "competition/assay_lab/results/source_swap/source_swap.json", "competition/assay_lab/results/source_swap/source_swap_check.json", "competition/assay_lab/results/overlap/identifiers.json"]       # paths with logs, traces or profiles
+agents: [{"name": "Claude Code", "model": "claude-opus-5-5"}, {"name": "Codex", "model": "gpt-6-astra"}, {"name": "Codex", "model": "gpt-6.3-astra"}]          # coding agents used: - {name: "Claude Code", model: "..."}
+notes: "Serving for the eval (Halo image public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0, 2 GPUs): VLLM_ENABLE_V1_MULTIPROCESSING=1 vllm serve <model> --tensor-parallel-size 2 --trust-remote-code --mamba-ssm-cache-dtype float32 --dtype bfloat16 --max-model-len 32768 --gpu-memory-utilization 0.90 --enable-prefix-caching --seed <seed> --port 8000, then export VLLM_SERVER_URL=http://localhost:8000 and run eval_command with --model set to the served name (base: nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16). Each invocation creates a new output directory under /tmp and logs its path to stderr. The release CLI checks for complete data before generation. The original server study used the same scoring with a separate completeness check. All arguments are documented in competition/assay_lab/methods_eval/README_EVAL.md. The eval needs outbound HTTPS to Europe PMC for the 23 claims on non-commercial papers, which ship as rebuild records with no text; --no-nc scores the 140 open claims offline. Training ran on 8 GPUs: the job asked for 8x H100 and ran on 8x H200 (nvidia-smi in the run log), so run.hardware is H200; sft.py took 445.9 s including model load and the final 63 GB save. The container took 446.5 s. The runtime estimate rounds up to 7.45 minutes. The original eval jobs asked for 2x H100; their GPU model was not logged. Data: claim fields were extracted from Europe PMC open-access papers by openai/gpt-oss-120b on Nebius Token Factory; the assistant targets (reasoning and the seven fields) were written by nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B on Baseten. Both models are open-weight; the Ultra model's licence (OpenMDW-1.1) places no restriction on outputs. The SCALE-1 reference labels come from the same Ultra model (Nebius Token Factory and Baseten; 99.46% label agreement between the two services on a 200-claim check). Training saves the merged checkpoint, about 59 GiB, in a timestamped directory under /tmp outside the checkout. Use a large writable scratch filesystem for that location and allow separate space for the model cache. Train in public.ecr.aws/whitecircle/halo:hopper-1.3.0. The merged LoRA used rank 32, alpha 64, expert parallelism 8, packed sequences up to 16384 tokens and one sequence per device per step. The release points to Hub inputs and a fresh output directory. The strict evaluation requires 140 supplied prompts and 23 rebuilt prompts from 18 papers. In the original server study false positives by seed fell from 19, 16, 16 to 9, 9, 10. Missed exclusions changed from 3, 2, 3 to 3, 2, 2. Unreadable answers count as errors in these totals. The three runs reuse the same claims. Separate release rehearsal. We repeated all six runs on the same 163 claims with two H200s per model. The gain was 9.63 F1 points. Across three passes scored false positives fell from 52 to 30 in the repeat. In the H200 repeat the same structured prompt averaged 10,012 versus 2,341 completion tokens per scored reply, base then r3. There were 48 versus 12 retries in 489 claim presentations per arm. Counting discarded first replies at zero for base and the 16,384-token limit for r3 still gives at least 72.5% less returned output. Excludes input tokens, failed transport attempts and cost. See the article for the calculation. The paired release measurement was chosen before launch to put both models in one job. It used a single recovery of all 23 reconstructed prompts with hash checks and the same scoring code as the first H200 reproduction. See competition/assay_lab/results/README.md for the series, limits on what format alone could explain, recovery, per-seed counts and tool diagnostics. A required native call scored 127 then 126 on 128 fictional requests. On the same requests another 104 correct r3 calls in code fences failed the plain JSON contract. A separate seed-1 source-swap check used 16 invented excerpts after model selection, on two H200s. Both returned 64/64 readable replies. Source contrasts went from 19/32 to 24/32. Both final decisions were right on 25 then 24 swaps. Each reader made 56/64 correct decisions. See source_swap for paired counts and server configuration. The attached trajectories are partial, privacy-filtered excerpts through December 13, 2026 at 10:43:17 pm Pacific. We omitted sensitive and unrelated material, tool contents and later work. The shared archive is identical in both entries. Count it once. Of its 29 events, 25 are redaction markers and four retain UI messages. The track excerpts retain no original user messages."           # free form: anything else the judges should know
+limitations: "Single-purpose English biomedical reader for one comparison protocol. On 128 fictional requests with thinking off, strict plain JSON fell from 127/128 to 17/128. Native-template calls rose from 83/128 to 122/128. Requiring a call gave 127/128 and 126/128. We scored generated calls with a local parser. No tool was executed. The earlier offline comparison on these same 163 claims gave structured r3 0.800 and direct base 0.788. The paired difference of +0.012 had an interval from −0.096 to +0.115. The later server evaluation reused these claims and cannot count as independent replication. SCALE-1 is scored against the teacher r3 was distilled from, so it measures agreement with that teacher in part; the separate 163-claim evaluation points the same way, with selective AI-assisted review. In a post hoc analysis of the 2,143 claims with two readable replies, the F1 gap fell to +0.0331 [+0.0029, +0.0711]. This subset cannot establish how much of the gain came from finishing more replies. On SCALE-1 against direct base the difference was uncertain at +0.0263 [-0.0154, +0.0712]. The 163-claim eval is small (95% intervals about 0.3 wide), and vLLM sampling at a fixed seed is not bit-stable across server runs, so the seed sd understates run-to-run variation. The largest remaining error class is binding a claim to a parental vs derived cell line; a retrain with 102 added binding-contrast rows showed no detectable change. All seven newly solved comparisons involved a source the base left unspecified. Explicit errors rose from 1 to 6. On 16 new everyday JSON requests with thinking off, strict success fell from 14 to 1. There are 16 distinct excerpts in the source check."     # free form: where it does not help, what it costs, what you did not test
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.
-extra: {}           # for example {model: "openai/gpt-oss-20b", reference_row: "gpt-oss-20b-sft-ep8"}
+extra: {"model": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16"}           # for example {model: "openai/gpt-oss-20b", reference_row: "gpt-oss-20b-sft-ep8"}

@@ -1,0 +1,39 @@
+# Methods reader, ministral3_8b (manifest form). Written by assay_lab/methods_train/configs/mkconfigs.py; nothing launched.
+# Base: submission/halo/examples/sft/ministral3/ministral3-14b-ultrachat-lora.yaml (sha256 51139a3c045ba3fb...); keys changed: dataloader_num_workers, dataset, eval_steps, eval_strategy, gradient_accumulation_steps, gradient_checkpointing, lora_alpha, lora_r, max_length, max_steps, model_name_or_path, num_train_epochs, output_dir, per_device_train_batch_size, report_to, save_steps, save_strategy, save_total_limit, seed, test_size, warmup_steps; removed: eval_steps
+# schedule: {'rows': 5000, 'updates_per_pass': 313, 'save_steps': 157, 'max_steps': 628, 'save_total_limit': 5, 'passes_actual': 2.0064}
+# rows must carry the pinned system message (make_sft.py --system-prompt): the hub template otherwise injects its date-stamped default system prompt
+model_name_or_path: mistralai/Ministral-3-8B-Instruct-2512-BF16
+use_liger_kernel: false
+dataset:
+- TODO-hf-user/assay-lab-methods-train-ministral@train
+conversation_field: messages
+test_size: null
+use_peft: true
+lora_r: 16
+lora_alpha: 32
+lora_target_modules: .*language_model\.layers\.\d+\.(self_attn\.(q_proj|k_proj|v_proj|o_proj)|mlp\.(gate_proj|up_proj|down_proj))
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 4
+num_train_epochs: 2.0
+gradient_accumulation_steps: 16
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+learning_rate: 0.0001
+lr_scheduler_type: cosine
+warmup_steps: 10
+max_length: 8192
+packing: false
+output_dir: outputs/methods-ministral3-8b-s20261215
+eval_strategy: 'no'
+save_total_limit: 5
+save_only_model: true
+logging_steps: 1
+logging_first_step: true
+report_to: none
+dataloader_num_workers: 0
+assistant_message_template: '[/INST]'
+max_steps: 628
+save_strategy: steps
+save_steps: 157
+seed: 20261215
+gradient_checkpointing: true

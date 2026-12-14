@@ -1,0 +1,120 @@
+{
+  "cohort": {
+    "claims": 163,
+    "papers": 95,
+    "reference_exclusions": 28,
+    "supplied": 140,
+    "reconstructed": 23,
+    "source_papers_for_reconstruction": 18
+  },
+  "runs": [
+    {
+      "reader": "base",
+      "seed": 1,
+      "attempt": 1,
+      "n": 163,
+      "reconstructed": 23,
+      "tp": 25,
+      "fp": 19,
+      "fn": 3,
+      "invalid": 3,
+      "retries": 19
+    },
+    {
+      "reader": "base",
+      "seed": 2,
+      "attempt": 1,
+      "n": 163,
+      "reconstructed": 23,
+      "tp": 26,
+      "fp": 16,
+      "fn": 2,
+      "invalid": 1,
+      "retries": 13
+    },
+    {
+      "reader": "base",
+      "seed": 3,
+      "attempt": 1,
+      "n": 160,
+      "reconstructed": 20,
+      "tp": 24,
+      "fp": 16,
+      "fn": 4,
+      "invalid": 4,
+      "retries": 16
+    },
+    {
+      "reader": "base",
+      "seed": 3,
+      "attempt": 2,
+      "n": 163,
+      "reconstructed": 23,
+      "tp": 25,
+      "fp": 16,
+      "fn": 3,
+      "invalid": 4,
+      "retries": 22
+    },
+    {
+      "reader": "r3",
+      "seed": 20261214,
+      "attempt": 1,
+      "n": 162,
+      "reconstructed": 22,
+      "tp": 27,
+      "fp": 10,
+      "fn": 1,
+      "invalid": 0,
+      "retries": 2
+    },
+    {
+      "reader": "r3",
+      "seed": 1,
+      "attempt": 1,
+      "n": 163,
+      "reconstructed": 23,
+      "tp": 25,
+      "fp": 9,
+      "fn": 3,
+      "invalid": 2,
+      "retries": 7
+    },
+    {
+      "reader": "r3",
+      "seed": 2,
+      "attempt": 1,
+      "n": 161,
+      "reconstructed": 21,
+      "tp": 24,
+      "fp": 13,
+      "fn": 3,
+      "invalid": 1,
+      "retries": 2
+    },
+    {
+      "reader": "r3",
+      "seed": 3,
+      "attempt": 1,
+      "n": 163,
+      "reconstructed": 23,
+      "tp": 26,
+      "fp": 10,
+      "fn": 2,
+      "invalid": 1,
+      "retries": 4
+    },
+    {
+      "reader": "r3",
+      "seed": 2,
+      "attempt": 2,
+      "n": 163,
+      "reconstructed": 23,
+      "tp": 26,
+      "fp": 9,
+      "fn": 2,
+      "invalid": 1,
+      "retries": 1
+    }
+  ]
+}

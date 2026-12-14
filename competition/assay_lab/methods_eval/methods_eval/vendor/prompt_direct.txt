@@ -1,0 +1,22 @@
+You are checking whether a drug-response claim taken from a research paper is within the scope of a reference cancer-cell screen.
+
+{{RUBRIC}}
+
+=== CLAIM ===
+{{CLAIM}}
+
+=== PAPER TEXT (selected passages; the claim's own sentence is marked >>> <<<, its table row starts with >>>) ===
+{{PAPER}}
+
+=== YOUR ANSWER ===
+Decide whether the claim is in scope under rules S1-S6. Reply with exactly one JSON object and nothing else, in this format:
+{"scope": "in_scope" | "out_of_scope", "reason": "<reason code>", "quote": "<verbatim span>"}
+Reason codes:
+- "meets_all_rules" (use with in_scope)
+- "exposure_out_of_range" (S1)
+- "readout_not_growth" (S2)
+- "not_2d_culture" (S3)
+- "modified_or_derived_line" (S4)
+- "not_single_agent" (S5)
+- "cited_not_measured" (S6)
+If several rules fail, give the one with the clearest evidence. "quote" is a short span (at most 300 characters) copied exactly from the CLAIM or PAPER TEXT above that supports your decision; for in_scope, give the passage that states the exposure time or the readout, or "" if there is none.

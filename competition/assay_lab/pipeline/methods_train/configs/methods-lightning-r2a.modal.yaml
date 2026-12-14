@@ -1,0 +1,49 @@
+# Methods reader run 2a (answer-only, main-heavy mix). Copy of methods-lightning.modal.yaml with dataset and output_dir changed (coordinator, Dec 8).
+# Base: submission/halo/examples/sft/nemotron_h/nemotron-3.5-lightning-ep8-lora.yaml (sha256 7b3e7556c339d994...); keys changed: dataset, eval_steps, eval_strategy, gradient_accumulation_steps, model_name_or_path, num_train_epochs, output_dir, report_to, save_steps, save_strategy, seed, test_size, warmup_steps; removed: eval_steps
+# packed: steps come from the tokenized data (2 epochs); the only save is the trainer's last-step save (save_strategy steps, save_steps above any step count), a folded ~59 GiB checkpoint
+model_name_or_path: /vol/nemotron-3.5-lightning-30b-a3b-bf16
+moe_balancing: bias_update
+dataset:
+- /workspace/participant/halo-assay-investigator/assay_lab/methods_train/data_r2a/sft_extract_train_mix.jsonl
+conversation_field: messages
+test_size: null
+expert_parallel_size: 8
+fp32_grad_reduce: true
+use_peft: true
+lora_r: 32
+lora_alpha: 64
+lora_target_modules:
+- q_proj
+- k_proj
+- v_proj
+- o_proj
+- in_proj
+- out_proj
+- up_proj
+- down_proj
+merge_expert_lora_on_save: true
+packing: true
+max_length: 16384
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 1
+num_train_epochs: 2.0
+learning_rate: 0.0001
+lr_scheduler_type: cosine
+warmup_steps: 10
+save_steps: 100000
+eval_strategy: 'no'
+save_total_limit: 1
+save_only_model: true
+output_dir: /vol/runs/METHODS_lightning_r2a_s20261215
+logging_steps: 1
+logging_first_step: true
+report_to: none
+remove_unused_columns: false
+dataloader_num_workers: 2
+pad_token: <unk>
+assistant_message_template: '<|im_start|>assistant
+
+  '
+save_strategy: steps
+seed: 20261215

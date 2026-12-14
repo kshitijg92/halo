@@ -1,0 +1,136 @@
+{
+  "additional_exclusions": [
+    {
+      "additional_exclusions": 0,
+      "base_upper": "111740/152559",
+      "mean_change_lower": "983632/16018695",
+      "points_rounded": 6.14053,
+      "tuned_lower": "8252/10395"
+    },
+    {
+      "additional_exclusions": 1,
+      "base_upper": "59877/79730",
+      "mean_change_lower": "3883777/126292320",
+      "points_rounded": 3.07523,
+      "tuned_lower": "165931/212256"
+    },
+    {
+      "additional_exclusions": 2,
+      "base_upper": "192139/249849",
+      "mean_change_lower": "12778/12801087",
+      "points_rounded": 0.09982,
+      "tuned_lower": "34205/44421"
+    },
+    {
+      "additional_exclusions": 3,
+      "base_upper": "68381/86940",
+      "mean_change_lower": "-453527/16257780",
+      "points_rounded": -2.7896,
+      "tuned_lower": "29366/38709"
+    }
+  ],
+  "exclusions_outside_base": [
+    4,
+    10
+  ],
+  "exclusions_outside_trained": [
+    4,
+    7
+  ],
+  "fewer_reviews": [
+    5,
+    14
+  ],
+  "label_bound_unit_checks": 190,
+  "queue_by_seed": [
+    {
+      "base": {
+        "misses": [
+          2,
+          4
+        ],
+        "reviews": [
+          38,
+          40
+        ]
+      },
+      "fewer": [
+        3,
+        5
+      ],
+      "seed": 1,
+      "tuned": {
+        "misses": [
+          3,
+          3
+        ],
+        "reviews": [
+          35,
+          35
+        ]
+      }
+    },
+    {
+      "base": {
+        "misses": [
+          1,
+          4
+        ],
+        "reviews": [
+          39,
+          42
+        ]
+      },
+      "fewer": [
+        1,
+        5
+      ],
+      "seed": 2,
+      "tuned": {
+        "misses": [
+          1,
+          2
+        ],
+        "reviews": [
+          37,
+          38
+        ]
+      }
+    },
+    {
+      "base": {
+        "misses": [
+          1,
+          2
+        ],
+        "reviews": [
+          41,
+          42
+        ]
+      },
+      "fewer": [
+        1,
+        4
+      ],
+      "seed": 3,
+      "tuned": {
+        "misses": [
+          0,
+          2
+        ],
+        "reviews": [
+          38,
+          40
+        ]
+      }
+    }
+  ],
+  "reviews_base": [
+    118,
+    124
+  ],
+  "reviews_trained": [
+    110,
+    113
+  ]
+}

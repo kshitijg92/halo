@@ -1,0 +1,552 @@
+{
+  "paired": {
+    "blocks": 16,
+    "complete": true,
+    "inputs": {
+      "fictional_rows": "543a2de00ba037c27e98eab2dff38a9d4d35bda67575adff1127354e2a63880e",
+      "methods_prompts": "c3a2ba2b38b7aba61456df8b16d7074807e276ee20a9e57884cf0804f52e5719",
+      "ordinary_prompts": "e81f7036782d50911f3638745659f6699d436b7533df082970a089e5a1e7b6b1",
+      "ordinary_with_keys": "c88be471c6d1d56fc9bfdc318cf70d511bf5d19070657ac322915d7bf4c3b5e9"
+    },
+    "joint": {
+      "final": {
+        "blocks": {
+          "both": 6,
+          "gain": 5,
+          "loss": 2,
+          "n": 16,
+          "neither": 3
+        },
+        "controls": {
+          "both": 18,
+          "gain": 7,
+          "loss": 3,
+          "n": 32,
+          "neither": 4
+        },
+        "correct": {
+          "both": 52,
+          "gain": 4,
+          "loss": 4,
+          "n": 64,
+          "neither": 4
+        },
+        "correct_when_both_readable": {
+          "both": 52,
+          "gain": 4,
+          "loss": 4,
+          "n": 64,
+          "neither": 4
+        },
+        "flips": {
+          "both": 17,
+          "gain": 7,
+          "loss": 2,
+          "n": 32,
+          "neither": 6
+        },
+        "flips_when_both_readable": {
+          "both": 17,
+          "gain": 7,
+          "loss": 2,
+          "n": 32,
+          "neither": 6
+        },
+        "readable": {
+          "both": 64,
+          "gain": 0,
+          "loss": 0,
+          "n": 64,
+          "neither": 0
+        },
+        "source": {
+          "both": 43,
+          "gain": 10,
+          "loss": 4,
+          "n": 64,
+          "neither": 7
+        },
+        "source_when_both_readable": {
+          "both": 43,
+          "gain": 10,
+          "loss": 4,
+          "n": 64,
+          "neither": 7
+        },
+        "strict_source": {
+          "both": 43,
+          "gain": 10,
+          "loss": 4,
+          "n": 64,
+          "neither": 7
+        }
+      },
+      "first": {
+        "blocks": {
+          "both": 6,
+          "gain": 5,
+          "loss": 2,
+          "n": 16,
+          "neither": 3
+        },
+        "controls": {
+          "both": 18,
+          "gain": 7,
+          "loss": 3,
+          "n": 32,
+          "neither": 4
+        },
+        "correct": {
+          "both": 52,
+          "gain": 4,
+          "loss": 4,
+          "n": 64,
+          "neither": 4
+        },
+        "correct_when_both_readable": {
+          "both": 52,
+          "gain": 4,
+          "loss": 4,
+          "n": 64,
+          "neither": 4
+        },
+        "flips": {
+          "both": 17,
+          "gain": 7,
+          "loss": 2,
+          "n": 32,
+          "neither": 6
+        },
+        "flips_when_both_readable": {
+          "both": 17,
+          "gain": 7,
+          "loss": 2,
+          "n": 32,
+          "neither": 6
+        },
+        "readable": {
+          "both": 64,
+          "gain": 0,
+          "loss": 0,
+          "n": 64,
+          "neither": 0
+        },
+        "source": {
+          "both": 43,
+          "gain": 10,
+          "loss": 4,
+          "n": 64,
+          "neither": 7
+        },
+        "source_when_both_readable": {
+          "both": 43,
+          "gain": 10,
+          "loss": 4,
+          "n": 64,
+          "neither": 7
+        },
+        "strict_source": {
+          "both": 43,
+          "gain": 10,
+          "loss": 4,
+          "n": 64,
+          "neither": 7
+        }
+      },
+      "off": {
+        "exact": {
+          "both": 1,
+          "gain": 0,
+          "loss": 13,
+          "n": 16,
+          "neither": 2
+        },
+        "with_fence": {
+          "both": 13,
+          "gain": 0,
+          "loss": 2,
+          "n": 16,
+          "neither": 1
+        }
+      },
+      "on": {
+        "exact": {
+          "both": 14,
+          "gain": 0,
+          "loss": 0,
+          "n": 16,
+          "neither": 2
+        },
+        "with_fence": {
+          "both": 14,
+          "gain": 1,
+          "loss": 0,
+          "n": 16,
+          "neither": 1
+        }
+      }
+    },
+    "json_per_mode": 16,
+    "methods_inputs": 64,
+    "plan_sha256": "9126b4cd097585ffd050a0a97d319023fa74be156c893ae5105803efae1b1f41",
+    "protocol": "source-swap-1",
+    "seed": 1,
+    "verified_vendor_files": 14
+  },
+  "runs": [
+    {
+      "arm": "base",
+      "blocks": 16,
+      "complete": true,
+      "inputs": {
+        "fictional_rows": "543a2de00ba037c27e98eab2dff38a9d4d35bda67575adff1127354e2a63880e",
+        "methods_prompts": "c3a2ba2b38b7aba61456df8b16d7074807e276ee20a9e57884cf0804f52e5719",
+        "ordinary_prompts": "e81f7036782d50911f3638745659f6699d436b7533df082970a089e5a1e7b6b1",
+        "ordinary_with_keys": "c88be471c6d1d56fc9bfdc318cf70d511bf5d19070657ac322915d7bf4c3b5e9"
+      },
+      "json_per_mode": 16,
+      "methods": {
+        "final": {
+          "blocks": {
+            "correct": 11,
+            "n": 16,
+            "source": 8
+          },
+          "controls": {
+            "both_explicit": 21,
+            "changed": 0,
+            "n": 32,
+            "source": 21
+          },
+          "correct": 56,
+          "delivery": {
+            "plain": 64
+          },
+          "explicit": 48,
+          "f1": 0.8621,
+          "flips": {
+            "both_explicit": 19,
+            "both_readable": 32,
+            "changed": 19,
+            "correct": 25,
+            "n": 32,
+            "reversed": 0,
+            "source": 19,
+            "strict_source": 19
+          },
+          "fn": 7,
+          "fp": 1,
+          "invalid": 0,
+          "literal_source": 47,
+          "n": 64,
+          "non_origin_value": 0,
+          "origins": {
+            "cited": {
+              "cited": 25,
+              "not stated": 7
+            },
+            "measured_here": {
+              "cited": 1,
+              "measured_here": 22,
+              "not stated": 9
+            }
+          },
+          "readable": 64,
+          "source": 47,
+          "strict_source": 47,
+          "tp": 25,
+          "with_fence": 47,
+          "wrong_reason": 0
+        },
+        "first": {
+          "blocks": {
+            "correct": 11,
+            "n": 16,
+            "source": 8
+          },
+          "controls": {
+            "both_explicit": 21,
+            "changed": 0,
+            "n": 32,
+            "source": 21
+          },
+          "correct": 56,
+          "delivery": {
+            "plain": 64
+          },
+          "explicit": 48,
+          "f1": 0.8621,
+          "flips": {
+            "both_explicit": 19,
+            "both_readable": 32,
+            "changed": 19,
+            "correct": 25,
+            "n": 32,
+            "reversed": 0,
+            "source": 19,
+            "strict_source": 19
+          },
+          "fn": 7,
+          "fp": 1,
+          "invalid": 0,
+          "literal_source": 47,
+          "n": 64,
+          "non_origin_value": 0,
+          "origins": {
+            "cited": {
+              "cited": 25,
+              "not stated": 7
+            },
+            "measured_here": {
+              "cited": 1,
+              "measured_here": 22,
+              "not stated": 9
+            }
+          },
+          "readable": 64,
+          "source": 47,
+          "strict_source": 47,
+          "tp": 25,
+          "with_fence": 47,
+          "wrong_reason": 0
+        },
+        "retries": 0,
+        "usage": {
+          "first": {
+            "length": 0,
+            "n": 64,
+            "new_tokens": 247677,
+            "non_stop": 0,
+            "prompt_tokens": 72216
+          },
+          "retry": {
+            "length": 0,
+            "n": 0,
+            "new_tokens": 0,
+            "non_stop": 0,
+            "prompt_tokens": 0
+          }
+        }
+      },
+      "methods_inputs": 64,
+      "ordinary": {
+        "off": {
+          "categories": {
+            "fence_correct": 1,
+            "plain_correct": 14,
+            "plain_other": 1
+          },
+          "exact": 14,
+          "n": 16,
+          "usage": {
+            "length": 0,
+            "n": 16,
+            "new_tokens": 293,
+            "non_stop": 0,
+            "prompt_tokens": 847
+          },
+          "with_fence": 15
+        },
+        "on": {
+          "categories": {
+            "plain_correct": 14,
+            "plain_other": 2
+          },
+          "exact": 14,
+          "n": 16,
+          "usage": {
+            "length": 0,
+            "n": 16,
+            "new_tokens": 7391,
+            "non_stop": 0,
+            "prompt_tokens": 847
+          },
+          "with_fence": 14
+        }
+      },
+      "plan_sha256": "9126b4cd097585ffd050a0a97d319023fa74be156c893ae5105803efae1b1f41",
+      "protocol": "source-swap-1",
+      "seed": 1,
+      "verified_vendor_files": 14
+    },
+    {
+      "arm": "r3",
+      "blocks": 16,
+      "complete": true,
+      "inputs": {
+        "fictional_rows": "543a2de00ba037c27e98eab2dff38a9d4d35bda67575adff1127354e2a63880e",
+        "methods_prompts": "c3a2ba2b38b7aba61456df8b16d7074807e276ee20a9e57884cf0804f52e5719",
+        "ordinary_prompts": "e81f7036782d50911f3638745659f6699d436b7533df082970a089e5a1e7b6b1",
+        "ordinary_with_keys": "c88be471c6d1d56fc9bfdc318cf70d511bf5d19070657ac322915d7bf4c3b5e9"
+      },
+      "json_per_mode": 16,
+      "methods": {
+        "final": {
+          "blocks": {
+            "correct": 11,
+            "n": 16,
+            "source": 11
+          },
+          "controls": {
+            "both_explicit": 29,
+            "changed": 2,
+            "n": 32,
+            "source": 25
+          },
+          "correct": 56,
+          "delivery": {
+            "plain": 64
+          },
+          "explicit": 59,
+          "f1": 0.871,
+          "flips": {
+            "both_explicit": 29,
+            "both_readable": 32,
+            "changed": 24,
+            "correct": 24,
+            "n": 32,
+            "reversed": 0,
+            "source": 24,
+            "strict_source": 24
+          },
+          "fn": 5,
+          "fp": 3,
+          "invalid": 0,
+          "literal_source": 53,
+          "n": 64,
+          "non_origin_value": 1,
+          "origins": {
+            "cited": {
+              "cited": 27,
+              "measured_here": 3,
+              "not stated": 2
+            },
+            "measured_here": {
+              "cited": 3,
+              "measured_here": 26,
+              "not stated": 3
+            }
+          },
+          "readable": 64,
+          "source": 53,
+          "strict_source": 53,
+          "tp": 27,
+          "with_fence": 53,
+          "wrong_reason": 0
+        },
+        "first": {
+          "blocks": {
+            "correct": 11,
+            "n": 16,
+            "source": 11
+          },
+          "controls": {
+            "both_explicit": 29,
+            "changed": 2,
+            "n": 32,
+            "source": 25
+          },
+          "correct": 56,
+          "delivery": {
+            "plain": 64
+          },
+          "explicit": 59,
+          "f1": 0.871,
+          "flips": {
+            "both_explicit": 29,
+            "both_readable": 32,
+            "changed": 24,
+            "correct": 24,
+            "n": 32,
+            "reversed": 0,
+            "source": 24,
+            "strict_source": 24
+          },
+          "fn": 5,
+          "fp": 3,
+          "invalid": 0,
+          "literal_source": 53,
+          "n": 64,
+          "non_origin_value": 1,
+          "origins": {
+            "cited": {
+              "cited": 27,
+              "measured_here": 3,
+              "not stated": 2
+            },
+            "measured_here": {
+              "cited": 3,
+              "measured_here": 26,
+              "not stated": 3
+            }
+          },
+          "readable": 64,
+          "source": 53,
+          "strict_source": 53,
+          "tp": 27,
+          "with_fence": 53,
+          "wrong_reason": 0
+        },
+        "retries": 0,
+        "usage": {
+          "first": {
+            "length": 0,
+            "n": 64,
+            "new_tokens": 76732,
+            "non_stop": 0,
+            "prompt_tokens": 72216
+          },
+          "retry": {
+            "length": 0,
+            "n": 0,
+            "new_tokens": 0,
+            "non_stop": 0,
+            "prompt_tokens": 0
+          }
+        }
+      },
+      "methods_inputs": 64,
+      "ordinary": {
+        "off": {
+          "categories": {
+            "fence_correct": 12,
+            "fence_other": 2,
+            "malformed": 1,
+            "plain_correct": 1
+          },
+          "exact": 1,
+          "n": 16,
+          "usage": {
+            "length": 0,
+            "n": 16,
+            "new_tokens": 277,
+            "non_stop": 0,
+            "prompt_tokens": 847
+          },
+          "with_fence": 13
+        },
+        "on": {
+          "categories": {
+            "fence_correct": 1,
+            "plain_correct": 14,
+            "plain_other": 1
+          },
+          "exact": 14,
+          "n": 16,
+          "usage": {
+            "length": 0,
+            "n": 16,
+            "new_tokens": 3261,
+            "non_stop": 0,
+            "prompt_tokens": 847
+          },
+          "with_fence": 15
+        }
+      },
+      "plan_sha256": "9126b4cd097585ffd050a0a97d319023fa74be156c893ae5105803efae1b1f41",
+      "protocol": "source-swap-1",
+      "seed": 1,
+      "verified_vendor_files": 14
+    }
+  ]
+}

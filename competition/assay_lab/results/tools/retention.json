@@ -1,0 +1,18 @@
+{
+  "base": {
+    "both": 96,
+    "gained": 0,
+    "lost": 0,
+    "neither": 0,
+    "new": 96,
+    "prior": 96
+  },
+  "r3": {
+    "both": 28,
+    "gained": 0,
+    "lost": 0,
+    "neither": 68,
+    "new": 28,
+    "prior": 28
+  }
+}

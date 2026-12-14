@@ -1,0 +1,11 @@
+# Reward block for `halo run score-offline-grpo` (White Circle arm only). ENV_ID / POLICY_ID filled at run time by driver.py.
+rewards:
+  - source: whitecircle
+    name: grounding
+    weight: 1.0
+    environment_id: ENV_ID
+    policies: [POLICY_ID]
+    view: final
+    max_concurrency: 4                     # 2,048 completions at ~1-2 s each: ~10 min, under the 10 checks/s limit
+    max_retries: 8
+    on_error: invalid

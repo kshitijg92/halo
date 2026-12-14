@@ -1,0 +1,105 @@
+{
+  "earlier_offline": {
+    "L1": {
+      "base_on_extract": {
+        "f1": 0.5853658536585366,
+        "fn": 19,
+        "fp": 15,
+        "invalid": 4,
+        "mean_new_tokens": 9945.9,
+        "n": 163,
+        "n_with_tokens": 163,
+        "tp": 24
+      },
+      "r3_extract": {
+        "f1": 0.675,
+        "fn": 16,
+        "fp": 10,
+        "invalid": 1,
+        "mean_new_tokens": 2421.9,
+        "n": 163,
+        "n_with_tokens": 163,
+        "tp": 27
+      }
+    },
+    "P": {
+      "base_on_direct": {
+        "f1": 0.7878787878787878,
+        "fn": 2,
+        "fp": 12,
+        "invalid": 3,
+        "mean_new_tokens": 7799.6,
+        "n": 163,
+        "n_with_tokens": 163,
+        "tp": 26
+      },
+      "base_on_extract": {
+        "f1": 0.6865671641791045,
+        "fn": 5,
+        "fp": 16,
+        "invalid": 4,
+        "mean_new_tokens": 9945.9,
+        "n": 163,
+        "n_with_tokens": 163,
+        "tp": 23
+      },
+      "keyword": {
+        "f1": 0.38596491228070173,
+        "fn": 17,
+        "fp": 18,
+        "invalid": 0,
+        "mean_new_tokens": null,
+        "n": 163,
+        "n_with_tokens": 0,
+        "tp": 11
+      },
+      "r3_direct": {
+        "f1": 0.7246376811594203,
+        "fn": 3,
+        "fp": 16,
+        "invalid": 0,
+        "mean_new_tokens": 2253.9,
+        "n": 163,
+        "n_with_tokens": 163,
+        "tp": 25
+      },
+      "r3_extract": {
+        "f1": 0.8,
+        "fn": 2,
+        "fp": 11,
+        "invalid": 1,
+        "mean_new_tokens": 2421.9,
+        "n": 163,
+        "n_with_tokens": 163,
+        "tp": 26
+      }
+    }
+  },
+  "id_intersection": {
+    "common_doi": 0,
+    "common_papers": 0,
+    "eval": 163,
+    "eval_no_doi_rows": 1,
+    "eval_unique_doi": 94,
+    "eval_unique_papers": 95,
+    "train": 704,
+    "train_no_doi_rows": 3,
+    "train_unique_doi": 427,
+    "train_unique_papers": 430
+  },
+  "selection": {
+    "disagreed": 125,
+    "external_validation": 303,
+    "flag_for_exclusion": 277,
+    "internal_validation": 47,
+    "paper_licence_excluded": 169,
+    "passed": 984,
+    "quote_check_failed": 1138,
+    "reasoning_over_4096": 64,
+    "submitted_to_filter": 2247,
+    "teacher_candidates": 2550,
+    "training_after_licence": 704,
+    "training_before_length": 937,
+    "training_before_licence": 873
+  }
+}

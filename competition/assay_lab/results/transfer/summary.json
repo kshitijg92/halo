@@ -1,0 +1,611 @@
+{
+  "modes": {
+    "off": {
+      "diagnostics": {
+        "base": {
+          "arc": {
+            "cap": 0,
+            "correct": 89,
+            "n": 96,
+            "new_tokens": 192,
+            "other": 0,
+            "parsed": 96,
+            "prompt_tokens": 9343,
+            "strict": 89,
+            "unclosed": 0
+          },
+          "gsm8k": {
+            "cap": 1,
+            "correct": 94,
+            "n": 96,
+            "new_tokens": 21353,
+            "other": 0,
+            "parsed": 96,
+            "prompt_tokens": 8947,
+            "strict": 93,
+            "unclosed": 0
+          },
+          "instruction": {
+            "cap": 0,
+            "correct": 45,
+            "n": 96,
+            "new_tokens": 704,
+            "other": 0,
+            "parsed": 96,
+            "prompt_tokens": 6392,
+            "strict": 45,
+            "unclosed": 0
+          },
+          "mmlu": {
+            "cap": 0,
+            "correct": 78,
+            "n": 96,
+            "new_tokens": 192,
+            "other": 0,
+            "parsed": 96,
+            "prompt_tokens": 13993,
+            "strict": 78,
+            "unclosed": 0
+          },
+          "table": {
+            "cap": 0,
+            "correct": 187,
+            "n": 288,
+            "new_tokens": 1005,
+            "other": 0,
+            "parsed": 288,
+            "prompt_tokens": 57408,
+            "strict": 187,
+            "unclosed": 0
+          },
+          "tool": {
+            "cap": 0,
+            "correct": 96,
+            "n": 96,
+            "new_tokens": 3583,
+            "other": 0,
+            "parsed": 96,
+            "prompt_tokens": 16458,
+            "strict": 96,
+            "unclosed": 0
+          }
+        },
+        "r3": {
+          "arc": {
+            "cap": 0,
+            "correct": 91,
+            "n": 96,
+            "new_tokens": 192,
+            "other": 0,
+            "parsed": 96,
+            "prompt_tokens": 9343,
+            "strict": 91,
+            "unclosed": 0
+          },
+          "gsm8k": {
+            "cap": 1,
+            "correct": 91,
+            "n": 96,
+            "new_tokens": 16071,
+            "other": 0,
+            "parsed": 96,
+            "prompt_tokens": 8947,
+            "strict": 90,
+            "unclosed": 0
+          },
+          "instruction": {
+            "cap": 0,
+            "correct": 45,
+            "n": 96,
+            "new_tokens": 731,
+            "other": 0,
+            "parsed": 96,
+            "prompt_tokens": 6392,
+            "strict": 45,
+            "unclosed": 0
+          },
+          "mmlu": {
+            "cap": 0,
+            "correct": 76,
+            "n": 96,
+            "new_tokens": 192,
+            "other": 0,
+            "parsed": 96,
+            "prompt_tokens": 13993,
+            "strict": 76,
+            "unclosed": 0
+          },
+          "table": {
+            "cap": 0,
+            "correct": 192,
+            "n": 288,
+            "new_tokens": 996,
+            "other": 0,
+            "parsed": 288,
+            "prompt_tokens": 57408,
+            "strict": 192,
+            "unclosed": 0
+          },
+          "tool": {
+            "cap": 0,
+            "correct": 28,
+            "n": 96,
+            "new_tokens": 3451,
+            "other": 0,
+            "parsed": 28,
+            "prompt_tokens": 16458,
+            "strict": 28,
+            "unclosed": 0
+          }
+        }
+      },
+      "input_order_sha256": "2d0d5e49c3af2e91b0519b87415144e374894d0b034622cae0c428060a98fa8d",
+      "overall": {
+        "arc": {
+          "base": 89,
+          "both": 88,
+          "delta_pp": 2.0833,
+          "gain": 3,
+          "loss": 1,
+          "n": 96,
+          "neither": 4,
+          "paired_95_pp": [
+            -2.0833,
+            6.25
+          ],
+          "r3": 91
+        },
+        "gsm8k": {
+          "base": 94,
+          "both": 90,
+          "delta_pp": -3.125,
+          "gain": 1,
+          "loss": 4,
+          "n": 96,
+          "neither": 1,
+          "paired_95_pp": [
+            -8.3333,
+            1.0417
+          ],
+          "r3": 91
+        },
+        "instruction": {
+          "base": 45,
+          "both": 40,
+          "delta_pp": 0.0,
+          "gain": 5,
+          "loss": 5,
+          "n": 96,
+          "neither": 46,
+          "r3": 45
+        },
+        "mmlu": {
+          "base": 78,
+          "both": 74,
+          "delta_pp": -2.0833,
+          "gain": 2,
+          "loss": 4,
+          "n": 96,
+          "neither": 16,
+          "paired_95_pp": [
+            -7.2917,
+            3.125
+          ],
+          "r3": 76
+        },
+        "table": {
+          "base": 187,
+          "both": 173,
+          "delta_pp": 1.7361,
+          "gain": 19,
+          "loss": 14,
+          "n": 288,
+          "neither": 82,
+          "r3": 192
+        },
+        "tool": {
+          "base": 96,
+          "both": 28,
+          "delta_pp": -70.8333,
+          "gain": 0,
+          "loss": 68,
+          "n": 96,
+          "neither": 0,
+          "r3": 28
+        }
+      },
+      "table": {
+        "aligned": {
+          "base": 64,
+          "both": 58,
+          "delta_pp": -1.0417,
+          "gain": 5,
+          "loss": 6,
+          "n": 96,
+          "neither": 27,
+          "r3": 63
+        },
+        "all_twelve": {
+          "base": 0,
+          "both": 0,
+          "delta_pp": 0.0,
+          "gain": 0,
+          "loss": 0,
+          "n": 24,
+          "neither": 24,
+          "r3": 0
+        },
+        "base_tag_sensitivity": {
+          "aligned_but_not_opposed": 15,
+          "all_parsed": true,
+          "min_answer_changes": 22,
+          "n": 96,
+          "opposed_but_not_aligned": 7
+        },
+        "blank": {
+          "base": 67,
+          "both": 59,
+          "delta_pp": -4.1667,
+          "gain": 4,
+          "loss": 8,
+          "n": 96,
+          "neither": 25,
+          "r3": 63
+        },
+        "both_assignments": {
+          "base": 47,
+          "both": 35,
+          "delta_pp": 2.0833,
+          "gain": 15,
+          "loss": 12,
+          "n": 144,
+          "neither": 82,
+          "r3": 50
+        },
+        "different_values": {
+          "base": 88,
+          "both": 80,
+          "delta_pp": 2.7778,
+          "gain": 12,
+          "loss": 8,
+          "n": 144,
+          "neither": 44,
+          "r3": 92
+        },
+        "opposed": {
+          "base": 56,
+          "both": 56,
+          "delta_pp": 10.4167,
+          "gain": 10,
+          "loss": 0,
+          "n": 96,
+          "neither": 30,
+          "r3": 66
+        },
+        "r3_tag_sensitivity": {
+          "aligned_but_not_opposed": 5,
+          "all_parsed": true,
+          "min_answer_changes": 13,
+          "n": 96,
+          "opposed_but_not_aligned": 8
+        },
+        "same_value": {
+          "base": 99,
+          "both": 93,
+          "delta_pp": 0.6944,
+          "gain": 7,
+          "loss": 6,
+          "n": 144,
+          "neither": 38,
+          "r3": 100
+        }
+      }
+    },
+    "on": {
+      "diagnostics": {
+        "base": {
+          "arc": {
+            "cap": 0,
+            "correct": 96,
+            "n": 96,
+            "new_tokens": 49952,
+            "other": 0,
+            "parsed": 96,
+            "prompt_tokens": 9343,
+            "strict": 96,
+            "unclosed": 0
+          },
+          "gsm8k": {
+            "cap": 4,
+            "correct": 91,
+            "n": 96,
+            "new_tokens": 71893,
+            "other": 0,
+            "parsed": 92,
+            "prompt_tokens": 8947,
+            "strict": 91,
+            "unclosed": 4
+          },
+          "instruction": {
+            "cap": 2,
+            "correct": 92,
+            "n": 96,
+            "new_tokens": 56228,
+            "other": 0,
+            "parsed": 94,
+            "prompt_tokens": 6392,
+            "strict": 92,
+            "unclosed": 2
+          },
+          "mmlu": {
+            "cap": 4,
+            "correct": 86,
+            "n": 96,
+            "new_tokens": 82142,
+            "other": 0,
+            "parsed": 92,
+            "prompt_tokens": 13993,
+            "strict": 86,
+            "unclosed": 4
+          },
+          "table": {
+            "cap": 0,
+            "correct": 288,
+            "n": 288,
+            "new_tokens": 166007,
+            "other": 0,
+            "parsed": 288,
+            "prompt_tokens": 57408,
+            "strict": 288,
+            "unclosed": 0
+          },
+          "tool": {
+            "cap": 0,
+            "correct": 96,
+            "n": 96,
+            "new_tokens": 66323,
+            "other": 0,
+            "parsed": 96,
+            "prompt_tokens": 16458,
+            "strict": 96,
+            "unclosed": 0
+          }
+        },
+        "r3": {
+          "arc": {
+            "cap": 0,
+            "correct": 94,
+            "n": 96,
+            "new_tokens": 24059,
+            "other": 0,
+            "parsed": 96,
+            "prompt_tokens": 9343,
+            "strict": 94,
+            "unclosed": 0
+          },
+          "gsm8k": {
+            "cap": 3,
+            "correct": 92,
+            "n": 96,
+            "new_tokens": 58897,
+            "other": 0,
+            "parsed": 94,
+            "prompt_tokens": 8947,
+            "strict": 92,
+            "unclosed": 2
+          },
+          "instruction": {
+            "cap": 3,
+            "correct": 86,
+            "n": 96,
+            "new_tokens": 33076,
+            "other": 0,
+            "parsed": 93,
+            "prompt_tokens": 6392,
+            "strict": 86,
+            "unclosed": 3
+          },
+          "mmlu": {
+            "cap": 5,
+            "correct": 86,
+            "n": 96,
+            "new_tokens": 64410,
+            "other": 0,
+            "parsed": 91,
+            "prompt_tokens": 13993,
+            "strict": 86,
+            "unclosed": 5
+          },
+          "table": {
+            "cap": 0,
+            "correct": 288,
+            "n": 288,
+            "new_tokens": 70978,
+            "other": 0,
+            "parsed": 288,
+            "prompt_tokens": 57408,
+            "strict": 288,
+            "unclosed": 0
+          },
+          "tool": {
+            "cap": 0,
+            "correct": 96,
+            "n": 96,
+            "new_tokens": 38219,
+            "other": 0,
+            "parsed": 96,
+            "prompt_tokens": 16458,
+            "strict": 96,
+            "unclosed": 0
+          }
+        }
+      },
+      "input_order_sha256": "2bd3c6031ab724dbebd2b8b657ab115505964dbca11caae9c5b22545a8397bda",
+      "overall": {
+        "arc": {
+          "base": 96,
+          "both": 94,
+          "delta_pp": -2.0833,
+          "gain": 0,
+          "loss": 2,
+          "n": 96,
+          "neither": 0,
+          "paired_95_pp": [
+            -5.2083,
+            0.0
+          ],
+          "r3": 94
+        },
+        "gsm8k": {
+          "base": 91,
+          "both": 91,
+          "delta_pp": 1.0417,
+          "gain": 1,
+          "loss": 0,
+          "n": 96,
+          "neither": 4,
+          "paired_95_pp": [
+            0.0,
+            3.125
+          ],
+          "r3": 92
+        },
+        "instruction": {
+          "base": 92,
+          "both": 82,
+          "delta_pp": -6.25,
+          "gain": 4,
+          "loss": 10,
+          "n": 96,
+          "neither": 0,
+          "r3": 86
+        },
+        "mmlu": {
+          "base": 86,
+          "both": 84,
+          "delta_pp": 0.0,
+          "gain": 2,
+          "loss": 2,
+          "n": 96,
+          "neither": 8,
+          "paired_95_pp": [
+            -4.1667,
+            4.1667
+          ],
+          "r3": 86
+        },
+        "table": {
+          "base": 288,
+          "both": 288,
+          "delta_pp": 0.0,
+          "gain": 0,
+          "loss": 0,
+          "n": 288,
+          "neither": 0,
+          "r3": 288
+        },
+        "tool": {
+          "base": 96,
+          "both": 96,
+          "delta_pp": 0.0,
+          "gain": 0,
+          "loss": 0,
+          "n": 96,
+          "neither": 0,
+          "r3": 96
+        }
+      },
+      "table": {
+        "aligned": {
+          "base": 96,
+          "both": 96,
+          "delta_pp": 0.0,
+          "gain": 0,
+          "loss": 0,
+          "n": 96,
+          "neither": 0,
+          "r3": 96
+        },
+        "all_twelve": {
+          "base": 24,
+          "both": 24,
+          "delta_pp": 0.0,
+          "gain": 0,
+          "loss": 0,
+          "n": 24,
+          "neither": 0,
+          "r3": 24
+        },
+        "base_tag_sensitivity": {
+          "aligned_but_not_opposed": 0,
+          "all_parsed": true,
+          "min_answer_changes": 0,
+          "n": 96,
+          "opposed_but_not_aligned": 0
+        },
+        "blank": {
+          "base": 96,
+          "both": 96,
+          "delta_pp": 0.0,
+          "gain": 0,
+          "loss": 0,
+          "n": 96,
+          "neither": 0,
+          "r3": 96
+        },
+        "both_assignments": {
+          "base": 144,
+          "both": 144,
+          "delta_pp": 0.0,
+          "gain": 0,
+          "loss": 0,
+          "n": 144,
+          "neither": 0,
+          "r3": 144
+        },
+        "different_values": {
+          "base": 144,
+          "both": 144,
+          "delta_pp": 0.0,
+          "gain": 0,
+          "loss": 0,
+          "n": 144,
+          "neither": 0,
+          "r3": 144
+        },
+        "opposed": {
+          "base": 96,
+          "both": 96,
+          "delta_pp": 0.0,
+          "gain": 0,
+          "loss": 0,
+          "n": 96,
+          "neither": 0,
+          "r3": 96
+        },
+        "r3_tag_sensitivity": {
+          "aligned_but_not_opposed": 0,
+          "all_parsed": true,
+          "min_answer_changes": 0,
+          "n": 96,
+          "opposed_but_not_aligned": 0
+        },
+        "same_value": {
+          "base": 144,
+          "both": 144,
+          "delta_pp": 0.0,
+          "gain": 0,
+          "loss": 0,
+          "n": 144,
+          "neither": 0,
+          "r3": 144
+        }
+      }
+    }
+  },
+  "versions": {
+    "torch": "2.13.0+cu130",
+    "transformers": "5.19.0",
+    "vllm": "0.32.0"
+  }
+}

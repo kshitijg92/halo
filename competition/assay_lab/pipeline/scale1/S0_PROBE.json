@@ -1,0 +1,72 @@
+{
+ "time": "2026-12-08T19:06:45-0800",
+ "models_status": 200,
+ "nemotron_ids": [
+  "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B",
+  "nvidia/Nemotron-3-Ultra-550b-a55b",
+  "nvidia/Nemotron-3.5-Super-VL",
+  "nvidia/Nemotron-3_5-Lightning",
+  "nvidia/nemotron-3-super-120b-a12b"
+ ],
+ "n_models": 25,
+ "ultra_ids": [
+  "nvidia/Nemotron-3-Ultra-550b-a55b"
+ ],
+ "calls": [
+  {
+   "request_extra": {
+    "reasoning_effort": "high"
+   },
+   "status": 200,
+   "secs": 0.581,
+   "error": null,
+   "headers": {
+    "content-type": "application/json",
+    "x-ratelimit-limit-requests": "1000",
+    "x-ratelimit-limit-tokens": "2000000",
+    "x-ratelimit-remaining-requests": "999",
+    "x-ratelimit-remaining-tokens": "1999457",
+    "x-ratelimit-reset-requests": "1s",
+    "x-ratelimit-reset-tokens": "1s",
+    "x-ratelimit-dynamic-scale-requests": "1.00",
+    "x-ratelimit-dynamic-scale-tokens": "1.00",
+    "x-ratelimit-dynamic-period-remaining": "900s",
+    "x-ratelimit-dynamic-period-usage-requests": "0%",
+    "x-ratelimit-dynamic-period-usage-tokens": "0%"
+   },
+   "served_model": "nvidia/Nemotron-3-Ultra-550b-a55b",
+   "message_keys": [
+    "annotations",
+    "audio",
+    "content",
+    "function_call",
+    "reasoning_content",
+    "refusal",
+    "role",
+    "tool_calls"
+   ],
+   "usage": {
+    "completion_tokens": 56,
+    "prompt_tokens": 53,
+    "total_tokens": 109,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 49,
+     "rejected_prediction_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cached_tokens": 0,
+     "multimodal_tokens": null
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 53
+   },
+   "reasoning_chars": 171,
+   "content": "{\"equal\": false}",
+   "content_has_think_tag": false,
+   "finish": "stop"
+  }
+ ]
+}

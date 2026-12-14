@@ -1,0 +1,224 @@
+{
+ "checked_at_mtime_of": "logs/shiptest_20261208_234804/hash_base.result.json",
+ "volume_copy": "/vol/nemotron-3.5-lightning-30b-a3b-bf16",
+ "hub_model_id": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
+ "hub_sha": "a9904d24bcc1d289a1950fa9d2b978c47cf903b9",
+ "hub_tree_file_sha256": "_dl/hub_api/tree_main.json",
+ "all_volume_files_match_hub": true,
+ "not_on_volume": [
+  ".gitattributes"
+ ],
+ "n_matched": 29,
+ "download_metadata_commits": [
+  "a9904d24bcc1d289a1950fa9d2b978c47cf903b9"
+ ],
+ "hash_seconds": 28.3,
+ "files": {
+  ".gitattributes": {
+   "on_volume": false
+  },
+  "LICENSE": {
+   "size": 2693,
+   "sha256": "d7c8a9e5d1896d0a9588319cc7b1433e64645ad6d9e55632c30b78d8c038c23b",
+   "git_blob_sha1": "4d76cc87c9edb280753e3bee3b499ae461113835",
+   "hub_match": true,
+   "compared_on": "git blob sha1"
+  },
+  "README.md": {
+   "size": 85345,
+   "sha256": "5d9d96d2f2b154d72625d39628a011e39e0477ffb99e45967eefe4cfd269b928",
+   "git_blob_sha1": "4790111c63d1953483fba9e0e8fcb4a4229b9d62",
+   "hub_match": true,
+   "compared_on": "git blob sha1"
+  },
+  "accuracy_plot.png": {
+   "size": 140266,
+   "sha256": "feecce07c67ac1ba7bf57f9d3b31bb819211b8da60f547287bdfce4376091ec4",
+   "git_blob_sha1": "ca67dea95917ec9e86d6c7489dff983677c51460",
+   "hub_match": true,
+   "compared_on": "lfs sha256"
+  },
+  "agentic_coding_benchmarks.png": {
+   "size": 219966,
+   "sha256": "06cf5486ae94ecd7cc6f91ae3b4bae21c7435253a294cb89f54f7ec42eda8847",
+   "git_blob_sha1": "c977479ae6bb622ce3eeaf94acac9063dc017cde",
+   "hub_match": true,
+   "compared_on": "lfs sha256"
+  },
+  "bias.md": {
+   "size": 3263,
+   "sha256": "c5cedf15a6a2d14d73d3aedb1514462c5f55ed3539e6e0e7e08a75e0f99d694e",
+   "git_blob_sha1": "cdcc8055f965222fabddabcabf22885d3a8bacc1",
+   "hub_match": true,
+   "compared_on": "git blob sha1"
+  },
+  "chat_template.jinja": {
+   "size": 9867,
+   "sha256": "58933db77d3099b4f78c55a38347a72e1ea05b97d6bd8f38775303dc0194e0a9",
+   "git_blob_sha1": "d85b0c772f8fe585063847c5f6bf5ec48eb210be",
+   "hub_match": true,
+   "compared_on": "git blob sha1"
+  },
+  "config.json": {
+   "size": 2352,
+   "sha256": "a3827a0f5e311547b40943dc081e3ff2f8a277466e8c1a3df2291e8db8a7617c",
+   "git_blob_sha1": "993b612989e6aa67da45f908ea5983cb777e7678",
+   "hub_match": true,
+   "compared_on": "git blob sha1"
+  },
+  "explainability.md": {
+   "size": 2699,
+   "sha256": "0633d9f3519170f88ea7e3f0447d58b9674260216b8454d8a80e8f42abef2d5e",
+   "git_blob_sha1": "2435f23c865e7daba6a6eceef2f214b86df75d24",
+   "hub_match": true,
+   "compared_on": "git blob sha1"
+  },
+  "generation_config.json": {
+   "size": 210,
+   "sha256": "0ed94823ae737b507aef6af01e837041b7aa2fb0306793a310cd201d89a31ff4",
+   "git_blob_sha1": "a41201df53f9d0769947989353b5d02e70491c56",
+   "hub_match": true,
+   "compared_on": "git blob sha1"
+  },
+  "model-00001-of-00014.safetensors": {
+   "size": 4991210024,
+   "sha256": "7a3e74d24969eac6657cb9b6422091fd062b7d30fd4bc90ecee6c3d7f692626a",
+   "git_blob_sha1": "a1b88cbcd81a3c8bf955cfdad4961d48b4660110",
+   "hub_match": true,
+   "compared_on": "lfs sha256"
+  },
+  "model-00002-of-00014.safetensors": {
+   "size": 4992601016,
+   "sha256": "a80c3846e959f6dda34aa031cbb668b766643691ac7e5c9f43f62e6fb1221059",
+   "git_blob_sha1": "92a11531dd91af6b6e4e07dfc2ab53ac381c5935",
+   "hub_match": true,
+   "compared_on": "lfs sha256"
+  },
+  "model-00003-of-00014.safetensors": {
+   "size": 4992601368,
+   "sha256": "996bf3a46668e14075cb82259390267c2b1f71446caeb3a5f1f9e0bd7a079ae7",
+   "git_blob_sha1": "a1ae9785545d752fa61e9f6381851c88c9a4fdd6",
+   "hub_match": true,
+   "compared_on": "lfs sha256"
+  },
+  "model-00004-of-00014.safetensors": {
+   "size": 4995692800,
+   "sha256": "cce1d79e7ff2e2b746b9d97166156aa1dcec796116675cc7fd1aa70a8d73ccb2",
+   "git_blob_sha1": "121fb344297418097465ac190526e7933b47fdbd",
+   "hub_match": true,
+   "compared_on": "lfs sha256"
+  },
+  "model-00005-of-00014.safetensors": {
+   "size": 4980553832,
+   "sha256": "9338f59d3fd5f074288c71a9559452d5b5c581da00e9ccb9fe7aa2ce9b04d2ad",
+   "git_blob_sha1": "2353987352b3ddfc3e0f43fe9117d2b64a2f0d02",
+   "hub_match": true,
+   "compared_on": "lfs sha256"
+  },
+  "model-00006-of-00014.safetensors": {
+   "size": 4989423536,
+   "sha256": "e947fa4097c68263ba3d097fceb32a300a22cebd9d909fb5198af7d18a4022fe",
+   "git_blob_sha1": "267e759403838fc595f64792a90ffe83760bd42d",
+   "hub_match": true,
+   "compared_on": "lfs sha256"
+  },
+  "model-00007-of-00014.safetensors": {
+   "size": 4992601488,
+   "sha256": "c7362630bf4256275ca58354ed8f31506cec67ffab30573e753703fd5ae48795",
+   "git_blob_sha1": "13d958409ae21bb3d2510a3d38b033593a10d90c",
+   "hub_match": true,
+   "compared_on": "lfs sha256"
+  },
+  "model-00008-of-00014.safetensors": {
+   "size": 4992601520,
+   "sha256": "1b33a5a6b5505b25b57c90ddda19e9cd1598176468917df0c56116fa6f6072cb",
+   "git_blob_sha1": "33d7e79460acf51121a40fa9520d402fcab0132b",
+   "hub_match": true,
+   "compared_on": "lfs sha256"
+  },
+  "model-00009-of-00014.safetensors": {
+   "size": 4995692800,
+   "sha256": "fcc9b48caff427beaf1f87b78cf4ab42bc2a3c43b3c487bccb013ba22d7468b2",
+   "git_blob_sha1": "a80983d019b0578a0dd2ccdadbc88568fd71c557",
+   "hub_match": true,
+   "compared_on": "lfs sha256"
+  },
+  "model-00010-of-00014.safetensors": {
+   "size": 4992601520,
+   "sha256": "d1924fd54d1b77a15aff8df591a317e8a82a58e46d6f5742fa21e90e0be3cfa6",
+   "git_blob_sha1": "3333f2fe587c75a0b9a223c6fe53b8f8eca74787",
+   "hub_match": true,
+   "compared_on": "lfs sha256"
+  },
+  "model-00011-of-00014.safetensors": {
+   "size": 4995692800,
+   "sha256": "e9d0b83bcf04bd4d5758b94e6495a3f1595d121d82faffaa27ce6a884e2c8757",
+   "git_blob_sha1": "975d67bc66cd06c036de3af6028d3d90a335c478",
+   "hub_match": true,
+   "compared_on": "lfs sha256"
+  },
+  "model-00012-of-00014.safetensors": {
+   "size": 4995692816,
+   "sha256": "fce184f112cb0b97024cadc60f993f6f660e365d04e21c240fb3c75747bd3a01",
+   "git_blob_sha1": "36ca9874638ad000fdf258c69cdec04e4e2c4e03",
+   "hub_match": true,
+   "compared_on": "lfs sha256"
+  },
+  "model-00013-of-00014.safetensors": {
+   "size": 3249723504,
+   "sha256": "f427d037d2a3e4d44323325aa38571e3551e8ad702f469c3dacc4e59ea2e50d1",
+   "git_blob_sha1": "f3e8cc9ca0218e331da17534f17b6f2a4143de83",
+   "hub_match": true,
+   "compared_on": "lfs sha256"
+  },
+  "model-00014-of-00014.safetensors": {
+   "size": 2670685240,
+   "sha256": "64577b275ca4e7e5266eae0903674f7f46ec2a8cbf4f4f1a3207f80d503cd1d0",
+   "git_blob_sha1": "4dc283b7c03c2ac96ffab47d5e90aeb04fb90175",
+   "hub_match": true,
+   "compared_on": "lfs sha256"
+  },
+  "model.safetensors.index.json": {
+   "size": 612207,
+   "sha256": "67f21da80ce245a3e24967f54eef3fa10e67a63eba16ef19a2d0569f06103f50",
+   "git_blob_sha1": "3cd409443b1896d9adc5c3981af301841f85329a",
+   "hub_match": true,
+   "compared_on": "git blob sha1"
+  },
+  "privacy.md": {
+   "size": 828,
+   "sha256": "8d7bcc6314e4f68809385c62bcfcb543023b9ed6e5eb0de6e263683510713ece",
+   "git_blob_sha1": "e3bf30aa1c42a488298ef37383647dc99e1cd39e",
+   "hub_match": true,
+   "compared_on": "git blob sha1"
+  },
+  "safety.md": {
+   "size": 2145,
+   "sha256": "60f74211be1d81624807ca626462778610960cf20adc989140118da37d80a86b",
+   "git_blob_sha1": "f53bf94a4635862eed5cf3e0bc799b93f81d20ac",
+   "hub_match": true,
+   "compared_on": "git blob sha1"
+  },
+  "special_tokens_map.json": {
+   "size": 563,
+   "sha256": "e9435fefd6d838fd9fcbbc44b97a8e3ff322be7f6dfb7e4fd2468586574bb52b",
+   "git_blob_sha1": "0451f37912edb7f8a4bf04d77eef13f6130f0515",
+   "hub_match": true,
+   "compared_on": "git blob sha1"
+  },
+  "tokenizer.json": {
+   "size": 17077484,
+   "sha256": "623c34567aebb18582765289fbe23d901c62704d6518d71866e0e58db892b5b7",
+   "git_blob_sha1": "6e81ff2c9e6f3cdbc883470c13424bdd8bf3cc94",
+   "hub_match": true,
+   "compared_on": "lfs sha256"
+  },
+  "tokenizer_config.json": {
+   "size": 177209,
+   "sha256": "10f93eabcb9b1602fbb991d6308e787ce1df28ee9cd7a1c6d1e8c3f338b957bc",
+   "git_blob_sha1": "c96e5ad00986bfa0b666d4bc425666f1c51d6d1b",
+   "hub_match": true,
+   "compared_on": "git blob sha1"
+  }
+ }
+}

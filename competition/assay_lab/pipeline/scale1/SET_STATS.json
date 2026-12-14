@@ -1,0 +1,54 @@
+{
+ "seed": 20261208,
+ "pool_main": 5277,
+ "pool_broad": 3973,
+ "excluded_papers": {
+  "r3_train": 430,
+  "corpus2_val": 221
+ },
+ "held_out": {
+  "claims": 4417,
+  "papers": 837,
+  "by_pool": {
+   "main": 2378,
+   "broad": 2039
+  },
+  "by_licence": {
+   "cc-by-nc": 766,
+   "cc0": 271,
+   "cc-by": 2484,
+   "cc-by-nc-sa": 178,
+   "cc-by-nc-nd": 718
+  },
+  "claims_per_paper_max": 98,
+  "papers_over_8": 106
+ },
+ "baseten_labelled": {
+  "claims": 1118,
+  "agree": 1029,
+  "by_pool": {
+   "main": 767,
+   "broad": 351
+  }
+ },
+ "nebius_to_label": {
+  "claims": 3299,
+  "records": 6598,
+  "by_pool": {
+   "main": 1611,
+   "broad": 1688
+  }
+ },
+ "s1": {
+  "claims": 200,
+  "baseten_agree": 189,
+  "baseten_out": 75
+ },
+ "sha256": {
+  "work/selection.jsonl": "19b1f578c687081b075d81e0e56bf6a0ab67ce7ec874cc83bb25338a279fefb5",
+  "work_neb/selection.jsonl": "b4cc716b497ef511987c25bb0f55fa35f39ae937e3a2ae3040f586b3c3856be9",
+  "work_s1/inputs_all.jsonl": "9d9ee0d5f1eb84b167d2327dc114cef734ec1f2ddb10be6d1db6818615858ffd",
+  "work_s1/prompts_nem_p1.jsonl": "ea97f3e7799ea869d9fdf660ba329aad06a9f4d3cd6072706aba247a80fff23a",
+  "run2/teacher_labels.jsonl": "6b8ec990996e010807ed0bd86cf5dc91b0cea0aa7fe4f601f63249a81aa7cc06"
+ }
+}

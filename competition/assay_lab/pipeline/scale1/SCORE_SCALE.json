@@ -1,0 +1,2117 @@
+{
+ "scorer": "scale1/score_scale.py over methods_train/run1/score_run1.py",
+ "nebius_labels_used": true,
+ "primary": "subset main, out_of_scope F1, r3_extract - base_on_extract",
+ "subsets": {
+  "main": {
+   "reference": "main",
+   "n_scored": 2208,
+   "n_papers": 551,
+   "n_out_of_scope": 397,
+   "arms": {
+    "r3_extract": {
+     "tp": 337,
+     "fp": 33,
+     "fn": 60,
+     "n": 2208,
+     "f1": 0.878748370273794,
+     "precision": 0.9108108108108108,
+     "recall": 0.8488664987405542,
+     "accuracy": 0.9578804347826086,
+     "invalid": 3,
+     "missing": 0,
+     "quote_verbatim": {
+      "n_quotes": 15118,
+      "verbatim": 14082,
+      "rate": 0.9314724169863738
+     },
+     "file": "/workspace/participant/halo-assay-investigator/assay_lab/scale1/preds/r3/preds_base_extract.jsonl",
+     "f1_lo": 0.8192,
+     "f1_hi": 0.919,
+     "n_resamples": 10000,
+     "mean_new_tokens": 2482.9,
+     "n_with_tokens": 2208
+    },
+    "r3_direct": {
+     "tp": 321,
+     "fp": 68,
+     "fn": 76,
+     "n": 2208,
+     "f1": 0.816793893129771,
+     "precision": 0.8251928020565553,
+     "recall": 0.8085642317380353,
+     "accuracy": 0.9347826086956522,
+     "invalid": 1,
+     "missing": 0,
+     "quote_verbatim": {
+      "n_quotes": 2192,
+      "verbatim": 1909,
+      "rate": 0.8708941605839416
+     },
+     "file": "/workspace/participant/halo-assay-investigator/assay_lab/scale1/preds/r3/preds_base_direct.jsonl",
+     "f1_lo": 0.7549,
+     "f1_hi": 0.8603,
+     "n_resamples": 10000,
+     "mean_new_tokens": 2228.6,
+     "n_with_tokens": 2208
+    },
+    "base_on_extract": {
+     "tp": 327,
+     "fp": 103,
+     "fn": 70,
+     "n": 2208,
+     "f1": 0.7908101571946796,
+     "precision": 0.7604651162790698,
+     "recall": 0.8236775818639799,
+     "accuracy": 0.9216485507246377,
+     "invalid": 62,
+     "missing": 0,
+     "quote_verbatim": {
+      "n_quotes": 14591,
+      "verbatim": 13779,
+      "rate": 0.9443492563909259
+     },
+     "file": "/workspace/participant/halo-assay-investigator/assay_lab/scale1/preds/base/preds_base_extract.jsonl",
+     "f1_lo": 0.7103,
+     "f1_hi": 0.8493,
+     "n_resamples": 10000,
+     "mean_new_tokens": 10228.5,
+     "n_with_tokens": 2208
+    },
+    "base_on_direct": {
+     "tp": 361,
+     "fp": 89,
+     "fn": 36,
+     "n": 2208,
+     "f1": 0.8524203069657615,
+     "precision": 0.8022222222222222,
+     "recall": 0.9093198992443325,
+     "accuracy": 0.9433876811594203,
+     "invalid": 23,
+     "missing": 0,
+     "quote_verbatim": {
+      "n_quotes": 2143,
+      "verbatim": 2043,
+      "rate": 0.9533364442370509
+     },
+     "file": "/workspace/participant/halo-assay-investigator/assay_lab/scale1/preds/base/preds_base_direct.jsonl",
+     "f1_lo": 0.7895,
+     "f1_hi": 0.8956,
+     "n_resamples": 10000,
+     "mean_new_tokens": 8016.8,
+     "n_with_tokens": 2208
+    },
+    "keyword": {
+     "tp": 144,
+     "fp": 241,
+     "fn": 253,
+     "n": 2208,
+     "f1": 0.36828644501278773,
+     "precision": 0.37402597402597404,
+     "recall": 0.36272040302267,
+     "accuracy": 0.7762681159420289,
+     "invalid": 0,
+     "missing": 0,
+     "quote_verbatim": {
+      "n_quotes": 0,
+      "verbatim": 0,
+      "rate": null
+     },
+     "file": "/workspace/participant/halo-assay-investigator/assay_lab/scale1/preds/keyword/preds_keyword.jsonl",
+     "f1_lo": 0.2518,
+     "f1_hi": 0.4864,
+     "n_resamples": 10000,
+     "mean_new_tokens": null,
+     "n_with_tokens": 0
+    }
+   },
+   "pairs": {
+    "r3_extract - base_on_extract": {
+     "f1": {
+      "point": 0.0879,
+      "lo": 0.0548,
+      "hi": 0.1294,
+      "share_A_gt_B": 1.0,
+      "n_resamples": 10000
+     },
+     "accuracy": {
+      "point": 0.0362,
+      "lo": 0.0243,
+      "hi": 0.0496,
+      "share_A_gt_B": 1.0,
+      "n_resamples": 10000
+     }
+    },
+    "r3_direct - base_on_direct": {
+     "f1": {
+      "point": -0.0356,
+      "lo": -0.0734,
+      "hi": 0.0049,
+      "share_A_gt_B": 0.0397,
+      "n_resamples": 10000
+     },
+     "accuracy": {
+      "point": -0.0086,
+      "lo": -0.0231,
+      "hi": 0.0065,
+      "share_A_gt_B": 0.1216,
+      "n_resamples": 10000
+     }
+    },
+    "r3_extract - base_on_direct": {
+     "f1": {
+      "point": 0.0263,
+      "lo": -0.0154,
+      "hi": 0.0712,
+      "share_A_gt_B": 0.9019,
+      "n_resamples": 10000
+     },
+     "accuracy": {
+      "point": 0.0145,
+      "lo": -0.0004,
+      "hi": 0.0306,
+      "share_A_gt_B": 0.9686,
+      "n_resamples": 10000
+     }
+    },
+    "r3_extract - keyword": {
+     "f1": {
+      "point": 0.5105,
+      "lo": 0.3848,
+      "hi": 0.6337,
+      "share_A_gt_B": 1.0,
+      "n_resamples": 10000
+     },
+     "accuracy": {
+      "point": 0.1816,
+      "lo": 0.1326,
+      "hi": 0.2343,
+      "share_A_gt_B": 1.0,
+      "n_resamples": 10000
+     }
+    },
+    "base_on_extract - keyword": {
+     "f1": {
+      "point": 0.4225,
+      "lo": 0.2919,
+      "hi": 0.5551,
+      "share_A_gt_B": 1.0,
+      "n_resamples": 10000
+     },
+     "accuracy": {
+      "point": 0.1454,
+      "lo": 0.0976,
+      "hi": 0.1986,
+      "share_A_gt_B": 1.0,
+      "n_resamples": 10000
+     }
+    }
+   },
+   "B": 10000,
+   "label_source": {
+    "baseten": 704,
+    "nebius": 1504
+   }
+  },
+  "broad": {
+   "reference": "broad",
+   "n_scored": 1892,
+   "n_papers": 473,
+   "n_out_of_scope": 986,
+   "arms": {
+    "r3_extract": {
+     "tp": 957,
+     "fp": 99,
+     "fn": 29,
+     "n": 1892,
+     "f1": 0.9373163565132223,
+     "precision": 0.90625,
+     "recall": 0.9705882352941176,
+     "accuracy": 0.9323467230443975,
+     "invalid": 3,
+     "missing": 0,
+     "quote_verbatim": {
+      "n_quotes": 12136,
+      "verbatim": 11041,
+      "rate": 0.9097725774555043
+     },
+     "file": "/workspace/participant/halo-assay-investigator/assay_lab/scale1/preds/r3/preds_base_extract.jsonl",
+     "f1_lo": 0.8678,
+     "f1_hi": 0.9766,
+     "n_resamples": 10000,
+     "mean_new_tokens": 2585.0,
+     "n_with_tokens": 1892
+    },
+    "r3_direct": {
+     "tp": 887,
+     "fp": 56,
+     "fn": 99,
+     "n": 1892,
+     "f1": 0.9196474857439088,
+     "precision": 0.9406150583244963,
+     "recall": 0.8995943204868154,
+     "accuracy": 0.9180761099365751,
+     "invalid": 1,
+     "missing": 0,
+     "quote_verbatim": {
+      "n_quotes": 1887,
+      "verbatim": 1636,
+      "rate": 0.8669846316905141
+     },
+     "file": "/workspace/participant/halo-assay-investigator/assay_lab/scale1/preds/r3/preds_base_direct.jsonl",
+     "f1_lo": 0.8836,
+     "f1_hi": 0.9503,
+     "n_resamples": 10000,
+     "mean_new_tokens": 2397.6,
+     "n_with_tokens": 1892
+    },
+    "base_on_extract": {
+     "tp": 853,
+     "fp": 103,
+     "fn": 133,
+     "n": 1892,
+     "f1": 0.878475798146241,
+     "precision": 0.8922594142259415,
+     "recall": 0.8651115618661258,
+     "accuracy": 0.8752642706131079,
+     "invalid": 63,
+     "missing": 0,
+     "quote_verbatim": {
+      "n_quotes": 11831,
+      "verbatim": 11078,
+      "rate": 0.936353647198039
+     },
+     "file": "/workspace/participant/halo-assay-investigator/assay_lab/scale1/preds/base/preds_base_extract.jsonl",
+     "f1_lo": 0.8099,
+     "f1_hi": 0.9285,
+     "n_resamples": 10000,
+     "mean_new_tokens": 10675.4,
+     "n_with_tokens": 1892
+    },
+    "base_on_direct": {
+     "tp": 909,
+     "fp": 91,
+     "fn": 77,
+     "n": 1892,
+     "f1": 0.9154078549848943,
+     "precision": 0.909,
+     "recall": 0.9219066937119675,
+     "accuracy": 0.9112050739957717,
+     "invalid": 20,
+     "missing": 0,
+     "quote_verbatim": {
+      "n_quotes": 1848,
+      "verbatim": 1727,
+      "rate": 0.9345238095238095
+     },
+     "file": "/workspace/participant/halo-assay-investigator/assay_lab/scale1/preds/base/preds_base_direct.jsonl",
+     "f1_lo": 0.8631,
+     "f1_hi": 0.9554,
+     "n_resamples": 10000,
+     "mean_new_tokens": 7867.2,
+     "n_with_tokens": 1892
+    },
+    "keyword": {
+     "tp": 585,
+     "fp": 233,
+     "fn": 401,
+     "n": 1892,
+     "f1": 0.6485587583148559,
+     "precision": 0.715158924205379,
+     "recall": 0.5933062880324543,
+     "accuracy": 0.6649048625792812,
+     "invalid": 0,
+     "missing": 0,
+     "quote_verbatim": {
+      "n_quotes": 0,
+      "verbatim": 0,
+      "rate": null
+     },
+     "file": "/workspace/participant/halo-assay-investigator/assay_lab/scale1/preds/keyword/preds_keyword.jsonl",
+     "f1_lo": 0.5575,
+     "f1_hi": 0.7294,
+     "n_resamples": 10000,
+     "mean_new_tokens": null,
+     "n_with_tokens": 0
+    }
+   },
+   "pairs": {
+    "r3_extract - base_on_extract": {
+     "f1": {
+      "point": 0.0588,
+      "lo": 0.0334,
+      "hi": 0.0947,
+      "share_A_gt_B": 1.0,
+      "n_resamples": 10000
+     },
+     "accuracy": {
+      "point": 0.0571,
+      "lo": 0.03,
+      "hi": 0.0941,
+      "share_A_gt_B": 1.0,
+      "n_resamples": 10000
+     }
+    },
+    "r3_direct - base_on_direct": {
+     "f1": {
+      "point": 0.0042,
+      "lo": -0.0161,
+      "hi": 0.0278,
+      "share_A_gt_B": 0.6211,
+      "n_resamples": 10000
+     },
+     "accuracy": {
+      "point": 0.0069,
+      "lo": -0.015,
+      "hi": 0.0317,
+      "share_A_gt_B": 0.6787,
+      "n_resamples": 10000
+     }
+    },
+    "r3_extract - base_on_direct": {
+     "f1": {
+      "point": 0.0219,
+      "lo": -0.012,
+      "hi": 0.06,
+      "share_A_gt_B": 0.8969,
+      "n_resamples": 10000
+     },
+     "accuracy": {
+      "point": 0.0211,
+      "lo": -0.0174,
+      "hi": 0.0619,
+      "share_A_gt_B": 0.8621,
+      "n_resamples": 10000
+     }
+    },
+    "r3_extract - keyword": {
+     "f1": {
+      "point": 0.2888,
+      "lo": 0.1893,
+      "hi": 0.3913,
+      "share_A_gt_B": 1.0,
+      "n_resamples": 10000
+     },
+     "accuracy": {
+      "point": 0.2674,
+      "lo": 0.1517,
+      "hi": 0.3729,
+      "share_A_gt_B": 1.0,
+      "n_resamples": 10000
+     }
+    },
+    "base_on_extract - keyword": {
+     "f1": {
+      "point": 0.2299,
+      "lo": 0.1395,
+      "hi": 0.3266,
+      "share_A_gt_B": 1.0,
+      "n_resamples": 10000
+     },
+     "accuracy": {
+      "point": 0.2104,
+      "lo": 0.106,
+      "hi": 0.3109,
+      "share_A_gt_B": 0.9999,
+      "n_resamples": 10000
+     }
+    }
+   },
+   "B": 10000,
+   "label_source": {
+    "baseten": 325,
+    "nebius": 1567
+   }
+  },
+  "all": {
+   "reference": "all",
+   "n_scored": 4100,
+   "n_papers": 819,
+   "n_out_of_scope": 1383,
+   "arms": {
+    "r3_extract": {
+     "tp": 1294,
+     "fp": 132,
+     "fn": 89,
+     "n": 4100,
+     "f1": 0.9213243147027412,
+     "precision": 0.9074333800841514,
+     "recall": 0.935647143890094,
+     "accuracy": 0.9460975609756097,
+     "invalid": 6,
+     "missing": 0,
+     "quote_verbatim": {
+      "n_quotes": 27254,
+      "verbatim": 25123,
+      "rate": 0.9218096426212666
+     },
+     "file": "/workspace/participant/halo-assay-investigator/assay_lab/scale1/preds/r3/preds_base_extract.jsonl",
+     "f1_lo": 0.8671,
+     "f1_hi": 0.9542,
+     "n_resamples": 10000,
+     "mean_new_tokens": 2530.0,
+     "n_with_tokens": 4100
+    },
+    "r3_direct": {
+     "tp": 1208,
+     "fp": 124,
+     "fn": 175,
+     "n": 4100,
+     "f1": 0.8898710865561694,
+     "precision": 0.9069069069069069,
+     "recall": 0.8734634851771511,
+     "accuracy": 0.9270731707317074,
+     "invalid": 2,
+     "missing": 0,
+     "quote_verbatim": {
+      "n_quotes": 4079,
+      "verbatim": 3545,
+      "rate": 0.8690855601863202
+     },
+     "file": "/workspace/participant/halo-assay-investigator/assay_lab/scale1/preds/r3/preds_base_direct.jsonl",
+     "f1_lo": 0.859,
+     "f1_hi": 0.9145,
+     "n_resamples": 10000,
+     "mean_new_tokens": 2306.6,
+     "n_with_tokens": 4100
+    },
+    "base_on_extract": {
+     "tp": 1180,
+     "fp": 206,
+     "fn": 203,
+     "n": 4100,
+     "f1": 0.8522932466594438,
+     "precision": 0.8513708513708513,
+     "recall": 0.8532176428054953,
+     "accuracy": 0.9002439024390244,
+     "invalid": 125,
+     "missing": 0,
+     "quote_verbatim": {
+      "n_quotes": 26422,
+      "verbatim": 24857,
+      "rate": 0.9407690560896222
+     },
+     "file": "/workspace/participant/halo-assay-investigator/assay_lab/scale1/preds/base/preds_base_extract.jsonl",
+     "f1_lo": 0.7986,
+     "f1_hi": 0.8908,
+     "n_resamples": 10000,
+     "mean_new_tokens": 10434.7,
+     "n_with_tokens": 4100
+    },
+    "base_on_direct": {
+     "tp": 1270,
+     "fp": 180,
+     "fn": 113,
+     "n": 4100,
+     "f1": 0.8965760677726792,
+     "precision": 0.8758620689655172,
+     "recall": 0.918293564714389,
+     "accuracy": 0.9285365853658537,
+     "invalid": 43,
+     "missing": 0,
+     "quote_verbatim": {
+      "n_quotes": 3991,
+      "verbatim": 3770,
+      "rate": 0.9446254071661238
+     },
+     "file": "/workspace/participant/halo-assay-investigator/assay_lab/scale1/preds/base/preds_base_direct.jsonl",
+     "f1_lo": 0.8546,
+     "f1_hi": 0.927,
+     "n_resamples": 10000,
+     "mean_new_tokens": 7947.8,
+     "n_with_tokens": 4100
+    },
+    "keyword": {
+     "tp": 729,
+     "fp": 474,
+     "fn": 654,
+     "n": 4100,
+     "f1": 0.5638051044083526,
+     "precision": 0.6059850374064838,
+     "recall": 0.527114967462039,
+     "accuracy": 0.7248780487804878,
+     "invalid": 0,
+     "missing": 0,
+     "quote_verbatim": {
+      "n_quotes": 0,
+      "verbatim": 0,
+      "rate": null
+     },
+     "file": "/workspace/participant/halo-assay-investigator/assay_lab/scale1/preds/keyword/preds_keyword.jsonl",
+     "f1_lo": 0.4863,
+     "f1_hi": 0.637,
+     "n_resamples": 10000,
+     "mean_new_tokens": null,
+     "n_with_tokens": 0
+    }
+   },
+   "pairs": {
+    "r3_extract - base_on_extract": {
+     "f1": {
+      "point": 0.069,
+      "lo": 0.047,
+      "hi": 0.0986,
+      "share_A_gt_B": 1.0,
+      "n_resamples": 10000
+     },
+     "accuracy": {
+      "point": 0.0459,
+      "lo": 0.0312,
+      "hi": 0.0651,
+      "share_A_gt_B": 1.0,
+      "n_resamples": 10000
+     }
+    },
+    "r3_direct - base_on_direct": {
+     "f1": {
+      "point": -0.0067,
+      "lo": -0.0251,
+      "hi": 0.0139,
+      "share_A_gt_B": 0.2436,
+      "n_resamples": 10000
+     },
+     "accuracy": {
+      "point": -0.0015,
+      "lo": -0.0146,
+      "hi": 0.0132,
+      "share_A_gt_B": 0.3991,
+      "n_resamples": 10000
+     }
+    },
+    "r3_extract - base_on_direct": {
+     "f1": {
+      "point": 0.0247,
+      "lo": -0.0035,
+      "hi": 0.0558,
+      "share_A_gt_B": 0.9567,
+      "n_resamples": 10000
+     },
+     "accuracy": {
+      "point": 0.0176,
+      "lo": -0.0027,
+      "hi": 0.0383,
+      "share_A_gt_B": 0.9537,
+      "n_resamples": 10000
+     }
+    },
+    "r3_extract - keyword": {
+     "f1": {
+      "point": 0.3575,
+      "lo": 0.273,
+      "hi": 0.4445,
+      "share_A_gt_B": 1.0,
+      "n_resamples": 10000
+     },
+     "accuracy": {
+      "point": 0.2212,
+      "lo": 0.1593,
+      "hi": 0.2794,
+      "share_A_gt_B": 1.0,
+      "n_resamples": 10000
+     }
+    },
+    "base_on_extract - keyword": {
+     "f1": {
+      "point": 0.2885,
+      "lo": 0.2086,
+      "hi": 0.3721,
+      "share_A_gt_B": 1.0,
+      "n_resamples": 10000
+     },
+     "accuracy": {
+      "point": 0.1754,
+      "lo": 0.1178,
+      "hi": 0.2299,
+      "share_A_gt_B": 1.0,
+      "n_resamples": 10000
+     }
+    }
+   },
+   "B": 10000,
+   "label_source": {
+    "baseten": 1029,
+    "nebius": 3071
+   }
+  },
+  "main_baseten": {
+   "reference": "main_baseten",
+   "n_scored": 704,
+   "n_papers": 362,
+   "n_out_of_scope": 118,
+   "arms": {
+    "r3_extract": {
+     "tp": 101,
+     "fp": 14,
+     "fn": 17,
+     "n": 704,
+     "f1": 0.8669527896995708,
+     "precision": 0.8782608695652174,
+     "recall": 0.8559322033898306,
+     "accuracy": 0.9559659090909091,
+     "invalid": 1,
+     "missing": 0,
+     "quote_verbatim": {
+      "n_quotes": 4819,
+      "verbatim": 4467,
+      "rate": 0.9269557999584976
+     },
+     "file": "/workspace/participant/halo-assay-investigator/assay_lab/scale1/preds/r3/preds_base_extract.jsonl"
+    },
+    "r3_direct": {
+     "tp": 90,
+     "fp": 22,
+     "fn": 28,
+     "n": 704,
+     "f1": 0.782608695652174,
+     "precision": 0.8035714285714286,
+     "recall": 0.7627118644067796,
+     "accuracy": 0.9289772727272727,
+     "invalid": 1,
+     "missing": 0,
+     "quote_verbatim": {
+      "n_quotes": 698,
+      "verbatim": 598,
+      "rate": 0.8567335243553008
+     },
+     "file": "/workspace/participant/halo-assay-investigator/assay_lab/scale1/preds/r3/preds_base_direct.jsonl"
+    },
+    "base_on_extract": {
+     "tp": 93,
+     "fp": 42,
+     "fn": 25,
+     "n": 704,
+     "f1": 0.7351778656126482,
+     "precision": 0.6888888888888889,
+     "recall": 0.788135593220339,
+     "accuracy": 0.9048295454545454,
+     "invalid": 19,
+     "missing": 0,
+     "quote_verbatim": {
+      "n_quotes": 4666,
+      "verbatim": 4393,
+      "rate": 0.9414916416630947
+     },
+     "file": "/workspace/participant/halo-assay-investigator/assay_lab/scale1/preds/base/preds_base_extract.jsonl"
+    },
+    "base_on_direct": {
+     "tp": 104,
+     "fp": 29,
+     "fn": 14,
+     "n": 704,
+     "f1": 0.8286852589641435,
+     "precision": 0.7819548872180451,
+     "recall": 0.8813559322033898,
+     "accuracy": 0.9389204545454546,
+     "invalid": 8,
+     "missing": 0,
+     "quote_verbatim": {
+      "n_quotes": 680,
+      "verbatim": 640,
+      "rate": 0.9411764705882353
+     },
+     "file": "/workspace/participant/halo-assay-investigator/assay_lab/scale1/preds/base/preds_base_direct.jsonl"
+    },
+    "keyword": {
+     "tp": 50,
+     "fp": 95,
+     "fn": 68,
+     "n": 704,
+     "f1": 0.38022813688212925,
+     "precision": 0.3448275862068966,
+     "recall": 0.423728813559322,
+     "accuracy": 0.7684659090909091,
+     "invalid": 0,
+     "missing": 0,
+     "quote_verbatim": {
+      "n_quotes": 0,
+      "verbatim": 0,
+      "rate": null
+     },
+     "file": "/workspace/participant/halo-assay-investigator/assay_lab/scale1/preds/keyword/preds_keyword.jsonl"
+    }
+   },
+   "pairs": {
+    "r3_extract - base_on_extract": {
+     "f1": {
+      "point": 0.1318,
+      "lo": 0.073,
+      "hi": 0.1982,
+      "share_A_gt_B": 1.0,
+      "n_resamples": 2000
+     },
+     "accuracy": {
+      "point": 0.0511,
+      "lo": 0.0297,
+      "hi": 0.0747,
+      "share_A_gt_B": 1.0,
+      "n_resamples": 2000
+     }
+    },
+    "r3_direct - base_on_direct": {
+     "f1": {
+      "point": -0.0461,
+      "lo": -0.1133,
+      "hi": 0.0175,
+      "share_A_gt_B": 0.073,
+      "n_resamples": 2000
+     },
+     "accuracy": {
+      "point": -0.0099,
+      "lo": -0.032,
+      "hi": 0.0118,
+      "share_A_gt_B": 0.1505,
+      "n_resamples": 2000
+     }
+    },
+    "r3_extract - base_on_direct": {
+     "f1": {
+      "point": 0.0383,
+      "lo": -0.0178,
+      "hi": 0.0921,
+      "share_A_gt_B": 0.914,
+      "n_resamples": 2000
+     },
+     "accuracy": {
+      "point": 0.017,
+      "lo": -0.0014,
+      "hi": 0.035,
+      "share_A_gt_B": 0.9635,
+      "n_resamples": 2000
+     }
+    },
+    "r3_extract - keyword": {
+     "f1": {
+      "point": 0.4867,
+      "lo": 0.3764,
+      "hi": 0.6022,
+      "share_A_gt_B": 1.0,
+      "n_resamples": 2000
+     },
+     "accuracy": {
+      "point": 0.1875,
+      "lo": 0.1427,
+      "hi": 0.2341,
+      "share_A_gt_B": 1.0,
+      "n_resamples": 2000
+     }
+    },
+    "base_on_extract - keyword": {
+     "f1": {
+      "point": 0.3549,
+      "lo": 0.2536,
+      "hi": 0.4685,
+      "share_A_gt_B": 1.0,
+      "n_resamples": 2000
+     },
+     "accuracy": {
+      "point": 0.1364,
+      "lo": 0.0932,
+      "hi": 0.1834,
+      "share_A_gt_B": 1.0,
+      "n_resamples": 2000
+     }
+    }
+   },
+   "B": 2000,
+   "label_source": {
+    "baseten": 704,
+    "nebius": 0
+   }
+  },
+  "main_nebius": {
+   "reference": "main_nebius",
+   "n_scored": 1504,
+   "n_papers": 458,
+   "n_out_of_scope": 279,
+   "arms": {
+    "r3_extract": {
+     "tp": 236,
+     "fp": 19,
+     "fn": 43,
+     "n": 1504,
+     "f1": 0.8838951310861424,
+     "precision": 0.9254901960784314,
+     "recall": 0.8458781362007168,
+     "accuracy": 0.9587765957446809,
+     "invalid": 2,
+     "missing": 0,
+     "quote_verbatim": {
+      "n_quotes": 10299,
+      "verbatim": 9615,
+      "rate": 0.9335857850276726
+     },
+     "file": "/workspace/participant/halo-assay-investigator/assay_lab/scale1/preds/r3/preds_base_extract.jsonl"
+    },
+    "r3_direct": {
+     "tp": 231,
+     "fp": 46,
+     "fn": 48,
+     "n": 1504,
+     "f1": 0.8309352517985612,
+     "precision": 0.8339350180505415,
+     "recall": 0.8279569892473119,
+     "accuracy": 0.9375,
+     "invalid": 0,
+     "missing": 0,
+     "quote_verbatim": {
+      "n_quotes": 1494,
+      "verbatim": 1311,
+      "rate": 0.8775100401606426
+     },
+     "file": "/workspace/participant/halo-assay-investigator/assay_lab/scale1/preds/r3/preds_base_direct.jsonl"
+    },
+    "base_on_extract": {
+     "tp": 234,
+     "fp": 61,
+     "fn": 45,
+     "n": 1504,
+     "f1": 0.8153310104529616,
+     "precision": 0.7932203389830509,
+     "recall": 0.8387096774193549,
+     "accuracy": 0.9295212765957447,
+     "invalid": 43,
+     "missing": 0,
+     "quote_verbatim": {
+      "n_quotes": 9925,
+      "verbatim": 9386,
+      "rate": 0.9456926952141058
+     },
+     "file": "/workspace/participant/halo-assay-investigator/assay_lab/scale1/preds/base/preds_base_extract.jsonl"
+    },
+    "base_on_direct": {
+     "tp": 257,
+     "fp": 60,
+     "fn": 22,
+     "n": 1504,
+     "f1": 0.8624161073825504,
+     "precision": 0.8107255520504731,
+     "recall": 0.921146953405018,
+     "accuracy": 0.9454787234042553,
+     "invalid": 15,
+     "missing": 0,
+     "quote_verbatim": {
+      "n_quotes": 1463,
+      "verbatim": 1403,
+      "rate": 0.9589883800410116
+     },
+     "file": "/workspace/participant/halo-assay-investigator/assay_lab/scale1/preds/base/preds_base_direct.jsonl"
+    },
+    "keyword": {
+     "tp": 94,
+     "fp": 146,
+     "fn": 185,
+     "n": 1504,
+     "f1": 0.3622350674373796,
+     "precision": 0.39166666666666666,
+     "recall": 0.33691756272401435,
+     "accuracy": 0.7799202127659575,
+     "invalid": 0,
+     "missing": 0,
+     "quote_verbatim": {
+      "n_quotes": 0,
+      "verbatim": 0,
+      "rate": null
+     },
+     "file": "/workspace/participant/halo-assay-investigator/assay_lab/scale1/preds/keyword/preds_keyword.jsonl"
+    }
+   },
+   "pairs": {
+    "r3_extract - base_on_extract": {
+     "f1": {
+      "point": 0.0686,
+      "lo": 0.0341,
+      "hi": 0.115,
+      "share_A_gt_B": 1.0,
+      "n_resamples": 2000
+     },
+     "accuracy": {
+      "point": 0.0293,
+      "lo": 0.0164,
+      "hi": 0.0439,
+      "share_A_gt_B": 1.0,
+      "n_resamples": 2000
+     }
+    },
+    "r3_direct - base_on_direct": {
+     "f1": {
+      "point": -0.0315,
+      "lo": -0.0773,
+      "hi": 0.0137,
+      "share_A_gt_B": 0.095,
+      "n_resamples": 2000
+     },
+     "accuracy": {
+      "point": -0.008,
+      "lo": -0.026,
+      "hi": 0.0096,
+      "share_A_gt_B": 0.1895,
+      "n_resamples": 2000
+     }
+    },
+    "r3_extract - base_on_direct": {
+     "f1": {
+      "point": 0.0215,
+      "lo": -0.0315,
+      "hi": 0.0758,
+      "share_A_gt_B": 0.7915,
+      "n_resamples": 2000
+     },
+     "accuracy": {
+      "point": 0.0133,
+      "lo": -0.0055,
+      "hi": 0.0325,
+      "share_A_gt_B": 0.9055,
+      "n_resamples": 2000
+     }
+    },
+    "r3_extract - keyword": {
+     "f1": {
+      "point": 0.5217,
+      "lo": 0.3685,
+      "hi": 0.6688,
+      "share_A_gt_B": 1.0,
+      "n_resamples": 2000
+     },
+     "accuracy": {
+      "point": 0.1789,
+      "lo": 0.1175,
+      "hi": 0.2433,
+      "share_A_gt_B": 1.0,
+      "n_resamples": 2000
+     }
+    },
+    "base_on_extract - keyword": {
+     "f1": {
+      "point": 0.4531,
+      "lo": 0.2918,
+      "hi": 0.6082,
+      "share_A_gt_B": 1.0,
+      "n_resamples": 2000
+     },
+     "accuracy": {
+      "point": 0.1496,
+      "lo": 0.089,
+      "hi": 0.2151,
+      "share_A_gt_B": 1.0,
+      "n_resamples": 2000
+     }
+    }
+   },
+   "B": 2000,
+   "label_source": {
+    "baseten": 0,
+    "nebius": 1504
+   }
+  },
+  "all_baseten": {
+   "reference": "all_baseten",
+   "n_scored": 1029,
+   "n_papers": 501,
+   "n_out_of_scope": 374,
+   "arms": {
+    "r3_extract": {
+     "tp": 354,
+     "fp": 24,
+     "fn": 20,
+     "n": 1029,
+     "f1": 0.9414893617021277,
+     "precision": 0.9365079365079365,
+     "recall": 0.946524064171123,
+     "accuracy": 0.9572400388726919,
+     "invalid": 2,
+     "missing": 0,
+     "quote_verbatim": {
+      "n_quotes": 6869,
+      "verbatim": 6366,
+      "rate": 0.9267724559615664
+     },
+     "file": "/workspace/participant/halo-assay-investigator/assay_lab/scale1/preds/r3/preds_base_extract.jsonl"
+    },
+    "r3_direct": {
+     "tp": 335,
+     "fp": 30,
+     "fn": 39,
+     "n": 1029,
+     "f1": 0.9066305818673883,
+     "precision": 0.9178082191780822,
+     "recall": 0.8957219251336899,
+     "accuracy": 0.9329446064139941,
+     "invalid": 1,
+     "missing": 0,
+     "quote_verbatim": {
+      "n_quotes": 1023,
+      "verbatim": 896,
+      "rate": 0.8758553274682307
+     },
+     "file": "/workspace/participant/halo-assay-investigator/assay_lab/scale1/preds/r3/preds_base_direct.jsonl"
+    },
+    "base_on_extract": {
+     "tp": 323,
+     "fp": 51,
+     "fn": 51,
+     "n": 1029,
+     "f1": 0.8636363636363636,
+     "precision": 0.8636363636363636,
+     "recall": 0.8636363636363636,
+     "accuracy": 0.9008746355685131,
+     "invalid": 36,
+     "missing": 0,
+     "quote_verbatim": {
+      "n_quotes": 6653,
+      "verbatim": 6276,
+      "rate": 0.9433338343604389
+     },
+     "file": "/workspace/participant/halo-assay-investigator/assay_lab/scale1/preds/base/preds_base_extract.jsonl"
+    },
+    "base_on_direct": {
+     "tp": 351,
+     "fp": 39,
+     "fn": 23,
+     "n": 1029,
+     "f1": 0.918848167539267,
+     "precision": 0.9,
+     "recall": 0.9385026737967914,
+     "accuracy": 0.9397473275024295,
+     "invalid": 14,
+     "missing": 0,
+     "quote_verbatim": {
+      "n_quotes": 999,
+      "verbatim": 950,
+      "rate": 0.950950950950951
+     },
+     "file": "/workspace/participant/halo-assay-investigator/assay_lab/scale1/preds/base/preds_base_direct.jsonl"
+    },
+    "keyword": {
+     "tp": 200,
+     "fp": 118,
+     "fn": 174,
+     "n": 1029,
+     "f1": 0.5780346820809249,
+     "precision": 0.6289308176100629,
+     "recall": 0.5347593582887701,
+     "accuracy": 0.7162293488824101,
+     "invalid": 0,
+     "missing": 0,
+     "quote_verbatim": {
+      "n_quotes": 0,
+      "verbatim": 0,
+      "rate": null
+     },
+     "file": "/workspace/participant/halo-assay-investigator/assay_lab/scale1/preds/keyword/preds_keyword.jsonl"
+    }
+   },
+   "pairs": {
+    "r3_extract - base_on_extract": {
+     "f1": {
+      "point": 0.0779,
+      "lo": 0.0519,
+      "hi": 0.1055,
+      "share_A_gt_B": 1.0,
+      "n_resamples": 2000
+     },
+     "accuracy": {
+      "point": 0.0564,
+      "lo": 0.0382,
+      "hi": 0.076,
+      "share_A_gt_B": 1.0,
+      "n_resamples": 2000
+     }
+    },
+    "r3_direct - base_on_direct": {
+     "f1": {
+      "point": -0.0122,
+      "lo": -0.0373,
+      "hi": 0.0127,
+      "share_A_gt_B": 0.1585,
+      "n_resamples": 2000
+     },
+     "accuracy": {
+      "point": -0.0068,
+      "lo": -0.0248,
+      "hi": 0.0112,
+      "share_A_gt_B": 0.2095,
+      "n_resamples": 2000
+     }
+    },
+    "r3_extract - base_on_direct": {
+     "f1": {
+      "point": 0.0226,
+      "lo": 0.0002,
+      "hi": 0.0453,
+      "share_A_gt_B": 0.976,
+      "n_resamples": 2000
+     },
+     "accuracy": {
+      "point": 0.0175,
+      "lo": 0.001,
+      "hi": 0.0339,
+      "share_A_gt_B": 0.98,
+      "n_resamples": 2000
+     }
+    },
+    "r3_extract - keyword": {
+     "f1": {
+      "point": 0.3635,
+      "lo": 0.304,
+      "hi": 0.4257,
+      "share_A_gt_B": 1.0,
+      "n_resamples": 2000
+     },
+     "accuracy": {
+      "point": 0.241,
+      "lo": 0.2033,
+      "hi": 0.28,
+      "share_A_gt_B": 1.0,
+      "n_resamples": 2000
+     }
+    },
+    "base_on_extract - keyword": {
+     "f1": {
+      "point": 0.2856,
+      "lo": 0.227,
+      "hi": 0.3451,
+      "share_A_gt_B": 1.0,
+      "n_resamples": 2000
+     },
+     "accuracy": {
+      "point": 0.1846,
+      "lo": 0.1465,
+      "hi": 0.2237,
+      "share_A_gt_B": 1.0,
+      "n_resamples": 2000
+     }
+    }
+   },
+   "B": 2000,
+   "label_source": {
+    "baseten": 1029,
+    "nebius": 0
+   }
+  },
+  "all_nebius": {
+   "reference": "all_nebius",
+   "n_scored": 3071,
+   "n_papers": 712,
+   "n_out_of_scope": 1009,
+   "arms": {
+    "r3_extract": {
+     "tp": 940,
+     "fp": 108,
+     "fn": 69,
+     "n": 3071,
+     "f1": 0.9139523578026252,
+     "precision": 0.8969465648854962,
+     "recall": 0.931615460852329,
+     "accuracy": 0.9423640507977857,
+     "invalid": 4,
+     "missing": 0,
+     "quote_verbatim": {
+      "n_quotes": 20385,
+      "verbatim": 18757,
+      "rate": 0.9201373558989453
+     },
+     "file": "/workspace/participant/halo-assay-investigator/assay_lab/scale1/preds/r3/preds_base_extract.jsonl"
+    },
+    "r3_direct": {
+     "tp": 873,
+     "fp": 94,
+     "fn": 136,
+     "n": 3071,
+     "f1": 0.8836032388663968,
+     "precision": 0.9027921406411582,
+     "recall": 0.865213082259663,
+     "accuracy": 0.9251058287202866,
+     "invalid": 1,
+     "missing": 0,
+     "quote_verbatim": {
+      "n_quotes": 3056,
+      "verbatim": 2649,
+      "rate": 0.8668193717277487
+     },
+     "file": "/workspace/participant/halo-assay-investigator/assay_lab/scale1/preds/r3/preds_base_direct.jsonl"
+    },
+    "base_on_extract": {
+     "tp": 857,
+     "fp": 155,
+     "fn": 152,
+     "n": 3071,
+     "f1": 0.8480950024740228,
+     "precision": 0.8468379446640316,
+     "recall": 0.8493557978196233,
+     "accuracy": 0.9000325626831651,
+     "invalid": 89,
+     "missing": 0,
+     "quote_verbatim": {
+      "n_quotes": 19769,
+      "verbatim": 18581,
+      "rate": 0.9399059132985988
+     },
+     "file": "/workspace/participant/halo-assay-investigator/assay_lab/scale1/preds/base/preds_base_extract.jsonl"
+    },
+    "base_on_direct": {
+     "tp": 919,
+     "fp": 141,
+     "fn": 90,
+     "n": 3071,
+     "f1": 0.88835186080232,
+     "precision": 0.8669811320754717,
+     "recall": 0.910802775024777,
+     "accuracy": 0.9247802018886356,
+     "invalid": 29,
+     "missing": 0,
+     "quote_verbatim": {
+      "n_quotes": 2992,
+      "verbatim": 2820,
+      "rate": 0.9425133689839572
+     },
+     "file": "/workspace/participant/halo-assay-investigator/assay_lab/scale1/preds/base/preds_base_direct.jsonl"
+    },
+    "keyword": {
+     "tp": 529,
+     "fp": 356,
+     "fn": 480,
+     "n": 3071,
+     "f1": 0.5586061246040127,
+     "precision": 0.5977401129943503,
+     "recall": 0.5242814667988107,
+     "accuracy": 0.7277759687398242,
+     "invalid": 0,
+     "missing": 0,
+     "quote_verbatim": {
+      "n_quotes": 0,
+      "verbatim": 0,
+      "rate": null
+     },
+     "file": "/workspace/participant/halo-assay-investigator/assay_lab/scale1/preds/keyword/preds_keyword.jsonl"
+    }
+   },
+   "pairs": {
+    "r3_extract - base_on_extract": {
+     "f1": {
+      "point": 0.0659,
+      "lo": 0.0394,
+      "hi": 0.1048,
+      "share_A_gt_B": 1.0,
+      "n_resamples": 2000
+     },
+     "accuracy": {
+      "point": 0.0423,
+      "lo": 0.0251,
+      "hi": 0.0658,
+      "share_A_gt_B": 1.0,
+      "n_resamples": 2000
+     }
+    },
+    "r3_direct - base_on_direct": {
+     "f1": {
+      "point": -0.0047,
+      "lo": -0.0291,
+      "hi": 0.0231,
+      "share_A_gt_B": 0.3305,
+      "n_resamples": 2000
+     },
+     "accuracy": {
+      "point": 0.0003,
+      "lo": -0.0166,
+      "hi": 0.0199,
+      "share_A_gt_B": 0.471,
+      "n_resamples": 2000
+     }
+    },
+    "r3_extract - base_on_direct": {
+     "f1": {
+      "point": 0.0256,
+      "lo": -0.0089,
+      "hi": 0.062,
+      "share_A_gt_B": 0.9275,
+      "n_resamples": 2000
+     },
+     "accuracy": {
+      "point": 0.0176,
+      "lo": -0.0063,
+      "hi": 0.0411,
+      "share_A_gt_B": 0.9245,
+      "n_resamples": 2000
+     }
+    },
+    "r3_extract - keyword": {
+     "f1": {
+      "point": 0.3553,
+      "lo": 0.2472,
+      "hi": 0.4607,
+      "share_A_gt_B": 1.0,
+      "n_resamples": 2000
+     },
+     "accuracy": {
+      "point": 0.2146,
+      "lo": 0.1343,
+      "hi": 0.288,
+      "share_A_gt_B": 1.0,
+      "n_resamples": 2000
+     }
+    },
+    "base_on_extract - keyword": {
+     "f1": {
+      "point": 0.2895,
+      "lo": 0.1876,
+      "hi": 0.3928,
+      "share_A_gt_B": 1.0,
+      "n_resamples": 2000
+     },
+     "accuracy": {
+      "point": 0.1723,
+      "lo": 0.0988,
+      "hi": 0.2431,
+      "share_A_gt_B": 1.0,
+      "n_resamples": 2000
+     }
+    }
+   },
+   "B": 2000,
+   "label_source": {
+    "baseten": 0,
+    "nebius": 3071
+   }
+  },
+  "open": {
+   "reference": "open",
+   "n_scored": 2543,
+   "n_papers": 570,
+   "n_out_of_scope": 869,
+   "arms": {
+    "r3_extract": {
+     "tp": 806,
+     "fp": 43,
+     "fn": 63,
+     "n": 2543,
+     "f1": 0.9383003492433062,
+     "precision": 0.9493521790341578,
+     "recall": 0.9275028768699655,
+     "accuracy": 0.9583169484860401,
+     "invalid": 4,
+     "missing": 0,
+     "quote_verbatim": {
+      "n_quotes": 16947,
+      "verbatim": 15521,
+      "rate": 0.9158553136248303
+     },
+     "file": "/workspace/participant/halo-assay-investigator/assay_lab/scale1/preds/r3/preds_base_extract.jsonl"
+    },
+    "r3_direct": {
+     "tp": 739,
+     "fp": 64,
+     "fn": 130,
+     "n": 2543,
+     "f1": 0.8839712918660287,
+     "precision": 0.9202988792029888,
+     "recall": 0.8504027617951668,
+     "accuracy": 0.9237121510027526,
+     "invalid": 2,
+     "missing": 0,
+     "quote_verbatim": {
+      "n_quotes": 2533,
+      "verbatim": 2144,
+      "rate": 0.8464271614686143
+     },
+     "file": "/workspace/participant/halo-assay-investigator/assay_lab/scale1/preds/r3/preds_base_direct.jsonl"
+    },
+    "base_on_extract": {
+     "tp": 724,
+     "fp": 103,
+     "fn": 145,
+     "n": 2543,
+     "f1": 0.8537735849056604,
+     "precision": 0.875453446191052,
+     "recall": 0.8331415420023015,
+     "accuracy": 0.9024773889107354,
+     "invalid": 86,
+     "missing": 0,
+     "quote_verbatim": {
+      "n_quotes": 16429,
+      "verbatim": 15429,
+      "rate": 0.9391320226428875
+     },
+     "file": "/workspace/participant/halo-assay-investigator/assay_lab/scale1/preds/base/preds_base_extract.jsonl"
+    },
+    "base_on_direct": {
+     "tp": 783,
+     "fp": 87,
+     "fn": 86,
+     "n": 2543,
+     "f1": 0.9005175388154112,
+     "precision": 0.9,
+     "recall": 0.9010356731875719,
+     "accuracy": 0.9319701140385371,
+     "invalid": 30,
+     "missing": 0,
+     "quote_verbatim": {
+      "n_quotes": 2473,
+      "verbatim": 2309,
+      "rate": 0.933683784876668
+     },
+     "file": "/workspace/participant/halo-assay-investigator/assay_lab/scale1/preds/base/preds_base_direct.jsonl"
+    },
+    "keyword": {
+     "tp": 463,
+     "fp": 311,
+     "fn": 406,
+     "n": 2543,
+     "f1": 0.563603164942179,
+     "precision": 0.5981912144702842,
+     "recall": 0.5327963176064442,
+     "accuracy": 0.7180495477782147,
+     "invalid": 0,
+     "missing": 0,
+     "quote_verbatim": {
+      "n_quotes": 0,
+      "verbatim": 0,
+      "rate": null
+     },
+     "file": "/workspace/participant/halo-assay-investigator/assay_lab/scale1/preds/keyword/preds_keyword.jsonl"
+    }
+   },
+   "pairs": {
+    "r3_extract - base_on_extract": {
+     "f1": {
+      "point": 0.0845,
+      "lo": 0.0523,
+      "hi": 0.1286,
+      "share_A_gt_B": 1.0,
+      "n_resamples": 2000
+     },
+     "accuracy": {
+      "point": 0.0558,
+      "lo": 0.0351,
+      "hi": 0.083,
+      "share_A_gt_B": 1.0,
+      "n_resamples": 2000
+     }
+    },
+    "r3_direct - base_on_direct": {
+     "f1": {
+      "point": -0.0165,
+      "lo": -0.037,
+      "hi": 0.0059,
+      "share_A_gt_B": 0.0735,
+      "n_resamples": 2000
+     },
+     "accuracy": {
+      "point": -0.0083,
+      "lo": -0.0224,
+      "hi": 0.0057,
+      "share_A_gt_B": 0.1265,
+      "n_resamples": 2000
+     }
+    },
+    "r3_extract - base_on_direct": {
+     "f1": {
+      "point": 0.0378,
+      "lo": 0.0087,
+      "hi": 0.0784,
+      "share_A_gt_B": 0.996,
+      "n_resamples": 2000
+     },
+     "accuracy": {
+      "point": 0.0263,
+      "lo": 0.0075,
+      "hi": 0.0513,
+      "share_A_gt_B": 0.9985,
+      "n_resamples": 2000
+     }
+    },
+    "r3_extract - keyword": {
+     "f1": {
+      "point": 0.3747,
+      "lo": 0.288,
+      "hi": 0.4679,
+      "share_A_gt_B": 1.0,
+      "n_resamples": 2000
+     },
+     "accuracy": {
+      "point": 0.2403,
+      "lo": 0.1927,
+      "hi": 0.2927,
+      "share_A_gt_B": 1.0,
+      "n_resamples": 2000
+     }
+    },
+    "base_on_extract - keyword": {
+     "f1": {
+      "point": 0.2902,
+      "lo": 0.21,
+      "hi": 0.3763,
+      "share_A_gt_B": 1.0,
+      "n_resamples": 2000
+     },
+     "accuracy": {
+      "point": 0.1844,
+      "lo": 0.1393,
+      "hi": 0.2331,
+      "share_A_gt_B": 1.0,
+      "n_resamples": 2000
+     }
+    }
+   },
+   "B": 2000,
+   "label_source": {
+    "baseten": 630,
+    "nebius": 1913
+   }
+  },
+  "nc": {
+   "reference": "nc",
+   "n_scored": 1557,
+   "n_papers": 249,
+   "n_out_of_scope": 514,
+   "arms": {
+    "r3_extract": {
+     "tp": 488,
+     "fp": 89,
+     "fn": 26,
+     "n": 1557,
+     "f1": 0.8945921173235564,
+     "precision": 0.8457538994800693,
+     "recall": 0.9494163424124513,
+     "accuracy": 0.9261400128452152,
+     "invalid": 2,
+     "missing": 0,
+     "quote_verbatim": {
+      "n_quotes": 10307,
+      "verbatim": 9602,
+      "rate": 0.9315998835742699
+     },
+     "file": "/workspace/participant/halo-assay-investigator/assay_lab/scale1/preds/r3/preds_base_extract.jsonl"
+    },
+    "r3_direct": {
+     "tp": 469,
+     "fp": 60,
+     "fn": 45,
+     "n": 1557,
+     "f1": 0.8993288590604027,
+     "precision": 0.8865784499054821,
+     "recall": 0.9124513618677043,
+     "accuracy": 0.9325626204238922,
+     "invalid": 0,
+     "missing": 0,
+     "quote_verbatim": {
+      "n_quotes": 1546,
+      "verbatim": 1401,
+      "rate": 0.9062095730918499
+     },
+     "file": "/workspace/participant/halo-assay-investigator/assay_lab/scale1/preds/r3/preds_base_direct.jsonl"
+    },
+    "base_on_extract": {
+     "tp": 456,
+     "fp": 103,
+     "fn": 58,
+     "n": 1557,
+     "f1": 0.8499534016775396,
+     "precision": 0.815742397137746,
+     "recall": 0.8871595330739299,
+     "accuracy": 0.8965960179833012,
+     "invalid": 39,
+     "missing": 0,
+     "quote_verbatim": {
+      "n_quotes": 9993,
+      "verbatim": 9428,
+      "rate": 0.9434604222956069
+     },
+     "file": "/workspace/participant/halo-assay-investigator/assay_lab/scale1/preds/base/preds_base_extract.jsonl"
+    },
+    "base_on_direct": {
+     "tp": 487,
+     "fp": 93,
+     "fn": 27,
+     "n": 1557,
+     "f1": 0.8903107861060329,
+     "precision": 0.8396551724137931,
+     "recall": 0.9474708171206225,
+     "accuracy": 0.9229287090558767,
+     "invalid": 13,
+     "missing": 0,
+     "quote_verbatim": {
+      "n_quotes": 1518,
+      "verbatim": 1461,
+      "rate": 0.9624505928853755
+     },
+     "file": "/workspace/participant/halo-assay-investigator/assay_lab/scale1/preds/base/preds_base_direct.jsonl"
+    },
+    "keyword": {
+     "tp": 266,
+     "fp": 163,
+     "fn": 248,
+     "n": 1557,
+     "f1": 0.5641569459172853,
+     "precision": 0.62004662004662,
+     "recall": 0.5175097276264592,
+     "accuracy": 0.7360308285163777,
+     "invalid": 0,
+     "missing": 0,
+     "quote_verbatim": {
+      "n_quotes": 0,
+      "verbatim": 0,
+      "rate": null
+     },
+     "file": "/workspace/participant/halo-assay-investigator/assay_lab/scale1/preds/keyword/preds_keyword.jsonl"
+    }
+   },
+   "pairs": {
+    "r3_extract - base_on_extract": {
+     "f1": {
+      "point": 0.0446,
+      "lo": 0.023,
+      "hi": 0.068,
+      "share_A_gt_B": 1.0,
+      "n_resamples": 2000
+     },
+     "accuracy": {
+      "point": 0.0295,
+      "lo": 0.0132,
+      "hi": 0.0473,
+      "share_A_gt_B": 1.0,
+      "n_resamples": 2000
+     }
+    },
+    "r3_direct - base_on_direct": {
+     "f1": {
+      "point": 0.009,
+      "lo": -0.0243,
+      "hi": 0.0458,
+      "share_A_gt_B": 0.658,
+      "n_resamples": 2000
+     },
+     "accuracy": {
+      "point": 0.0096,
+      "lo": -0.0154,
+      "hi": 0.038,
+      "share_A_gt_B": 0.7195,
+      "n_resamples": 2000
+     }
+    },
+    "r3_extract - base_on_direct": {
+     "f1": {
+      "point": 0.0043,
+      "lo": -0.0387,
+      "hi": 0.0474,
+      "share_A_gt_B": 0.611,
+      "n_resamples": 2000
+     },
+     "accuracy": {
+      "point": 0.0032,
+      "lo": -0.0358,
+      "hi": 0.0335,
+      "share_A_gt_B": 0.601,
+      "n_resamples": 2000
+     }
+    },
+    "r3_extract - keyword": {
+     "f1": {
+      "point": 0.3304,
+      "lo": 0.1603,
+      "hi": 0.4929,
+      "share_A_gt_B": 1.0,
+      "n_resamples": 2000
+     },
+     "accuracy": {
+      "point": 0.1901,
+      "lo": 0.057,
+      "hi": 0.3198,
+      "share_A_gt_B": 0.9965,
+      "n_resamples": 2000
+     }
+    },
+    "base_on_extract - keyword": {
+     "f1": {
+      "point": 0.2858,
+      "lo": 0.1209,
+      "hi": 0.4434,
+      "share_A_gt_B": 0.9995,
+      "n_resamples": 2000
+     },
+     "accuracy": {
+      "point": 0.1606,
+      "lo": 0.0365,
+      "hi": 0.2817,
+      "share_A_gt_B": 0.9945,
+      "n_resamples": 2000
+     }
+    }
+   },
+   "B": 2000,
+   "label_source": {
+    "baseten": 399,
+    "nebius": 1158
+   }
+  },
+  "main_cap8": {
+   "reference": "main_cap8",
+   "n_scored": 1690,
+   "n_papers": 551,
+   "n_out_of_scope": 277,
+   "arms": {
+    "r3_extract": {
+     "tp": 234,
+     "fp": 32,
+     "fn": 43,
+     "n": 1690,
+     "f1": 0.861878453038674,
+     "precision": 0.8796992481203008,
+     "recall": 0.8447653429602888,
+     "accuracy": 0.9556213017751479,
+     "invalid": 3,
+     "missing": 0,
+     "quote_verbatim": {
+      "n_quotes": 11591,
+      "verbatim": 10743,
+      "rate": 0.9268397894918471
+     },
+     "file": "/workspace/participant/halo-assay-investigator/assay_lab/scale1/preds/r3/preds_base_extract.jsonl"
+    },
+    "r3_direct": {
+     "tp": 224,
+     "fp": 55,
+     "fn": 53,
+     "n": 1690,
+     "f1": 0.8057553956834532,
+     "precision": 0.8028673835125448,
+     "recall": 0.8086642599277978,
+     "accuracy": 0.936094674556213,
+     "invalid": 1,
+     "missing": 0,
+     "quote_verbatim": {
+      "n_quotes": 1678,
+      "verbatim": 1471,
+      "rate": 0.8766388557806913
+     },
+     "file": "/workspace/participant/halo-assay-investigator/assay_lab/scale1/preds/r3/preds_base_direct.jsonl"
+    },
+    "base_on_extract": {
+     "tp": 229,
+     "fp": 95,
+     "fn": 48,
+     "n": 1690,
+     "f1": 0.762063227953411,
+     "precision": 0.7067901234567902,
+     "recall": 0.8267148014440433,
+     "accuracy": 0.9153846153846154,
+     "invalid": 51,
+     "missing": 0,
+     "quote_verbatim": {
+      "n_quotes": 11169,
+      "verbatim": 10530,
+      "rate": 0.9427880741337631
+     },
+     "file": "/workspace/participant/halo-assay-investigator/assay_lab/scale1/preds/base/preds_base_extract.jsonl"
+    },
+    "base_on_direct": {
+     "tp": 252,
+     "fp": 73,
+     "fn": 25,
+     "n": 1690,
+     "f1": 0.8372093023255814,
+     "precision": 0.7753846153846153,
+     "recall": 0.9097472924187726,
+     "accuracy": 0.9420118343195266,
+     "invalid": 14,
+     "missing": 0,
+     "quote_verbatim": {
+      "n_quotes": 1642,
+      "verbatim": 1564,
+      "rate": 0.9524969549330086
+     },
+     "file": "/workspace/participant/halo-assay-investigator/assay_lab/scale1/preds/base/preds_base_direct.jsonl"
+    },
+    "keyword": {
+     "tp": 118,
+     "fp": 214,
+     "fn": 159,
+     "n": 1690,
+     "f1": 0.38752052545155996,
+     "precision": 0.35542168674698793,
+     "recall": 0.4259927797833935,
+     "accuracy": 0.7792899408284024,
+     "invalid": 0,
+     "missing": 0,
+     "quote_verbatim": {
+      "n_quotes": 0,
+      "verbatim": 0,
+      "rate": null
+     },
+     "file": "/workspace/participant/halo-assay-investigator/assay_lab/scale1/preds/keyword/preds_keyword.jsonl"
+    }
+   },
+   "pairs": {
+    "r3_extract - base_on_extract": {
+     "f1": {
+      "point": 0.0998,
+      "lo": 0.0568,
+      "hi": 0.1431,
+      "share_A_gt_B": 1.0,
+      "n_resamples": 2000
+     },
+     "accuracy": {
+      "point": 0.0402,
+      "lo": 0.0261,
+      "hi": 0.0551,
+      "share_A_gt_B": 1.0,
+      "n_resamples": 2000
+     }
+    },
+    "r3_direct - base_on_direct": {
+     "f1": {
+      "point": -0.0315,
+      "lo": -0.0753,
+      "hi": 0.0123,
+      "share_A_gt_B": 0.076,
+      "n_resamples": 2000
+     },
+     "accuracy": {
+      "point": -0.0059,
+      "lo": -0.0212,
+      "hi": 0.0091,
+      "share_A_gt_B": 0.218,
+      "n_resamples": 2000
+     }
+    },
+    "r3_extract - base_on_direct": {
+     "f1": {
+      "point": 0.0247,
+      "lo": -0.016,
+      "hi": 0.0641,
+      "share_A_gt_B": 0.8875,
+      "n_resamples": 2000
+     },
+     "accuracy": {
+      "point": 0.0136,
+      "lo": 0.0,
+      "hi": 0.027,
+      "share_A_gt_B": 0.972,
+      "n_resamples": 2000
+     }
+    },
+    "r3_extract - keyword": {
+     "f1": {
+      "point": 0.4744,
+      "lo": 0.3898,
+      "hi": 0.5663,
+      "share_A_gt_B": 1.0,
+      "n_resamples": 2000
+     },
+     "accuracy": {
+      "point": 0.1763,
+      "lo": 0.1407,
+      "hi": 0.2145,
+      "share_A_gt_B": 1.0,
+      "n_resamples": 2000
+     }
+    },
+    "base_on_extract - keyword": {
+     "f1": {
+      "point": 0.3745,
+      "lo": 0.293,
+      "hi": 0.4652,
+      "share_A_gt_B": 1.0,
+      "n_resamples": 2000
+     },
+     "accuracy": {
+      "point": 0.1361,
+      "lo": 0.1017,
+      "hi": 0.174,
+      "share_A_gt_B": 1.0,
+      "n_resamples": 2000
+     }
+    }
+   },
+   "B": 2000,
+   "label_source": {
+    "baseten": 632,
+    "nebius": 1058
+   }
+  },
+  "all_cap8": {
+   "reference": "all_cap8",
+   "n_scored": 2837,
+   "n_papers": 819,
+   "n_out_of_scope": 956,
+   "arms": {
+    "r3_extract": {
+     "tp": 896,
+     "fp": 63,
+     "fn": 60,
+     "n": 2837,
+     "f1": 0.9357702349869451,
+     "precision": 0.9343065693430657,
+     "recall": 0.9372384937238494,
+     "accuracy": 0.9566443426154388,
+     "invalid": 4,
+     "missing": 0,
+     "quote_verbatim": {
+      "n_quotes": 18917,
+      "verbatim": 17506,
+      "rate": 0.925411005973463
+     },
+     "file": "/workspace/participant/halo-assay-investigator/assay_lab/scale1/preds/r3/preds_base_extract.jsonl"
+    },
+    "r3_direct": {
+     "tp": 850,
+     "fp": 87,
+     "fn": 106,
+     "n": 2837,
+     "f1": 0.8980454305335447,
+     "precision": 0.9071504802561366,
+     "recall": 0.8891213389121339,
+     "accuracy": 0.9319703912583716,
+     "invalid": 2,
+     "missing": 0,
+     "quote_verbatim": {
+      "n_quotes": 2821,
+      "verbatim": 2480,
+      "rate": 0.8791208791208791
+     },
+     "file": "/workspace/participant/halo-assay-investigator/assay_lab/scale1/preds/r3/preds_base_direct.jsonl"
+    },
+    "base_on_extract": {
+     "tp": 823,
+     "fp": 135,
+     "fn": 133,
+     "n": 2837,
+     "f1": 0.8599791013584117,
+     "precision": 0.8590814196242171,
+     "recall": 0.8608786610878661,
+     "accuracy": 0.9055340148043708,
+     "invalid": 101,
+     "missing": 0,
+     "quote_verbatim": {
+      "n_quotes": 18266,
+      "verbatim": 17218,
+      "rate": 0.9426256432716522
+     },
+     "file": "/workspace/participant/halo-assay-investigator/assay_lab/scale1/preds/base/preds_base_extract.jsonl"
+    },
+    "base_on_direct": {
+     "tp": 890,
+     "fp": 121,
+     "fn": 66,
+     "n": 2837,
+     "f1": 0.9049313675648195,
+     "precision": 0.8803165182987142,
+     "recall": 0.9309623430962343,
+     "accuracy": 0.9340853013746916,
+     "invalid": 29,
+     "missing": 0,
+     "quote_verbatim": {
+      "n_quotes": 2760,
+      "verbatim": 2631,
+      "rate": 0.9532608695652174
+     },
+     "file": "/workspace/participant/halo-assay-investigator/assay_lab/scale1/preds/base/preds_base_direct.jsonl"
+    },
+    "keyword": {
+     "tp": 536,
+     "fp": 332,
+     "fn": 420,
+     "n": 2837,
+     "f1": 0.5877192982456141,
+     "precision": 0.6175115207373272,
+     "recall": 0.5606694560669456,
+     "accuracy": 0.7349312654212196,
+     "invalid": 0,
+     "missing": 0,
+     "quote_verbatim": {
+      "n_quotes": 0,
+      "verbatim": 0,
+      "rate": null
+     },
+     "file": "/workspace/participant/halo-assay-investigator/assay_lab/scale1/preds/keyword/preds_keyword.jsonl"
+    }
+   },
+   "pairs": {
+    "r3_extract - base_on_extract": {
+     "f1": {
+      "point": 0.0758,
+      "lo": 0.0555,
+      "hi": 0.0969,
+      "share_A_gt_B": 1.0,
+      "n_resamples": 2000
+     },
+     "accuracy": {
+      "point": 0.0511,
+      "lo": 0.0381,
+      "hi": 0.0646,
+      "share_A_gt_B": 1.0,
+      "n_resamples": 2000
+     }
+    },
+    "r3_direct - base_on_direct": {
+     "f1": {
+      "point": -0.0069,
+      "lo": -0.0242,
+      "hi": 0.0103,
+      "share_A_gt_B": 0.209,
+      "n_resamples": 2000
+     },
+     "accuracy": {
+      "point": -0.0021,
+      "lo": -0.0138,
+      "hi": 0.0095,
+      "share_A_gt_B": 0.3365,
+      "n_resamples": 2000
+     }
+    },
+    "r3_extract - base_on_direct": {
+     "f1": {
+      "point": 0.0308,
+      "lo": 0.0141,
+      "hi": 0.0488,
+      "share_A_gt_B": 1.0,
+      "n_resamples": 2000
+     },
+     "accuracy": {
+      "point": 0.0226,
+      "lo": 0.0114,
+      "hi": 0.0346,
+      "share_A_gt_B": 1.0,
+      "n_resamples": 2000
+     }
+    },
+    "r3_extract - keyword": {
+     "f1": {
+      "point": 0.3481,
+      "lo": 0.3043,
+      "hi": 0.3949,
+      "share_A_gt_B": 1.0,
+      "n_resamples": 2000
+     },
+     "accuracy": {
+      "point": 0.2217,
+      "lo": 0.1937,
+      "hi": 0.2511,
+      "share_A_gt_B": 1.0,
+      "n_resamples": 2000
+     }
+    },
+    "base_on_extract - keyword": {
+     "f1": {
+      "point": 0.2723,
+      "lo": 0.2271,
+      "hi": 0.3174,
+      "share_A_gt_B": 1.0,
+      "n_resamples": 2000
+     },
+     "accuracy": {
+      "point": 0.1706,
+      "lo": 0.1416,
+      "hi": 0.2001,
+      "share_A_gt_B": 1.0,
+      "n_resamples": 2000
+     }
+    }
+   },
+   "B": 2000,
+   "label_source": {
+    "baseten": 879,
+    "nebius": 1958
+   }
+  }
+ }
+}

@@ -1,0 +1,53 @@
+# Methods reader, grpo_qwen3_8b (manifest form). Written by assay_lab/methods_train/configs/mkconfigs.py; nothing launched.
+# Base: submission/halo/examples/grpo/offline/ministral3/offline-grpo-ministral3-8b-gsm8k.yaml (sha256 5de6e14b01621b73...); keys changed: chat_template, dataset, drop_degenerate_groups, force_chat_template, kl_beta, learning_rate, lora_alpha, lora_r, lora_target_modules, max_completion_length, max_prompt_length, model_name_or_path, output_dir, report_to, seed, use_chunked_grpo_logprobs, use_liger_kernel, use_peft; removed: use_liger_kernel
+# start: merge the SFT adapter first (scripts/after_training/merge_peft_adapters.py --adapter_dir <final checkpoint> --output_dir <merged>); the fresh LoRA's disabled-adapter forward is then the SFT model, the KL anchor
+# max_prompt_length 8192 holds every SFT prompt (make_sft drops rows over 8,192 tokens), so no prompt is left-truncated
+model_name_or_path: TODO-hf-user/assay-lab-methods-qwen3-8b-sft
+dataset:
+- TODO-hf-user/assay-lab-methods-grpo@train
+test_size: 0.05
+loss_type: dapo
+initial_min_log_prob: -0.5
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+num_train_epochs: 1.0
+gradient_accumulation_steps: 8
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+learning_rate: 2.0e-05
+weight_decay: 0.01
+lr_scheduler_type: cosine
+warmup_steps: 10
+max_prompt_length: 8192
+max_completion_length: 1536
+output_dir: outputs/methods-grpo-qwen3-8b-s20261215
+save_steps: 100
+eval_strategy: steps
+eval_steps: 50
+save_total_limit: 2
+save_only_model: true
+logging_steps: 1
+logging_first_step: true
+report_to: none
+num_eval_examples: 10
+dataloader_num_workers: 2
+remove_unused_columns: false
+dataloader_drop_last: true
+use_peft: true
+chat_template: competition/assay_lab/envs/growth/chat.jinja
+force_chat_template: true
+kl_beta: 0.05
+drop_degenerate_groups: true
+use_chunked_grpo_logprobs: true
+lora_r: 16
+lora_alpha: 32
+lora_target_modules:
+- q_proj
+- k_proj
+- v_proj
+- o_proj
+- gate_proj
+- up_proj
+- down_proj
+seed: 20261215

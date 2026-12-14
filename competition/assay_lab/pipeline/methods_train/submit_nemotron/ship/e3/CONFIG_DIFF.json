@@ -1,0 +1,93 @@
+{
+ "r3_recipe": "/workspace/participant/halo-assay-investigator/assay_lab/methods_train/configs/methods-lightning-r3.modal.yaml",
+ "r3_sha256": "3178e6702286f85962fe9f49cd9357eadc8b9fb6798b5c2c021a5785156fd692",
+ "manifest_sha256": "bbb70c9c1cb4c7ca2ff1554c97947d95c981b4cb6dfcc97a6012a009eab3230a",
+ "smoke_sha256": "940e1e435e05f31b04f75239e6513ed93d9a91a8e41b167bdc0ca6a3b15cc65e",
+ "r3_to_manifest": [
+  {
+   "key": "dataset",
+   "change": "changed",
+   "old": [
+    "/workspace/participant/halo-assay-investigator/assay_lab/methods_train/data_r3/sft_extract_reasoning_open_train.jsonl"
+   ],
+   "new": [
+    "TODO-hf-user/assay-lab-methods-train-nemotron@train"
+   ]
+  },
+  {
+   "key": "model_name_or_path",
+   "change": "changed",
+   "old": "/vol/nemotron-3.5-lightning-30b-a3b-bf16",
+   "new": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16"
+  },
+  {
+   "key": "model_revision",
+   "change": "added",
+   "new": "a9904d24bcc1d289a1950fa9d2b978c47cf903b9"
+  },
+  {
+   "key": "output_dir",
+   "change": "changed",
+   "old": "/vol/runs/METHODS_lightning_r3_s20261215",
+   "new": "outputs/methods-lightning-r3-s20261215"
+  }
+ ],
+ "manifest_to_smoke": [
+  {
+   "key": "dataset",
+   "change": "changed",
+   "old": [
+    "TODO-hf-user/assay-lab-methods-train-nemotron@train"
+   ],
+   "new": [
+    "/data/assay-lab-methods-train-nemotron/train.jsonl"
+   ]
+  }
+ ],
+ "unchanged_keys": [
+  "assistant_message_template",
+  "conversation_field",
+  "dataloader_num_workers",
+  "eval_strategy",
+  "expert_parallel_size",
+  "fp32_grad_reduce",
+  "gradient_accumulation_steps",
+  "learning_rate",
+  "logging_first_step",
+  "logging_steps",
+  "lora_alpha",
+  "lora_r",
+  "lora_target_modules",
+  "lr_scheduler_type",
+  "max_length",
+  "merge_expert_lora_on_save",
+  "moe_balancing",
+  "num_train_epochs",
+  "packing",
+  "pad_token",
+  "per_device_eval_batch_size",
+  "per_device_train_batch_size",
+  "remove_unused_columns",
+  "report_to",
+  "save_only_model",
+  "save_steps",
+  "save_strategy",
+  "save_total_limit",
+  "seed",
+  "test_size",
+  "use_peft",
+  "warmup_steps"
+ ],
+ "hub_model": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
+ "hub_model_main_sha_at_build": "a9904d24bcc1d289a1950fa9d2b978c47cf903b9",
+ "run_config_path": "competition/assay_lab/train/methods-lightning-r3.yaml",
+ "run_command": "torchrun --nproc_per_node=8 scripts/training/sft.py competition/assay_lab/train/methods-lightning-r3.yaml",
+ "smoke_cli_overrides": [
+  "--max_steps=2",
+  "--output_dir=<scratch dir on the volume>"
+ ],
+ "notes": [
+  "The r3 run used `python -m torch.distributed.run --nproc_per_node=8 scripts/training/sft.py <recipe>`; `torchrun` is the same module's console entry and the form Halo's AGENTS.md documents for multi-GPU.",
+  "No model_revision key: r3 had none and adding one would change the recipe; Hub main = a9904d24bcc1d289a1950fa9d2b978c47cf903b9 at build time (open question in HANDBACK)."
+ ]
+}

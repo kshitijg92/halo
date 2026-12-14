@@ -1,0 +1,30 @@
+{
+ "n": 200,
+ "both_labelled": 185,
+ "label_agreement": 0.9946,
+ "out_rate_nebius": 0.3822,
+ "out_rate_baseten": 0.3968,
+ "arm_agreement_nebius": 0.955,
+ "arm_agreement_baseten": 0.945,
+ "per_arm_decision_agreement": {
+  "direct": 0.95,
+  "extract": 0.99
+ },
+ "nebius_invalid": {
+  "direct": 0,
+  "extract": 0
+ },
+ "disagreements": [
+  {
+   "claim_id": "1dfe6752f016765014cd0704",
+   "nebius": "in_scope",
+   "baseten": "out_of_scope"
+  }
+ ],
+ "rule": {
+  "a_label_agreement_ge_0.92": true,
+  "b_out_rate_within_5pp": true,
+  "c_arm_agreement_within_5pp": true
+ },
+ "PASS": true
+}

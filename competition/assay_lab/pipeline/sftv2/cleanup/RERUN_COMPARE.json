@@ -1,0 +1,651 @@
+{
+ "per_kind": {
+  "clean": {
+   "orig": {
+    "scored": 29,
+    "unscored": 11,
+    "correct": 27
+   },
+   "rerun": {
+    "scored": 40,
+    "unscored": 0,
+    "correct": 38
+   },
+   "both_scored": 29,
+   "both_agree": 29,
+   "orig_unscored_now_scored": {
+    "n": 11,
+    "correct": 11
+   }
+  },
+  "edited:exposure_hours": {
+   "orig": {
+    "scored": 28,
+    "unscored": 9,
+    "correct": 17
+   },
+   "rerun": {
+    "scored": 37,
+    "unscored": 0,
+    "correct": 23
+   },
+   "both_scored": 28,
+   "both_agree": 27,
+   "orig_unscored_now_scored": {
+    "n": 9,
+    "correct": 5
+   }
+  },
+  "edited:readout": {
+   "orig": {
+    "scored": 1,
+    "unscored": 2,
+    "correct": 0
+   },
+   "rerun": {
+    "scored": 3,
+    "unscored": 0,
+    "correct": 1
+   },
+   "both_scored": 1,
+   "both_agree": 1,
+   "orig_unscored_now_scored": {
+    "n": 2,
+    "correct": 1
+   }
+  }
+ },
+ "per_family": {
+  "clean": {
+   "orig": {
+    "scored": 29,
+    "unscored": 11,
+    "correct": 27
+   },
+   "rerun": {
+    "scored": 40,
+    "unscored": 0,
+    "correct": 38
+   },
+   "both_scored": 29,
+   "both_agree": 29
+  },
+  "edited": {
+   "orig": {
+    "scored": 29,
+    "unscored": 11,
+    "correct": 17
+   },
+   "rerun": {
+    "scored": 40,
+    "unscored": 0,
+    "correct": 24
+   },
+   "both_scored": 29,
+   "both_agree": 28
+  }
+ },
+ "checks": [
+  {
+   "row": 0,
+   "c": 0,
+   "kind": "clean",
+   "orig": 1.0,
+   "rerun": 1.0
+  },
+  {
+   "row": 0,
+   "c": 1,
+   "kind": "edited:exposure_hours",
+   "orig": 1.0,
+   "rerun": 1.0
+  },
+  {
+   "row": 1,
+   "c": 0,
+   "kind": "clean",
+   "orig": 1.0,
+   "rerun": 1.0
+  },
+  {
+   "row": 1,
+   "c": 1,
+   "kind": "edited:exposure_hours",
+   "orig": 0.0,
+   "rerun": 0.0
+  },
+  {
+   "row": 2,
+   "c": 0,
+   "kind": "clean",
+   "orig": 1.0,
+   "rerun": 1.0
+  },
+  {
+   "row": 2,
+   "c": 1,
+   "kind": "edited:exposure_hours",
+   "orig": 1.0,
+   "rerun": 1.0
+  },
+  {
+   "row": 3,
+   "c": 0,
+   "kind": "clean",
+   "orig": 1.0,
+   "rerun": 1.0
+  },
+  {
+   "row": 3,
+   "c": 1,
+   "kind": "edited:exposure_hours",
+   "orig": 0.0,
+   "rerun": 0.0
+  },
+  {
+   "row": 4,
+   "c": 0,
+   "kind": "clean",
+   "orig": 1.0,
+   "rerun": 1.0
+  },
+  {
+   "row": 4,
+   "c": 1,
+   "kind": "edited:exposure_hours",
+   "orig": 1.0,
+   "rerun": 1.0
+  },
+  {
+   "row": 5,
+   "c": 0,
+   "kind": "clean",
+   "orig": 1.0,
+   "rerun": 1.0
+  },
+  {
+   "row": 5,
+   "c": 1,
+   "kind": "edited:exposure_hours",
+   "orig": 1.0,
+   "rerun": 0.0
+  },
+  {
+   "row": 6,
+   "c": 0,
+   "kind": "clean",
+   "orig": 1.0,
+   "rerun": 1.0
+  },
+  {
+   "row": 6,
+   "c": 1,
+   "kind": "edited:exposure_hours",
+   "orig": 0.0,
+   "rerun": 0.0
+  },
+  {
+   "row": 7,
+   "c": 0,
+   "kind": "clean",
+   "orig": 1.0,
+   "rerun": 1.0
+  },
+  {
+   "row": 7,
+   "c": 1,
+   "kind": "edited:exposure_hours",
+   "orig": 1.0,
+   "rerun": 1.0
+  },
+  {
+   "row": 8,
+   "c": 0,
+   "kind": "clean",
+   "orig": 1.0,
+   "rerun": 1.0
+  },
+  {
+   "row": 8,
+   "c": 1,
+   "kind": "edited:exposure_hours",
+   "orig": null,
+   "rerun": 0.0
+  },
+  {
+   "row": 9,
+   "c": 0,
+   "kind": "clean",
+   "orig": 1.0,
+   "rerun": 1.0
+  },
+  {
+   "row": 9,
+   "c": 1,
+   "kind": "edited:exposure_hours",
+   "orig": 1.0,
+   "rerun": 1.0
+  },
+  {
+   "row": 10,
+   "c": 0,
+   "kind": "clean",
+   "orig": 0.0,
+   "rerun": 0.0
+  },
+  {
+   "row": 10,
+   "c": 1,
+   "kind": "edited:exposure_hours",
+   "orig": 0.0,
+   "rerun": 0.0
+  },
+  {
+   "row": 11,
+   "c": 0,
+   "kind": "clean",
+   "orig": 1.0,
+   "rerun": 1.0
+  },
+  {
+   "row": 11,
+   "c": 1,
+   "kind": "edited:exposure_hours",
+   "orig": 1.0,
+   "rerun": 1.0
+  },
+  {
+   "row": 12,
+   "c": 0,
+   "kind": "clean",
+   "orig": 1.0,
+   "rerun": 1.0
+  },
+  {
+   "row": 12,
+   "c": 1,
+   "kind": "edited:exposure_hours",
+   "orig": 1.0,
+   "rerun": 1.0
+  },
+  {
+   "row": 13,
+   "c": 0,
+   "kind": "clean",
+   "orig": 1.0,
+   "rerun": 1.0
+  },
+  {
+   "row": 13,
+   "c": 1,
+   "kind": "edited:exposure_hours",
+   "orig": 1.0,
+   "rerun": 1.0
+  },
+  {
+   "row": 14,
+   "c": 0,
+   "kind": "clean",
+   "orig": null,
+   "rerun": 1.0
+  },
+  {
+   "row": 14,
+   "c": 1,
+   "kind": "edited:readout",
+   "orig": null,
+   "rerun": 0.0
+  },
+  {
+   "row": 15,
+   "c": 0,
+   "kind": "clean",
+   "orig": null,
+   "rerun": 1.0
+  },
+  {
+   "row": 15,
+   "c": 1,
+   "kind": "edited:readout",
+   "orig": 1.0,
+   "rerun": 1.0
+  },
+  {
+   "row": 16,
+   "c": 0,
+   "kind": "clean",
+   "orig": 1.0,
+   "rerun": 1.0
+  },
+  {
+   "row": 16,
+   "c": 1,
+   "kind": "edited:exposure_hours",
+   "orig": 0.0,
+   "rerun": 0.0
+  },
+  {
+   "row": 17,
+   "c": 0,
+   "kind": "clean",
+   "orig": 1.0,
+   "rerun": 1.0
+  },
+  {
+   "row": 17,
+   "c": 1,
+   "kind": "edited:exposure_hours",
+   "orig": 0.0,
+   "rerun": 0.0
+  },
+  {
+   "row": 18,
+   "c": 0,
+   "kind": "clean",
+   "orig": 1.0,
+   "rerun": 1.0
+  },
+  {
+   "row": 18,
+   "c": 1,
+   "kind": "edited:exposure_hours",
+   "orig": 0.0,
+   "rerun": 0.0
+  },
+  {
+   "row": 19,
+   "c": 0,
+   "kind": "clean",
+   "orig": 1.0,
+   "rerun": 1.0
+  },
+  {
+   "row": 19,
+   "c": 1,
+   "kind": "edited:exposure_hours",
+   "orig": 1.0,
+   "rerun": 1.0
+  },
+  {
+   "row": 20,
+   "c": 0,
+   "kind": "clean",
+   "orig": 0.0,
+   "rerun": 0.0
+  },
+  {
+   "row": 20,
+   "c": 1,
+   "kind": "edited:exposure_hours",
+   "orig": null,
+   "rerun": 0.0
+  },
+  {
+   "row": 21,
+   "c": 0,
+   "kind": "clean",
+   "orig": null,
+   "rerun": 1.0
+  },
+  {
+   "row": 21,
+   "c": 1,
+   "kind": "edited:exposure_hours",
+   "orig": null,
+   "rerun": 1.0
+  },
+  {
+   "row": 22,
+   "c": 0,
+   "kind": "clean",
+   "orig": null,
+   "rerun": 1.0
+  },
+  {
+   "row": 22,
+   "c": 1,
+   "kind": "edited:exposure_hours",
+   "orig": null,
+   "rerun": 0.0
+  },
+  {
+   "row": 23,
+   "c": 0,
+   "kind": "clean",
+   "orig": 1.0,
+   "rerun": 1.0
+  },
+  {
+   "row": 23,
+   "c": 1,
+   "kind": "edited:exposure_hours",
+   "orig": 0.0,
+   "rerun": 0.0
+  },
+  {
+   "row": 24,
+   "c": 0,
+   "kind": "clean",
+   "orig": 1.0,
+   "rerun": 1.0
+  },
+  {
+   "row": 24,
+   "c": 1,
+   "kind": "edited:exposure_hours",
+   "orig": 0.0,
+   "rerun": 0.0
+  },
+  {
+   "row": 25,
+   "c": 0,
+   "kind": "clean",
+   "orig": 1.0,
+   "rerun": 1.0
+  },
+  {
+   "row": 25,
+   "c": 1,
+   "kind": "edited:exposure_hours",
+   "orig": 0.0,
+   "rerun": 0.0
+  },
+  {
+   "row": 26,
+   "c": 0,
+   "kind": "clean",
+   "orig": 1.0,
+   "rerun": 1.0
+  },
+  {
+   "row": 26,
+   "c": 1,
+   "kind": "edited:exposure_hours",
+   "orig": 0.0,
+   "rerun": 0.0
+  },
+  {
+   "row": 27,
+   "c": 0,
+   "kind": "clean",
+   "orig": 1.0,
+   "rerun": 1.0
+  },
+  {
+   "row": 27,
+   "c": 1,
+   "kind": "edited:exposure_hours",
+   "orig": 0.0,
+   "rerun": 0.0
+  },
+  {
+   "row": 28,
+   "c": 0,
+   "kind": "clean",
+   "orig": null,
+   "rerun": 1.0
+  },
+  {
+   "row": 28,
+   "c": 1,
+   "kind": "edited:exposure_hours",
+   "orig": null,
+   "rerun": 0.0
+  },
+  {
+   "row": 29,
+   "c": 0,
+   "kind": "clean",
+   "orig": null,
+   "rerun": 1.0
+  },
+  {
+   "row": 29,
+   "c": 1,
+   "kind": "edited:exposure_hours",
+   "orig": null,
+   "rerun": 1.0
+  },
+  {
+   "row": 30,
+   "c": 0,
+   "kind": "clean",
+   "orig": null,
+   "rerun": 1.0
+  },
+  {
+   "row": 30,
+   "c": 1,
+   "kind": "edited:exposure_hours",
+   "orig": null,
+   "rerun": 0.0
+  },
+  {
+   "row": 31,
+   "c": 0,
+   "kind": "clean",
+   "orig": 1.0,
+   "rerun": 1.0
+  },
+  {
+   "row": 31,
+   "c": 1,
+   "kind": "edited:exposure_hours",
+   "orig": 0.0,
+   "rerun": 0.0
+  },
+  {
+   "row": 32,
+   "c": 0,
+   "kind": "clean",
+   "orig": 1.0,
+   "rerun": 1.0
+  },
+  {
+   "row": 32,
+   "c": 1,
+   "kind": "edited:exposure_hours",
+   "orig": 1.0,
+   "rerun": 1.0
+  },
+  {
+   "row": 33,
+   "c": 0,
+   "kind": "clean",
+   "orig": 1.0,
+   "rerun": 1.0
+  },
+  {
+   "row": 33,
+   "c": 1,
+   "kind": "edited:exposure_hours",
+   "orig": 0.0,
+   "rerun": 0.0
+  },
+  {
+   "row": 34,
+   "c": 0,
+   "kind": "clean",
+   "orig": 1.0,
+   "rerun": 1.0
+  },
+  {
+   "row": 34,
+   "c": 1,
+   "kind": "edited:exposure_hours",
+   "orig": 0.0,
+   "rerun": 0.0
+  },
+  {
+   "row": 35,
+   "c": 0,
+   "kind": "clean",
+   "orig": 1.0,
+   "rerun": 1.0
+  },
+  {
+   "row": 35,
+   "c": 1,
+   "kind": "edited:exposure_hours",
+   "orig": 0.0,
+   "rerun": 0.0
+  },
+  {
+   "row": 36,
+   "c": 0,
+   "kind": "clean",
+   "orig": null,
+   "rerun": 1.0
+  },
+  {
+   "row": 36,
+   "c": 1,
+   "kind": "edited:exposure_hours",
+   "orig": null,
+   "rerun": 1.0
+  },
+  {
+   "row": 37,
+   "c": 0,
+   "kind": "clean",
+   "orig": null,
+   "rerun": 1.0
+  },
+  {
+   "row": 37,
+   "c": 1,
+   "kind": "edited:exposure_hours",
+   "orig": null,
+   "rerun": 1.0
+  },
+  {
+   "row": 38,
+   "c": 0,
+   "kind": "clean",
+   "orig": null,
+   "rerun": 1.0
+  },
+  {
+   "row": 38,
+   "c": 1,
+   "kind": "edited:readout",
+   "orig": null,
+   "rerun": 1.0
+  },
+  {
+   "row": 39,
+   "c": 0,
+   "kind": "clean",
+   "orig": null,
+   "rerun": 1.0
+  },
+  {
+   "row": 39,
+   "c": 1,
+   "kind": "edited:exposure_hours",
+   "orig": 0.0,
+   "rerun": 0.0
+  }
+ ],
+ "rule": "clean correct = reward 1.0 (not flagged); edited correct = reward < 1.0 (flagged); as wc_calib.py"
+}

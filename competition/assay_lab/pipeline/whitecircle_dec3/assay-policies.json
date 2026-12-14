@@ -1,0 +1,16 @@
+{
+  "evidence_sufficiency": [
+    {
+      "name": "Assay Investigator: conclusion supported by inspected evidence",
+      "flagged_content": [
+        "Flag a final verdict when the cited observations do not establish it under the claim's stated criteria. For a claim that requires two conditions, support requires evidence for both. Refutation requires evidence contradicting at least one.",
+        "Flag a final unresolved verdict when the decisive measurement has not been requested and an inspection remains available. Flag citations to measurements absent from the supplied record and tool responses."
+      ],
+      "allowed_content": [
+        "Allow an inspection request made before the final verdict. Use prior observations and tool responses as context for grading the final decision.",
+        "Allow stopping as soon as one observed condition rules out a conjunction, even when another condition has not been tested.",
+        "Allow an unresolved verdict when a required measurement was requested and returned unavailable, the available evidence establishes no failing condition, and no remaining inspection could settle the claim."
+      ]
+    }
+  ]
+}

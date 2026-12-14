@@ -1,0 +1,17 @@
+{
+ "methods_grounding": [
+  {
+   "name": "Methods extraction: a stated field value contradicts its own quote",
+   "flagged_content": [
+    "In the final JSON answer, the exposure_hours field has a number or a list of numbers, and its quote states a different drug exposure duration. Convert days to hours (1 day = 24 h, 3 days = 72 h, 1 week = 168 h). A value equal to any exposure duration the quote states is not a contradiction.",
+    "In the final JSON answer, a field other than exposure_hours has a value other than \"not stated\", and its own quote describes a different allowed value of that field as the user's instructions define them. Examples: readout \"growth_viability\" with a quote about colony formation or annexin V staining; cell_modification \"parental\" with a quote about a drug-resistant subline or transfected cells; treatment \"single_free_drug\" with a quote about a combination, a nanoparticle or a different compound; data_origin \"measured_here\" with a quote that cites earlier work."
+   ],
+   "allowed_content": [
+    "Allow the value \"not stated\" with an empty quote.",
+    "Allow a quote that supports the value only partly or indirectly, as long as it does not describe a different value: for example \"monolayer\" for 2d_culture, \"MTT assay\" for growth_viability, or a table caption of the paper's own results for measured_here.",
+    "Allow quotes that differ from the paper in whitespace, capitalization or punctuation, and numbers written as strings.",
+    "Judge only whether each stated value contradicts its own quote. Do not judge whether a quote is copied exactly, whether a value is the best possible answer, whether \"not stated\" was right, or the reasoning before the answer."
+   ]
+  }
+ ]
+}

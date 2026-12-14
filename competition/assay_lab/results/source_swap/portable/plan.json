@@ -1,0 +1,47 @@
+{
+  "decoding": {
+    "methods": {
+      "enable_thinking": true,
+      "max_tokens": 16384,
+      "temperature": 0.6,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "off": {
+      "enable_thinking": false,
+      "max_tokens": 192,
+      "temperature": 0.0,
+      "top_k": -1,
+      "top_p": 1.0
+    },
+    "on": {
+      "enable_thinking": true,
+      "max_tokens": 4096,
+      "temperature": 0.6,
+      "top_k": 20,
+      "top_p": 0.95
+    }
+  },
+  "evaluator": {
+    "methods_eval/__init__.py": "d07b513f211189fb0e64dbc3c830997eb045aefe79b146c95350352c1a2fccb9",
+    "methods_eval/client.py": "5bcc9f83496501b601af80ca33b3572f3e347db10a984b299c67debb13e3247e",
+    "methods_eval/core.py": "98ba6c8638d4657763f9f1ea0275787e8a92a05f01216b17dc03421200d5e4e1",
+    "methods_eval/data.py": "21da6bde0012827b3efece2aae4907c6af096d79c38cc67ffb8b81d8bc69937c",
+    "methods_eval/score.py": "8bd955c93f4ef1bd05373a39bc91174169783dca62a64f90f9a551fe7ede8319",
+    "methods_eval/shim.py": "fce7684875a38c1b94bc1bd33827e3efab98c2f8c2cdda30688d4d1cf24b9253",
+    "methods_eval/vendor/VENDOR.sha256": "85edcdc2a01f21207ca3a3e3310684079a0c7221cc02213db3ffd7f491eb48ea",
+    "run_eval.py": "c6e2cb554a4c110b521071210fbedeeb07c2cc1d5605fc333f57aefb5b627157"
+  },
+  "files": {
+    "DESIGN.md": "6760ecb9b5d8410e751dacd67ddce777892f482b961885895c61f92fedf4778b",
+    "fixture.py": "76cafd1f5b512eb6b5bec456c4ab3290e181323af224acf5e8129da930130a93",
+    "reader.py": "da563345caaf2c2e389245228100025235439f4642558552e8cd0996fc5d8e5c"
+  },
+  "inputs": {
+    "fictional_rows": "543a2de00ba037c27e98eab2dff38a9d4d35bda67575adff1127354e2a63880e",
+    "methods_prompts": "c3a2ba2b38b7aba61456df8b16d7074807e276ee20a9e57884cf0804f52e5719",
+    "ordinary_prompts": "e81f7036782d50911f3638745659f6699d436b7533df082970a089e5a1e7b6b1",
+    "ordinary_with_keys": "c88be471c6d1d56fc9bfdc318cf70d511bf5d19070657ac322915d7bf4c3b5e9"
+  },
+  "protocol": "source-swap-1"
+}
